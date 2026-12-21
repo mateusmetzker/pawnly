@@ -370,13 +370,13 @@ describe('apresentação: demonstrações ao vivo, com as regras do core', () =>
   it('PLY-01 a partida ao vivo deixa escolher o nível da CPU de 1 a 8, com o nome de cada um', async () => {
     const app = await renderApp('/')
     const game = await open(app, 'Contra o computador', 'partida')
-    const levels = within(game).getByRole('group', { name: 'Nível do computador' })
+    const levels = within(game).getByRole('group', { name: 'Rating do computador' })
     expect(within(levels).getAllByRole('button')).toHaveLength(8)
-    expect(within(levels).getByRole('button', { name: 'Nível 3, Praticante' })).toHaveAttribute('aria-pressed', 'true')
-    await app.user.click(within(levels).getByRole('button', { name: 'Nível 8, Mestre' }))
-    expect(within(levels).getByRole('button', { name: 'Nível 8, Mestre' })).toHaveAttribute('aria-pressed', 'true')
-    expect(within(game).getByText('Nível 8 · Mestre')).toBeInTheDocument()
-    expect(within(game).getByText('Computador no nível 8. Boa sorte!')).toBeInTheDocument()
+    expect(within(levels).getByRole('button', { name: 'Rating ~1350' })).toHaveAttribute('aria-pressed', 'true')
+    await app.user.click(within(levels).getByRole('button', { name: 'Rating 3000+' }))
+    expect(within(levels).getByRole('button', { name: 'Rating 3000+' })).toHaveAttribute('aria-pressed', 'true')
+    expect(within(game).getByText('Computador 3000+')).toBeInTheDocument()
+    expect(within(game).getByText('Computador com rating 3000+. Boa sorte!')).toBeInTheDocument()
   })
 
   it('MAS-09 na tela de instalar ao vivo, offline, o Pip diz que o que foi baixado continua funcionando', async () => {

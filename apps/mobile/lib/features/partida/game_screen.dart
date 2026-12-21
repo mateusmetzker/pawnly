@@ -311,7 +311,7 @@ class _GameScreenState extends State<GameScreen> {
               children: [
                 Expanded(child: Text(T.cpuLevel, style: ts(context, weight: FontWeight.w500))),
                 Text(
-                  T.levelLine(_level, levelName(_level)),
+                  T.cpuRating(levelInfo(_level).label),
                   key: const ValueKey('level-name'),
                   style: ts(context, size: .85, color: context.tk.ink3),
                 ),
@@ -320,9 +320,11 @@ class _GameScreenState extends State<GameScreen> {
             SizedBox(height: em * .5),
             LevelPicker(
               value: _level,
-              names: [for (final level in kLevels) level.name],
+              labels: [for (final level in kLevels) level.label],
               onChanged: (value) => setState(() => _level = value),
             ),
+            SizedBox(height: em * .5),
+            Text(T.ratingNote, style: ts(context, size: .8, color: context.tk.ink3)),
           ],
         ),
       ),
@@ -336,7 +338,7 @@ class _GameScreenState extends State<GameScreen> {
     final canAct = yourTurn && !_engineFailed;
     return [
       _header(
-        T.levelLine(doc.level, levelName(doc.level)),
+        T.cpuRating(levelInfo(doc.level).label),
         trailing: Pill(yourTurn ? T.yourTurn : T.cpuTurn, key: const ValueKey('turn'), accent: yourTurn),
       ),
       _board(doc, movable: canAct),
@@ -352,7 +354,7 @@ class _GameScreenState extends State<GameScreen> {
       else if (_refused)
         const FeedbackBar(T.illegalMove, key: ValueKey('illegal'), tone: FeedbackTone.no, icon: 'undo')
       else
-        FeedbackBar(T.cpuAtLevel(doc.level), icon: 'cpu'),
+        FeedbackBar(T.cpuAtRating(levelInfo(doc.level).label), icon: 'cpu'),
       if (_confirmResign)
         // PLY-05: desistir pede confirmação.
         FeedbackBar(

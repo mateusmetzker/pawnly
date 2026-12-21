@@ -107,11 +107,10 @@
 .seg button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:var(--tap);min-width:var(--tap);padding:0 .4em;border:0;border-radius:9px;background:transparent;color:var(--ink2);font:500 .9em var(--font);cursor:pointer;transition:background-color .15s var(--out),color .15s var(--out)}
 .seg button .i{font-size:1.15em}
 .seg button[aria-pressed=true]{background:var(--surf);color:var(--ink);box-shadow:var(--ring)}
-.lvl{display:grid;grid-template-columns:repeat(8,1fr);gap:.25em}
+.lvl{display:grid;grid-template-columns:repeat(4,1fr);gap:.25em}
 .lvl button{min-height:var(--tap);min-width:var(--tap);border-radius:8px;border:0;background:var(--soft);color:var(--ink2);font:500 .9em var(--font);cursor:pointer;padding:0;transition:background-color .15s var(--out),color .15s var(--out)}
 .lvl button[aria-pressed=true]{background:var(--soot);color:var(--on-soot)}
 /* oito botões de 44px não cabem numa linha de celular estreito: viram duas de quatro */
-@media (max-width:419px){.lvl{grid-template-columns:repeat(4,1fr)}}
 .fb{border-radius:18px;padding:.65em .9em;font-size:.92em;display:flex;gap:.6em;align-items:center}
 .fb>.i{font-size:1.25em;flex:none}
 .fb.ok{background:var(--wash);color:var(--ink)}

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pawnly/rules/levels.dart';
 import 'package:pawnly/engine/chess_engine.dart';
 import 'package:pawnly/engine/fake_engine.dart';
 
@@ -16,7 +17,7 @@ Future<void> openGame(WidgetTester tester) async {
 Future<void> startGame(WidgetTester tester, {String? color, int? level}) async {
   await openGame(tester);
   if (color != null) await tapVisible(tester, find.text(color));
-  if (level != null) await tapVisible(tester, find.bySemanticsLabel(RegExp('^Nível $level,')));
+  if (level != null) await tapVisible(tester, find.bySemanticsLabel('Rating ${levelInfo(level).label}'));
   await tapVisible(tester, find.byKey(const ValueKey('start-game')));
   await settle(tester);
 }

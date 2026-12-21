@@ -17,3 +17,4 @@
 .roteiro-metas input{width:1.3em;height:1.3em;flex:none;accent-color:var(--cy)}
 .roteiro-metas .feita{font-weight:700}
 .roteiro-atalhos li{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;padding:.3em 0}
+.roteiro-fontes a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink)}

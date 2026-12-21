@@ -73,18 +73,20 @@ class StockfishEngine implements ChessEngine {
     }
   }
 
-  Future<String> _search({required String fen, required int skill, required String go, required int movetime}) {
-    final result = _queue.then((_) => _searchNow(fen: fen, skill: skill, go: go, movetime: movetime));
+  Future<String> _search({required String fen, required List<String> options, required String go, required int movetime}) {
+    final result = _queue.then((_) => _searchNow(fen: fen, options: options, go: go, movetime: movetime));
     _queue = result.then<void>((_) {}, onError: (_) {});
     return result;
   }
 
-  Future<String> _searchNow({required String fen, required int skill, required String go, required int movetime}) async {
+  Future<String> _searchNow({required String fen, required List<String> options, required String go, required int movetime}) async {
     await init();
     final engine = _engine;
     if (engine == null) throw const EngineError(EngineFailure.load);
     try {
-      engine.stdin = 'setoption name Skill Level value $skill';
+      for (final option in options) {
+        engine.stdin = option;
+      }
       engine.stdin = 'position fen $fen';
       // Se o `bestmove` não chegar em movetime + 1,5 s, o `stop` força a resposta.
       final nudge = Timer(Duration(milliseconds: movetime + 1500), () {
@@ -121,12 +123,12 @@ class StockfishEngine implements ChessEngine {
   @override
   Future<String> bestMove({required String fen, required int level}) {
     final info = levelInfo(level);
-    return _search(fen: fen, skill: info.skill, go: goCommand(level), movetime: info.movetime);
+    return _search(fen: fen, options: engineOptions(level), go: goCommand(level), movetime: info.movetime);
   }
 
   @override
   Future<String> hint({required String fen}) =>
-      _search(fen: fen, skill: 20, go: kHintGoCommand, movetime: kHintMovetime);
+      _search(fen: fen, options: kHintOptions, go: kHintGoCommand, movetime: kHintMovetime);
 
   @override
   void dispose() {

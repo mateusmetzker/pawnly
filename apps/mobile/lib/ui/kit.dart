@@ -888,13 +888,13 @@ class Segmented<V> extends StatelessWidget {
   }
 }
 
-/// Os oito níveis da CPU (`.lvl`): o escolhido fica em tinta. Em tela estreita viram duas linhas de quatro.
+/// Os oito adversários pelo rating (`.lvl`), em duas linhas de quatro: o escolhido fica em tinta.
 class LevelPicker extends StatelessWidget {
-  const LevelPicker({super.key, required this.value, required this.onChanged, required this.names});
+  const LevelPicker({super.key, required this.value, required this.onChanged, required this.labels});
 
   final int value;
   final ValueChanged<int>? onChanged;
-  final List<String> names;
+  final List<String> labels;
 
   @override
   Widget build(BuildContext context) {
@@ -903,18 +903,18 @@ class LevelPicker extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, box) {
         final gap = em * .25;
-        final perRow = (box.maxWidth - gap * 7) / 8 >= kTap ? 8 : 4;
+        const perRow = 4;
         final side = (box.maxWidth - gap * (perRow - 1)) / perRow;
         return Wrap(
           spacing: gap,
           runSpacing: gap,
           children: [
-            for (var level = 1; level <= names.length; level++)
+            for (var level = 1; level <= labels.length; level++)
               SizedBox(
                 width: side,
                 child: Tappable(
                   onTap: onChanged == null ? null : () => onChanged!(level),
-                  label: T.levelOption(level, names[level - 1]),
+                  label: T.levelOption(labels[level - 1]),
                   selected: level == value,
                   child: Container(
                     height: kTap,
@@ -925,7 +925,7 @@ class LevelPicker extends StatelessWidget {
                     ),
                     child: ExcludeSemantics(
                       child: Text(
-                        '$level',
+                        labels[level - 1],
                         style: ts(context, size: .9, weight: FontWeight.w500, color: level == value ? tk.onSoot : tk.ink2),
                       ),
                     ),

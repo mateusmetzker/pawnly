@@ -53,6 +53,27 @@ const POSITIONS = [
 ]
 
 describe('Stockfish lite de verdade, em Node', () => {
+  it('RAT-01 o motor aceita UCI_LimitStrength e UCI_Elo na faixa da tabela', async () => {
+    const transport = new ProcessTransport(ENGINE_FILE)
+    const lines: string[] = []
+    await new Promise<void>((resolve) => {
+      transport.onLine((line) => {
+        lines.push(line)
+        if (line === 'uciok') resolve()
+      })
+      transport.post('uci')
+    })
+    transport.terminate()
+    expect(lines).toContain('option name UCI_LimitStrength type check default false')
+    const range = /^option name UCI_Elo type spin default \d+ min (\d+) max (\d+)$/
+    const [, min, max] = range.exec(lines.find((line) => range.test(line)) ?? '') ?? []
+    for (const { elo } of LEVELS) {
+      if (elo === null) continue
+      expect(elo).toBeGreaterThanOrEqual(Number(min))
+      expect(elo).toBeLessThanOrEqual(Number(max))
+    }
+  })
+
   let engine: UciEngine
 
   beforeAll(async () => {

@@ -52,7 +52,7 @@
         },
         {
           "action": "partida",
-          "text": "Partidas contra o computador nos níveis baixos"
+          "text": "Partidas contra o computador de rating ~800 e ~1100"
         }
       ],
       "outside": [
@@ -124,7 +124,7 @@
         },
         {
           "action": "partida",
-          "text": "Partidas contra o computador"
+          "text": "Partidas contra o computador de rating ~1350 e ~1500"
         }
       ],
       "outside": [
@@ -202,7 +202,7 @@
         },
         {
           "action": "partida",
-          "text": "Treinar finais e vantagens contra o computador"
+          "text": "Treinar finais e vantagens contra o computador de rating ~1500 e ~1700"
         }
       ],
       "outside": [
@@ -277,7 +277,7 @@
         },
         {
           "action": "partida",
-          "text": "Partidas de treino"
+          "text": "Partidas de treino contra o computador de rating ~2000 e ~2500"
         }
       ],
       "outside": [

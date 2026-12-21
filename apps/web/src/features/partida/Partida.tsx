@@ -8,6 +8,7 @@ import {
   humanToMove,
   LEVELS,
   legalDests,
+  levelInfo,
   type Move,
   sanPtBr,
   turnOf,
@@ -54,7 +55,7 @@ function useWide(): boolean {
 }
 
 function levelLabel(level: number): string {
-  return t('partida.level', { level, name: t(`core.level.${level}`) })
+  return t('partida.level', { rating: levelInfo(level).label })
 }
 
 function Header({ subtitle, trailing, pre }: { subtitle: string; trailing?: ReactNode; pre?: boolean }) {
@@ -76,19 +77,19 @@ interface LevelPickerProps {
   className?: string
 }
 
-/** Os 8 níveis da CPU (PLY-01): o número no botão, o nome no rótulo. */
+/** Os 8 adversários (PLY-01, RAT-01), escolhidos pelo rating. */
 function LevelPicker({ value, onChange, disabled, className }: LevelPickerProps) {
   return (
     <fieldset className={cx('lvl', className)} aria-label={t('partida.levelGroup')} disabled={disabled}>
-      {LEVELS.map(({ level }) => (
+      {LEVELS.map(({ level, label }) => (
         <button
           key={level}
           type="button"
           aria-pressed={level === value}
-          aria-label={t('partida.levelButton', { level, name: t(`core.level.${level}`) })}
+          aria-label={t('partida.levelButton', { rating: label })}
           onClick={() => onChange(level)}
         >
-          {level}
+          {label}
         </button>
       ))}
     </fieldset>
@@ -210,6 +211,7 @@ function Setup({ last, onStart }: SetupProps) {
           </span>
         </div>
         <LevelPicker value={level} onChange={setLevel} />
+        <small className="mut">{t('partida.ratingNote')}</small>
       </Card>
       <Button arrow onClick={() => onStart(color, level)}>
         {t('partida.setup.start')}
@@ -219,7 +221,7 @@ function Setup({ last, onStart }: SetupProps) {
 }
 
 function noticeText(notice: Notice, game: Game): string {
-  const level = game.doc.level
+  const rating = levelInfo(game.doc.level).label
   if (game.finish !== null) return t('partida.notice.finishing')
   switch (notice.kind) {
     case 'cpuMoved':
@@ -227,9 +229,9 @@ function noticeText(notice: Notice, game: Game): string {
     case 'hint':
       return t('partida.notice.hint', { move: describeMove(notice.move) })
     case 'resumed':
-      return t('partida.notice.resumed', { level, toMove: t(`core.toMove.${turnOf(game.pos)}`) })
+      return t('partida.notice.resumed', { rating, toMove: t(`core.toMove.${turnOf(game.pos)}`) })
     case 'start':
-      return t('partida.notice.start', { level })
+      return t('partida.notice.start', { rating })
     default:
       return t(`partida.notice.${notice.kind}`)
   }
@@ -274,7 +276,10 @@ function Playing({ control, game }: { control: GameController; game: Game }) {
             <Player
               color={cpuColor}
               name={t('partida.players.cpu')}
-              side={t('partida.players.cpuSide', { color: t(`core.color.${cpuColor}`) })}
+              side={t('partida.players.cpuSide', {
+                color: t(`core.color.${cpuColor}`),
+                rating: levelInfo(doc.level).label,
+              })}
               pill={control.thinking ? <Pill icon="cpu">{t('partida.turn.cpu')}</Pill> : null}
             />
             <hr className="hr" />
@@ -369,7 +374,7 @@ function Result({ game, streak, onAgain }: ResultProps) {
           trailing={<Pill icon="level">{levelLabel(doc.level)}</Pill>}
         />
         <PipSay mood={RESULT_MOOD[finish.result]} tone={finish.result === 'win' ? 'ok' : 'plain'}>
-          {t(`partida.pip.${finish.result}`, { level: doc.level })}
+          {t(`partida.pip.${finish.result}`, { rating: levelInfo(doc.level).label })}
         </PipSay>
         {streak === null ? (
           <Feedback tone="no" icon="shield" role="alert">

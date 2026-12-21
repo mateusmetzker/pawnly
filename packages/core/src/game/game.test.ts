@@ -19,7 +19,16 @@ import {
   setLevel,
   takeback,
 } from './game'
-import { ENGINE_STOP_GRACE_MS, goCommand, HINT_SEARCH, hintGoCommand, LEVELS, levelInfo } from './levels'
+import {
+  ENGINE_STOP_GRACE_MS,
+  engineOptions,
+  goCommand,
+  HINT_OPTIONS,
+  HINT_SEARCH,
+  hintGoCommand,
+  LEVELS,
+  levelInfo,
+} from './levels'
 import { outcome } from './outcome'
 
 const NOW = new Date('2026-12-20T12:00:00.000Z')
@@ -92,23 +101,52 @@ describe('níveis da CPU', () => {
     expect(LEVELS.map((item) => item.name)).toEqual(Object.values(texts.level))
   })
 
-  it('PLY-01 cada nível mapeia para Skill Level de 0 a 20, profundidade e tempo, sempre mais fortes que o anterior', () => {
-    expect(levelInfo(1)).toMatchObject({ skill: 0, depth: 1, movetime: 200 })
-    expect(levelInfo(8)).toMatchObject({ skill: 20, depth: 16, movetime: 4000 })
+  it('PLY-01 cada nível tem rating, força e tempo válidos, sempre mais fortes que o anterior', () => {
+    expect(levelInfo(1)).toMatchObject({ skill: 0, depth: 1, movetime: 200, elo: null })
+    expect(levelInfo(8)).toMatchObject({ skill: 20, depth: 16, movetime: 4000, elo: null })
     for (const [index, item] of LEVELS.entries()) {
       expect(item.skill).toBeGreaterThanOrEqual(0)
       expect(item.skill).toBeLessThanOrEqual(20)
-      expect(goCommand(item.level)).toBe(`go depth ${item.depth} movetime ${item.movetime}`)
       const weaker = LEVELS[index - 1]
       if (weaker) {
-        expect(item.skill).toBeGreaterThan(weaker.skill)
-        expect(item.depth).toBeGreaterThan(weaker.depth)
+        expect(item.rating).toBeGreaterThan(weaker.rating)
         expect(item.movetime).toBeGreaterThan(weaker.movetime)
       }
     }
     expect(() => levelInfo(0)).toThrow()
     expect(() => levelInfo(9)).toThrow()
     expect(() => goCommand(2.5)).toThrow()
+  })
+
+  it('RAT-01 a tabela nível -> rating: estimativa abaixo de 1320, UCI_Elo do 3 ao 7, força máxima no 8', () => {
+    expect(LEVELS.map((item) => item.label)).toEqual([
+      '~800',
+      '~1100',
+      '~1350',
+      '~1500',
+      '~1700',
+      '~2000',
+      '~2500',
+      '3000+',
+    ])
+    for (const item of LEVELS) {
+      if (item.elo === null) continue
+      expect(item.elo).toBe(item.rating)
+      expect(item.elo).toBeGreaterThanOrEqual(1320)
+      expect(item.elo).toBeLessThanOrEqual(3190)
+    }
+    expect(LEVELS.filter((item) => item.elo !== null).map((item) => item.level)).toEqual([3, 4, 5, 6, 7])
+    expect(goCommand(3)).toBe('go movetime 500')
+    expect(goCommand(1)).toBe('go depth 1 movetime 200')
+    expect(engineOptions(1)).toEqual([
+      'setoption name UCI_LimitStrength value false',
+      'setoption name Skill Level value 0',
+    ])
+    expect(engineOptions(4)).toEqual([
+      'setoption name UCI_LimitStrength value true',
+      'setoption name UCI_Elo value 1500',
+    ])
+    expect(HINT_OPTIONS).toEqual(engineOptions(8))
   })
 
   it('PLY-03 o tempo de busca de cada nível, mais a folga do stop, fica abaixo do limite: 3 s até o nível 6 e 8 s no 7 e no 8', () => {

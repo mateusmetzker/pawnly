@@ -1,4 +1,4 @@
-import { type GameDoc, START_FEN } from '@pawnly/core'
+import { type GameDoc, levelInfo, START_FEN } from '@pawnly/core'
 import { act, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { type EngineScript, ScriptedTransport, setEngineFactory, UciEngine } from '../../lib/engine'
@@ -62,7 +62,7 @@ async function startGame({ color = 'Brancas', level = 1 }: Choice = {}): Promise
   const app = await renderApp('/app/jogar')
   await app.user.click(await screen.findByRole('button', { name: 'Jogar contra o computador' }))
   await app.user.click(screen.getByRole('button', { name: color }))
-  await app.user.click(screen.getByRole('button', { name: new RegExp(`^Nível ${level},`) }))
+  await app.user.click(screen.getByRole('button', { name: `Rating ${levelInfo(level).label}` }))
   await app.user.click(screen.getByRole('button', { name: 'Começar a partida' }))
   await screen.findByRole('grid')
   return app
@@ -151,26 +151,35 @@ describe('começar a partida', () => {
     const colors = within(screen.getByRole('group', { name: 'Sua cor' })).getAllByRole('button')
     expect(colors.map((button) => button.textContent)).toEqual(['Brancas', 'Pretas', 'Aleatório'])
 
-    const levels = within(screen.getByRole('group', { name: 'Nível do computador' })).getAllByRole('button')
+    const levels = within(screen.getByRole('group', { name: 'Rating do computador' })).getAllByRole('button')
     expect(levels.map((button) => button.getAttribute('aria-label'))).toEqual([
-      'Nível 1, Aprendiz',
-      'Nível 2, Curioso',
-      'Nível 3, Praticante',
-      'Nível 4, Intermediário',
-      'Nível 5, Competidor',
-      'Nível 6, Forte',
-      'Nível 7, Expert',
-      'Nível 8, Mestre',
+      'Rating ~800',
+      'Rating ~1100',
+      'Rating ~1350',
+      'Rating ~1500',
+      'Rating ~1700',
+      'Rating ~2000',
+      'Rating ~2500',
+      'Rating 3000+',
     ])
-    expect(levels.map((button) => button.textContent)).toEqual(['1', '2', '3', '4', '5', '6', '7', '8'])
+    expect(levels.map((button) => button.textContent)).toEqual([
+      '~800',
+      '~1100',
+      '~1350',
+      '~1500',
+      '~1700',
+      '~2000',
+      '~2500',
+      '3000+',
+    ])
 
     // a escolha fica marcada e a partida ainda não começou
     await app.user.click(screen.getByRole('button', { name: 'Pretas' }))
-    await app.user.click(screen.getByRole('button', { name: 'Nível 6, Forte' }))
+    await app.user.click(screen.getByRole('button', { name: 'Rating ~2000' }))
     expect(screen.getByRole('button', { name: 'Pretas' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('button', { name: 'Brancas' })).toHaveAttribute('aria-pressed', 'false')
-    expect(screen.getByRole('button', { name: 'Nível 6, Forte' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByTestId('setup-level')).toHaveTextContent('Nível 6 · Forte')
+    expect(screen.getByRole('button', { name: 'Rating ~2000' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByTestId('setup-level')).toHaveTextContent('Computador ~2000')
     expect(screen.queryByRole('grid')).toBeNull()
     expect(heard(transports)).toEqual([])
   })
@@ -182,11 +191,12 @@ describe('começar a partida', () => {
     await waitFor(() => expect(pieceOn('e4')).toBe('wp'))
     // o motor foi pedido na posição inicial, com Skill Level, profundidade e tempo do nível 4
     expect(heard(transports)).toEqual([
-      'setoption name Skill Level value 7',
+      'setoption name UCI_LimitStrength value true',
+      'setoption name UCI_Elo value 1500',
       `position fen ${START_FEN}`,
-      'go depth 5 movetime 600',
+      'go movetime 600',
     ])
-    expect(screen.getByTestId('game-subtitle')).toHaveTextContent('Nível 4 · Intermediário')
+    expect(screen.getByTestId('game-subtitle')).toHaveTextContent('Computador ~1500')
     expect(document.querySelector('.bwrap')).toHaveAttribute('data-orientation', 'black')
     expect(screen.getByTestId('game-turn')).toHaveTextContent('Sua vez')
     expect(await savedMoves()).toEqual(['e2e4'])
@@ -198,12 +208,13 @@ describe('começar a partida', () => {
 
     expect(document.querySelector('.bwrap')).toHaveAttribute('data-orientation', 'white')
     expect(screen.getByTestId('game-turn')).toHaveTextContent('Sua vez')
-    expect(notice()).toBe('Computador no nível 2. Boa sorte!')
+    expect(notice()).toBe('Computador com rating ~1100. Boa sorte!')
     expect(heard(transports)).toEqual([])
 
     await playMove(app.user, 'e2', 'e4')
     await waitFor(() => expect(pieceOn('e5')).toBe('bp'))
     expect(heard(transports)).toEqual([
+      'setoption name UCI_LimitStrength value false',
       'setoption name Skill Level value 2',
       `position fen ${AFTER_E4}`,
       'go depth 2 movetime 300',
@@ -236,16 +247,18 @@ describe('começar a partida', () => {
     const app = await startGame({ level: 1 })
     await playLine(app.user, ['e2e4', 'e7e5'])
 
-    await app.user.click(screen.getByRole('button', { name: 'Nível 5, Competidor' }))
-    expect(screen.getByTestId('game-subtitle')).toHaveTextContent('Nível 5 · Competidor')
-    expect(notice()).toBe('Computador no nível 5. Boa sorte!')
+    await app.user.click(screen.getByRole('button', { name: 'Rating ~1700' }))
+    expect(screen.getByTestId('game-subtitle')).toHaveTextContent('Computador ~1700')
+    expect(notice()).toBe('Computador com rating ~1700. Boa sorte!')
 
     await playLine(app.user, ['g1f3', 'b8c6'])
     expect(heard(transports).filter((line) => line.startsWith('go ') || line.startsWith('setoption'))).toEqual([
+      'setoption name UCI_LimitStrength value false',
       'setoption name Skill Level value 0',
       'go depth 1 movetime 200',
-      'setoption name Skill Level value 10',
-      'go depth 7 movetime 800',
+      'setoption name UCI_LimitStrength value true',
+      'setoption name UCI_Elo value 1700',
+      'go movetime 800',
     ])
     await waitFor(async () => expect((await store.gameDoc.load())?.level).toBe(5))
   })
@@ -459,7 +472,7 @@ describe('fim de partida', () => {
     await app.user.click(await screen.findByRole('button', { name: 'Jogar de novo' }))
 
     expect(screen.getByRole('group', { name: 'Sua cor' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Nível 3, Praticante' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Rating ~1350' })).toHaveAttribute('aria-pressed', 'true')
     await app.user.click(screen.getByRole('button', { name: 'Começar a partida' }))
     await screen.findByRole('grid')
     expect(screen.getByTestId('game-moves')).toHaveAttribute('data-plies', '0')
@@ -596,6 +609,7 @@ describe('dica', () => {
     expect(notice()).toBe('Dica: Cavalo de g1 para f3.')
     // o motor foi pedido em força máxima, na posição da partida; a dica não joga o lance
     expect(heard(transports)).toEqual([
+      'setoption name UCI_LimitStrength value false',
       'setoption name Skill Level value 20',
       `position fen ${START_FEN}`,
       'go depth 12 movetime 1000',
@@ -653,7 +667,7 @@ describe('partida salva', () => {
     expect(pieceOn('c6')).toBe('bn')
     expect(pieceOn('g1')).toBeNull()
     expect(movesText()).toBe('1. e4 e5 2. Cf3 Cc6')
-    expect(screen.getByTestId('game-subtitle')).toHaveTextContent('Nível 2 · Curioso')
+    expect(screen.getByTestId('game-subtitle')).toHaveTextContent('Computador ~1100')
     expect(screen.getByTestId('game-turn')).toHaveTextContent('Sua vez')
 
     // e a partida continua de onde parou
@@ -667,9 +681,10 @@ describe('partida salva', () => {
 
     await waitFor(() => expect(pieceOn('c5')).toBe('bp'))
     expect(heard(transports)).toEqual([
-      'setoption name Skill Level value 4',
+      'setoption name UCI_LimitStrength value true',
+      'setoption name UCI_Elo value 1350',
       `position fen ${AFTER_E4}`,
-      'go depth 3 movetime 400',
+      'go movetime 500',
     ])
     expect(movesText()).toBe('1. e4 c5')
   })
@@ -679,7 +694,9 @@ describe('partida salva', () => {
     const app = await renderApp('/app', {
       seed: (seedStore) => seedStore.gameDoc.save(savedGame(['e2e4', 'e7e5'], { level: 2 })),
     })
-    const card = await screen.findByRole('link', { name: /Jogar contra o computador.*Partida em andamento · nível 2/ })
+    const card = await screen.findByRole('link', {
+      name: /Jogar contra o computador.*Partida em andamento · rating ~1100/,
+    })
     await app.user.click(card)
     expect(app.path()).toBe('/app/jogar')
     await screen.findByRole('grid')
@@ -693,7 +710,7 @@ describe('partida salva', () => {
     })
     expect(await screen.findByRole('group', { name: 'Sua cor' })).toBeInTheDocument()
     expect(screen.queryByRole('grid')).toBeNull()
-    expect(screen.getByRole('button', { name: 'Nível 4, Intermediário' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Rating ~1500' })).toHaveAttribute('aria-pressed', 'true')
   })
 })
 
@@ -741,9 +758,10 @@ describe('falha do motor', () => {
     // o motor novo recebeu a mesma posição, no mesmo nível
     expect(transports).toHaveLength(2)
     expect(heard(transports.slice(1))).toEqual([
-      'setoption name Skill Level value 10',
+      'setoption name UCI_LimitStrength value true',
+      'setoption name UCI_Elo value 1700',
       `position fen ${AFTER_E4}`,
-      'go depth 7 movetime 800',
+      'go movetime 800',
     ])
   })
 

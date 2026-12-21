@@ -1,10 +1,82 @@
 [
-  { "level": 1, "name": "Aprendiz", "skill": 0, "depth": 1, "movetime": 200 },
-  { "level": 2, "name": "Curioso", "skill": 2, "depth": 2, "movetime": 300 },
-  { "level": 3, "name": "Praticante", "skill": 4, "depth": 3, "movetime": 400 },
-  { "level": 4, "name": "Intermediário", "skill": 7, "depth": 5, "movetime": 600 },
-  { "level": 5, "name": "Competidor", "skill": 10, "depth": 7, "movetime": 800 },
-  { "level": 6, "name": "Forte", "skill": 13, "depth": 9, "movetime": 1000 },
-  { "level": 7, "name": "Expert", "skill": 17, "depth": 12, "movetime": 2500 },
-  { "level": 8, "name": "Mestre", "skill": 20, "depth": 16, "movetime": 4000 }
+  {
+    "level": 1,
+    "name": "Aprendiz",
+    "rating": 800,
+    "label": "~800",
+    "elo": null,
+    "skill": 0,
+    "depth": 1,
+    "movetime": 200
+  },
+  {
+    "level": 2,
+    "name": "Curioso",
+    "rating": 1100,
+    "label": "~1100",
+    "elo": null,
+    "skill": 2,
+    "depth": 2,
+    "movetime": 300
+  },
+  {
+    "level": 3,
+    "name": "Praticante",
+    "rating": 1350,
+    "label": "~1350",
+    "elo": 1350,
+    "skill": 20,
+    "depth": null,
+    "movetime": 500
+  },
+  {
+    "level": 4,
+    "name": "Intermediário",
+    "rating": 1500,
+    "label": "~1500",
+    "elo": 1500,
+    "skill": 20,
+    "depth": null,
+    "movetime": 600
+  },
+  {
+    "level": 5,
+    "name": "Competidor",
+    "rating": 1700,
+    "label": "~1700",
+    "elo": 1700,
+    "skill": 20,
+    "depth": null,
+    "movetime": 800
+  },
+  {
+    "level": 6,
+    "name": "Forte",
+    "rating": 2000,
+    "label": "~2000",
+    "elo": 2000,
+    "skill": 20,
+    "depth": null,
+    "movetime": 1000
+  },
+  {
+    "level": 7,
+    "name": "Expert",
+    "rating": 2500,
+    "label": "~2500",
+    "elo": 2500,
+    "skill": 20,
+    "depth": null,
+    "movetime": 2000
+  },
+  {
+    "level": 8,
+    "name": "Mestre",
+    "rating": 3000,
+    "label": "3000+",
+    "elo": null,
+    "skill": 20,
+    "depth": 16,
+    "movetime": 4000
+  }
 ]

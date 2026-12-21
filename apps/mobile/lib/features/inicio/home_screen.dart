@@ -150,7 +150,7 @@ class _Actions extends StatelessWidget {
           title: T.playCpu,
           detail: game != null && game.inProgress
               ? T.gameInProgress
-              : T.levelLine(snapshot.level, levelName(snapshot.level)),
+              : T.cpuRating(levelInfo(snapshot.level).label),
           onTap: () => openScreen(context, const GameScreen()),
         ),
         gap,

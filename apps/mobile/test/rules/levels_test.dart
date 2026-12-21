@@ -12,6 +12,9 @@ void main() {
       final level = kLevels[index];
       expect(level.level, expected['level'], reason: 'nível ${index + 1}');
       expect(level.name, expected['name'], reason: 'nome do nível ${index + 1}');
+      expect(level.rating, expected['rating'], reason: 'rating do nível ${index + 1}');
+      expect(level.label, expected['label'], reason: 'rótulo do nível ${index + 1}');
+      expect(level.elo, expected['elo'], reason: 'UCI_Elo do nível ${index + 1}');
       expect(level.skill, expected['skill'], reason: 'Skill Level do nível ${index + 1}');
       expect(level.depth, expected['depth'], reason: 'profundidade do nível ${index + 1}');
       expect(level.movetime, expected['movetime'], reason: 'tempo do nível ${index + 1}');
@@ -23,7 +26,9 @@ void main() {
     for (final expected in json) {
       expect(
         goCommand(expected['level'] as int),
-        'go depth ${expected['depth']} movetime ${expected['movetime']}',
+        expected['depth'] == null
+            ? 'go movetime ${expected['movetime']}'
+            : 'go depth ${expected['depth']} movetime ${expected['movetime']}',
       );
     }
     expect(() => goCommand(0), throwsArgumentError);
@@ -36,5 +41,11 @@ void main() {
       final limit = level.level <= 6 ? 3000 : 8000;
       expect(level.movetime, lessThan(limit), reason: 'nível ${level.level}');
     }
+  });
+
+  test('RAT-01 o app manda ao motor as mesmas opções da web', () {
+    expect(engineOptions(1), ['setoption name UCI_LimitStrength value false', 'setoption name Skill Level value 0']);
+    expect(engineOptions(4), ['setoption name UCI_LimitStrength value true', 'setoption name UCI_Elo value 1500']);
+    expect(engineOptions(8), kHintOptions);
   });
 }

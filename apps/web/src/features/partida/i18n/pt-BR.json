@@ -2,17 +2,17 @@
   "partida": {
     "nav": "Jogar",
     "title": "Contra o computador",
-    "level": "Nível {level} · {name}",
-    "levelGroup": "Nível do computador",
-    "levelButton": "Nível {level}, {name}",
+    "level": "Computador {rating}",
+    "levelGroup": "Rating do computador",
+    "levelButton": "Rating {rating}",
     "empty": {
       "subtitle": "Nenhuma partida salva",
       "action": "Jogar contra o computador"
     },
     "pip": {
       "empty": "Nenhuma partida por aqui ainda, vamos jogar a primeira?",
-      "setup": "Escolha a sua cor e o nível do computador. No nível 1 ele ainda está aprendendo.",
-      "win": "Que partida! Você venceu o computador no nível {level}.",
+      "setup": "Escolha a sua cor e o rating do computador. Com ~800 ele ainda está aprendendo.",
+      "win": "Que partida! Você venceu o computador de rating {rating}.",
       "loss": "Faz parte do treino. Cada partida ensina um pouco, e a próxima já começa melhor.",
       "draw": "Empate! Ninguém cedeu, e segurar a posição também é jogar bem."
     },
@@ -30,7 +30,7 @@
     "boardOver": "Posição final da partida",
     "players": {
       "cpu": "Computador",
-      "cpuSide": "{color} · Stockfish",
+      "cpuSide": "{color} · rating {rating}",
       "you": "Você"
     },
     "moves": {
@@ -44,8 +44,8 @@
       }
     },
     "notice": {
-      "start": "Computador no nível {level}. Boa sorte!",
-      "resumed": "Partida retomada no nível {level}. {toMove}.",
+      "start": "Computador com rating {rating}. Boa sorte!",
+      "resumed": "Partida retomada contra rating {rating}. {toMove}.",
       "thinking": "O computador está pensando…",
       "cpuMoved": "O computador jogou {move}. Sua vez.",
       "takeback": "Lance desfeito. Sua vez.",
@@ -76,7 +76,8 @@
     },
     "home": {
       "title": "Jogar contra o computador",
-      "resume": "Partida em andamento · nível {level}"
-    }
+      "resume": "Partida em andamento · rating {rating}"
+    },
+    "ratingNote": "Ratings aproximados, na escala dos motores, não o FIDE. ~800 e ~1100 são estimativas."
   }
 }

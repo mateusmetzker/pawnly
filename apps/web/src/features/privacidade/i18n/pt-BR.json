@@ -27,7 +27,7 @@
         },
         "progress": {
           "title": "Progresso",
-          "text": "Cada atividade: passo e lição concluídos, quebra-cabeça resolvido (com a dificuldade dele, os erros e o uso de dica), treino de abertura começado e linha concluída, e partida terminada (nível, cor, resultado, motivo do fim e número de lances), com a data e a hora em que aconteceu e em que chegou ao servidor. A última partida contra o computador também é guardada (lances, nível, cor e se dava para voltar lance), para você continuar em outro aparelho."
+          "text": "Cada atividade: passo e lição concluídos, quebra-cabeça resolvido (com a dificuldade dele, os erros e o uso de dica), treino de abertura começado e linha concluída, e partida terminada (força do computador, cor, resultado, motivo do fim e número de lances), com a data e a hora em que aconteceu e em que chegou ao servidor. A última partida contra o computador também é guardada (lances, força do computador, cor e se dava para voltar lance), para você continuar em outro aparelho."
         },
         "settings": {
           "title": "Ajustes",

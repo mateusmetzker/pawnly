@@ -2,6 +2,7 @@ import {
   describeMove,
   LEVELS,
   legalDests,
+  levelInfo,
   type Move,
   type Position,
   parseTypedMove,
@@ -653,7 +654,7 @@ const GAME_FRESH: GameState = {
 export function GameDemo({ wide }: { wide?: boolean }) {
   const [state, setState] = useState(GAME_FRESH)
   const { pos, moves } = line(GAME_MOVES.slice(0, state.plies))
-  const levelName = t(`core.level.${state.level}`)
+  const rating = levelInfo(state.level).label
 
   // A dica é o próximo lance da linha; na posição completa, Te1. Só vale se for legal aqui.
   const hintUci = state.plies === GAME_MOVES.length ? GAME_HINT : (GAME_MOVES[state.plies] as string)
@@ -668,29 +669,29 @@ export function GameDemo({ wide }: { wide?: boolean }) {
     state.message === 'hint'
       ? hintText
       : state.message === 'start'
-        ? t('landing.play.screen.start', { level: state.level })
+        ? t('landing.play.screen.start', { rating })
         : t(`landing.play.screen.${state.message}`)
 
   const header = (
     <Head
       lead={<IconSquare icon="knight" variant="ink" />}
       title={t('landing.play.screen.title')}
-      sub={t('landing.play.screen.level', { level: state.level, name: levelName })}
+      sub={t('landing.play.screen.level', { rating })}
     >
       <Pill volt>{t('landing.play.screen.turn')}</Pill>
     </Head>
   )
   const levels = (
     <fieldset className="lvl" aria-label={t('landing.play.screen.levels')}>
-      {LEVELS.map(({ level }) => (
+      {LEVELS.map(({ level, label }) => (
         <button
           key={level}
           type="button"
           aria-pressed={level === state.level}
-          aria-label={t('landing.play.screen.levelButton', { level, name: t(`core.level.${level}`) })}
+          aria-label={t('landing.play.screen.levelButton', { rating: label })}
           onClick={() => setState((current) => ({ ...current, level, message: 'start' }))}
         >
-          {level}
+          {label}
         </button>
       ))}
     </fieldset>

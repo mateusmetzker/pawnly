@@ -1,4 +1,4 @@
-import { LEVELS, START_FEN } from '@pawnly/core'
+import { engineOptions, goCommand, LEVELS, START_FEN } from '@pawnly/core'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   chooseTransport,
@@ -74,13 +74,14 @@ afterEach(() => {
 })
 
 describe('UciEngine: a conversa com o motor', () => {
-  it('PLY-01 o nível 1 pede ao motor Skill Level 0, profundidade 1 e 200 ms; o nível 8, força máxima', async () => {
+  it('PLY-01 o nível 1 pede ao motor Skill Level 0 sem limite de Elo, profundidade 1 e 200 ms; o nível 8, força máxima', async () => {
     const transport = new ManualTransport()
     const engine = new UciEngine(transport)
 
     const first = engine.bestMove({ fen: AFTER_E4, level: 1 })
     await settle()
     expect(transport.searches()).toEqual([
+      'setoption name UCI_LimitStrength value false',
       'setoption name Skill Level value 0',
       `position fen ${AFTER_E4}`,
       'go depth 1 movetime 200',
@@ -91,7 +92,8 @@ describe('UciEngine: a conversa com o motor', () => {
 
     const last = engine.bestMove({ fen: AFTER_E4, level: 8 })
     await settle()
-    expect(transport.searches().slice(3)).toEqual([
+    expect(transport.searches().slice(4)).toEqual([
+      'setoption name UCI_LimitStrength value false',
       'setoption name Skill Level value 20',
       `position fen ${AFTER_E4}`,
       'go depth 16 movetime 4000',
@@ -100,33 +102,20 @@ describe('UciEngine: a conversa com o motor', () => {
     await expect(last).resolves.toEqual({ uci: 'c7c5' })
   })
 
-  it('PLY-01 os 8 níveis pedem força e tempo que só crescem do Aprendiz ao Mestre', async () => {
+  it('RAT-01 cada adversário manda ao motor as opções e o tempo da tabela', async () => {
     const transport = new ManualTransport()
     const engine = new UciEngine(transport)
-    const asked: { skill: number; depth: number; movetime: number }[] = []
     for (const { level } of LEVELS) {
       const before = transport.searches().length
       const request = engine.bestMove({ fen: START_FEN, level })
       await settle()
-      const [option, , go] = transport.searches().slice(before)
-      const parsed = /^go depth (\d+) movetime (\d+)$/.exec(go ?? '')
-      asked.push({
-        skill: Number(/^setoption name Skill Level value (\d+)$/.exec(option ?? '')?.[1]),
-        depth: Number(parsed?.[1]),
-        movetime: Number(parsed?.[2]),
-      })
+      expect(transport.searches().slice(before)).toEqual([
+        ...engineOptions(level),
+        `position fen ${START_FEN}`,
+        goCommand(level),
+      ])
       transport.emit('bestmove e2e4')
       await request
-    }
-    expect(asked).toHaveLength(8)
-    expect(asked[0]?.skill).toBe(0)
-    expect(asked[7]?.skill).toBe(20)
-    for (let index = 1; index < asked.length; index++) {
-      const weaker = asked[index - 1] as (typeof asked)[number]
-      const stronger = asked[index] as (typeof asked)[number]
-      expect(stronger.skill).toBeGreaterThan(weaker.skill)
-      expect(stronger.depth).toBeGreaterThan(weaker.depth)
-      expect(stronger.movetime).toBeGreaterThan(weaker.movetime)
     }
   })
 
@@ -167,6 +156,7 @@ describe('UciEngine: a conversa com o motor', () => {
     const request = engine.hint({ fen: START_FEN })
     await settle()
     expect(transport.searches()).toEqual([
+      'setoption name UCI_LimitStrength value false',
       'setoption name Skill Level value 20',
       `position fen ${START_FEN}`,
       'go depth 12 movetime 1000',
@@ -308,6 +298,7 @@ describe('WorkerTransport: o Stockfish no Web Worker', () => {
     const request = engine.bestMove({ fen: AFTER_E4, level: 1 })
     await settle()
     expect(worker.posted.slice(2)).toEqual([
+      'setoption name UCI_LimitStrength value false',
       'setoption name Skill Level value 0',
       `position fen ${AFTER_E4}`,
       'go depth 1 movetime 200',

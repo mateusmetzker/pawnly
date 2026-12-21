@@ -1,4 +1,13 @@
-import { ENGINE_STOP_GRACE_MS, ENGINE_TIMEOUT_MS, goCommand, HINT_SEARCH, hintGoCommand, levelInfo } from '@pawnly/core'
+import {
+  ENGINE_STOP_GRACE_MS,
+  ENGINE_TIMEOUT_MS,
+  engineOptions,
+  goCommand,
+  HINT_OPTIONS,
+  HINT_SEARCH,
+  hintGoCommand,
+  levelInfo,
+} from '@pawnly/core'
 import { type BestMoveRequest, type Engine, EngineError, type HintRequest } from './types'
 
 /**
@@ -32,7 +41,7 @@ function abortError(): DOMException {
 /**
  * Fala UCI com o Stockfish, um pedido por vez (PLY-01, PLY-03, PLY-07, PLY-09).
  *
- * - O nível vira `Skill Level`, profundidade e tempo máximo (`LEVELS` do core);
+ * - O nível vira `UCI_Elo` ou `Skill Level`, profundidade e tempo máximo (`LEVELS` do core);
  *   o motor para no que vier primeiro. Passando da folga, o motor recebe `stop`.
  * - Carga ou resposta além de 15 s vira `EngineError`. Depois de uma falha o
  *   motor não volta: quem chama cria outro ("Tentar de novo").
@@ -65,12 +74,12 @@ export class UciEngine implements Engine {
   }
 
   bestMove({ fen, level, signal }: BestMoveRequest): Promise<{ uci: string }> {
-    const { skill, movetime } = levelInfo(level)
-    return this.request({ fen, skill, go: goCommand(level), movetime }, signal)
+    const { movetime } = levelInfo(level)
+    return this.request({ fen, options: engineOptions(level), go: goCommand(level), movetime }, signal)
   }
 
   hint({ fen, signal }: HintRequest): Promise<{ uci: string }> {
-    return this.request({ fen, skill: HINT_SEARCH.skill, go: hintGoCommand(), movetime: HINT_SEARCH.movetime }, signal)
+    return this.request({ fen, options: HINT_OPTIONS, go: hintGoCommand(), movetime: HINT_SEARCH.movetime }, signal)
   }
 
   dispose(): void {
@@ -131,7 +140,7 @@ export class UciEngine implements Engine {
     })
   }
 
-  private search({ fen, skill, go, movetime }: Search, signal: AbortSignal | undefined): Promise<{ uci: string }> {
+  private search({ fen, options, go, movetime }: Search, signal: AbortSignal | undefined): Promise<{ uci: string }> {
     return new Promise<{ uci: string }>((resolve, reject) => {
       // Cancelado ainda na fila: o motor nem fica sabendo.
       if (signal?.aborted) {
@@ -169,7 +178,7 @@ export class UciEngine implements Engine {
         },
       }
       signal?.addEventListener('abort', onAbort, { once: true })
-      this.transport.post(`setoption name Skill Level value ${skill}`)
+      for (const option of options) this.transport.post(option)
       this.transport.post(`position fen ${fen}`)
       this.transport.post(go)
     })
@@ -178,7 +187,7 @@ export class UciEngine implements Engine {
 
 interface Search {
   fen: string
-  skill: number
+  options: readonly string[]
   go: string
   movetime: number
 }

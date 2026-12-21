@@ -39,18 +39,18 @@ test.describe('S5: partida contra o computador', () => {
 
     const cores = page.getByRole('group', { name: 'Sua cor' }).getByRole('button')
     await expect(cores).toHaveText(['Brancas', 'Pretas', 'Aleatório'])
-    const niveis = page.getByRole('group', { name: 'Nível do computador' }).getByRole('button')
+    const niveis = page.getByRole('group', { name: 'Rating do computador' }).getByRole('button')
     await expect(niveis).toHaveText(['1', '2', '3', '4', '5', '6', '7', '8'])
-    await expect(page.getByRole('button', { name: 'Nível 1, Aprendiz' })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Nível 8, Mestre' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Rating ~800' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Rating 3000+' })).toBeVisible()
 
     await page.getByRole('button', { name: 'Pretas', exact: true }).click()
-    await page.getByRole('button', { name: 'Nível 4, Intermediário' }).click()
+    await page.getByRole('button', { name: 'Rating ~1500' }).click()
     await page.getByRole('button', { name: 'Começar a partida' }).click()
 
     // de pretas: o tabuleiro vira e a CPU abre a partida
     await expect(page.locator('.bwrap')).toHaveAttribute('data-orientation', 'black')
-    await expect(page.getByTestId('game-subtitle')).toHaveText('Nível 4 · Intermediário')
+    await expect(page.getByTestId('game-subtitle')).toHaveText('Computador ~1500')
     await esperarLances(page, 1)
     expect(await pecaEm(page, 'e4')).toBe('wp')
     await expect(page.getByTestId('game-turn')).toHaveText('Sua vez')
@@ -101,7 +101,7 @@ test.describe('S5: partida contra o computador', () => {
   test('PLY-04 jogar uma partida no nível 1 até o fim mostra o resultado e o motivo', async ({ page, diario }) => {
     await usarMotorRoteirizado(page, { moves: lancesDaCpu(MATE_DO_PASTOR) })
     await comecarPartida(page, { nivel: 1 })
-    await expect(page.getByTestId('game-subtitle')).toHaveText('Nível 1 · Aprendiz')
+    await expect(page.getByTestId('game-subtitle')).toHaveText('Computador ~800')
     await jogarLinha(page, MATE_DO_PASTOR)
 
     await expect(page.getByTestId('game-result')).toHaveText('Vitória')
@@ -229,7 +229,7 @@ test.describe('S5: partida contra o computador', () => {
     expect(await textoDosLances(page)).toBe('1. e4 e5 2. Cf3 Cc6')
     expect(await pecaEm(page, 'f3')).toBe('wn')
     expect(await pecaEm(page, 'c6')).toBe('bn')
-    await expect(page.getByTestId('game-subtitle')).toHaveText('Nível 2 · Curioso')
+    await expect(page.getByTestId('game-subtitle')).toHaveText('Computador ~1100')
 
     // recarrega a página inteira: a mesma posição, e a vez é da pessoa
     await page.reload()

@@ -199,7 +199,7 @@ export function Roadmap() {
         </ul>
         <p>{roadmap.gm.note}</p>
         <h3>{t('roadmap.sources')}</h3>
-        <ul>
+        <ul className="roteiro-fontes">
           {roadmap.gm.sources.map((source) => (
             <li key={source.url}>
               <a href={source.url} target="_blank" rel="noreferrer">

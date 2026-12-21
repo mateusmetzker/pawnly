@@ -30,12 +30,15 @@ export interface Escolha {
   nivel?: number
 }
 
+/** Os ratings dos 8 adversários, na ordem. */
+const ROTULOS = ['~800', '~1100', '~1350', '~1500', '~1700', '~2000', '~2500', '3000+']
+
 /** Do vazio até a partida: abre a tela, escolhe cor e nível e começa. */
 export async function comecarPartida(page: Page, { cor = 'Brancas', nivel = 1 }: Escolha = {}): Promise<void> {
   await page.goto('/app/jogar')
   await page.getByRole('button', { name: 'Jogar contra o computador' }).click()
   await page.getByRole('button', { name: cor, exact: true }).click()
-  await page.getByRole('button', { name: new RegExp(`^Nível ${nivel},`) }).click()
+  await page.getByRole('button', { name: `Rating ${ROTULOS[nivel - 1]}` }).click()
   await page.getByRole('button', { name: 'Começar a partida' }).click()
   await expect(page.getByRole('grid')).toBeVisible()
 }

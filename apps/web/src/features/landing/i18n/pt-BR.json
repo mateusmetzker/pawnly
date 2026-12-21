@@ -16,7 +16,7 @@
     },
     "hero": {
       "title": "Aprenda xadrez, um lance **de cada vez.**",
-      "lead": "36 lições, 600 quebra-cabeças do Lichess, 6 aberturas com 20 variações e 8 níveis de computador. Grátis, sem anúncios, funciona sem internet.",
+      "lead": "36 lições, 600 quebra-cabeças do Lichess, 6 aberturas com 20 variações e 8 adversários de ~800 a 3000+. Grátis, sem anúncios, funciona sem internet.",
       "start": "Começar sem conta",
       "screens": "Ver as telas",
       "fine": "Código aberto (MIT), em português do Brasil."
@@ -339,12 +339,12 @@
       }
     },
     "play": {
-      "heading": "Oito níveis, **do Aprendiz ao Mestre.**",
-      "text": "Oito níveis, do Aprendiz ao Mestre, com dica, voltar lance e retomada da partida pausada.",
+      "heading": "Oito adversários, **de ~800 a 3000+.**",
+      "text": "Escolha o rating do adversário, com dica, voltar lance e retomada da partida pausada.",
       "notes": {
         "levels": {
-          "title": "Nível de 1 a 8",
-          "text": "Do Aprendiz ao Mestre, com o motor Stockfish."
+          "title": "Escolha pelo rating",
+          "text": "Ratings aproximados, com o motor Stockfish."
         },
         "takeback": {
           "title": "Voltar e desistir",
@@ -361,12 +361,12 @@
       },
       "screen": {
         "title": "Contra o computador",
-        "level": "Nível {level} · {name}",
+        "level": "Computador {rating}",
         "turn": "Sua vez",
-        "levels": "Nível do computador",
-        "levelButton": "Nível {level}, {name}",
+        "levels": "Rating do computador",
+        "levelButton": "Rating {rating}",
         "board": "Partida em andamento, Brancas jogam",
-        "start": "Computador no nível {level}. Boa sorte!",
+        "start": "Computador com rating {rating}. Boa sorte!",
         "hintFirst": "Dica: Te1 protege o peão e4.",
         "hintMove": "Dica: {move}.",
         "undone": "Lance desfeito. Sua vez.",
@@ -566,7 +566,7 @@
         },
         "play": {
           "title": "Partida contra a CPU",
-          "text": "Nível de 1 a 8, lances anotados, dica, voltar e desistir.",
+          "text": "Rating de ~800 a 3000+, lances anotados, dica, voltar e desistir.",
           "url": "pawnly / jogar"
         },
         "progress": {
@@ -749,7 +749,7 @@
         "opening": "Treinar abertura",
         "openingText": "Italiana · 2 de 3 variações",
         "play": "Jogar contra o computador",
-        "playText": "Nível 3 · Praticante",
+        "playText": "Computador ~1350",
         "trail": "Sua trilha",
         "trailLevel": "Iniciante · 6 de 12",
         "trailCount": "6 de 36 lições",
@@ -773,7 +773,7 @@
         "trilha": "36 lições",
         "puzzle-s": "600",
         "abertura": "6",
-        "partida": "8 níveis",
+        "partida": "8 ratings",
         "instalar": "PWA"
       }
     },
