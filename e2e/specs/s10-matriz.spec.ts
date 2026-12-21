@@ -19,7 +19,12 @@ async function assentar(page: Page): Promise<void> {
   await page.waitForLoadState('networkidle')
   await expect(page.locator('.load')).toHaveCount(0)
   // uma tela só com texto em negrito não baixa a face normal sozinha
-  await page.evaluate(() => document.fonts.load('16px Figtree').then(() => document.fonts.ready).then(() => undefined))
+  await page.evaluate(() =>
+    document.fonts
+      .load('16px Figtree')
+      .then(() => document.fonts.ready)
+      .then(() => undefined),
+  )
 }
 
 /** O que a tela tem fora do design system. Lista vazia é o que se quer. */
