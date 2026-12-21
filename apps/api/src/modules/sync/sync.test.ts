@@ -38,6 +38,17 @@ async function synced(token: string, events: unknown[], tz?: string): Promise<Sy
 }
 
 describe('sync: enviar eventos e receber o progresso', () => {
+  it('RGM-06 a meta marcada e o rating informado sincronizam entre aparelhos sem contar o dia', async () => {
+    const account = await signup(app)
+    await synced(account.token, [
+      event('roadmap.goal_marked', { goalId: 'p1-pecas', done: true }),
+      event('roadmap.rating_set', { rating: 1500 }),
+    ])
+    const other = await synced(account.token, [])
+    expect(other.snapshot.roadmap).toEqual({ goals: ['p1-pecas'], rating: 1500 })
+    expect(other.snapshot.streak.activeToday).toBe(false)
+  })
+
   it('PRG-05 o evento enviado entra no progresso que o servidor devolve', async () => {
     const account = await signup(app)
     const done = lessonCompleted('torre-anda')

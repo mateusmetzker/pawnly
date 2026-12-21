@@ -24,6 +24,12 @@ export const ReviewItemSchema = z
   .meta({ id: 'ReviewItem' })
 export type ReviewItem = z.infer<typeof ReviewItemSchema>
 
+/** O que a pessoa marcou no roteiro: as metas feitas à mão e o rating declarado. */
+export const RoadmapStateSchema = z.strictObject({
+  goals: z.array(ContentIdSchema),
+  rating: z.number().int().min(1).max(3000).nullable(),
+})
+
 export const PuzzleOutcomeSchema = z.enum(['clean', 'retry', 'help']).meta({ id: 'PuzzleOutcome' })
 export type PuzzleOutcome = z.infer<typeof PuzzleOutcomeSchema>
 
@@ -60,6 +66,7 @@ export const ProgressStateSchema = z
     // Estado guardado antes da revisão e do lance do dia não tem os dois campos.
     review: z.record(ReviewKeySchema, ReviewItemSchema).default({}),
     daily: z.strictObject({ last: LocalDateSchema.nullable() }).default({ last: null }),
+    roadmap: RoadmapStateSchema.default({ goals: [], rating: null }),
   })
   .meta({ id: 'ProgressState', description: 'Estado derivado do log de eventos' })
 export type ProgressState = z.infer<typeof ProgressStateSchema>
@@ -75,5 +82,6 @@ export function emptyProgressState(): ProgressState {
     games: { played: 0, wins: 0, draws: 0, losses: 0, finished: [] },
     review: {},
     daily: { last: null },
+    roadmap: { goals: [], rating: null },
   }
 }

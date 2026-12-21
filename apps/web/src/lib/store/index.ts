@@ -4,7 +4,7 @@ import { CONTENT_KEYS, contentCache } from '../content'
 import { openOwnerDb } from './db'
 import { type AppendResult, ProgressStore, type StoreStatus } from './store'
 
-export { useLesson, useOpening, useOpenings, useTrail } from '../content'
+export { useLesson, useOpening, useOpenings, useRoadmap, useTrail } from '../content'
 export { dbName, deleteOwnerDb, MemoryOwnerDb, type OwnerDb, openOwnerDb, type StoredEvent, type SyncApply } from './db'
 export { type AppendResult, type ContentSource, ProgressStore, type StoreDeps, type StoreStatus } from './store'
 

@@ -79,6 +79,7 @@ export function buildSnapshot(state: ProgressState, input: SnapshotInput): Snaps
       .map(([key, item]) => ({ key, ...item }))
       .sort((a, b) => a.due.localeCompare(b.due) || a.key.localeCompare(b.key)),
     daily: { done: state.daily.last === today },
+    roadmap: state.roadmap,
     games: {
       played: state.games.played,
       wins: state.games.wins,

@@ -1,0 +1,29 @@
+{
+  "roadmap": {
+    "title": "Caminho até Grande Mestre",
+    "open": "Ver o roteiro",
+    "where": "Onde você está",
+    "phase": "Fase {n} de {total} · {title}",
+    "byRating": "Pela faixa do rating {rating} que você informou.",
+    "byGoals": "Pela primeira fase com meta aberta. Se você já tem rating, informe.",
+    "rating": "Seu rating FIDE ou de clube",
+    "save": "Salvar",
+    "clear": "Apagar rating",
+    "ratingInvalid": "Use um número de 100 a 3000.",
+    "saveFailed": "Não deu para gravar neste aparelho.",
+    "range": { "first": "Rating até {to}", "middle": "Rating de {from} a {to}", "last": "Rating {from} ou mais" },
+    "goals": "Metas",
+    "count": "{done} de {total} metas",
+    "measured": "{current} de {target} · o Pawnly marca sozinho",
+    "study": "O que estudar",
+    "volume": "Quanto praticar (estimativa)",
+    "inApp": "No Pawnly",
+    "outOfApp": "Sem cobertura no app: aqui o trabalho é fora dele.",
+    "outside": "Fora do Pawnly",
+    "books": "Livros",
+    "book": "{title}, de {author}",
+    "action": { "licoes": "Lições", "quebra-cabecas": "Quebra-cabeças", "aberturas": "Aberturas", "partida": "Jogar" },
+    "sources": "Fontes oficiais",
+    "checked": "Conferido em {date}"
+  }
+}

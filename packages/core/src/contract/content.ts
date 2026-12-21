@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ColorSchema, ContentIdSchema, UciSchema } from './primitives'
+import { ColorSchema, ContentIdSchema, LocalDateSchema, UciSchema } from './primitives'
 
 /**
  * Formato do conteúdo (lições, aberturas, quebra-cabeças), igual no arquivo
@@ -175,3 +175,51 @@ export const PuzzleSchema = z
   })
   .meta({ id: 'Puzzle' })
 export type Puzzle = z.infer<typeof PuzzleSchema>
+
+/** O que uma meta mede sozinha, do snapshot (RGM-04). Sem métrica, a pessoa marca à mão. */
+export const ROADMAP_METRICS = ['lessons', 'puzzles', 'puzzleRating', 'openings', 'gameWins'] as const
+export const ROADMAP_ACTIONS = ['licoes', 'quebra-cabecas', 'aberturas', 'partida'] as const
+
+const text = z.string().min(1).max(400)
+
+export const RoadmapGoalSchema = z.strictObject({
+  id: ContentIdSchema,
+  text,
+  metric: z.enum(ROADMAP_METRICS).optional(),
+  target: z.number().int().min(1).optional(),
+})
+export type RoadmapGoal = z.infer<typeof RoadmapGoalSchema>
+
+export const RoadmapPhaseSchema = z.strictObject({
+  id: ContentIdSchema,
+  title: text,
+  /** Faixa de rating: de `from` (inclusive) a `to` (exclusive); `null` não tem teto. */
+  from: z.number().int().min(0),
+  to: z.number().int().min(1).nullable(),
+  summary: text,
+  volume: text,
+  study: z.array(text).min(1),
+  inApp: z.array(z.strictObject({ action: z.enum(ROADMAP_ACTIONS), text })),
+  outside: z.array(text).min(1),
+  books: z.array(z.strictObject({ title: text, author: text })),
+  goals: z.array(RoadmapGoalSchema).min(1),
+})
+export type RoadmapPhase = z.infer<typeof RoadmapPhaseSchema>
+
+export const RoadmapSchema = z
+  .strictObject({
+    version: z.number().int().min(1),
+    /** Quando os critérios FIDE foram conferidos. */
+    checkedAt: LocalDateSchema,
+    disclaimer: text,
+    ratingNote: text,
+    gm: z.strictObject({
+      title: text,
+      criteria: z.array(text).min(1),
+      note: text,
+      sources: z.array(z.strictObject({ label: text, url: z.url() })).min(1),
+    }),
+    phases: z.array(RoadmapPhaseSchema).min(1),
+  })
+  .meta({ id: 'Roadmap', description: 'O roteiro do zero a Grande Mestre' })
+export type Roadmap = z.infer<typeof RoadmapSchema>

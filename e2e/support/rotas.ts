@@ -31,6 +31,7 @@ export const ROTAS: readonly Rota[] = [
   { caminho: '/app/aberturas/:id', feature: 'aberturas', casca: true },
   { caminho: '/app/jogar', feature: 'partida', casca: true },
   { caminho: '/app/progresso', feature: 'progresso', casca: true },
+  { caminho: '/app/roadmap', feature: 'roadmap', casca: true },
   { caminho: '/app/entrar', feature: 'conta', casca: true },
   { caminho: '/app/criar-conta', feature: 'conta', casca: true },
   { caminho: '/app/conta', feature: 'conta', casca: true },

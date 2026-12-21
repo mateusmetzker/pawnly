@@ -37,7 +37,13 @@ describe('o que fica guardado para usar sem rede', () => {
 
   it('PWA-03 no contrato da api, só as rotas de conteúdo ficam guardadas', () => {
     const cached = routes.filter(([, route]) => isOfflineContent(route.method, pathOf(route))).map(([name]) => name)
-    expect(cached.sort()).toEqual(['contentLesson', 'contentOpening', 'contentOpenings', 'contentTrail'])
+    expect(cached.sort()).toEqual([
+      'contentLesson',
+      'contentOpening',
+      'contentOpenings',
+      'contentRoadmap',
+      'contentTrail',
+    ])
   })
 
   it('PWA-03 só a leitura do conteúdo é guardada, nunca um envio', () => {

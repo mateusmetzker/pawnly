@@ -24,6 +24,11 @@ export default async function contentRoutes(app: FastifyInstance): Promise<void>
     return lesson
   })
 
+  defineRoute(app, ROUTES.contentRoadmap, async () => {
+    if (!content.roadmap) throw new AppError(404, 'not_found', 'roadmap not found')
+    return content.roadmap
+  })
+
   defineRoute(app, ROUTES.contentOpenings, async () => openings)
 
   defineRoute(app, ROUTES.contentOpening, async (request) => {

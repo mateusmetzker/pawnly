@@ -8,6 +8,7 @@ import {
   OpeningSchema,
   type Puzzle,
   PuzzleSchema,
+  RoadmapSchema,
   TrailSchema,
 } from '@pawnly/core'
 import type { z } from 'zod'
@@ -15,6 +16,7 @@ import { type Content, ContentError, type Violation } from './types'
 import { validateLessons } from './validate/lessons'
 import { validateOpenings } from './validate/openings'
 import { validatePuzzles } from './validate/puzzles'
+import { validateRoadmap } from './validate/roadmap'
 
 /** A pasta `data/` deste pacote. */
 export const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'data')
@@ -50,7 +52,8 @@ function read<S extends z.ZodType>(file: string, where: string, schema: S, viola
  * - `trail.json`: a trilha;
  * - `lessons/<id>.json`: uma lição por arquivo, com o nome igual ao id;
  * - `openings/*.json`: uma abertura por arquivo; a ordem da lista é a dos nomes de arquivo;
- * - `puzzles/*.json`: uma lista de quebra-cabeças por arquivo.
+ * - `puzzles/*.json`: uma lista de quebra-cabeças por arquivo;
+ * - `roadmap.json`: o roteiro até Grande Mestre.
  *
  * Falha com `ContentError` se qualquer regra for quebrada: conteúdo inválido
  * não chega à tela (N1, N5).
@@ -87,6 +90,12 @@ export function loadContent(dir: string = DATA_DIR): Content {
     if (list) puzzles.push(...list)
   }
 
+  const roadmapFile = join(dir, 'roadmap.json')
+  const roadmap = existsSync(roadmapFile)
+    ? (read(roadmapFile, 'roadmap.json', RoadmapSchema, violations) ?? undefined)
+    : undefined
+  if (roadmap) violations.push(...validateRoadmap(roadmap))
+
   violations.push(...validateLessons(trail, lessons), ...validateOpenings(openings), ...validatePuzzles(puzzles))
   if (violations.length > 0) throw new ContentError(violations)
 
@@ -98,5 +107,5 @@ export function loadContent(dir: string = DATA_DIR): Content {
       if (lesson) ordered[id] = lesson
     }
   }
-  return { trail, lessons: ordered, openings, puzzles }
+  return { trail, lessons: ordered, openings, puzzles, roadmap }
 }

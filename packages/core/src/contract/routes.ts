@@ -24,7 +24,7 @@ import {
   SyncResponseSchema,
   TrailViewSchema,
 } from './api'
-import { LessonSchema, OpeningSchema } from './content'
+import { LessonSchema, OpeningSchema, RoadmapSchema } from './content'
 import { GameDocSchema } from './game'
 
 /**
@@ -106,6 +106,15 @@ export const ROUTES = {
     rate: 'public',
     params: OpeningParamsSchema,
     response: { 200: OpeningSchema, 404: error },
+  },
+  contentRoadmap: {
+    method: 'GET',
+    url: '/v1/content/roadmap',
+    module: 'content',
+    summary: 'O roteiro do zero a Grande Mestre',
+    auth: false,
+    rate: 'public',
+    response: { 200: RoadmapSchema, 404: error },
   },
   puzzlesNext: {
     method: 'GET',

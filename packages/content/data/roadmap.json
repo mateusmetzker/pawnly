@@ -1,0 +1,539 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-21",
+  "disclaimer": "O Pawnly não garante título nenhum. O roteiro mostra o caminho; chegar a Grande Mestre pede anos de torneios presenciais e muito pouca gente chega lá.",
+  "ratingNote": "As faixas seguem o rating FIDE, que começa em 1400. Abaixo disso, use como referência o rating de um clube. Rating de site e o rating de quebra-cabeças do Pawnly são outra escala.",
+  "gm": {
+    "title": "O que a FIDE exige para o título de GM",
+    "criteria": [
+      "Rating de 2500 ou mais em algum momento. Não precisa ter saído na lista mensal, mas a federação tem de comprovar.",
+      "Normas que somem pelo menos 27 partidas.",
+      "Cada norma: em regra, pelo menos 9 partidas (há exceções em competições por equipes e na Copa do Mundo).",
+      "Cada norma: performance de 2600 ou mais, média dos adversários de 2380 ou mais e pelo menos 35% dos pontos.",
+      "Adversários: pelo menos metade titulados (CM e WCM não contam) e pelo menos um terço, no mínimo 3, Grandes Mestres.",
+      "Federações: pelo menos duas diferentes da sua, no máximo 3/5 dos adversários da sua e 2/3 de uma mesma federação, salvo as exceções do regulamento.",
+      "Pelo menos uma norma num evento da lista do item 1.5.6, como Olimpíada, final do campeonato nacional ou um suíço qualificado com 40 ou mais jogadores.",
+      "Há também títulos diretos, conquistados em certos campeonatos."
+    ],
+    "note": "Resumo do regulamento B.01 em vigor desde 2024. A FIDE o altera: em 2026 liberou ritmos mais curtos para norma, com limite de uma por título. Confira o texto oficial antes de planejar.",
+    "sources": [
+      {
+        "label": "FIDE Handbook B.01, Title Regulations",
+        "url": "https://handbook.fide.com/chapter/B012024"
+      },
+      {
+        "label": "FIDE Handbook B.02, Rating Regulations",
+        "url": "https://handbook.fide.com/chapter/B022024"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "id": "primeiros-passos",
+      "title": "Primeiros passos",
+      "from": 0,
+      "to": 800,
+      "summary": "Jogar partidas inteiras sem lances ilegais e parar de entregar peças.",
+      "volume": "60 a 150 horas. Perto de 30 minutos por dia.",
+      "study": [
+        "Movimento das peças, roque, en passant, promoção e afogamento",
+        "Mates com dama e com torre contra o rei sozinho",
+        "Antes de cada lance: o que o outro lado ataca?",
+        "Valor das peças e trocas que perdem material"
+      ],
+      "inApp": [
+        {
+          "action": "licoes",
+          "text": "Trilha de lições com o Pip"
+        },
+        {
+          "action": "quebra-cabecas",
+          "text": "Mates e capturas de um ou dois lances"
+        },
+        {
+          "action": "partida",
+          "text": "Partidas contra o computador nos níveis baixos"
+        }
+      ],
+      "outside": [
+        "Jogar com tabuleiro de verdade e respeitar a regra da peça tocada",
+        "Procurar um clube ou projeto de xadrez na sua cidade"
+      ],
+      "books": [
+        {
+          "title": "Bobby Fischer Teaches Chess",
+          "author": "Fischer, Margulies e Mosenfelder"
+        },
+        {
+          "title": "Chess Fundamentals",
+          "author": "José Raúl Capablanca"
+        }
+      ],
+      "goals": [
+        {
+          "id": "p1-licoes",
+          "text": "Concluir 12 lições",
+          "metric": "lessons",
+          "target": 12
+        },
+        {
+          "id": "p1-puzzles",
+          "text": "Resolver 25 quebra-cabeças",
+          "metric": "puzzles",
+          "target": 25
+        },
+        {
+          "id": "p1-mate-dama",
+          "text": "Dar mate de dama e rei contra rei 5 vezes seguidas, sem afogar"
+        },
+        {
+          "id": "p1-mate-torre",
+          "text": "Dar mate de torre e rei contra rei 5 vezes seguidas"
+        },
+        {
+          "id": "p1-pecas",
+          "text": "Terminar 3 partidas seguidas sem deixar peça de graça"
+        }
+      ]
+    },
+    {
+      "id": "jogador-de-clube",
+      "title": "Jogador de clube",
+      "from": 800,
+      "to": 1200,
+      "summary": "Ver a tática de dois lances e sair bem da abertura.",
+      "volume": "150 a 300 horas. 45 minutos por dia, com uma partida longa por semana.",
+      "study": [
+        "Garfo, cravada, espeto e ataque descoberto",
+        "Abertura: centro, desenvolvimento e rei seguro",
+        "Finais de rei e peão: oposição e regra do quadrado",
+        "Anotar as partidas e rever onde a partida virou"
+      ],
+      "inApp": [
+        {
+          "action": "licoes",
+          "text": "A trilha inteira"
+        },
+        {
+          "action": "quebra-cabecas",
+          "text": "Tática todo dia"
+        },
+        {
+          "action": "aberturas",
+          "text": "Uma abertura de brancas e duas respostas de pretas"
+        },
+        {
+          "action": "partida",
+          "text": "Partidas contra o computador"
+        }
+      ],
+      "outside": [
+        "Jogar partidas de 15 minutos ou mais contra pessoas",
+        "Aprender a anotar em notação algébrica e usar o relógio"
+      ],
+      "books": [
+        {
+          "title": "Logical Chess: Move by Move",
+          "author": "Irving Chernev"
+        },
+        {
+          "title": "1001 Chess Exercises for Beginners",
+          "author": "Franco Masetti e Roberto Messa"
+        }
+      ],
+      "goals": [
+        {
+          "id": "p2-licoes",
+          "text": "Concluir 36 lições",
+          "metric": "lessons",
+          "target": 36
+        },
+        {
+          "id": "p2-puzzles",
+          "text": "Resolver 150 quebra-cabeças",
+          "metric": "puzzles",
+          "target": 150
+        },
+        {
+          "id": "p2-rating-puzzles",
+          "text": "Chegar a 900 no rating de quebra-cabeças",
+          "metric": "puzzleRating",
+          "target": 900
+        },
+        {
+          "id": "p2-variacoes",
+          "text": "Ver 4 variações de abertura",
+          "metric": "openings",
+          "target": 4
+        },
+        {
+          "id": "p2-vitorias",
+          "text": "Vencer o computador 5 vezes",
+          "metric": "gameWins",
+          "target": 5
+        },
+        {
+          "id": "p2-anotar",
+          "text": "Anotar e rever 10 partidas longas"
+        }
+      ]
+    },
+    {
+      "id": "primeiros-torneios",
+      "title": "Primeiros torneios",
+      "from": 1200,
+      "to": 1600,
+      "summary": "Jogar torneio presencial e converter vantagem de material.",
+      "volume": "300 a 600 horas. Cerca de 1 hora por dia e um torneio a cada mês ou dois.",
+      "study": [
+        "Tática de três e quatro lances, com cálculo antes de mover",
+        "Finais de torre: posições de Lucena e de Philidor",
+        "Planos simples: coluna aberta, casa forte, peça ruim",
+        "Controle do relógio"
+      ],
+      "inApp": [
+        {
+          "action": "quebra-cabecas",
+          "text": "Tática cada vez mais difícil"
+        },
+        {
+          "action": "aberturas",
+          "text": "Completar as linhas do repertório"
+        },
+        {
+          "action": "partida",
+          "text": "Treinar finais e vantagens contra o computador"
+        }
+      ],
+      "outside": [
+        "Filiar-se à federação (no Brasil, a CBX) para ter ID FIDE",
+        "Jogar torneios ritmados e clássicos valendo rating",
+        "O primeiro rating FIDE pede pelo menos 5 partidas contra quem tem rating e nasce a partir de 1400"
+      ],
+      "books": [
+        {
+          "title": "How to Reassess Your Chess",
+          "author": "Jeremy Silman"
+        },
+        {
+          "title": "Silman's Complete Endgame Course",
+          "author": "Jeremy Silman"
+        }
+      ],
+      "goals": [
+        {
+          "id": "p3-puzzles",
+          "text": "Resolver 350 quebra-cabeças",
+          "metric": "puzzles",
+          "target": 350
+        },
+        {
+          "id": "p3-rating-puzzles",
+          "text": "Chegar a 1300 no rating de quebra-cabeças",
+          "metric": "puzzleRating",
+          "target": 1300
+        },
+        {
+          "id": "p3-variacoes",
+          "text": "Ver 10 variações de abertura",
+          "metric": "openings",
+          "target": 10
+        },
+        {
+          "id": "p3-lucena",
+          "text": "Jogar Lucena e Philidor de memória, dos dois lados"
+        },
+        {
+          "id": "p3-torneio",
+          "text": "Completar o primeiro torneio presencial"
+        },
+        {
+          "id": "p3-rating-fide",
+          "text": "Receber o primeiro rating FIDE"
+        }
+      ]
+    },
+    {
+      "id": "rumo-aos-2000",
+      "title": "Rumo aos 2000",
+      "from": 1600,
+      "to": 2000,
+      "summary": "Jogar com plano, conhecer estruturas de peões e calcular com método.",
+      "volume": "600 a 1500 horas. 1 a 2 horas por dia e 40 a 60 partidas clássicas por ano.",
+      "study": [
+        "Estruturas de peões e os planos de cada uma",
+        "Repertório completo de brancas e de pretas",
+        "Finais essenciais de torre e de peças menores",
+        "Análise das próprias partidas antes de abrir o computador"
+      ],
+      "inApp": [
+        {
+          "action": "quebra-cabecas",
+          "text": "Aquecimento diário de tática"
+        },
+        {
+          "action": "aberturas",
+          "text": "Revisar as linhas do repertório"
+        },
+        {
+          "action": "partida",
+          "text": "Partidas de treino"
+        }
+      ],
+      "outside": [
+        "Treinador ou grupo de estudo",
+        "Torneios abertos com adversários mais fortes",
+        "Base de partidas e análise com motor, depois da sua própria análise"
+      ],
+      "books": [
+        {
+          "title": "100 Endgames You Must Know",
+          "author": "Jesús de la Villa"
+        },
+        {
+          "title": "Pawn Structure Chess",
+          "author": "Andrew Soltis"
+        },
+        {
+          "title": "Simple Chess",
+          "author": "Michael Stean"
+        },
+        {
+          "title": "The Woodpecker Method",
+          "author": "Axel Smith e Hans Tikkanen"
+        }
+      ],
+      "goals": [
+        {
+          "id": "p4-puzzles",
+          "text": "Resolver 600 quebra-cabeças",
+          "metric": "puzzles",
+          "target": 600
+        },
+        {
+          "id": "p4-rating-puzzles",
+          "text": "Chegar a 1700 no rating de quebra-cabeças",
+          "metric": "puzzleRating",
+          "target": 1700
+        },
+        {
+          "id": "p4-variacoes",
+          "text": "Ver 20 variações de abertura",
+          "metric": "openings",
+          "target": 20
+        },
+        {
+          "id": "p4-analise",
+          "text": "Analisar por escrito 30 partidas clássicas suas"
+        },
+        {
+          "id": "p4-finais",
+          "text": "Dominar os 100 finais essenciais"
+        },
+        {
+          "id": "p4-fide-2000",
+          "text": "Chegar a 2000 de rating FIDE"
+        }
+      ]
+    },
+    {
+      "id": "candidato-a-mestre",
+      "title": "Candidato a Mestre (CM)",
+      "from": 2000,
+      "to": 2200,
+      "summary": "Preparar aberturas a sério e cortar os erros graves. O título CM pede rating 2200.",
+      "volume": "1500 a 3000 horas acumuladas nesta faixa e nas próximas. 2 a 4 horas por dia.",
+      "study": [
+        "Cálculo de variantes longas, sem mover as peças",
+        "Jogo posicional e profilaxia",
+        "Preparação específica para cada adversário",
+        "Preparo físico para partidas de várias horas"
+      ],
+      "inApp": [
+        {
+          "action": "quebra-cabecas",
+          "text": "Aquecimento antes do estudo pesado; o banco do Pawnly deixa de ser suficiente aqui"
+        }
+      ],
+      "outside": [
+        "Treinador titulado",
+        "Pelo menos 60 partidas clássicas valendo rating por ano",
+        "Estudo de partidas comentadas de jogadores fortes"
+      ],
+      "books": [
+        {
+          "title": "My System",
+          "author": "Aron Nimzowitsch"
+        },
+        {
+          "title": "Think Like a Grandmaster",
+          "author": "Alexander Kotov"
+        },
+        {
+          "title": "Zurich International Chess Tournament 1953",
+          "author": "David Bronstein"
+        },
+        {
+          "title": "My 60 Memorable Games",
+          "author": "Bobby Fischer"
+        }
+      ],
+      "goals": [
+        {
+          "id": "p5-calculo",
+          "text": "Resolver posições de cálculo 4 vezes por semana durante 3 meses"
+        },
+        {
+          "id": "p5-repertorio",
+          "text": "Ter o repertório escrito e revisado"
+        },
+        {
+          "id": "p5-partidas",
+          "text": "Jogar 60 partidas clássicas em 12 meses"
+        },
+        {
+          "id": "p5-fide-2200",
+          "text": "Chegar a 2200 de rating FIDE (título CM)"
+        }
+      ]
+    },
+    {
+      "id": "mestre-fide",
+      "title": "Mestre FIDE (FM)",
+      "from": 2200,
+      "to": 2300,
+      "summary": "Jogar contra titulados com regularidade. O título FM pede rating 2300.",
+      "volume": "3 a 5 horas por dia, como um segundo emprego.",
+      "study": [
+        "Teoria de finais em profundidade",
+        "Aberturas com novidades próprias",
+        "Defesa de posições piores",
+        "Gestão de torneio: sono, nervos e tempo"
+      ],
+      "inApp": [
+        {
+          "action": "quebra-cabecas",
+          "text": "Só como aquecimento"
+        }
+      ],
+      "outside": ["Torneios abertos internacionais", "Trabalho regular com um mestre ou grande mestre"],
+      "books": [
+        {
+          "title": "Dvoretsky's Endgame Manual",
+          "author": "Mark Dvoretsky"
+        },
+        {
+          "title": "Grandmaster Preparation: Calculation",
+          "author": "Jacob Aagaard"
+        },
+        {
+          "title": "Endgame Strategy",
+          "author": "Mikhail Shereshevsky"
+        }
+      ],
+      "goals": [
+        {
+          "id": "p6-finais",
+          "text": "Estudar um manual de finais inteiro"
+        },
+        {
+          "id": "p6-titulados",
+          "text": "Jogar 20 partidas contra titulados"
+        },
+        {
+          "id": "p6-fide-2300",
+          "text": "Chegar a 2300 de rating FIDE (título FM)"
+        }
+      ]
+    },
+    {
+      "id": "mestre-internacional",
+      "title": "Mestre Internacional (IM)",
+      "from": 2300,
+      "to": 2400,
+      "summary": "Fazer normas. O título IM pede normas e rating 2400.",
+      "volume": "Dedicação quase integral: 5 horas por dia ou mais, com muitas viagens.",
+      "study": [
+        "Preparação profunda com base de dados e motor",
+        "Os pontos fracos que as suas derrotas mostram",
+        "Partidas e métodos de grandes mestres"
+      ],
+      "inApp": [],
+      "outside": ["Torneios valendo norma, com jogadores de várias federações", "Equipe de treino e apoio financeiro"],
+      "books": [
+        {
+          "title": "Grandmaster Preparation: Positional Play",
+          "author": "Jacob Aagaard"
+        },
+        {
+          "title": "Fundamental Chess Endings",
+          "author": "Karsten Müller e Frank Lamprecht"
+        }
+      ],
+      "goals": [
+        {
+          "id": "p7-norma-im",
+          "text": "Fazer a primeira norma de IM (performance 2450)"
+        },
+        {
+          "id": "p7-normas-im",
+          "text": "Completar as normas de IM em pelo menos 27 partidas"
+        },
+        {
+          "id": "p7-fide-2400",
+          "text": "Chegar a 2400 de rating FIDE (título IM)"
+        }
+      ]
+    },
+    {
+      "id": "grande-mestre",
+      "title": "Grande Mestre (GM)",
+      "from": 2400,
+      "to": null,
+      "summary": "Performance de 2600 em torneios de norma e rating 2500.",
+      "volume": "Carreira profissional. Muita gente treina anos nesta faixa e nem todos chegam.",
+      "study": [
+        "Repertório amplo o bastante para variar contra cada adversário",
+        "Cálculo e avaliação sob pouco tempo",
+        "Plano de temporada: onde buscar as normas"
+      ],
+      "inApp": [],
+      "outside": [
+        "Escolher torneios que cumpram as exigências de norma antes de se inscrever",
+        "Conferir o regulamento FIDE vigente com o árbitro"
+      ],
+      "books": [
+        {
+          "title": "Grandmaster Preparation: Attack & Defence",
+          "author": "Jacob Aagaard"
+        },
+        {
+          "title": "Grandmaster Preparation: Strategic Play",
+          "author": "Jacob Aagaard"
+        }
+      ],
+      "goals": [
+        {
+          "id": "p8-norma-1",
+          "text": "Fazer a primeira norma de GM"
+        },
+        {
+          "id": "p8-norma-2",
+          "text": "Fazer a segunda norma de GM"
+        },
+        {
+          "id": "p8-27",
+          "text": "Somar normas em pelo menos 27 partidas, com uma de evento da regra 1.5.6"
+        },
+        {
+          "id": "p8-fide-2500",
+          "text": "Chegar a 2500 de rating FIDE"
+        },
+        {
+          "id": "p8-titulo",
+          "text": "Ter o título de GM confirmado pela FIDE"
+        }
+      ]
+    }
+  ]
+}

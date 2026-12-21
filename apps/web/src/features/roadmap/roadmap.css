@@ -1,0 +1,19 @@
+/* O roteiro: fases como planilha de lances, a atual em latão. */
+.roteiro{display:grid;grid-template-columns:minmax(0,1fr);gap:.8em}
+.roteiro p{margin:.4em 0}
+.roteiro ul{margin:.4em 0;padding-left:1.2em}
+.roteiro h3{margin:1em 0 0;font:800 1em var(--display)}
+.roteiro small{display:block;color:var(--ink3)}
+.roteiro-onde{display:grid;gap:.5em;justify-items:start}
+.roteiro-onde b{font:800 1.3em var(--display)}
+.roteiro-onde form{display:flex;flex-wrap:wrap;gap:.5em;width:100%}
+.roteiro-onde .fld{flex:1;min-width:12em;width:auto}
+.roteiro-fase.atual{border:2px solid var(--traco);box-shadow:4px 4px 0 var(--traco)}
+.roteiro-fase summary{display:flex;gap:.8em;align-items:center;min-height:var(--tap);cursor:pointer;margin-bottom:.4em}
+.roteiro-fase summary .n{font:800 1.3em var(--display);min-width:1.6em}
+.roteiro-fase.atual summary{margin:-.4em -.5em .6em;padding:.4em .5em;border-radius:12px;background:var(--latao-w)}
+.roteiro ul.roteiro-metas,.roteiro ul.roteiro-atalhos{list-style:none;padding:0}
+.roteiro-metas label{display:flex;gap:.7em;align-items:center;min-height:var(--tap);padding:.3em 0;border-bottom:2px solid var(--line)}
+.roteiro-metas input{width:1.3em;height:1.3em;flex:none;accent-color:var(--cy)}
+.roteiro-metas .feita{font-weight:700}
+.roteiro-atalhos li{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;padding:.3em 0}

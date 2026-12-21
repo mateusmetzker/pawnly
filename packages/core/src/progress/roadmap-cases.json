@@ -1,0 +1,94 @@
+{
+  "roadmap": {
+    "version": 1,
+    "checkedAt": "2026-12-21",
+    "disclaimer": "d",
+    "ratingNote": "n",
+    "gm": {
+      "title": "t",
+      "criteria": ["c"],
+      "note": "n",
+      "sources": [{ "label": "l", "url": "https://handbook.fide.com" }]
+    },
+    "phases": [
+      {
+        "id": "a",
+        "title": "A",
+        "from": 0,
+        "to": 1200,
+        "summary": "s",
+        "volume": "v",
+        "study": ["e"],
+        "inApp": [],
+        "outside": ["o"],
+        "books": [],
+        "goals": [{ "id": "a-licoes", "text": "t", "metric": "lessons", "target": 2 }, { "id": "a-mao", "text": "t" }]
+      },
+      {
+        "id": "b",
+        "title": "B",
+        "from": 1200,
+        "to": 2000,
+        "summary": "s",
+        "volume": "v",
+        "study": ["e"],
+        "inApp": [],
+        "outside": ["o"],
+        "books": [],
+        "goals": [{ "id": "b-vitorias", "text": "t", "metric": "gameWins", "target": 1 }]
+      },
+      {
+        "id": "c",
+        "title": "C",
+        "from": 2000,
+        "to": null,
+        "summary": "s",
+        "volume": "v",
+        "study": ["e"],
+        "inApp": [],
+        "outside": ["o"],
+        "books": [],
+        "goals": [{ "id": "c-mao", "text": "t" }]
+      }
+    ]
+  },
+  "cases": [
+    { "name": "pessoa nova", "lessons": 0, "wins": 0, "marked": [], "rating": null, "current": 0, "done": [0, 0, 0] },
+    {
+      "name": "meta medida e meta marcada fecham a fase",
+      "lessons": 2,
+      "wins": 0,
+      "marked": ["a-mao"],
+      "rating": null,
+      "current": 1,
+      "done": [2, 0, 0]
+    },
+    {
+      "name": "marcar não vale para meta medida",
+      "lessons": 0,
+      "wins": 0,
+      "marked": ["a-licoes"],
+      "rating": null,
+      "current": 0,
+      "done": [0, 0, 0]
+    },
+    {
+      "name": "o rating informado escolhe a fase",
+      "lessons": 0,
+      "wins": 0,
+      "marked": [],
+      "rating": 1200,
+      "current": 1,
+      "done": [0, 0, 0]
+    },
+    {
+      "name": "tudo feito fica na última",
+      "lessons": 3,
+      "wins": 1,
+      "marked": ["a-mao", "c-mao"],
+      "rating": null,
+      "current": 2,
+      "done": [2, 1, 1]
+    }
+  ]
+}

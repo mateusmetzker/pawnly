@@ -6,6 +6,7 @@ import { useSession } from '../../lib/session'
 import { useOpenings, useSnapshot, useStoreStatus } from '../../lib/store'
 import { useSyncStatus } from '../../lib/sync'
 import {
+  ActionRow,
   Button,
   Card,
   cx,
@@ -371,6 +372,7 @@ export function Progresso() {
           <OpeningsPanel snapshot={snapshot} byOpening />
           {empty ? null : <GamesPanel snapshot={snapshot} />}
           {empty ? null : <CalendarPanel snapshot={snapshot} className="s3" />}
+          {empty ? null : <ActionRow icon="trophy" title={t('progresso.roadmap')} to="/app/roadmap" className="s3" />}
           {invite ? <GuestInvite className="s3" /> : null}
         </div>
       </>
@@ -390,6 +392,7 @@ export function Progresso() {
       </div>
       {empty ? null : <GamesPanel snapshot={snapshot} />}
       {empty ? null : <CalendarPanel snapshot={snapshot} />}
+      {empty ? null : <ActionRow icon="trophy" title={t('progresso.roadmap')} to="/app/roadmap" />}
       {invite ? <GuestInvite /> : null}
     </>
   )

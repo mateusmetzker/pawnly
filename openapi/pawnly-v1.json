@@ -405,7 +405,9 @@
           "game.finished",
           "mistake.made",
           "review.solved",
-          "daily.solved"
+          "daily.solved",
+          "roadmap.goal_marked",
+          "roadmap.rating_set"
         ],
         "type": "string"
       },
@@ -419,7 +421,9 @@
           "game.finished",
           "mistake.made",
           "review.solved",
-          "daily.solved"
+          "daily.solved",
+          "roadmap.goal_marked",
+          "roadmap.rating_set"
         ],
         "type": "string"
       },
@@ -1942,6 +1946,96 @@
               "payload"
             ],
             "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/Uuid"
+              },
+              "kind": {
+                "const": "roadmap.goal_marked",
+                "type": "string"
+              },
+              "localDate": {
+                "$ref": "#/components/schemas/LocalDate"
+              },
+              "occurredAt": {
+                "$ref": "#/components/schemas/Instant"
+              },
+              "payload": {
+                "additionalProperties": false,
+                "properties": {
+                  "done": {
+                    "type": "boolean"
+                  },
+                  "goalId": {
+                    "$ref": "#/components/schemas/ContentId"
+                  }
+                },
+                "required": [
+                  "goalId",
+                  "done"
+                ],
+                "type": "object"
+              },
+              "tz": {
+                "$ref": "#/components/schemas/Tz"
+              }
+            },
+            "required": [
+              "id",
+              "occurredAt",
+              "localDate",
+              "tz",
+              "kind",
+              "payload"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/Uuid"
+              },
+              "kind": {
+                "const": "roadmap.rating_set",
+                "type": "string"
+              },
+              "localDate": {
+                "$ref": "#/components/schemas/LocalDate"
+              },
+              "occurredAt": {
+                "$ref": "#/components/schemas/Instant"
+              },
+              "payload": {
+                "additionalProperties": false,
+                "properties": {
+                  "rating": {
+                    "maximum": 3000,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "rating"
+                ],
+                "type": "object"
+              },
+              "tz": {
+                "$ref": "#/components/schemas/Tz"
+              }
+            },
+            "required": [
+              "id",
+              "occurredAt",
+              "localDate",
+              "tz",
+              "kind",
+              "payload"
+            ],
+            "type": "object"
           }
         ]
       },
@@ -2428,6 +2522,96 @@
               "payload"
             ],
             "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/UuidInput"
+              },
+              "kind": {
+                "const": "roadmap.goal_marked",
+                "type": "string"
+              },
+              "localDate": {
+                "$ref": "#/components/schemas/LocalDateInput"
+              },
+              "occurredAt": {
+                "$ref": "#/components/schemas/InstantInput"
+              },
+              "payload": {
+                "additionalProperties": false,
+                "properties": {
+                  "done": {
+                    "type": "boolean"
+                  },
+                  "goalId": {
+                    "$ref": "#/components/schemas/ContentIdInput"
+                  }
+                },
+                "required": [
+                  "goalId",
+                  "done"
+                ],
+                "type": "object"
+              },
+              "tz": {
+                "$ref": "#/components/schemas/TzInput"
+              }
+            },
+            "required": [
+              "id",
+              "occurredAt",
+              "localDate",
+              "tz",
+              "kind",
+              "payload"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/UuidInput"
+              },
+              "kind": {
+                "const": "roadmap.rating_set",
+                "type": "string"
+              },
+              "localDate": {
+                "$ref": "#/components/schemas/LocalDateInput"
+              },
+              "occurredAt": {
+                "$ref": "#/components/schemas/InstantInput"
+              },
+              "payload": {
+                "additionalProperties": false,
+                "properties": {
+                  "rating": {
+                    "maximum": 3000,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "rating"
+                ],
+                "type": "object"
+              },
+              "tz": {
+                "$ref": "#/components/schemas/TzInput"
+              }
+            },
+            "required": [
+              "id",
+              "occurredAt",
+              "localDate",
+              "tz",
+              "kind",
+              "payload"
+            ],
+            "type": "object"
           }
         ]
       },
@@ -2638,6 +2822,38 @@
             },
             "type": "object"
           },
+          "roadmap": {
+            "additionalProperties": false,
+            "default": {
+              "goals": [],
+              "rating": null
+            },
+            "properties": {
+              "goals": {
+                "items": {
+                  "$ref": "#/components/schemas/ContentId"
+                },
+                "type": "array"
+              },
+              "rating": {
+                "anyOf": [
+                  {
+                    "maximum": 3000,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "goals",
+              "rating"
+            ],
+            "type": "object"
+          },
           "schema": {
             "const": 1,
             "type": "number"
@@ -2652,7 +2868,8 @@
           "openings",
           "games",
           "review",
-          "daily"
+          "daily",
+          "roadmap"
         ],
         "type": "object"
       },
@@ -2861,6 +3078,38 @@
               "pattern": "^(lesson|puzzle)\\/[A-Za-z0-9_-]{1,64}\\/\\d{1,2}$",
               "type": "string"
             },
+            "type": "object"
+          },
+          "roadmap": {
+            "additionalProperties": false,
+            "default": {
+              "goals": [],
+              "rating": null
+            },
+            "properties": {
+              "goals": {
+                "items": {
+                  "$ref": "#/components/schemas/ContentIdInput"
+                },
+                "type": "array"
+              },
+              "rating": {
+                "anyOf": [
+                  {
+                    "maximum": 3000,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "goals",
+              "rating"
+            ],
             "type": "object"
           },
           "schema": {
@@ -3208,6 +3457,506 @@
           "expected",
           "box",
           "due"
+        ],
+        "type": "object"
+      },
+      "Roadmap": {
+        "additionalProperties": false,
+        "description": "O roteiro do zero a Grande Mestre",
+        "properties": {
+          "checkedAt": {
+            "$ref": "#/components/schemas/LocalDate"
+          },
+          "disclaimer": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "gm": {
+            "additionalProperties": false,
+            "properties": {
+              "criteria": {
+                "items": {
+                  "maxLength": 400,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "note": {
+                "maxLength": 400,
+                "minLength": 1,
+                "type": "string"
+              },
+              "sources": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "maxLength": 400,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "url": {
+                      "format": "uri",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "url"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "title": {
+                "maxLength": 400,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "criteria",
+              "note",
+              "sources"
+            ],
+            "type": "object"
+          },
+          "phases": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "books": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "author": {
+                        "maxLength": 400,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "title": {
+                        "maxLength": 400,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "author"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "from": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "goals": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "$ref": "#/components/schemas/ContentId"
+                      },
+                      "metric": {
+                        "enum": [
+                          "lessons",
+                          "puzzles",
+                          "puzzleRating",
+                          "openings",
+                          "gameWins"
+                        ],
+                        "type": "string"
+                      },
+                      "target": {
+                        "maximum": 9007199254740991,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "text": {
+                        "maxLength": 400,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "text"
+                    ],
+                    "type": "object"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "id": {
+                  "$ref": "#/components/schemas/ContentId"
+                },
+                "inApp": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "action": {
+                        "enum": [
+                          "licoes",
+                          "quebra-cabecas",
+                          "aberturas",
+                          "partida"
+                        ],
+                        "type": "string"
+                      },
+                      "text": {
+                        "maxLength": 400,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "text"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "outside": {
+                  "items": {
+                    "maxLength": 400,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "study": {
+                  "items": {
+                    "maxLength": 400,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "summary": {
+                  "maxLength": 400,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "title": {
+                  "maxLength": 400,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "to": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "volume": {
+                  "maxLength": 400,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "from",
+                "to",
+                "summary",
+                "volume",
+                "study",
+                "inApp",
+                "outside",
+                "books",
+                "goals"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "ratingNote": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "version": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "checkedAt",
+          "disclaimer",
+          "ratingNote",
+          "gm",
+          "phases"
+        ],
+        "type": "object"
+      },
+      "RoadmapInput": {
+        "additionalProperties": false,
+        "description": "O roteiro do zero a Grande Mestre",
+        "properties": {
+          "checkedAt": {
+            "$ref": "#/components/schemas/LocalDateInput"
+          },
+          "disclaimer": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "gm": {
+            "additionalProperties": false,
+            "properties": {
+              "criteria": {
+                "items": {
+                  "maxLength": 400,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "note": {
+                "maxLength": 400,
+                "minLength": 1,
+                "type": "string"
+              },
+              "sources": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "maxLength": 400,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "url": {
+                      "format": "uri",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "url"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "title": {
+                "maxLength": 400,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "criteria",
+              "note",
+              "sources"
+            ],
+            "type": "object"
+          },
+          "phases": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "books": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "author": {
+                        "maxLength": 400,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "title": {
+                        "maxLength": 400,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "author"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "from": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "goals": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "$ref": "#/components/schemas/ContentIdInput"
+                      },
+                      "metric": {
+                        "enum": [
+                          "lessons",
+                          "puzzles",
+                          "puzzleRating",
+                          "openings",
+                          "gameWins"
+                        ],
+                        "type": "string"
+                      },
+                      "target": {
+                        "maximum": 9007199254740991,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "text": {
+                        "maxLength": 400,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "text"
+                    ],
+                    "type": "object"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "id": {
+                  "$ref": "#/components/schemas/ContentIdInput"
+                },
+                "inApp": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "action": {
+                        "enum": [
+                          "licoes",
+                          "quebra-cabecas",
+                          "aberturas",
+                          "partida"
+                        ],
+                        "type": "string"
+                      },
+                      "text": {
+                        "maxLength": 400,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "text"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "outside": {
+                  "items": {
+                    "maxLength": 400,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "study": {
+                  "items": {
+                    "maxLength": 400,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "summary": {
+                  "maxLength": 400,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "title": {
+                  "maxLength": 400,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "to": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "volume": {
+                  "maxLength": 400,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "from",
+                "to",
+                "summary",
+                "volume",
+                "study",
+                "inApp",
+                "outside",
+                "books",
+                "goals"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "ratingNote": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "version": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "checkedAt",
+          "disclaimer",
+          "ratingNote",
+          "gm",
+          "phases"
         ],
         "type": "object"
       },
@@ -3675,6 +4424,38 @@
             },
             "type": "array"
           },
+          "roadmap": {
+            "additionalProperties": false,
+            "default": {
+              "goals": [],
+              "rating": null
+            },
+            "properties": {
+              "goals": {
+                "items": {
+                  "$ref": "#/components/schemas/ContentId"
+                },
+                "type": "array"
+              },
+              "rating": {
+                "anyOf": [
+                  {
+                    "maximum": 3000,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "goals",
+              "rating"
+            ],
+            "type": "object"
+          },
           "schema": {
             "const": 1,
             "type": "number"
@@ -3744,6 +4525,7 @@
           "openings",
           "review",
           "daily",
+          "roadmap",
           "games"
         ],
         "type": "object"
@@ -4090,6 +4872,38 @@
               "type": "object"
             },
             "type": "array"
+          },
+          "roadmap": {
+            "additionalProperties": false,
+            "default": {
+              "goals": [],
+              "rating": null
+            },
+            "properties": {
+              "goals": {
+                "items": {
+                  "$ref": "#/components/schemas/ContentIdInput"
+                },
+                "type": "array"
+              },
+              "rating": {
+                "anyOf": [
+                  {
+                    "maximum": 3000,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "goals",
+              "rating"
+            ],
+            "type": "object"
           },
           "schema": {
             "const": 1,
@@ -4980,6 +5794,37 @@
           }
         },
         "summary": "Uma abertura com as linhas e as explicações",
+        "tags": [
+          "content"
+        ]
+      }
+    },
+    "/v1/content/roadmap": {
+      "get": {
+        "operationId": "contentRoadmap",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roadmap"
+                }
+              }
+            },
+            "description": "Default Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Default Response"
+          }
+        },
+        "summary": "O roteiro do zero a Grande Mestre",
         "tags": [
           "content"
         ]

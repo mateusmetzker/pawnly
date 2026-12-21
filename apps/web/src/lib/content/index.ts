@@ -1,4 +1,4 @@
-import type { Lesson, Opening, OpeningList, TrailView } from '@pawnly/core'
+import type { Lesson, Opening, OpeningList, Roadmap, TrailView } from '@pawnly/core'
 import { callApi, ROUTES } from '../api'
 import { createResourceCache, type Loaded, useResource } from './resource'
 
@@ -21,6 +21,7 @@ export const contentCache = createResourceCache()
 export const CONTENT_KEYS = {
   trail: 'trail',
   openings: 'openings',
+  roadmap: 'roadmap',
   lesson: (id: string) => `lesson:${id}`,
   opening: (id: string) => `opening:${id}`,
 } as const
@@ -28,6 +29,7 @@ export const CONTENT_KEYS = {
 const loaders = {
   trail: () => callApi(ROUTES.contentTrail),
   openings: () => callApi(ROUTES.contentOpenings),
+  roadmap: () => callApi(ROUTES.contentRoadmap),
   lesson: (id: string) => () => callApi(ROUTES.contentLesson, { params: { id } }),
   opening: (id: string) => () => callApi(ROUTES.contentOpening, { params: { id } }),
 }
@@ -37,6 +39,8 @@ export function loadProgressContent(force = false): Promise<void> {
   return Promise.all([
     contentCache.load(CONTENT_KEYS.trail, loaders.trail, force),
     contentCache.load(CONTENT_KEYS.openings, loaders.openings, force),
+    // O roteiro entra junto para já estar no aparelho quando a rede faltar (RGM-08).
+    contentCache.load(CONTENT_KEYS.roadmap, loaders.roadmap, force),
   ]).then(() => undefined)
 }
 
@@ -50,6 +54,10 @@ export function useLesson(id: string | undefined): Loaded<Lesson> {
 
 export function useOpenings(): Loaded<OpeningList> {
   return useResource(contentCache, CONTENT_KEYS.openings, loaders.openings)
+}
+
+export function useRoadmap(): Loaded<Roadmap> {
+  return useResource(contentCache, CONTENT_KEYS.roadmap, loaders.roadmap)
 }
 
 export function useOpening(id: string | undefined): Loaded<Opening> {

@@ -1,4 +1,4 @@
-import type { Lesson, Opening, Puzzle, Trail } from '@pawnly/core'
+import type { Lesson, Opening, Puzzle, Roadmap, Trail } from '@pawnly/core'
 
 /** Todo o conteúdo, já validado e em memória. */
 export interface Content {
@@ -9,6 +9,8 @@ export interface Content {
   openings: Opening[]
   /** Quebra-cabeças de todos os arquivos de `data/puzzles/`. */
   puzzles: Puzzle[]
+  /** `roadmap.json`; só falta em conteúdo de teste. */
+  roadmap?: Roadmap
 }
 
 /** Uma regra de conteúdo quebrada: onde e o quê. */

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { ContentIdSchema, LocalDateSchema } from './primitives'
+import { RoadmapStateSchema } from './progress'
 
 export const LessonStateSchema = z.enum(['locked', 'available', 'done']).meta({ id: 'LessonState' })
 export type LessonState = z.infer<typeof LessonStateSchema>
@@ -79,6 +80,7 @@ export const SnapshotSchema = z
       .default([]),
     /** O lance do dia de `today` já foi resolvido. */
     daily: z.strictObject({ done: z.boolean() }).default({ done: false }),
+    roadmap: RoadmapStateSchema.default({ goals: [], rating: null }),
     games: z.strictObject({
       played: z.number().int().min(0),
       wins: z.number().int().min(0),

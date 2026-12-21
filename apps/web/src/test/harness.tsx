@@ -79,6 +79,9 @@ export function installFakeApi(source: Content = content()): FakeApi {
     if (method === 'GET' && path === '/v1/health') return json(200, { status: 'ok', db: 'ok', version: 'test' })
     if (method === 'GET' && path === '/v1/content/trail') return json(200, toTrailView(source))
     if (method === 'GET' && path === '/v1/content/openings') return json(200, toOpeningList(source))
+    if (method === 'GET' && path === '/v1/content/roadmap') {
+      return source.roadmap ? json(200, source.roadmap) : json(404, errorBody('not_found', 'Roadmap not found'))
+    }
     const lesson = /^\/v1\/content\/lessons\/([^/]+)$/.exec(path)
     if (method === 'GET' && lesson) {
       const found = source.lessons[decodeURIComponent(lesson[1] as string)]

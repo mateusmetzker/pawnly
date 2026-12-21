@@ -1,5 +1,12 @@
 import { loadContent } from '@pawnly/content'
-import { ErrorBodySchema, LessonSchema, OpeningListSchema, OpeningSchema, TrailViewSchema } from '@pawnly/core'
+import {
+  ErrorBodySchema,
+  LessonSchema,
+  OpeningListSchema,
+  OpeningSchema,
+  RoadmapSchema,
+  TrailViewSchema,
+} from '@pawnly/core'
 import type { FastifyInstance } from 'fastify'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { Db } from '../../db'
@@ -18,6 +25,10 @@ describe('conteúdo em /v1/content', () => {
   afterAll(async () => {
     await app.close()
     await db.close()
+  })
+
+  it('RGM-01 sem roteiro no conteúdo a rota responde 404', async () => {
+    expect((await app.inject({ method: 'GET', url: '/v1/content/roadmap' })).statusCode).toBe(404)
   })
 
   it('LES-02 a trilha vem na ordem do conteúdo, com título, minutos, ícone e a contagem de passos de cada lição', async () => {
@@ -173,5 +184,11 @@ describe('conteúdo real do repositório', () => {
         expect(step.expected.length).toBeGreaterThan(0)
       }
     }
+  })
+
+  it('RGM-01 a api serve o roteiro do conteúdo', async () => {
+    const response = await app.inject({ method: 'GET', url: '/v1/content/roadmap' })
+    expect(response.statusCode).toBe(200)
+    expect(RoadmapSchema.parse(response.json())).toEqual(content.roadmap)
   })
 })

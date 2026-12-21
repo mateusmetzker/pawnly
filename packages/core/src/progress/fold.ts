@@ -94,6 +94,17 @@ function apply(state: ProgressState, event: PawnlyEvent): void {
       state.daily.last = event.localDate
       break
     }
+    case 'roadmap.goal_marked': {
+      const { goalId, done } = event.payload
+      const goals = state.roadmap.goals.filter((id) => id !== goalId)
+      if (done) goals.push(goalId)
+      state.roadmap.goals = goals.sort()
+      break
+    }
+    case 'roadmap.rating_set': {
+      state.roadmap.rating = event.payload.rating === 0 ? null : event.payload.rating
+      break
+    }
     case 'game.finished': {
       const games = state.games
       if (games.finished.includes(event.payload.gameId)) break

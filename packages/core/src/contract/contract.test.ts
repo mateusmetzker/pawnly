@@ -171,7 +171,7 @@ describe('rotas e corpos da API', () => {
       expect(seen.has(key), key).toBe(false)
       seen.add(key)
     }
-    expect(seen.size).toBe(19)
+    expect(seen.size).toBe(20)
   })
 
   it('API-01 as rotas de conta, sync e partida exigem sessão; as de conteúdo e de entrar não', () => {

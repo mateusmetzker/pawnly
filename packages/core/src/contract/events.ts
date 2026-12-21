@@ -15,6 +15,8 @@ export const EVENT_KINDS = [
   'mistake.made',
   'review.solved',
   'daily.solved',
+  'roadmap.goal_marked',
+  'roadmap.rating_set',
 ] as const
 export const EventKindSchema = z.enum(EVENT_KINDS).meta({ id: 'EventKind' })
 export type EventKind = z.infer<typeof EventKindSchema>
@@ -82,6 +84,10 @@ export const EventPayloadSchemas = {
   /** `clean`: acertou de primeira. */
   'review.solved': z.strictObject({ key: ReviewKeySchema, clean: z.boolean() }),
   'daily.solved': z.strictObject({ puzzleId: ContentIdSchema, seconds: z.number().int().min(0).max(86400) }),
+  /** Meta do roteiro marcada ou desmarcada à mão (RGM-06). */
+  'roadmap.goal_marked': z.strictObject({ goalId: ContentIdSchema, done: z.boolean() }),
+  /** O rating que a pessoa diz ter; 0 apaga. */
+  'roadmap.rating_set': z.strictObject({ rating: z.number().int().min(0).max(3000) }),
   /** `result` é do ponto de vista da pessoa. */
   'game.finished': z.strictObject({
     gameId: UuidSchema,
@@ -121,6 +127,8 @@ export const PawnlyEventSchema = z
     eventOf('mistake.made'),
     eventOf('review.solved'),
     eventOf('daily.solved'),
+    eventOf('roadmap.goal_marked'),
+    eventOf('roadmap.rating_set'),
   ])
   .meta({ id: 'PawnlyEvent', description: 'Evento de progresso, gerado no aparelho' })
 export type PawnlyEvent = z.infer<typeof PawnlyEventSchema>
