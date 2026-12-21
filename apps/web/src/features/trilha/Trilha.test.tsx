@@ -1,6 +1,8 @@
+import type { Content } from '@pawnly/content'
 import { screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { content, installFakeApi, renderApp } from '../../test/harness'
+import { content, installFakeApi, realContent, renderApp } from '../../test/harness'
+import { isIconName } from '../../ui'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -78,3 +80,185 @@ describe('tela da trilha', () => {
     expect(titles.slice(0, 2)).toEqual([title('o-peao'), title('o-cavalo')])
   })
 })
+
+/** O conteúdo fixo com uma lição em cada um dos três níveis. */
+function threeLevels(): Content {
+  const fixed = content()
+  const [first, second, third] = fixed.trail.levels
+  if (!first || !second || !third) throw new Error('o conteúdo fixo perdeu um nível')
+  return {
+    ...fixed,
+    trail: {
+      levels: [
+        { ...first, lessons: ['o-peao'] },
+        { ...second, lessons: ['o-cavalo'] },
+        { ...third, lessons: ['a-torre'] },
+      ],
+    },
+  }
+}
+
+function row(id: string): HTMLElement {
+  const found = screen.getByText(title(id), { selector: '.les b' }).closest('.les')
+  if (!(found instanceof HTMLElement)) throw new Error(`a lição ${id} não está na trilha`)
+  return found
+}
+
+describe('tela da trilha: três níveis', () => {
+  it('LES-01 a trilha mostra os três níveis, na ordem, e cada lição com título, minutos e estado', async () => {
+    await renderApp('/app/trilha', {
+      content: threeLevels(),
+      seed: async (store) => {
+        await store.appendEvent('lesson.completed', { lessonId: 'o-peao' })
+      },
+    })
+    await screen.findByRole('region', { name: /Iniciante/ })
+    const levels = screen.getAllByRole('region').map((region) => within(region).getByRole('heading').textContent)
+    expect(levels).toEqual([
+      expect.stringContaining('Iniciante'),
+      expect.stringContaining('Intermediário'),
+      expect.stringContaining('Avançado'),
+    ])
+
+    // concluída, disponível e bloqueada: as três mostram o título, os minutos e o estado
+    expect(within(screen.getByRole('region', { name: /Iniciante/ })).getByRole('link')).toHaveTextContent(
+      `${title('o-peao')}3 min · concluída`,
+    )
+    expect(within(screen.getByRole('region', { name: /Intermediário/ })).getByRole('link')).toHaveTextContent(
+      `${title('o-cavalo')}4 min · disponível`,
+    )
+    expect(within(screen.getByRole('region', { name: /Avançado/ })).getByRole('button')).toHaveTextContent(
+      `${title('a-torre')}Conclua "${title('o-cavalo')}" antes · 5 min`,
+    )
+  })
+
+  it('LES-01 a lição bloqueada que está mais longe mostra os minutos e o estado "bloqueada"', async () => {
+    await renderApp('/app/trilha')
+    await screen.findByRole('region', { name: /Iniciante/ })
+    expect(row('a-torre')).toHaveTextContent(`${title('a-torre')}5 min · bloqueada`)
+    expect(row('a-torre')).toHaveClass('lock')
+    // a disponível e a concluída não levam a marca de bloqueio
+    expect(row('o-peao')).not.toHaveClass('lock')
+  })
+
+  it('LES-01 cada nível mostra o progresso dele, e o nível em que a pessoa ainda não entrou aparece bloqueado', async () => {
+    await renderApp('/app/trilha', {
+      seed: async (store) => {
+        await store.appendEvent('lesson.completed', { lessonId: 'o-peao' })
+      },
+    })
+    const first = await screen.findByRole('region', { name: /Iniciante/ })
+    expect(within(first).getByRole('heading')).toHaveTextContent('Iniciante1 de 2')
+    expect(within(screen.getByRole('region', { name: /Intermediário/ })).getByRole('heading')).toHaveTextContent(
+      'IntermediárioBloqueado',
+    )
+  })
+
+  it('LES-01 concluído o nível anterior, o seguinte deixa de estar bloqueado e mostra a contagem', async () => {
+    await renderApp('/app/trilha', {
+      seed: async (store) => {
+        await store.appendEvent('lesson.completed', { lessonId: 'o-peao' })
+        await store.appendEvent('lesson.completed', { lessonId: 'o-cavalo' })
+      },
+    })
+    const second = await screen.findByRole('region', { name: /Intermediário/ })
+    expect(within(second).getByRole('heading')).toHaveTextContent('Intermediário0 de 1')
+    expect(within(second).getByRole('link')).toHaveTextContent('5 min · disponível')
+    expect(within(screen.getByRole('region', { name: /Iniciante/ })).getByRole('heading')).toHaveTextContent(
+      'Iniciante2 de 2',
+    )
+  })
+
+  it('LES-01 o cabeçalho mostra o nível em que a pessoa está, e o último quando a trilha acabou', async () => {
+    const first = await renderApp('/app/trilha')
+    await screen.findByRole('region', { name: /Iniciante/ })
+    expect(document.querySelector('.ah .pill')).toHaveTextContent('Iniciante')
+    first.unmount()
+
+    await renderApp('/app/trilha', {
+      seed: async (store) => {
+        for (const lessonId of ['o-peao', 'o-cavalo', 'a-torre'])
+          await store.appendEvent('lesson.completed', { lessonId })
+      },
+    })
+    await screen.findByRole('region', { name: /Iniciante/ })
+    expect(document.querySelector('.ah .pill')).toHaveTextContent('Intermediário')
+    expect(screen.getByText('3 de 3 lições')).toBeInTheDocument()
+  })
+
+  it('LES-01 todo ícone de lição do conteúdo de verdade existe no kit', () => {
+    const unknown = Object.values(realContent().lessons)
+      .filter((lesson) => !isIconName(lesson.icon))
+      .map((lesson) => `${lesson.id}: ${lesson.icon}`)
+    expect(unknown).toEqual([])
+  })
+})
+
+describe('tela da trilha: lição bloqueada', () => {
+  it('LES-06 tocar numa lição bloqueada mostra qual lição precisa ser concluída antes', async () => {
+    const app = await renderApp('/app/trilha')
+    await screen.findByRole('region', { name: /Iniciante/ })
+    const locked = screen.getByRole('button', { name: new RegExp(title('a-torre')) })
+    expect(locked).not.toHaveTextContent(title('o-cavalo'))
+
+    await app.user.click(locked)
+
+    expect(locked).toHaveTextContent(`Conclua "${title('o-cavalo')}" antes`)
+    expect(screen.getByText(`Para abrir "${title('a-torre')}", conclua "${title('o-cavalo')}" antes.`)).toHaveAttribute(
+      'role',
+      'status',
+    )
+    // a lição não abre: a pessoa continua na trilha
+    expect(app.path()).toBe('/app/trilha')
+    expect(screen.queryByRole('grid')).not.toBeInTheDocument()
+  })
+
+  it('LES-06 a lição logo depois da atual já mostra o que falta, e tocar nela diz o mesmo sem abrir a lição', async () => {
+    const app = await renderApp('/app/trilha')
+    await screen.findByRole('region', { name: /Iniciante/ })
+    const next = screen.getByRole('button', { name: new RegExp(title('o-cavalo')) })
+    expect(next).toHaveTextContent(`Conclua "${title('o-peao')}" antes`)
+
+    await app.user.click(next)
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      `Para abrir "${title('o-cavalo')}", conclua "${title('o-peao')}" antes.`,
+    )
+    expect(app.path()).toBe('/app/trilha')
+  })
+
+  it('LES-06 pelo teclado, Enter na lição bloqueada também mostra qual lição vem antes', async () => {
+    const app = await renderApp('/app/trilha')
+    await screen.findByRole('region', { name: /Iniciante/ })
+    const locked = screen.getByRole('button', { name: new RegExp(title('a-torre')) })
+    locked.focus()
+    await app.user.keyboard('{Enter}')
+    expect(locked).toHaveTextContent(`Conclua "${title('o-cavalo')}" antes`)
+  })
+
+  it('LES-06 cada lição tocada diz a sua: a frase acompanha a última, e as linhas guardam o que foi mostrado', async () => {
+    const app = await renderApp('/app/trilha', { content: { ...content(), trail: oneLevel() } })
+    await screen.findByRole('region', { name: /Iniciante/ })
+    await app.user.click(row('a-torre'))
+    await app.user.click(row('o-cavalo'))
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      `Para abrir "${title('o-cavalo')}", conclua "${title('o-peao')}" antes.`,
+    )
+    expect(row('a-torre')).toHaveTextContent(`Conclua "${title('o-cavalo')}" antes`)
+    expect(row('o-cavalo')).toHaveTextContent(`Conclua "${title('o-peao')}" antes`)
+  })
+})
+
+/** As três lições do conteúdo fixo num nível só, para ter duas bloqueadas seguidas. */
+function oneLevel(): Content['trail'] {
+  const [first, second, third] = content().trail.levels
+  if (!first || !second || !third) throw new Error('o conteúdo fixo perdeu um nível')
+  return {
+    levels: [
+      { ...first, lessons: ['o-peao', 'o-cavalo', 'a-torre'] },
+      { ...second, lessons: [] },
+      { ...third, lessons: [] },
+    ],
+  }
+}

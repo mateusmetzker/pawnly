@@ -1,0 +1,29 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Ce7+"],
+      "fork": ["g8", "c8"]
+    },
+    {
+      "moves": ["Cc7+"],
+      "fork": ["e8", "d5"]
+    },
+    {
+      "moves": ["e5"],
+      "fork": ["d6", "f6"]
+    },
+    {
+      "moves": ["Dd5+"],
+      "fork": ["g8", "a8"]
+    },
+    {
+      "moves": ["Td5"],
+      "fork": ["b5", "g5"]
+    },
+    {
+      "moves": ["Cf6+"],
+      "fork": ["e8", "d7"]
+    }
+  ]
+}

@@ -1,7 +1,58 @@
 {
   "levels": [
-    { "id": "iniciante", "title": "Iniciante", "lessons": ["o-peao", "o-cavalo"] },
-    { "id": "intermediario", "title": "Intermediário", "lessons": [] },
-    { "id": "avancado", "title": "Avançado", "lessons": [] }
+    {
+      "id": "iniciante",
+      "title": "Iniciante",
+      "lessons": [
+        "o-peao",
+        "o-cavalo",
+        "a-torre",
+        "o-bispo",
+        "a-dama",
+        "o-rei",
+        "capturar-e-proteger",
+        "o-xeque",
+        "o-xeque-mate",
+        "o-roque",
+        "promocao-e-en-passant",
+        "o-afogamento"
+      ]
+    },
+    {
+      "id": "intermediario",
+      "title": "Intermediário",
+      "lessons": [
+        "valor-das-pecas",
+        "o-garfo",
+        "a-cravada",
+        "o-espeto",
+        "ataque-descoberto",
+        "xeque-duplo",
+        "remocao-do-defensor",
+        "mate-do-corredor",
+        "mate-de-dama-e-rei",
+        "mate-de-torre-e-rei",
+        "principios-de-abertura",
+        "a-oposicao"
+      ]
+    },
+    {
+      "id": "avancado",
+      "title": "Avançado",
+      "lessons": [
+        "sacrificio-de-atracao",
+        "o-desvio",
+        "a-interferencia",
+        "o-raio-x",
+        "peca-sobrecarregada",
+        "o-zugzwang",
+        "peao-passado",
+        "ponte-de-lucena",
+        "defesa-de-philidor",
+        "ataque-ao-roque",
+        "casas-fracas",
+        "lance-intermediario"
+      ]
+    }
   ]
 }

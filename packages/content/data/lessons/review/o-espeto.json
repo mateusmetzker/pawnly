@@ -1,0 +1,29 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Ta4+"],
+      "skewer": ["d4", "h4"]
+    },
+    {
+      "moves": ["Bb2+"],
+      "skewer": ["d4", "g7"]
+    },
+    {
+      "moves": ["Dd4+"],
+      "skewer": ["f6", "h8"]
+    },
+    {
+      "moves": ["Bb2"],
+      "skewer": ["e5", "h8"]
+    },
+    {
+      "moves": ["Th8"]
+    },
+    {
+      "moves": ["Th7+"],
+      "follows": true,
+      "skewer": ["f7", "a7"]
+    }
+  ]
+}

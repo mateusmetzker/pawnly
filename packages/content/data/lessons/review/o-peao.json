@@ -1,0 +1,20 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["e4"]
+    },
+    {
+      "moves": ["e5"]
+    },
+    {
+      "moves": ["exd5"]
+    },
+    {
+      "moves": ["exd5"]
+    },
+    {
+      "moves": ["e8=D"]
+    }
+  ]
+}

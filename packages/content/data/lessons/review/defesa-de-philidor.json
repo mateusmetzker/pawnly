@@ -1,0 +1,28 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Ta6"]
+    },
+    {
+      "moves": ["Tc6", "Th6"],
+      "follows": true
+    },
+    {
+      "moves": ["Tc1", "Tc2"],
+      "follows": true
+    },
+    {
+      "moves": ["Tf1+"],
+      "follows": true
+    },
+    {
+      "moves": ["Te1+"],
+      "follows": true
+    },
+    {
+      "moves": ["Td1+"],
+      "follows": true
+    }
+  ]
+}

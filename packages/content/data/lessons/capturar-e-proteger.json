@@ -1,0 +1,50 @@
+{
+  "id": "capturar-e-proteger",
+  "title": "Capturar e proteger",
+  "minutes": 5,
+  "icon": "shield",
+  "steps": [
+    {
+      "fen": "6k1/5ppp/8/8/3n4/8/5PPP/3R2K1 w - - 0 1",
+      "instruction": "Peça solta é presente. Antes de cada lance, veja se alguma peça adversária ficou sem defesa. O cavalo preto em d4 não tem quem o proteja: capture com a torre.",
+      "expected": ["d1d4"],
+      "hint": "O cavalo está na coluna da torre. Suba de d1 até d4.",
+      "success": "Isso! Peça sem defesa a gente captura."
+    },
+    {
+      "fen": "6k1/5ppp/4p3/3n4/8/8/b4PPP/R2R2K1 w - - 0 1",
+      "instruction": "Conte os defensores. O cavalo em d5 está defendido pelo peão: capturá-lo com a torre seria trocar 5 pontos por 3. O bispo em a2 está solto: capture-o.",
+      "expected": ["a1a2"],
+      "hint": "A peça sem defesa é o bispo. A torre de a1 está logo abaixo dele.",
+      "success": "Boa escolha! Você capturou a peça que ninguém defendia."
+    },
+    {
+      "fen": "6k1/5pp1/7p/8/3b4/8/5PPP/R5K1 w - - 0 1",
+      "instruction": "Saia da linha de ataque. O bispo preto em d4 mira a sua torre pela diagonal. Tire a torre do perigo e aproveite para atacar o bispo: leve-a para d1.",
+      "expected": ["a1d1", "a1a4"],
+      "hint": "A torre precisa sair da diagonal do bispo. Em d1 ela fica segura e ainda ataca.",
+      "success": "Isso! A torre saiu do ataque e agora quem está atacado é o bispo."
+    },
+    {
+      "fen": "3r2k1/5pp1/7p/8/3N4/8/4PPPP/6K1 w - - 0 1",
+      "instruction": "Defenda com um peão. Quando a peça atacada está bem colocada, você pode protegê-la em vez de fugir. A torre preta ataca o cavalo em d4: avance o peão de e2 para e3.",
+      "expected": ["e2e3"],
+      "hint": "O peão defende na diagonal. Em e3 ele protege a casa d4.",
+      "success": "Defendido! Se a torre capturar o cavalo, o peão captura a torre."
+    },
+    {
+      "fen": "6k1/5ppp/5b2/8/3r4/4B3/5PPP/3R2K1 w - - 0 1",
+      "instruction": "Dois contra um. A torre preta em d4 tem um defensor, o bispo, e você tem dois atacantes. Comece pela peça de menor valor: capture com o bispo.",
+      "expected": ["e3d4"],
+      "hint": "Se o bispo capturar primeiro, a sua torre fica guardada para o fim da troca.",
+      "success": "Isso! Mais atacantes que defensores, e a peça mais barata na frente."
+    },
+    {
+      "fen": "6k1/5ppp/8/8/3b4/8/5PPP/3R2K1 w - - 0 1",
+      "instruction": "Feche a conta. O bispo preto recapturou, mas agora ele é que ficou sem defesa. Capture o bispo com a torre.",
+      "expected": ["d1d4"],
+      "hint": "O bispo está na coluna da torre. Suba de d1 até d4.",
+      "success": "Conta fechada! Você terminou a troca com uma torre a mais."
+    }
+  ]
+}

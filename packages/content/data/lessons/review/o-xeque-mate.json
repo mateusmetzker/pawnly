@@ -1,0 +1,24 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Ta8#"]
+    },
+    {
+      "moves": ["Df8#"],
+      "wouldStalemate": ["Df7"]
+    },
+    {
+      "moves": ["Tb8#"]
+    },
+    {
+      "moves": ["Dxh7#"]
+    },
+    {
+      "moves": ["Dxf7#"]
+    },
+    {
+      "moves": ["Dh4#"]
+    }
+  ]
+}

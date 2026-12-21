@@ -1,0 +1,43 @@
+{
+  "id": "mate-de-dama-e-rei",
+  "title": "Mate com dama e rei",
+  "minutes": 4,
+  "icon": "crown",
+  "steps": [
+    {
+      "fen": "8/8/8/4k3/8/8/1K6/6Q1 w - - 0 1",
+      "instruction": "A um salto de cavalo. Para cercar o rei sem dar xeque, ponha a dama a um salto de cavalo dele. Ela fecha uma fila e uma coluna de uma vez. Leve a dama a g4.",
+      "expected": ["g1g4"],
+      "hint": "O rei está em e5. Conte como um cavalo: duas casas para o lado e uma para baixo dão g4.",
+      "success": "Boa! A dama fez uma cerca: o rei preto não passa da fila 4 nem da coluna g."
+    },
+    {
+      "fen": "8/8/8/3k4/6Q1/8/1K6/8 w - - 2 2",
+      "instruction": "Siga o rei como uma sombra. O rei andou, e a cerca precisa andar junto. Mantenha a dama a um salto de cavalo dele e a caixa fica menor a cada lance. Leve a dama a f4.",
+      "expected": ["g4f4"],
+      "hint": "O rei foi para d5. O salto de cavalo a partir dele, do seu lado, cai em f4.",
+      "success": "Isso! A cada passo do rei, a dama aperta a cerca um pouco mais."
+    },
+    {
+      "fen": "7k/4Q3/8/5K2/8/8/8/8 w - - 0 1",
+      "instruction": "Rei na borda: a dama para. A dama já prendeu o rei no canto. Se ela chegar mais perto, em f7, o rei fica sem lance e é empate por afogamento. Agora quem trabalha é o seu rei: leve-o a g6.",
+      "expected": ["f5g6", "f5f6"],
+      "hint": "Deixe a dama onde está. O rei sobe para a sexta fila, pertinho do canto: g6 ou f6.",
+      "success": "Perfeito! O rei preto ainda tem um lance, e o seu rei já apoia o mate."
+    },
+    {
+      "fen": "6k1/4Q3/6K1/8/8/8/8/8 w - - 2 2",
+      "instruction": "Mate com o apoio do rei. O rei preto só tinha esse lance. Agora a dama dá mate de dois jeitos: na última fila, ou em g7, colada ao rei preto e protegida pelo seu rei. Escolha um e dê o mate.",
+      "expected": ["e7e8", "e7d8", "e7g7"],
+      "hint": "A dama sobe para a oitava fila, em e8, ou entra em g7, onde o seu rei a protege.",
+      "success": "Xeque-mate! Dama e rei juntos resolvem: cercar, aproximar e finalizar."
+    },
+    {
+      "fen": "k7/8/1K6/8/8/6Q1/8/8 w - - 0 1",
+      "instruction": "Mate ou afogamento? O rei preto está no canto e o seu rei já vigia a7 e b7. Falta o xeque na última fila. Cuidado com Dc7: o rei ficaria sem lance e sem xeque, e seria empate. Dê o mate.",
+      "expected": ["g3g8"],
+      "hint": "Procure um xeque na oitava fila. A dama chega lá pela coluna g.",
+      "success": "Mate! Antes de cada lance, veja se o rei adversário ainda tem um lance ou está em xeque."
+    }
+  ]
+}

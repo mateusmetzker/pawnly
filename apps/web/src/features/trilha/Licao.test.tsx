@@ -1,5 +1,5 @@
 import { describeMove, positionFromFen, toneProblem, tryUci } from '@pawnly/core'
-import { act, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { store } from '../../lib/store'
 import { content, freezeTimers, pieceOn, playMove, renderApp, square, typeMove } from '../../test/harness'
@@ -330,5 +330,159 @@ describe('tela da lição: teclado, lance digitado e leitor de tela', () => {
     expect(phrase).toBe('Cavalo de g1 para f3')
     const live = [...document.querySelectorAll('[aria-live]')].filter((region) => region.textContent?.includes(phrase))
     expect(live).toHaveLength(1)
+  })
+})
+
+describe('tela da lição: retomar de onde parou', () => {
+  it('LES-07 reabrir a lição em andamento retoma no mesmo passo, com a posição e a instrução dele', async () => {
+    const app = await openLesson('o-peao')
+    const lesson = peao()
+    await playExpected(app, lesson, 0)
+    await screen.findByText('Passo 2 de 4')
+    await playExpected(app, lesson, 1)
+    await screen.findByText('Passo 3 de 4')
+    app.unmount()
+
+    await openLesson('o-peao')
+    expect(screen.getByTestId('lesson-step')).toHaveTextContent('Passo 3 de 4')
+    expect(screen.getByText(stepOf(lesson, 2).instruction)).toBeInTheDocument()
+    // o tabuleiro é o do terceiro passo: o peão branco em e4 diante do peão preto em d5
+    expect(pieceOn('e4')).toBe('wp')
+    expect(pieceOn('d5')).toBe('bp')
+  })
+
+  it('LES-07 a trilha mostra o passo em que a lição parou, e abrir por ela retoma nele', async () => {
+    const app = await openLesson('o-peao')
+    await playExpected(app, peao(), 0)
+    await screen.findByText('Passo 2 de 4')
+    app.unmount()
+
+    const again = await renderApp('/app/trilha')
+    const row = await screen.findByRole('link', { name: new RegExp(peao().title) })
+    expect(row).toHaveTextContent('passo 2 de 4')
+    await again.user.click(row)
+    expect(await screen.findByTestId('lesson-step')).toHaveTextContent('Passo 2 de 4')
+    expect(screen.getByText(stepOf(peao(), 1).instruction)).toBeInTheDocument()
+  })
+
+  it('LES-07 errar um lance ou pedir a dica não muda o passo guardado', async () => {
+    const app = await openLesson('o-peao')
+    await playExpected(app, peao(), 0)
+    await screen.findByText('Passo 2 de 4')
+    await playMove(app.user, 'e4', 'e3')
+    await app.user.click(screen.getByRole('button', { name: 'Dica' }))
+    app.unmount()
+
+    await openLesson('o-peao')
+    expect(screen.getByTestId('lesson-step')).toHaveTextContent('Passo 2 de 4')
+  })
+
+  it('LES-07 sair no primeiro passo, sem jogar, reabre no primeiro passo', async () => {
+    const app = await openLesson('o-peao')
+    app.unmount()
+    await openLesson('o-peao')
+    expect(screen.getByTestId('lesson-step')).toHaveTextContent('Passo 1 de 4')
+  })
+
+  it('LES-07 cada lição guarda o seu passo: avançar numa não mexe na outra', async () => {
+    const app = await openKnightLesson()
+    await playExpected(app, cavalo(), 0)
+    await screen.findByText('Passo 2 de 4')
+    await playExpected(app, cavalo(), 1)
+    await screen.findByText('Passo 3 de 4')
+    app.unmount()
+
+    // a lição do peão, já concluída, recomeça do primeiro passo; a do cavalo segue no terceiro
+    await openLesson('o-peao')
+    expect(screen.getByTestId('lesson-step')).toHaveTextContent('Passo 1 de 4')
+    cleanup()
+    await openLesson('o-cavalo')
+    expect(screen.getByTestId('lesson-step')).toHaveTextContent('Passo 3 de 4')
+  })
+})
+
+describe('tela da lição: os passos da lição', () => {
+  function stepRows(): HTMLElement[] {
+    return within(screen.getByRole('list')).getAllByRole('listitem')
+  }
+
+  it('LES-02 a lista "Nesta lição" mostra os passos pelo nome e marca o passo atual', async () => {
+    await openKnightLesson()
+    expect(screen.getByRole('heading', { name: /Nesta lição/ })).toHaveTextContent('4 min')
+    const rows = stepRows()
+    expect(rows.map((item) => item.textContent)).toEqual([
+      '1Salte em L',
+      '2O cavalo captura do mesmo jeito que anda',
+      '3Na borda o cavalo tem poucas casas',
+      '4Garfo',
+    ])
+    expect(rows.map((item) => item.querySelector('[aria-current="step"]') !== null)).toEqual([
+      true,
+      false,
+      false,
+      false,
+    ])
+  })
+
+  it('LES-03 o passo concluído ganha o visto na lista e o seguinte vira o atual', async () => {
+    const app = await openKnightLesson()
+    await playExpected(app, cavalo(), 0)
+    await screen.findByText('Passo 2 de 4')
+    const rows = stepRows()
+    expect(rows[0]?.querySelector('.les')).toHaveClass('done')
+    expect(rows.map((item) => item.querySelector('[aria-current="step"]') !== null)).toEqual([
+      false,
+      true,
+      false,
+      false,
+    ])
+  })
+})
+
+/** O traço da coroa do Pip vitória (`ui/Pip/shapes.tsx`). */
+const CROWN = 'M42 16L45 2l8 8 7-10 7 10 8-8 3 14z'
+
+describe('tela da lição: bloqueio e comemoração', () => {
+  it('LES-06 abrir pelo endereço uma lição bloqueada mais adiante diz qual vem antes e leva à que dá para fazer', async () => {
+    const app = await renderApp('/app/licao/a-torre')
+    expect(
+      await screen.findByText(`Antes desta lição vem "${cavalo().title}". A sua próxima é "${peao().title}".`),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('grid')).not.toBeInTheDocument()
+    await app.user.click(screen.getByRole('link', { name: `Ir para "${peao().title}"` }))
+    expect(app.path()).toBe('/app/licao/o-peao')
+    expect(await screen.findByRole('grid')).toBeInTheDocument()
+  })
+
+  it('MAS-06 ao terminar a última lição de um nível da trilha aparece o Pip vitória, de coroa', async () => {
+    const app = await openKnightLesson()
+    expect(document.querySelector('[data-pip="vitoria"]')).toBeNull()
+
+    await completeLesson(app, cavalo())
+
+    const sentence = await screen.findByText('Você concluiu o nível Iniciante da trilha. Que conquista!')
+    expect(sentence).toHaveAttribute('role', 'status')
+    const crowned = sentence.closest('.celeb')?.querySelector('[data-pip="vitoria"] svg')
+    expect(crowned).toHaveAttribute('aria-hidden', 'true')
+    // a coroa do kit: cinco pontas acima da cabeça do Pip
+    expect(crowned?.querySelector(`path[d="${CROWN}"]`)).not.toBeNull()
+    // a lição seguinte, do nível de cima, já está liberada
+    expect(screen.getByRole('link', { name: 'Próxima lição: A torre' })).toBeInTheDocument()
+  })
+
+  it('MAS-06 concluir uma lição que não fecha o nível não mostra a coroa', async () => {
+    const app = await openLesson('o-peao')
+    await completeLesson(app, peao())
+    expect(screen.getByRole('heading', { name: 'Lição concluída' })).toBeInTheDocument()
+    expect(document.querySelector('[data-pip="vitoria"]')).toBeNull()
+  })
+
+  it('MAS-06 a comemoração some quando a pessoa toca em Continuar', async () => {
+    const app = await openKnightLesson()
+    await completeLesson(app, cavalo())
+    await screen.findByText('Você concluiu o nível Iniciante da trilha. Que conquista!')
+    await app.user.click(screen.getByRole('button', { name: 'Continuar' }))
+    expect(document.querySelector('[data-pip="vitoria"]')).toBeNull()
+    expect(screen.getByRole('heading', { name: 'Lição concluída' })).toBeInTheDocument()
   })
 })

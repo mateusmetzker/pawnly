@@ -1,0 +1,50 @@
+{
+  "id": "o-espeto",
+  "title": "O espeto",
+  "minutes": 5,
+  "icon": "arrow",
+  "steps": [
+    {
+      "fen": "8/8/8/8/3k3r/8/8/R5K1 w - - 0 1",
+      "instruction": "O espeto é o inverso da cravada. A peça mais valiosa fica na frente: quando ela sai da linha, a de trás é capturada. Dê xeque na fila 4 e ganhe a torre que está atrás do rei.",
+      "expected": ["a1a4"],
+      "hint": "Rei e torre pretos estão na mesma fila. Sua torre entra nessa fila por a4.",
+      "success": "Espeto! O rei sai do xeque e a torre de h4 fica sem proteção."
+    },
+    {
+      "fen": "8/6q1/8/8/3k4/8/5PPP/2B3K1 w - - 0 1",
+      "instruction": "Espeto na diagonal. O bispo também faz espeto: rei na frente, dama atrás, na mesma diagonal. Dê o xeque em b2. Quando o rei sair, a dama fica na mira.",
+      "expected": ["c1b2"],
+      "hint": "Rei em d4 e dama em g7 estão na grande diagonal. O bispo entra nela pela casa b2.",
+      "success": "Que espeto! O rei sai da diagonal e o bispo captura a dama."
+    },
+    {
+      "fen": "7r/8/5k2/8/8/8/1P3PPP/3Q2K1 w - - 0 1",
+      "instruction": "A dama espeta de longe. Ela faz espeto em filas, colunas e diagonais. O rei preto e a torre estão na mesma diagonal: dê o xeque de uma casa segura e ganhe a torre.",
+      "expected": ["d1d4"],
+      "hint": "A diagonal passa por d4, f6 e h8. Sua dama chega a d4 subindo pela coluna d.",
+      "success": "Xeque e espeto! O rei se afasta e a torre de h8 é sua."
+    },
+    {
+      "fen": "4k2r/ppp2p1p/6p1/4q3/8/1P6/P1PQ2PP/1KB5 w - - 0 1",
+      "instruction": "Espeto sem xeque. A peça da frente não precisa ser o rei: basta valer mais que a de trás. A dama preta e a torre de h8 estão na mesma diagonal. Ataque a dama com o bispo, em b2.",
+      "expected": ["c1b2"],
+      "hint": "A grande diagonal vai de a1 a h8 e passa pela dama em e5. O bispo entra nela por b2, protegido pelo rei.",
+      "success": "Boa! A dama precisa sair da diagonal, e a torre do canto fica para o bispo."
+    },
+    {
+      "fen": "R7/P4k2/8/8/8/6K1/r7/8 w - - 0 1",
+      "instruction": "Prepare o espeto. Seu peão quer promover, mas a torre de a8 está na frente dele. Jogue a torre para h8: se as Pretas capturarem o peão, rei e torre ficam na mesma fila.",
+      "expected": ["a8h8"],
+      "hint": "Saia com a torre para o canto h8. O peão fica livre para promover e você arma o truque.",
+      "success": "Isso! Agora o peão ameaça virar dama, e capturá-lo custa caro."
+    },
+    {
+      "fen": "7R/r4k2/8/8/8/6K1/8/8 w - - 0 2",
+      "instruction": "Feche o espeto. As Pretas capturaram o peão, e agora o rei e a torre estão na sétima fila. Dê xeque com a torre nessa fila e ganhe a torre de a7.",
+      "expected": ["h8h7"],
+      "hint": "Rei em f7 e torre em a7 estão na mesma fila. Sua torre desce uma casa, até h7.",
+      "success": "Espeto perfeito! O rei sai do xeque e você captura a torre."
+    }
+  ]
+}

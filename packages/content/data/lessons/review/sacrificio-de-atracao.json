@@ -1,0 +1,26 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Th8+"],
+      "sacrifice": true
+    },
+    {
+      "moves": ["Cxf7+"],
+      "fork": ["h8", "d6"],
+      "follows": true
+    },
+    {
+      "moves": ["Cxd6"],
+      "follows": true
+    },
+    {
+      "moves": ["Dxh7+"],
+      "sacrifice": true
+    },
+    {
+      "moves": ["Th3#"],
+      "follows": true
+    }
+  ]
+}

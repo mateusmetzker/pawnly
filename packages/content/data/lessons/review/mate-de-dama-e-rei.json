@@ -1,0 +1,25 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Dg4"]
+    },
+    {
+      "moves": ["Df4"],
+      "follows": true
+    },
+    {
+      "moves": ["Rg6", "Rf6"],
+      "wouldStalemate": ["Df7"],
+      "mateNext": true
+    },
+    {
+      "moves": ["De8#", "Dd8#", "Dg7#"],
+      "follows": true
+    },
+    {
+      "moves": ["Dg8#"],
+      "wouldStalemate": ["Dc7"]
+    }
+  ]
+}

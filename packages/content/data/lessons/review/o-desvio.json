@@ -1,0 +1,21 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Te8+"],
+      "sacrifice": true
+    },
+    {
+      "moves": ["Dxd5"],
+      "follows": true
+    },
+    {
+      "moves": ["Te8+"],
+      "sacrifice": true
+    },
+    {
+      "moves": ["dxe8=D#", "dxe8=T#"],
+      "follows": true
+    }
+  ]
+}

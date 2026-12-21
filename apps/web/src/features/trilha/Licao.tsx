@@ -3,12 +3,15 @@ import {
   checkStepMove,
   describeMove,
   type Lesson,
+  type LockInfo,
   legalDests,
+  lockInfo,
   parseTypedMove,
   parseUci,
   positionFromFen,
   resumeStep,
   STEP_ADVANCE_MS,
+  stepTitle,
   tryUci,
   turnOf,
 } from '@pawnly/core'
@@ -21,9 +24,11 @@ import {
   Button,
   Card,
   Feedback,
+  Icon,
   IconButton,
   IconSquare,
   isIconName,
+  ListRow,
   LoadState,
   type MoveAttempt,
   MoveInput,
@@ -259,6 +264,28 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
             {t('trilha.licao.redo')}
           </Button>
         </div>
+        <h2 className="sh lesson-steps-title">
+          <span>
+            <Icon name="list" />
+            {t('trilha.licao.steps')}
+          </span>
+          <span className="mut">{t('trilha.licao.minutes', { minutes: lesson.minutes })}</span>
+        </h2>
+        <ol className="les2 one lesson-steps">
+          {lesson.steps.map((item, index) => {
+            const done = index < run.index || (index === run.index && run.phase === 'advancing')
+            return (
+              <li key={`${item.fen} ${item.expected.join()}`}>
+                <ListRow
+                  number={index + 1}
+                  title={stepTitle(item.instruction)}
+                  state={done ? 'done' : index === run.index ? 'current' : 'default'}
+                  trailing={null}
+                />
+              </li>
+            )
+          })}
+        </ol>
       </div>
     </div>
   )
@@ -271,7 +298,7 @@ function LessonGate({ id }: { id: string }) {
   const status = useStoreStatus()
   const snapshot = useSnapshot()
   // O passo inicial e o bloqueio são lidos uma vez, ao abrir; depois quem manda é a lição em andamento.
-  const [entry, setEntry] = useState<{ step: number; requires: string | null } | null>(null)
+  const [entry, setEntry] = useState<{ step: number; lock: LockInfo | null } | null>(null)
 
   const ready = lesson.state === 'ready' && trail.state === 'ready' && status.ready
   const item = snapshot.lessons.items[id]
@@ -279,9 +306,9 @@ function LessonGate({ id }: { id: string }) {
     if (!ready || entry !== null || !lesson.data) return
     setEntry({
       step: resumeStep(lesson.data.steps.length, item?.step ?? 0),
-      requires: item?.state === 'locked' ? (item.requires ?? null) : null,
+      lock: lockInfo(snapshot.lessons, id),
     })
-  }, [ready, entry, lesson.data, item])
+  }, [ready, entry, lesson.data, item, snapshot.lessons, id])
 
   if (lesson.state === 'error' && lesson.error?.code === 'not_found') {
     return (
@@ -305,16 +332,23 @@ function LessonGate({ id }: { id: string }) {
   }
   if (!lesson.data || !trail.data || entry === null) return <LoadState state="loading" />
 
-  if (entry.requires !== null) {
-    const required = findLesson(trail.data, entry.requires)
+  if (entry.lock !== null) {
+    // Diz qual lição vem antes (LES-06) e leva à que a pessoa pode fazer agora.
+    const required = findLesson(trail.data, entry.lock.requires)?.lesson.title ?? ''
+    const goTo = findLesson(trail.data, entry.lock.goTo)
     return (
       <PipEmpty
         mood="pensando"
-        text={t('trilha.licao.pip.locked', { title: required?.lesson.title ?? '' })}
-        action={{
-          label: t('trilha.licao.goTo', { title: required?.lesson.title ?? '' }),
-          to: lessonPath(entry.requires),
-        }}
+        text={
+          entry.lock.direct || !goTo
+            ? t('trilha.licao.pip.locked', { title: required })
+            : t('trilha.licao.pip.lockedFar', { title: required, next: goTo.lesson.title })
+        }
+        action={
+          goTo
+            ? { label: t('trilha.licao.goTo', { title: goTo.lesson.title }), to: lessonPath(goTo.lesson.id) }
+            : { label: t('trilha.licao.back'), to: '/app/trilha', icon: 'trail' }
+        }
       />
     )
   }

@@ -1,0 +1,36 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Td1+"]
+    },
+    {
+      "moves": ["Td4"],
+      "follows": true
+    },
+    {
+      "moves": ["Rc7"],
+      "defends": ["b7"],
+      "follows": true
+    },
+    {
+      "moves": ["Rb6"],
+      "defends": ["b7"],
+      "follows": true
+    },
+    {
+      "moves": ["Rc6"],
+      "defends": ["b7"],
+      "follows": true
+    },
+    {
+      "moves": ["Rb5"],
+      "follows": true
+    },
+    {
+      "moves": ["Tb4"],
+      "defends": ["b5"],
+      "follows": true
+    }
+  ]
+}

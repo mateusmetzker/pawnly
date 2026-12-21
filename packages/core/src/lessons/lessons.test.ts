@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
+import type { ProgressState } from '../contract/progress'
+import type { Snapshot } from '../contract/snapshot'
 import { lessonStates } from './states'
 import { checkStepMove, resumeStep, STEP_ADVANCE_MS } from './step'
+import { lockedLevels, lockInfo, STEP_TITLE_MAX, stepTitle } from './trail'
 
 const TRAIL = {
   levels: [
@@ -69,5 +72,66 @@ describe('resumeStep', () => {
     expect(resumeStep(6, 3)).toBe(3)
     expect(resumeStep(4, 9)).toBe(3)
     expect(resumeStep(0, 2)).toBe(0)
+  })
+})
+
+/** A parte de lições do snapshot para um progresso na trilha de teste. */
+function lessonsOf(progress: ProgressState['lessons']): Snapshot['lessons'] {
+  const items = lessonStates(TRAIL, progress)
+  const next = Object.keys(items).find((id) => items[id]?.state === 'available') ?? null
+  return { done: 0, total: 3, next, levels: [], items }
+}
+
+describe('lockInfo', () => {
+  it('LES-06 a lição bloqueada diz qual lição precisa ser concluída antes', () => {
+    expect(lockInfo(lessonsOf({}), 'cavalo')).toEqual({ requires: 'peao', goTo: 'peao', direct: true })
+  })
+
+  it('LES-06 a lição que está mais longe pede a vizinha de trás e aponta a que a pessoa pode fazer agora', () => {
+    expect(lockInfo(lessonsOf({}), 'garfo')).toEqual({ requires: 'cavalo', goTo: 'peao', direct: false })
+    expect(lockInfo(lessonsOf({ peao: { step: 0, done: true } }), 'garfo')).toEqual({
+      requires: 'cavalo',
+      goTo: 'cavalo',
+      direct: true,
+    })
+  })
+
+  it('LES-06 lição disponível, concluída ou que não existe não tem bloqueio para explicar', () => {
+    const lessons = lessonsOf({ peao: { step: 0, done: true } })
+    expect(lockInfo(lessons, 'peao')).toBeNull()
+    expect(lockInfo(lessons, 'cavalo')).toBeNull()
+    expect(lockInfo(lessons, 'nao-existe')).toBeNull()
+  })
+})
+
+describe('lockedLevels', () => {
+  it('LES-01 um nível fica bloqueado enquanto a primeira lição dele estiver bloqueada', () => {
+    expect(lockedLevels(TRAIL, lessonsOf({}))).toEqual(['intermediario'])
+    expect(lockedLevels(TRAIL, lessonsOf({ peao: { step: 0, done: true } }))).toEqual(['intermediario'])
+    expect(lockedLevels(TRAIL, lessonsOf({ peao: { step: 0, done: true }, cavalo: { step: 0, done: true } }))).toEqual(
+      [],
+    )
+  })
+
+  it('LES-01 nível sem lição não conta como bloqueado', () => {
+    const trail = { levels: [...TRAIL.levels, { id: 'avancado', lessons: [] }] }
+    expect(lockedLevels(trail, lessonsOf({}))).toEqual(['intermediario'])
+  })
+})
+
+describe('stepTitle', () => {
+  it('LES-02 o título do passo é a primeira frase da instrução, sem a pontuação do fim', () => {
+    expect(stepTitle('Salte em L. Leve o cavalo de g1 para f3 e ataque o peão preto.')).toBe('Salte em L')
+    expect(stepTitle('Xeque! O rei precisa sair.')).toBe('Xeque')
+    expect(stepTitle('Atacada? Saia da linha. Leve a torre para d1.')).toBe('Atacada')
+    expect(stepTitle('Primeira saída: fugir. Ande com o rei.')).toBe('Primeira saída')
+    expect(stepTitle('  O garfo. Ataque duas peças.  ')).toBe('O garfo')
+  })
+
+  it('LES-02 instrução de uma frase só vira o título inteiro, e casa ou lance com ponto no meio não corta', () => {
+    expect(stepTitle('Leve a torre de a1 para d1')).toBe('Leve a torre de a1 para d1')
+    expect(stepTitle('Leve a torre para d1.')).toBe('Leve a torre para d1')
+    expect(stepTitle('Jogue 1.e4 e ocupe o centro. Depois, desenvolva.')).toBe('Jogue 1.e4 e ocupe o centro')
+    expect(STEP_TITLE_MAX).toBe(40)
   })
 })

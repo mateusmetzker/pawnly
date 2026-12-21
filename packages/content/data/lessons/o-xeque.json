@@ -1,0 +1,50 @@
+{
+  "id": "o-xeque",
+  "title": "O xeque",
+  "minutes": 5,
+  "icon": "bolt",
+  "steps": [
+    {
+      "fen": "4k3/8/8/8/8/8/8/R3K3 w - - 0 1",
+      "instruction": "Xeque é atacar o rei. Quando uma peça ameaça o rei, ele está em xeque e precisa resolver isso no lance seguinte. Leve a torre de a1 para a8 e dê xeque.",
+      "expected": ["a1a8"],
+      "hint": "Suba a torre até a8. Dali ela ataca o rei pela fileira.",
+      "success": "Xeque! O rei preto é obrigado a responder."
+    },
+    {
+      "fen": "4r1k1/8/8/8/8/8/3P1P2/4K3 w - - 0 1",
+      "instruction": "Fuja do xeque. Agora o xeque é no seu rei, vindo da torre. A primeira saída é andar para uma casa que nenhuma peça adversária ataca: saia da coluna e.",
+      "expected": ["e1d1", "e1f1"],
+      "hint": "O rei precisa sair da coluna e. As casas d1 e f1 estão livres.",
+      "success": "Isso! Fugir para uma casa segura resolve o xeque."
+    },
+    {
+      "fen": "4r1k1/8/8/8/8/8/3P1PPP/3QKB2 w - - 0 1",
+      "instruction": "Bloqueie o xeque. A segunda saída é pôr uma peça entre o rei e quem dá o xeque. Use o bispo: com a dama o bloqueio sairia caro demais. Ponha o bispo em e2.",
+      "expected": ["f1e2"],
+      "hint": "O bispo de f1 chega a e2 com um passo na diagonal e tapa a coluna.",
+      "success": "Bloqueado! O bispo ficou entre o rei e a torre."
+    },
+    {
+      "fen": "6k1/8/8/8/8/5n2/3PPPPP/3QKB2 w - - 0 1",
+      "instruction": "Capture quem dá xeque. A terceira saída é tomar a peça atacante, e o problema acaba ali. Xeque de cavalo nem pode ser bloqueado. Capture o cavalo em f3 com um peão.",
+      "expected": ["g2f3", "e2f3"],
+      "hint": "Dois peões alcançam f3 na diagonal: o de g2 e o de e2.",
+      "success": "Capturado! Tomar quem dá o xeque costuma ser a melhor saída."
+    },
+    {
+      "fen": "6k1/6pp/8/8/8/8/5PPP/5BK1 w - - 0 1",
+      "instruction": "Xeque na diagonal. Toda peça dá xeque do jeito que anda. Leve o bispo de f1 para c4 e ataque o rei preto pela diagonal.",
+      "expected": ["f1c4"],
+      "hint": "De c4 a diagonal segue por d5, e6 e f7 até o rei em g8.",
+      "success": "Xeque de bispo! Cada peça ataca do seu jeito."
+    },
+    {
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/R2q2K1 w - - 0 1",
+      "instruction": "Escolha a melhor saída. A dama preta deu xeque, mas entrou numa casa vigiada pela sua torre. Fugir não dá e bloquear também não: capture a dama.",
+      "expected": ["a1d1"],
+      "hint": "A torre de a1 e a dama estão na mesma fileira. Capture em d1.",
+      "success": "Que troca! O xeque custou a dama às Pretas."
+    }
+  ]
+}

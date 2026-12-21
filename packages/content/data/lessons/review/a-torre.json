@@ -1,0 +1,21 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Ta8"]
+    },
+    {
+      "moves": ["Th4"]
+    },
+    {
+      "moves": ["Txh4"]
+    },
+    {
+      "moves": ["Td1"]
+    },
+    {
+      "moves": ["Td7"],
+      "attacks": ["a7", "f7"]
+    }
+  ]
+}

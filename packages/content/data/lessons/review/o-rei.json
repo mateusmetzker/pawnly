@@ -1,0 +1,22 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Re2"]
+    },
+    {
+      "moves": ["Rxe2"]
+    },
+    {
+      "moves": ["Re2"]
+    },
+    {
+      "moves": ["Re3", "Rd3", "Rf3"],
+      "defends": ["e4"]
+    },
+    {
+      "moves": ["Rb3"],
+      "attacks": ["b4"]
+    }
+  ]
+}

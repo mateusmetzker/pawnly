@@ -1,0 +1,25 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["O-O"]
+    },
+    {
+      "moves": ["O-O-O"]
+    },
+    {
+      "moves": ["Be2"]
+    },
+    {
+      "moves": ["O-O"],
+      "follows": true
+    },
+    {
+      "moves": ["c4"]
+    },
+    {
+      "moves": ["O-O"],
+      "follows": true
+    }
+  ]
+}

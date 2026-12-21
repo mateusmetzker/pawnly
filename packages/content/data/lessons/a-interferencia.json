@@ -1,0 +1,36 @@
+{
+  "id": "a-interferencia",
+  "title": "A interferência",
+  "minutes": 5,
+  "icon": "target",
+  "steps": [
+    {
+      "fen": "8/2k3pp/8/r4b2/2P5/2N5/6PP/5RK1 w - - 0 1",
+      "instruction": "Corte a ligação. A torre de a5 defende o bispo de f5 pela fila. Coloque o cavalo no meio do caminho, com xeque.",
+      "expected": ["c3d5", "c3b5"],
+      "hint": "Na quinta fila há casas de onde o cavalo dá xeque.",
+      "success": "Linha cortada! O bispo ficou sem defesa."
+    },
+    {
+      "fen": "8/6pp/3k4/r2N1b2/2P5/8/6PP/5RK1 w - - 2 2",
+      "instruction": "Capture o bispo. O rei saiu do xeque e o cavalo continua entre a torre e o bispo. Pegue a peça solta.",
+      "expected": ["f1f5"],
+      "hint": "Sua torre sobe pela coluna f.",
+      "success": "A interferência rendeu um bispo!"
+    },
+    {
+      "fen": "7k/2P5/8/3PP3/8/7b/8/6K1 w - - 0 1",
+      "instruction": "Feche a diagonal. O bispo vigia a casa c8, onde seu peão quer promover. Use outro peão para tapar essa linha.",
+      "expected": ["e5e6"],
+      "hint": "Avance o peão de e5: ele entra no caminho do bispo, apoiado pelo vizinho.",
+      "success": "O bispo não enxerga mais c8!"
+    },
+    {
+      "fen": "8/2P3k1/4P3/3P4/8/7b/8/6K1 w - - 1 2",
+      "instruction": "Promova o peão. A casa c8 ficou livre de ataques. Faça uma dama.",
+      "expected": ["c7c8q"],
+      "hint": "Avance o peão de c7 e escolha a dama.",
+      "success": "Nova dama! Interferir abriu o caminho."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Ta4"]
+    },
+    {
+      "moves": ["Ta5+"],
+      "opposition": true
+    },
+    {
+      "moves": ["Re4", "Rd4"],
+      "follows": true
+    },
+    {
+      "moves": ["Tb7", "Tc7", "Td7", "Te7"]
+    },
+    {
+      "moves": ["Rg6"],
+      "follows": true,
+      "wouldStalemate": ["Tg7"],
+      "mateNext": true
+    },
+    {
+      "moves": ["Tb8#"],
+      "follows": true,
+      "opposition": true
+    }
+  ]
+}

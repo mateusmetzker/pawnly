@@ -1,0 +1,38 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Cf6+"],
+      "doubleCheck": true,
+      "discovered": ["e1", "e8"],
+      "mateNext": true
+    },
+    {
+      "moves": ["Te8#"],
+      "follows": true
+    },
+    {
+      "moves": ["Cf7#"],
+      "doubleCheck": true,
+      "discovered": ["b2", "h8"]
+    },
+    {
+      "moves": ["Dd8+"],
+      "sacrifice": true
+    },
+    {
+      "moves": ["Bg5+"],
+      "follows": true,
+      "doubleCheck": true,
+      "discovered": ["d1", "d8"],
+      "mateNext": true
+    },
+    {
+      "moves": ["Td8#"],
+      "follows": true
+    },
+    {
+      "moves": ["Bd8#"]
+    }
+  ]
+}

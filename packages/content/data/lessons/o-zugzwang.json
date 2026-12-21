@@ -1,0 +1,36 @@
+{
+  "id": "o-zugzwang",
+  "title": "O zugzwang",
+  "minutes": 6,
+  "icon": "bulb",
+  "steps": [
+    {
+      "fen": "8/8/8/1K1p4/3Pk3/8/8/8 w - - 0 1",
+      "instruction": "Passe a vez. Zugzwang é quando qualquer lance piora a posição. Leve o rei a c5 e deixe as Pretas obrigadas a jogar.",
+      "expected": ["b5c5"],
+      "hint": "Seu rei deve atacar o peão preto sem largar o seu.",
+      "success": "Zugzwang! O rei preto tem que abandonar o peão."
+    },
+    {
+      "fen": "8/8/8/2Kp4/3P1k2/8/8/8 w - - 2 2",
+      "instruction": "Colha o peão. O rei preto se afastou e o peão de d5 ficou sem defesa. Capture com o rei.",
+      "expected": ["c5d5"],
+      "hint": "O peão preto está ao lado do seu rei.",
+      "success": "Peão ganho, e com ele o final."
+    },
+    {
+      "fen": "kbK5/pp6/1P6/8/8/8/8/R7 w - - 0 1",
+      "instruction": "O lance de Morphy. As Pretas quase não têm lances. Ponha a torre em a6: qualquer resposta delas perde.",
+      "expected": ["a1a6"],
+      "hint": "Não dê xeque ainda. Ofereça a torre ao peão de b7.",
+      "success": "Brilhante! Agora qualquer lance preto leva mate."
+    },
+    {
+      "fen": "kbK5/p7/pP6/8/8/8/8/8 w - - 0 2",
+      "instruction": "Mate de peão. O peão preto capturou a torre e saiu de b7. Avance o seu peão.",
+      "expected": ["b6b7"],
+      "hint": "O peão de b6 anda uma casa com xeque.",
+      "success": "Xeque-mate com um simples peão!"
+    }
+  ]
+}

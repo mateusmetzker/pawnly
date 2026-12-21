@@ -1,0 +1,43 @@
+{
+  "id": "remocao-do-defensor",
+  "title": "Remoção do defensor",
+  "minutes": 4,
+  "icon": "shield",
+  "steps": [
+    {
+      "fen": "6k1/pp3ppp/2n5/1B2b3/8/8/PPP2PPP/4R1K1 w - - 0 1",
+      "instruction": "Tire o defensor de cena. O bispo de e5 só tem a defesa do cavalo de c6. Se o cavalo sumir, o bispo fica solto diante da sua torre. Capture o cavalo com o bispo.",
+      "expected": ["b5c6"],
+      "hint": "Quem defende o bispo preto? O cavalo de c6. Seu bispo de b5 pode capturá-lo.",
+      "success": "Boa! Sem o cavalo, o bispo de e5 ficou sem defesa."
+    },
+    {
+      "fen": "6k1/pp3ppp/2n5/8/1P1b4/8/P4PPP/3R2K1 w - - 0 1",
+      "instruction": "Espante o defensor. Remover não é só capturar. O bispo de d4 depende do cavalo de c6. Ataque o cavalo com o peão: se ele sair, a torre captura o bispo.",
+      "expected": ["b4b5"],
+      "hint": "O peão de b4 avança uma casa e ataca o cavalo. Ele não tem casa de onde continue defendendo d4.",
+      "success": "Isso! As Pretas não conseguem salvar o cavalo e o bispo ao mesmo tempo."
+    },
+    {
+      "fen": "3q1rk1/ppp2ppp/3p1n2/6B1/8/3Q4/PPB2PPP/6K1 w - - 0 1",
+      "instruction": "O defensor de uma casa. O cavalo de f6 é o único defensor de h7. Sem ele, a dama entra em h7 com o apoio do bispo de c2 e é mate. Capture o cavalo.",
+      "expected": ["g5f6"],
+      "hint": "Dama e bispo miram h7, mas o cavalo defende essa casa. O bispo de g5 pode capturá-lo.",
+      "success": "Defensor removido! Agora h7 está aberta para a sua dama."
+    },
+    {
+      "fen": "6k1/ppp2ppp/5n2/3q4/4N3/8/PPP2PPP/3Q2K1 w - - 0 1",
+      "instruction": "Capture o defensor com xeque. As damas se atacam, e a dama preta tem a defesa do cavalo de f6. Capture esse cavalo com xeque: as Pretas precisam cuidar do rei e a dama fica sem proteção.",
+      "expected": ["e4f6"],
+      "hint": "Seu cavalo de e4 captura o cavalo em f6 e dá xeque. Depois disso, a dama de d5 fica solta.",
+      "success": "Isso! Com xeque não sobra tempo: a sua dama captura a dama preta."
+    },
+    {
+      "fen": "4nrk1/pp3ppp/8/6Q1/8/8/PB3PPP/4R1K1 w - - 0 1",
+      "instruction": "Vale entregar mais pelo defensor. A dama quer capturar em g7 com o apoio do bispo, e seria mate. Só o cavalo de e8 defende essa casa. Capture o cavalo com a torre, mesmo perdendo a torre.",
+      "expected": ["e1e8"],
+      "hint": "O guarda de g7 é o cavalo de e8. Sua torre de e1 chega até ele pela coluna e.",
+      "success": "Sem o cavalo, ninguém mais defende g7: o mate vem em seguida."
+    }
+  ]
+}

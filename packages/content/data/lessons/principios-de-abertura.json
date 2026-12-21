@@ -1,0 +1,50 @@
+{
+  "id": "principios-de-abertura",
+  "title": "Princípios de abertura",
+  "minutes": 5,
+  "icon": "book",
+  "steps": [
+    {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "instruction": "Comece pelo centro. As quatro casas do meio valem ouro: dali as peças alcançam o tabuleiro todo. Avance dois passos o peão do rei, até e4, e abra caminho para o bispo e a dama.",
+      "expected": ["e2e4", "d2d4"],
+      "hint": "Os peões centrais estão em d2 e e2. Leve um deles duas casas à frente.",
+      "success": "Ótimo começo! Um peão no centro e duas peças com caminho livre."
+    },
+    {
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "instruction": "Cavalos antes dos bispos. Desenvolver é tirar as peças da fila de trás. O cavalo já sabe a melhor casa dele: f3, de onde ataca o peão de e5 e olha para o centro. Leve o cavalo de g1 a f3.",
+      "expected": ["g1f3"],
+      "hint": "O cavalo de g1 salta em L para f3. Na borda, em h3, ele alcançaria menos casas.",
+      "success": "Boa! Peça desenvolvida e uma ameaça de quebra: o peão de e5 está atacado."
+    },
+    {
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "instruction": "Agora o bispo. Cada lance da abertura deve pôr uma peça nova em jogo. Tire o bispo de f1: em c4 ele mira o ponto fraco f7, ao lado do rei preto, e libera o roque.",
+      "expected": ["f1c4", "f1b5"],
+      "hint": "O bispo sai pela diagonal aberta pelo peão de e4. Pare em c4, apontando para f7.",
+      "success": "Isso! Três lances, três peças úteis, e o roque já está liberado."
+    },
+    {
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "instruction": "Rei em segurança. No centro o rei fica na linha de tiro. O roque o leva para trás dos peões e ainda põe a torre em jogo. As casas entre rei e torre já estão livres: faça o roque pequeno.",
+      "expected": ["e1g1"],
+      "hint": "Toque no rei e leve-o duas casas para a direita, até g1. A torre pula para o outro lado.",
+      "success": "Roque feito! Centro, peças desenvolvidas e rei seguro: a abertura ideal."
+    },
+    {
+      "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+      "instruction": "A dama não sai cedo. As Pretas trouxeram a dama para o centro logo no segundo lance. Aproveite: desenvolva uma peça atacando a dama e ganhe um lance de presente. Leve o cavalo a c3.",
+      "expected": ["b1c3"],
+      "hint": "O cavalo de b1 salta para c3 e ataca a dama em d5. Ela vai ter que andar de novo.",
+      "success": "Tempo ganho! Você desenvolveu uma peça e a dama preta precisa fugir."
+    },
+    {
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "instruction": "Defenda o ponto f7. Você joga de Pretas. A dama de h5 e o bispo de c4 miram f7, e a ameaça é mate em um lance: o mate do pastor. Feche o caminho da dama com o peão: jogue g6.",
+      "expected": ["g7g6", "d8e7"],
+      "hint": "A dama branca quer capturar em f7. O peão de g7 avança uma casa, bloqueia e ainda ataca a dama.",
+      "success": "Defendido! Quem sai cedo com a dama acaba fugindo com ela."
+    }
+  ]
+}

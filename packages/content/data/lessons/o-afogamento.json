@@ -1,0 +1,57 @@
+{
+  "id": "o-afogamento",
+  "title": "O afogamento",
+  "minutes": 6,
+  "icon": "scale",
+  "steps": [
+    {
+      "fen": "k7/8/1K6/8/8/8/7Q/8 w - - 0 1",
+      "instruction": "Afogamento é empate. Se quem joga não está em xeque e não tem nenhum lance legal, a partida empata na hora. Aqui Dc7 afogaria o rei preto. Prefira o mate: leve a dama a h8.",
+      "expected": ["h2h8"],
+      "hint": "Suba a dama pela coluna h até h8. Da última fileira ela dá xeque sem deixar saída.",
+      "success": "Xeque-mate! Um lance descuidado teria deixado escapar a vitória."
+    },
+    {
+      "fen": "7k/4Q3/8/5K2/8/8/8/8 w - - 0 1",
+      "instruction": "Deixe uma casa. A dama já prendeu o rei preto no canto, e Df7 tiraria o último lance dele: empate. Deixe a casa g8 livre e traga o seu rei para perto: jogue Rg6.",
+      "expected": ["f5g6", "f5f6"],
+      "hint": "A dama fica onde está. Quem anda agora é o rei, de f5 para g6.",
+      "success": "Isso! O rei preto ainda tem um lance, e o mate vem em seguida."
+    },
+    {
+      "fen": "6k1/4Q3/6K1/8/8/8/8/8 w - - 2 2",
+      "instruction": "Agora, o mate. Com o seu rei ao lado, a dama pode chegar perto sem risco. Dê mate em g7: o rei preto não consegue capturar a dama protegida.",
+      "expected": ["e7g7", "e7e8", "e7d8"],
+      "hint": "A dama vai para g7, colada no rei preto e defendida pelo seu rei.",
+      "success": "Xeque-mate! Primeiro o rei chega perto, depois a dama finaliza."
+    },
+    {
+      "fen": "8/8/8/8/3k4/4p3/8/4K3 w - - 0 1",
+      "instruction": "O empate que salva. Agora você está em desvantagem: rei contra rei e peão. Quem defende fica na frente do peão e espera o afogamento. Bloqueie: leve o rei a e2.",
+      "expected": ["e1e2"],
+      "hint": "O rei vai para a casa logo à frente do peão preto: e2.",
+      "success": "Isso! Com o rei na frente, o peão não passa."
+    },
+    {
+      "fen": "8/8/8/8/4k3/4p3/4K3/8 w - - 2 2",
+      "instruction": "Recue em linha reta. Na hora de recuar, volte pela coluna do peão. Assim, quando o rei preto avançar, o seu rei consegue ficar bem na frente dele. Leve o rei a e1.",
+      "expected": ["e2e1"],
+      "hint": "Nada de ir para o lado: desça reto, de e2 para e1.",
+      "success": "Perfeito! Recuar em linha reta mantém o empate."
+    },
+    {
+      "fen": "8/8/8/8/8/3kp3/8/4K3 w - - 4 3",
+      "instruction": "Fique de frente. O rei preto foi para d3. Ponha o seu bem na frente dele, em d1, com uma casa entre os dois. Isso se chama oposição, e é ela que segura o empate.",
+      "expected": ["e1d1"],
+      "hint": "O rei preto está em d3. A casa de frente para ele, na primeira fileira, é d1.",
+      "success": "Oposição! O rei preto não consegue entrar."
+    },
+    {
+      "fen": "8/8/8/8/8/3k4/4p3/3K4 w - - 0 4",
+      "instruction": "A última casa. O peão deu xeque. Volte para a frente dele, em e1. Se o rei preto proteger o peão, você fica sem lance e sem xeque: afogamento, e a partida empata.",
+      "expected": ["d1e1"],
+      "hint": "Só uma casa serve: e1, bem na frente do peão.",
+      "success": "Empate garantido! O afogamento salvou meio ponto."
+    }
+  ]
+}

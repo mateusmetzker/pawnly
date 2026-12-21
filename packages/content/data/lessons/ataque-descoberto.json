@@ -1,0 +1,43 @@
+{
+  "id": "ataque-descoberto",
+  "title": "Ataque descoberto",
+  "minutes": 4,
+  "icon": "spark",
+  "steps": [
+    {
+      "fen": "4k3/ppp2ppp/8/8/3q4/3B4/PPP2PPP/3QK3 w - - 0 1",
+      "instruction": "Ataque descoberto. Uma peça sai do caminho e abre a linha de outra que estava atrás. Seu bispo esconde o ataque da dama de d1 contra a dama preta. Tire o bispo com xeque, em b5.",
+      "expected": ["d3b5"],
+      "hint": "O bispo precisa sair da coluna d fazendo uma ameaça forte. Um xeque em b5 resolve.",
+      "success": "Descoberto! As Pretas saem do xeque e sua dama captura a dama em d4."
+    },
+    {
+      "fen": "6k1/pr3p1p/6p1/4P3/4N3/8/PP3PBP/6K1 w - - 0 1",
+      "instruction": "Xeque na frente, captura atrás. O melhor descoberto vem com xeque: o adversário cuida do rei e não salva a outra peça. Seu cavalo esconde o bispo, que mira a torre de b7. Dê xeque com o cavalo.",
+      "expected": ["e4f6"],
+      "hint": "O cavalo sai de e4 e abre a diagonal do bispo. Escolha o salto que dá xeque no rei em g8.",
+      "success": "Isso! O rei foge do cavalo e o bispo captura a torre."
+    },
+    {
+      "fen": "r3k3/pp3ppp/8/8/4B3/8/PPP2PPP/4R1K1 w - - 0 1",
+      "instruction": "Xeque descoberto. Agora a peça escondida ataca o rei. Enquanto a torre dá xeque, o bispo fica livre para capturar o que quiser. Capture o peão de b7 e mire a torre do canto.",
+      "expected": ["e4b7"],
+      "hint": "O bispo sai da coluna e, e a torre dá xeque sozinha. Aproveite e capture em b7.",
+      "success": "Xeque da torre e ataque do bispo: a torre de a8 não escapa."
+    },
+    {
+      "fen": "4k3/pp3ppp/8/2q1N3/8/3P3B/PPP2PPP/4R1K1 w - - 0 1",
+      "instruction": "Xeque descoberto que ganha a dama. O cavalo pode ir a qualquer casa, porque as Pretas precisam responder ao xeque da torre. Leve o cavalo a d7, de onde ele ataca a dama de c5.",
+      "expected": ["e5d7"],
+      "hint": "A torre dá xeque assim que o cavalo sai. Escolha o salto que ataca a dama: d7, com o apoio do bispo.",
+      "success": "Lindo! O rei cuida do xeque e o cavalo captura a dama."
+    },
+    {
+      "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 0 5",
+      "instruction": "Uma armadilha de abertura. Nesta posição da Defesa Petrov, a dama branca está atrás do cavalo, na coluna do rei preto. Tire o cavalo com xeque descoberto e ataque a dama de d8.",
+      "expected": ["e5c6"],
+      "hint": "A dama dá xeque quando o cavalo sai. De qual casa o cavalo ataca a dama preta? Olhe c6.",
+      "success": "Caiu na armadilha! As Pretas tapam o xeque e o cavalo captura a dama."
+    }
+  ]
+}

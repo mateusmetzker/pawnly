@@ -1,0 +1,50 @@
+{
+  "id": "promocao-e-en-passant",
+  "title": "Promoção e en passant",
+  "minutes": 5,
+  "icon": "level",
+  "steps": [
+    {
+      "fen": "8/1P6/8/8/8/8/6k1/4K3 w - - 0 1",
+      "instruction": "Promoção é prêmio. O peão que atravessa o tabuleiro vira dama, torre, bispo ou cavalo, à sua escolha. Avance o peão de b7 para b8 e escolha a dama.",
+      "expected": ["b7b8q"],
+      "hint": "Um passo à frente, de b7 para b8, e depois toque em Dama.",
+      "success": "Dama nova! Um peão que chega ao fim vale uma partida."
+    },
+    {
+      "fen": "3r4/4P3/8/8/8/8/6k1/4K3 w - - 0 1",
+      "instruction": "Promoção com captura. O peão também captura na diagonal ao chegar à última fileira, e promove do mesmo jeito. Capture a torre preta em d8 e escolha a dama.",
+      "expected": ["e7d8q"],
+      "hint": "De e7, o peão captura na diagonal em d8. Depois toque em Dama.",
+      "success": "Dois ganhos num lance: a torre saiu e a dama entrou."
+    },
+    {
+      "fen": "6k1/4P1pp/8/8/8/8/8/4K3 w - - 0 1",
+      "instruction": "Promoção que dá mate. A dama nova já entra jogando. Em e8 ela cobre a fileira e a diagonal ao mesmo tempo. Avance o peão e escolha a dama.",
+      "expected": ["e7e8q"],
+      "hint": "A torre não bastaria aqui: sobraria a casa f7. Escolha a dama.",
+      "success": "Xeque-mate! A dama já nasceu vencendo."
+    },
+    {
+      "fen": "8/3q1P1k/8/8/8/8/6PP/6K1 w - - 0 1",
+      "instruction": "Nem sempre a dama. Às vezes o cavalo vale mais: ele nasce dando xeque e atacando a dama preta ao mesmo tempo. Avance o peão a f8 e escolha o cavalo.",
+      "expected": ["f7f8n"],
+      "hint": "Em f8, só o cavalo ataca o rei e a dama juntos. Toque em Cavalo.",
+      "success": "Garfo de recém-nascido! Xeque no rei e a dama preta cai."
+    },
+    {
+      "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2",
+      "instruction": "A captura en passant. O peão preto acabou de andar duas casas e parou ao lado do seu. Você pode capturá-lo como se ele tivesse andado só uma: leve o peão de e5 para d6.",
+      "expected": ["e5d6"],
+      "hint": "O seu peão vai na diagonal para d6, a casa por onde o peão preto passou.",
+      "success": "En passant! O peão preto saiu do tabuleiro mesmo sem estar em d6."
+    },
+    {
+      "fen": "4k3/8/8/4Pp2/8/8/8/4K3 w - f6 0 2",
+      "instruction": "Vale só na resposta. O direito ao en passant dura um lance: se você jogar outra coisa, ele acaba. O peão preto pulou para f5 agora: capture de passagem em f6.",
+      "expected": ["e5f6"],
+      "hint": "O seu peão vai de e5 para f6, na diagonal, atrás do peão preto.",
+      "success": "Isso! En passant se captura na hora, logo depois do salto duplo."
+    }
+  ]
+}

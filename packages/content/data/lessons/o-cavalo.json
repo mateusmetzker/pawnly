@@ -1,36 +1,50 @@
 {
   "id": "o-cavalo",
   "title": "O cavalo",
-  "minutes": 4,
+  "minutes": 5,
   "icon": "knight",
   "steps": [
     {
       "fen": "4k3/8/8/4p3/8/8/8/4K1N1 w - - 0 1",
-      "instruction": "Salte em L. Leve o cavalo de g1 para f3 e ataque o peão preto.",
+      "instruction": "Salte em L. O cavalo anda duas casas numa direção e uma para o lado, formando um L. Leve o cavalo de g1 para f3 e ataque o peão preto.",
       "expected": ["g1f3"],
       "hint": "Quase lá, pense em dois passos para frente e um para o lado.",
       "success": "Muito bem, o cavalo ataca o peão em e5!"
     },
     {
       "fen": "4k3/8/8/4p3/8/5N2/8/4K3 w - - 0 1",
-      "instruction": "O cavalo captura do mesmo jeito que anda: em L. Capture o peão preto em e5.",
+      "instruction": "Capture em L. O cavalo captura do mesmo jeito que anda. O peão preto em e5 está na ponta de um L: capture com o cavalo de f3.",
       "expected": ["f3e5"],
       "hint": "De f3, o L que chega em e5 é dois passos para frente e um para o lado.",
       "success": "Capturou! O cavalo toma a peça da casa onde pousa."
     },
     {
+      "fen": "4k3/8/8/8/8/8/5PPP/6NK w - - 0 1",
+      "instruction": "O cavalo pula por cima. É a única peça que salta sobre as outras. Mesmo com os peões na frente, o cavalo de g1 sai de casa: pule para f3.",
+      "expected": ["g1f3"],
+      "hint": "Os peões não atrapalham o salto. De g1, vá duas casas para frente e uma para a esquerda.",
+      "success": "Saltou! Nenhuma outra peça passa por cima das companheiras."
+    },
+    {
       "fen": "4k3/8/8/8/8/8/8/N3K3 w - - 0 1",
-      "instruction": "Na borda o cavalo tem poucas casas. Traga o cavalo de a1 para b3, mais perto do centro.",
+      "instruction": "Na borda, poucas casas. No canto o cavalo só tem dois saltos; no centro ele tem oito. Traga o cavalo de a1 para b3, mais perto do centro.",
       "expected": ["a1b3"],
       "hint": "Do canto só há duas casas. A pedida é b3: dois passos para frente e um para o lado.",
       "success": "Isso! No centro o cavalo alcança muito mais casas."
     },
     {
-      "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
-      "instruction": "Garfo: o cavalo ataca duas peças de uma vez. Leve o cavalo a c7 e ataque o rei e a torre.",
+      "fen": "r3k3/8/8/3N4/8/8/5PPP/6K1 w - - 0 1",
+      "instruction": "O garfo. O cavalo ataca duas peças de uma vez, e só dá para salvar uma. Leve o cavalo a c7: xeque no rei e ataque à torre.",
       "expected": ["d5c7"],
       "hint": "Procure a casa de onde o cavalo ataca o rei em e8 e a torre em a8 ao mesmo tempo.",
-      "success": "Garfo! O rei sai do xeque e a torre fica para o cavalo."
+      "success": "Garfo! O rei precisa sair do xeque e a torre fica para o cavalo."
+    },
+    {
+      "fen": "r7/2Nk4/8/8/8/8/5PPP/6K1 w - - 0 1",
+      "instruction": "Colha o prêmio. O rei preto saiu do xeque e a torre ficou para trás, sem defesa. Capture a torre em a8 com o cavalo.",
+      "expected": ["c7a8"],
+      "hint": "O cavalo de c7 alcança a8 com um salto em L.",
+      "success": "Torre capturada! O garfo rendeu material."
     }
   ]
 }

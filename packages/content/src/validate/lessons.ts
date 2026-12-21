@@ -3,6 +3,9 @@ import {
   type Lesson,
   PIP_SENTENCE_MAX,
   positionFromFen,
+  STEP_TITLE_MAX,
+  stepTitle,
+  TRAIL_LEVEL_IDS,
   type Trail,
   toneProblem,
   tryUci,
@@ -20,7 +23,8 @@ import type { Violation } from '../types'
  * - frases sem culpa, ameaça ou urgência (MAS-04);
  * - ids únicos; toda lição está em um nível só; trilha e lições batem.
  *
- * As metas da v1 (30 lições ou mais, 8 ou mais por nível) entram no S2.
+ * Estas regras valem para qualquer conteúdo, inclusive o fixo dos testes de
+ * tela. As metas da v1 ficam em `validateLessonGoals`.
  */
 export function validateLessons(trail: Trail, lessons: readonly Lesson[]): Violation[] {
   const violations: Violation[] = []
@@ -95,6 +99,73 @@ export function validateLessons(trail: Trail, lessons: readonly Lesson[]): Viola
       for (const uci of step.expected) {
         if (!tryUci(position.pos, uci).ok)
           add(where, 'step.expected_illegal', `o lance esperado ${uci} não é legal na posição`)
+      }
+    })
+  }
+  return violations
+}
+
+/** As metas da trilha na v1 (spec, Goals; design, "Regras de conteúdo"). */
+export const LESSON_GOALS = { lessons: 30, perLevel: 8, minSteps: 4 } as const
+
+/**
+ * As metas da v1, cobradas do conteúdo de verdade (`data/`), não de qualquer
+ * conteúdo: `validateLessons` continua aceitando uma trilha pequena de teste.
+ *
+ * - os 3 níveis, na ordem Iniciante, Intermediário, Avançado (LES-01);
+ * - 30 lições ou mais, 8 ou mais em cada nível;
+ * - 4 a 8 passos por lição;
+ * - títulos únicos: "Conclua X antes" aponta para uma lição só (LES-06);
+ * - minutos que combinam com o número de passos;
+ * - toda instrução abre com uma frase curta, que dá nome ao passo.
+ */
+export function validateLessonGoals(trail: Trail, lessons: readonly Lesson[]): Violation[] {
+  const violations: Violation[] = []
+  const add = (where: string, rule: string, message: string) => violations.push({ where, rule, message })
+
+  const levelIds = trail.levels.map((level) => level.id)
+  if (levelIds.join() !== TRAIL_LEVEL_IDS.join()) {
+    add(
+      'trail',
+      'goal.levels',
+      `os níveis são ${TRAIL_LEVEL_IDS.join(', ')}, nesta ordem; a trilha tem ${levelIds.join(', ')}`,
+    )
+  }
+  for (const level of trail.levels) {
+    if (level.lessons.length < LESSON_GOALS.perLevel) {
+      add(level.id, 'goal.level_size', `${level.lessons.length} lições; a meta é ${LESSON_GOALS.perLevel} ou mais`)
+    }
+  }
+  if (lessons.length < LESSON_GOALS.lessons) {
+    add('trail', 'goal.lesson_count', `${lessons.length} lições; a meta é ${LESSON_GOALS.lessons} ou mais`)
+  }
+
+  const titles = new Map<string, string>()
+  for (const lesson of lessons) {
+    const key = lesson.title.trim().toLocaleLowerCase('pt-BR')
+    const twin = titles.get(key)
+    if (twin !== undefined) add(lesson.id, 'goal.title_twice', `o título "${lesson.title}" também é de "${twin}"`)
+    titles.set(key, lesson.id)
+
+    const steps = lesson.steps.length
+    if (steps < LESSON_GOALS.minSteps) {
+      add(
+        lesson.id,
+        'goal.step_count',
+        `${steps} passos; a meta é de ${LESSON_GOALS.minSteps} a ${LESSON_LIMITS.maxSteps}`,
+      )
+    }
+    if (lesson.minutes < Math.ceil(steps / 2) || lesson.minutes > steps * 2) {
+      add(lesson.id, 'goal.minutes', `${lesson.minutes} min não combina com ${steps} passos`)
+    }
+    lesson.steps.forEach((step, index) => {
+      const title = stepTitle(step.instruction)
+      if (title.length > STEP_TITLE_MAX || title.length + 1 >= step.instruction.trim().length) {
+        add(
+          `${lesson.id}#${index + 1}`,
+          'goal.step_title',
+          `a instrução abre com uma frase de até ${STEP_TITLE_MAX} caracteres e segue com o que fazer; achei "${title}"`,
+        )
       }
     })
   }

@@ -1,0 +1,43 @@
+{
+  "id": "peao-passado",
+  "title": "O peão passado",
+  "minutes": 6,
+  "icon": "trail",
+  "steps": [
+    {
+      "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+      "instruction": "A ruptura. Três peões contra três podem abrir passagem. Avance o peão do meio e ofereça a troca.",
+      "expected": ["b5b6"],
+      "hint": "Comece pelo peão de b5.",
+      "success": "As Pretas precisam capturar."
+    },
+    {
+      "fen": "7k/1pp5/1p6/P1P5/8/8/8/7K w - - 0 2",
+      "instruction": "Ofereça outro. Um peão preto capturou em b6. Avance o peão de c5 para desviar o de b7.",
+      "expected": ["c5c6"],
+      "hint": "O peão de c5 anda uma casa.",
+      "success": "Mais uma isca. A coluna a vai se abrir."
+    },
+    {
+      "fen": "7k/2p5/1pp5/P7/8/8/8/7K w - - 0 3",
+      "instruction": "Nasce o peão passado. Nenhum peão preto pode mais parar o da coluna a. Avance.",
+      "expected": ["a5a6"],
+      "hint": "O peão de a5 segue em frente.",
+      "success": "Peão passado! Nada de peão preto à frente dele."
+    },
+    {
+      "fen": "8/2p3k1/Ppp5/8/8/8/8/7K w - - 1 4",
+      "instruction": "Não pare. O rei preto está longe demais. Leve o peão até a sétima fila.",
+      "expected": ["a6a7"],
+      "hint": "Uma casa de cada vez: o peão está em a6.",
+      "success": "Falta um passo para a coroação."
+    },
+    {
+      "fen": "8/P1p5/1pp2k2/8/8/8/8/7K w - - 1 5",
+      "instruction": "Coroe o peão. A casa a8 está livre. Transforme o peão em dama.",
+      "expected": ["a7a8q"],
+      "hint": "Avance para a8 e escolha a dama.",
+      "success": "Dama nova! A ruptura venceu a partida."
+    }
+  ]
+}

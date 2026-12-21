@@ -1,0 +1,28 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["e4", "d4"]
+    },
+    {
+      "moves": ["Cf3"],
+      "follows": true,
+      "attacks": ["e5"]
+    },
+    {
+      "moves": ["Bc4", "Bb5"],
+      "follows": true
+    },
+    {
+      "moves": ["O-O"],
+      "follows": true
+    },
+    {
+      "moves": ["Cc3"],
+      "attacks": ["d5"]
+    },
+    {
+      "moves": ["g6", "De7"]
+    }
+  ]
+}

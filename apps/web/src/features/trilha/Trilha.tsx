@@ -1,4 +1,6 @@
-import type { Snapshot } from '@pawnly/core'
+import './trilha.css'
+import { lockedLevels, lockInfo, type Snapshot } from '@pawnly/core'
+import { useState } from 'react'
 import { t, tn } from '../../lib/i18n'
 import { useSnapshot, useTrail } from '../../lib/store'
 import {
@@ -21,26 +23,36 @@ function iconOf(lesson: TrailLesson): IconName {
   return isIconName(lesson.icon) ? lesson.icon : 'board'
 }
 
-function LessonRow({
-  lesson,
-  snapshot,
-  titles,
-}: {
+interface LessonRowProps {
   lesson: TrailLesson
   snapshot: Snapshot
   titles: Map<string, string>
-}) {
+  /** A pessoa já tocou nesta lição bloqueada: a linha diz qual lição vem antes. */
+  explained: boolean
+  onLockedTap: (lesson: TrailLesson, required: string) => void
+}
+
+function LessonRow({ lesson, snapshot, titles, explained, onLockedTap }: LessonRowProps) {
   const item = snapshot.lessons.items[lesson.id]
   const state = item?.state ?? 'locked'
 
   if (state === 'locked') {
-    const required = item?.requires ? titles.get(item.requires) : undefined
+    const lock = lockInfo(snapshot.lessons, lesson.id)
+    const required = lock ? titles.get(lock.requires) : undefined
+    // A lição logo depois da atual já mostra o que falta; as outras mostram quando a pessoa toca (LES-06).
+    const names = required !== undefined && (lock?.direct === true || explained)
     return (
       <ListRow
         title={lesson.title}
-        subtitle={required ? t('trilha.lesson.locked', { title: required }) : undefined}
+        subtitle={
+          names
+            ? t('trilha.lesson.locked', { title: required, minutes: lesson.minutes })
+            : t('trilha.lesson.lockedFar', { minutes: lesson.minutes })
+        }
+        subtitleIcon={names ? undefined : 'clock'}
         icon={iconOf(lesson)}
         state="locked"
+        onClick={required !== undefined ? () => onLockedTap(lesson, required) : undefined}
       />
     )
   }
@@ -92,9 +104,20 @@ function TrailBody({
   const placed = placeLessons(trail)
   const titles = new Map(placed.map(({ lesson }) => [lesson.id, lesson.title]))
   const { done, total } = snapshot.lessons
-  const current = placed.find(({ lesson }) => lesson.id === snapshot.lessons.next)?.level ?? trail.levels[0]
+  // O nível da lição a fazer agora; com a trilha toda concluída, o último.
+  const current =
+    placed.find(({ lesson }) => lesson.id === snapshot.lessons.next)?.level ?? placed[placed.length - 1]?.level
+  const locked = lockedLevels(trail, snapshot.lessons)
+  // As lições bloqueadas em que a pessoa tocou, e a frase da última, para o leitor de tela.
+  const [explained, setExplained] = useState<readonly string[]>([])
+  const [said, setSaid] = useState('')
 
   if (placed.length === 0) return <PipEmpty mood="pensando" text={t('trilha.pip.empty')} />
+
+  const onLockedTap = (lesson: TrailLesson, required: string) => {
+    setExplained((ids) => (ids.includes(lesson.id) ? ids : [...ids, lesson.id]))
+    setSaid(t('trilha.lesson.lockedSay', { lesson: lesson.title, title: required }))
+  }
 
   return (
     <>
@@ -133,15 +156,29 @@ function TrailBody({
                   {level.title}
                 </span>
                 <span className="mut">
-                  {t('trilha.levelCount', { done: count?.done ?? 0, total: count?.total ?? level.lessons.length })}
+                  {locked.includes(level.id)
+                    ? t('trilha.levelLocked')
+                    : t('trilha.levelCount', { done: count?.done ?? 0, total: count?.total ?? level.lessons.length })}
                 </span>
               </h2>
-              {level.lessons.map((lesson) => (
-                <LessonRow key={lesson.id} lesson={lesson} snapshot={snapshot} titles={titles} />
-              ))}
+              <div className="les2">
+                {level.lessons.map((lesson) => (
+                  <LessonRow
+                    key={lesson.id}
+                    lesson={lesson}
+                    snapshot={snapshot}
+                    titles={titles}
+                    explained={explained.includes(lesson.id)}
+                    onLockedTap={onLockedTap}
+                  />
+                ))}
+              </div>
             </section>
           )
         })}
+      <p className="sr" role="status">
+        {said}
+      </p>
     </>
   )
 }

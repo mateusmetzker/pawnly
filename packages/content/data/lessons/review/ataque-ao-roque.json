@@ -1,0 +1,24 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Bxh7+"],
+      "sacrifice": true
+    },
+    {
+      "moves": ["Cg5+"],
+      "follows": true
+    },
+    {
+      "moves": ["Dh5"],
+      "follows": true
+    },
+    {
+      "moves": ["Dxf7+"],
+      "follows": true
+    },
+    {
+      "moves": ["Dg7#"]
+    }
+  ]
+}

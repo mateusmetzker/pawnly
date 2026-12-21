@@ -1,0 +1,50 @@
+{
+  "id": "defesa-de-philidor",
+  "title": "A defesa de Philidor",
+  "minutes": 7,
+  "icon": "board",
+  "steps": [
+    {
+      "fen": "4k3/1R6/8/4P3/5K2/8/8/r7 b - - 0 1",
+      "instruction": "Segure a sexta fila. Você joga de Pretas, com torre contra torre e peão. Ponha a torre na sexta fila e barre o rei.",
+      "expected": ["a1a6"],
+      "hint": "A torre sobe pela coluna a até a6.",
+      "success": "O rei branco não consegue passar."
+    },
+    {
+      "fen": "4k3/1R6/r7/4PK2/8/8/8/8 b - - 2 2",
+      "instruction": "Espere com calma. Enquanto o peão não avança, mantenha a torre na sexta fila.",
+      "expected": ["a6c6", "a6h6"],
+      "hint": "Mova a torre pela própria fila, longe do rei branco.",
+      "success": "Paciência é a defesa certa."
+    },
+    {
+      "fen": "4k3/1R6/2r1P3/5K2/8/8/8/8 b - - 0 3",
+      "instruction": "Agora vá para trás. O peão chegou à sexta e o rei branco perdeu o abrigo. Leve a torre lá para baixo.",
+      "expected": ["c6c1", "c6c2"],
+      "hint": "Desça pela coluna c até o fim do tabuleiro.",
+      "success": "De longe a torre dá xeques sem parar."
+    },
+    {
+      "fen": "4k3/1R6/4PK2/8/8/8/8/2r5 b - - 2 4",
+      "instruction": "Comece os xeques. O rei branco ameaça mate. Dê xeque por trás dele.",
+      "expected": ["c1f1"],
+      "hint": "A torre vai para a coluna f.",
+      "success": "O rei precisa se afastar."
+    },
+    {
+      "fen": "4k3/1R6/4P3/4K3/8/8/8/5r2 b - - 4 5",
+      "instruction": "Siga o rei. Ele tentou outra coluna. Continue dando xeque por trás.",
+      "expected": ["f1e1"],
+      "hint": "Agora o xeque vem pela coluna e.",
+      "success": "Ele não tem onde se esconder."
+    },
+    {
+      "fen": "4k3/1R6/3KP3/8/8/8/8/4r3 b - - 6 6",
+      "instruction": "Mais um xeque. O rei voltou a ameaçar mate. Responda na coluna d.",
+      "expected": ["e1d1"],
+      "hint": "A torre desliza uma coluna para o lado.",
+      "success": "Empate garantido: é a defesa de Philidor."
+    }
+  ]
+}

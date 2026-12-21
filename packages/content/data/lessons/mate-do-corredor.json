@@ -1,0 +1,50 @@
+{
+  "id": "mate-do-corredor",
+  "title": "Mate do corredor",
+  "minutes": 5,
+  "icon": "crown",
+  "steps": [
+    {
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "instruction": "O rei preso pelos próprios peões. O rei preto não tem janela: os peões de f7, g7 e h7 fecham a saída. Um xeque na última fila é mate. Leve a torre até a8.",
+      "expected": ["a1a8"],
+      "hint": "A torre sobe a coluna a inteira. Na oitava fila ninguém pode bloquear nem capturar.",
+      "success": "Mate do corredor! O rei ficou trancado atrás dos próprios peões."
+    },
+    {
+      "fen": "6k1/5pp1/8/8/8/3B4/5PPP/4R1K1 w - - 0 1",
+      "instruction": "Uma peça também tranca o corredor. Aqui o rei teria a casa h7 para fugir, mas o seu bispo vigia essa casa. O corredor continua fechado: dê o xeque na última fila.",
+      "expected": ["e1e8"],
+      "hint": "O bispo de d3 cobre h7. Falta só a torre entrar na oitava fila, por e8.",
+      "success": "Mate! Quando toda casa de fuga está vigiada, o corredor está fechado."
+    },
+    {
+      "fen": "r2r2k1/5ppp/8/8/8/8/3R1PPP/3R2K1 w - - 0 1",
+      "instruction": "Duas torres contra um defensor. A torre preta de d8 guarda a última fila, mas você tem duas torres na coluna d. Capture em d8 com xeque: quando as Pretas recapturarem, vem a segunda torre.",
+      "expected": ["d2d8"],
+      "hint": "Comece pela torre da frente, a de d2. Ela captura em d8 e dá xeque.",
+      "success": "Isso! As Pretas recapturam, mas a segunda torre ainda está na coluna."
+    },
+    {
+      "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 2",
+      "instruction": "Feche o corredor. As Pretas recapturaram com a outra torre, e agora ela é a única defesa da última fila. Capture a torre de d8 e dê o mate.",
+      "expected": ["d1d8"],
+      "hint": "Sua torre de d1 sobe a coluna inteira e captura em d8.",
+      "success": "Mate do corredor! Você tinha uma torre a mais na coluna."
+    },
+    {
+      "fen": "2r3k1/5ppp/8/4Q3/8/8/q4PPP/4R1K1 w - - 0 1",
+      "instruction": "Sacrifício no corredor. A torre preta de c8 defende a casa e8, mas só ela. Entregue a dama em e8 com xeque: a torre é obrigada a capturar e a sua torre recaptura com mate.",
+      "expected": ["e5e8"],
+      "hint": "Dama e torre estão na coluna e. A dama vai na frente, até e8, e a torre vem atrás.",
+      "success": "Que lance! A dama se entrega para a torre dar o mate em seguida."
+    },
+    {
+      "fen": "4r1k1/5ppp/8/8/8/8/q4PPP/4R1K1 w - - 0 2",
+      "instruction": "Mate depois do sacrifício. A torre preta capturou a dama e ficou sozinha na última fila. Capture a torre de e8 e dê o mate do corredor.",
+      "expected": ["e1e8"],
+      "hint": "A torre de e1 captura em e8. A dama preta está longe e não consegue ajudar.",
+      "success": "Mate! Uma dama por um rei: no xadrez, o mate vale mais que tudo."
+    }
+  ]
+}

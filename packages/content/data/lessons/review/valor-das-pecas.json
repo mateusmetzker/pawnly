@@ -1,0 +1,23 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Txd7"]
+    },
+    {
+      "moves": ["Bxa8"]
+    },
+    {
+      "moves": ["Dxa4+"]
+    },
+    {
+      "moves": ["bxc3"]
+    },
+    {
+      "moves": ["Cxf6+"]
+    },
+    {
+      "moves": ["exd5"]
+    }
+  ]
+}

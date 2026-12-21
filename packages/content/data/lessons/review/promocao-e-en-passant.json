@@ -1,0 +1,26 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["b8=D"]
+    },
+    {
+      "moves": ["exd8=D"]
+    },
+    {
+      "moves": ["e8=D#"]
+    },
+    {
+      "moves": ["f8=C+"],
+      "fork": ["h7", "d7"]
+    },
+    {
+      "moves": ["exd6"],
+      "enPassant": true
+    },
+    {
+      "moves": ["exf6"],
+      "enPassant": true
+    }
+  ]
+}

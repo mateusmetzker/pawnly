@@ -1,0 +1,43 @@
+{
+  "id": "a-torre",
+  "title": "A torre",
+  "minutes": 4,
+  "icon": "board",
+  "steps": [
+    {
+      "fen": "8/6k1/8/8/8/8/8/R3K3 w - - 0 1",
+      "instruction": "A torre anda em linha reta. Quantas casas quiser, pela coluna ou pela fileira. Leve a torre de a1 até a8, no fim da coluna.",
+      "expected": ["a1a8"],
+      "hint": "Suba com a torre pela coluna a até a última casa, a8.",
+      "success": "Isso! A torre atravessa o tabuleiro num lance só."
+    },
+    {
+      "fen": "8/6k1/8/8/R7/8/8/4K3 w - - 0 1",
+      "instruction": "Agora de lado. Pela fileira a torre também vai longe. Leve a torre de a4 até h4, do outro lado do tabuleiro.",
+      "expected": ["a4h4"],
+      "hint": "A torre anda para o lado quantas casas quiser: de a4 até h4.",
+      "success": "Boa! Coluna ou fileira, a torre vai longe."
+    },
+    {
+      "fen": "8/6k1/8/8/R6p/8/8/4K3 w - - 0 1",
+      "instruction": "A torre captura no caminho. Ela toma a primeira peça adversária que encontra na linha e fica na casa dela. Capture o peão preto em h4.",
+      "expected": ["a4h4"],
+      "hint": "O peão está na mesma fileira da torre. Vá de a4 até h4.",
+      "success": "Capturou! A torre para na casa da peça que toma."
+    },
+    {
+      "fen": "8/6k1/8/8/8/P7/8/R3K3 w - - 0 1",
+      "instruction": "A torre não salta. Só o cavalo pula por cima das outras peças. O peão em a3 fecha a coluna, então a saída é pela fileira: leve a torre de a1 para d1.",
+      "expected": ["a1d1"],
+      "hint": "Para cima o caminho está fechado. Ande de lado, de a1 para d1.",
+      "success": "Isso! Com a coluna fechada, a torre sai pela fileira."
+    },
+    {
+      "fen": "6k1/p4pp1/7p/8/8/8/5PPP/3R2K1 w - - 0 1",
+      "instruction": "Torre na sétima. A sétima fileira é o lugar preferido da torre: dali ela ataca os peões que ainda não andaram. Leve a torre de d1 para d7.",
+      "expected": ["d1d7"],
+      "hint": "Suba pela coluna d até a fileira dos peões pretos e pare em d7.",
+      "success": "Ótimo! Na sétima fileira a torre ataca dois peões de uma vez."
+    }
+  ]
+}

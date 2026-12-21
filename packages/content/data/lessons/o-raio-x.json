@@ -1,0 +1,36 @@
+{
+  "id": "o-raio-x",
+  "title": "O raio X",
+  "minutes": 5,
+  "icon": "target",
+  "steps": [
+    {
+      "fen": "3r2k1/5ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1",
+      "instruction": "Força através da peça. A torre atrás da dama apoia a casa e8, como um raio X. Entre com a dama na última fila.",
+      "expected": ["e2e8"],
+      "hint": "A dama vai à frente e a torre garante a recaptura.",
+      "success": "A torre preta é obrigada a capturar."
+    },
+    {
+      "fen": "4r1k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 2",
+      "instruction": "Recapture com mate. A dama saiu da frente e a torre agora alcança e8. Termine a partida.",
+      "expected": ["e1e8"],
+      "hint": "Capture em e8 com a torre.",
+      "success": "Xeque-mate! A torre já mirava e8 o tempo todo."
+    },
+    {
+      "fen": "r5k1/5ppp/8/8/8/8/3R1PPP/3R2K1 w - - 0 1",
+      "instruction": "Torres em fila. Duas torres na mesma coluna se apoiam uma através da outra. Entre em d8 com a torre da frente.",
+      "expected": ["d2d8"],
+      "hint": "A torre de d2 vai à última fila; a de d1 dá o apoio.",
+      "success": "A torre preta precisa capturar em d8."
+    },
+    {
+      "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 2",
+      "instruction": "A segunda torre chega. Capture em d8 e veja o rei sem saída.",
+      "expected": ["d1d8"],
+      "hint": "Use a torre que ficou na coluna d.",
+      "success": "Xeque-mate na última fila!"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "ponte-de-lucena",
+  "title": "A ponte de Lucena",
+  "minutes": 8,
+  "icon": "trail",
+  "steps": [
+    {
+      "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+      "instruction": "Afaste o rei preto. No final de Lucena, seu rei sai da frente do peão. Primeiro, dê xeque pela coluna d.",
+      "expected": ["c1d1"],
+      "hint": "A torre de c1 vai para a coluna do rei preto.",
+      "success": "O rei preto se afasta mais uma coluna."
+    },
+    {
+      "fen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2",
+      "instruction": "Prepare a ponte. Leve a torre à quarta fila. Ela vai servir de escudo contra os xeques.",
+      "expected": ["d1d4"],
+      "hint": "A torre sobe pela coluna d até a quarta fila.",
+      "success": "A ponte está pronta para ser usada."
+    },
+    {
+      "fen": "1K6/1P2k3/8/8/3R4/8/8/r7 w - - 4 3",
+      "instruction": "Saia da casa de promoção. Agora o rei pode sair da frente do peão. Vá para c7.",
+      "expected": ["b8c7"],
+      "hint": "O rei anda na diagonal, ao lado do peão.",
+      "success": "O rei saiu. Virão xeques por trás."
+    },
+    {
+      "fen": "8/1PK1k3/8/8/3R4/8/8/2r5 w - - 6 4",
+      "instruction": "Fuja do xeque. Desça com o rei na direção da torre preta, sem largar o peão.",
+      "expected": ["c7b6"],
+      "hint": "A casa b6 mantém o peão protegido.",
+      "success": "Bem jogado. O rei vem descendo."
+    },
+    {
+      "fen": "8/1P2k3/1K6/8/3R4/8/8/1r6 w - - 8 5",
+      "instruction": "Continue a descida. Há outro xeque. Volte à coluna c, ainda perto do peão.",
+      "expected": ["b6c6"],
+      "hint": "O rei vai para c6.",
+      "success": "Os xeques estão acabando."
+    },
+    {
+      "fen": "8/1P2k3/2K5/8/3R4/8/8/2r5 w - - 10 6",
+      "instruction": "Aproxime-se da torre. Leve o rei à quinta fila, encostado na sua torre.",
+      "expected": ["c6b5"],
+      "hint": "A casa b5 deixa o rei pronto para apoiar a ponte.",
+      "success": "Posição ideal. Só falta a ponte."
+    },
+    {
+      "fen": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 12 7",
+      "instruction": "Faça a ponte. Coloque a torre entre o xeque e o seu rei. O peão não pode mais ser parado.",
+      "expected": ["d4b4"],
+      "hint": "A torre anda pela quarta fila até a coluna b.",
+      "success": "Ponte de Lucena completa! O peão vai virar dama."
+    }
+  ]
+}

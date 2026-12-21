@@ -1,0 +1,50 @@
+{
+  "id": "o-xeque-mate",
+  "title": "O xeque-mate",
+  "minutes": 5,
+  "icon": "trophy",
+  "steps": [
+    {
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "instruction": "Xeque sem saída. No xeque-mate o rei não pode fugir, ninguém bloqueia e ninguém captura: a partida acaba. Os peões pretos prendem o próprio rei. Leve a torre a a8.",
+      "expected": ["a1a8"],
+      "hint": "Suba a torre até a última fileira. O rei preto não tem para onde ir.",
+      "success": "Xeque-mate! O rei ficou preso atrás dos próprios peões."
+    },
+    {
+      "fen": "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",
+      "instruction": "A dama precisa de apoio. Sozinha ela dá xeque; com o rei por perto, dá mate. O seu rei já tira as casas g7 e h7 do rei preto. Leve a dama a f8.",
+      "expected": ["f1f8"],
+      "hint": "Suba a dama pela coluna f até a última fileira.",
+      "success": "Xeque-mate! Dama e rei trabalharam juntos."
+    },
+    {
+      "fen": "7k/R7/8/8/8/8/8/1R4K1 w - - 0 1",
+      "instruction": "A escadinha das torres. Uma torre fecha a sétima fileira e a outra dá o xeque na oitava: o rei não tem degrau para descer. Leve a torre de b1 para b8.",
+      "expected": ["b1b8"],
+      "hint": "A torre de a7 já prende o rei. Suba a outra até b8.",
+      "success": "Xeque-mate! Duas torres em fileiras vizinhas fazem a escadinha."
+    },
+    {
+      "fen": "5rk1/5ppp/8/7Q/8/3B4/5PPP/6K1 w - - 0 1",
+      "instruction": "Mate em dupla. A dama pode entrar em h7 porque o bispo a protege de longe: o rei não consegue capturá-la, e a torre preta tira a casa de fuga. Capture o peão em h7.",
+      "expected": ["h5h7"],
+      "hint": "Suba a dama pela coluna h, de h5 até o peão em h7.",
+      "success": "Xeque-mate! O bispo protegeu a dama lá de longe."
+    },
+    {
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+      "instruction": "O mate do pastor. No começo do jogo, a casa f7 só tem o rei como defensor. A dama e o bispo miram juntos nela. Capture em f7 com a dama.",
+      "expected": ["h5f7"],
+      "hint": "A dama vai de h5 a f7 pela diagonal, e o bispo de c4 a protege.",
+      "success": "Mate do pastor! Agora você conhece o truque e sabe se defender dele."
+    },
+    {
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",
+      "instruction": "O mate mais rápido. Agora você joga de Pretas. As Brancas abriram a diagonal do próprio rei em dois lances: leve a dama de d8 a h4 e dê mate.",
+      "expected": ["d8h4"],
+      "hint": "A dama sai de d8 pela diagonal: e7, f6, g5 e h4.",
+      "success": "Mate em dois lances! Abrir os peões do rei cedo demais sai caro."
+    }
+  ]
+}

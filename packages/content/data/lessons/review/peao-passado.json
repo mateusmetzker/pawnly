@@ -1,0 +1,26 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["b6"]
+    },
+    {
+      "moves": ["c6"],
+      "follows": true
+    },
+    {
+      "moves": ["a6"],
+      "passed": "a6",
+      "follows": true
+    },
+    {
+      "moves": ["a7"],
+      "passed": "a7",
+      "follows": true
+    },
+    {
+      "moves": ["a8=D"],
+      "follows": true
+    }
+  ]
+}

@@ -12,8 +12,11 @@
       "done": "{minutes} min · concluída",
       "inProgress": "{minutes} min · passo {step} de {total}",
       "available": "{minutes} min · disponível",
-      "locked": "Conclua \"{title}\" antes"
+      "locked": "Conclua \"{title}\" antes · {minutes} min",
+      "lockedFar": "{minutes} min · bloqueada",
+      "lockedSay": "Para abrir \"{lesson}\", conclua \"{title}\" antes."
     },
+    "levelLocked": "Bloqueado",
     "pip": {
       "empty": "A trilha ainda não tem lições por aqui. Volte daqui a pouco."
     },
@@ -25,6 +28,8 @@
       "progress": "Passos concluídos",
       "hint": "Dica",
       "redo": "Refazer",
+      "steps": "Nesta lição",
+      "minutes": "{minutes} min",
       "unreadable": "Não entendi esse lance. Tente algo como Cf3 ou g1f3.",
       "saveFailed": "Não deu para guardar a lição neste aparelho.",
       "saveRetry": "Tentar de novo",
@@ -39,6 +44,7 @@
       "pip": {
         "done": "Lição concluída! Hoje já conta na sua sequência.",
         "locked": "Antes desta lição vem \"{title}\". Vamos por ela?",
+        "lockedFar": "Antes desta lição vem \"{title}\". A sua próxima é \"{next}\".",
         "missing": "Não achei essa lição, mas a trilha tem outras esperando."
       }
     },

@@ -1,0 +1,43 @@
+{
+  "id": "o-bispo",
+  "title": "O bispo",
+  "minutes": 4,
+  "icon": "spark",
+  "steps": [
+    {
+      "fen": "8/6k1/8/8/8/8/8/2B1K3 w - - 0 1",
+      "instruction": "O bispo anda na diagonal. Quantas casas quiser, sempre em diagonal. Leve o bispo de c1 para g5.",
+      "expected": ["c1g5"],
+      "hint": "Siga a diagonal a partir de c1: d2, e3, f4 e, por fim, g5.",
+      "success": "Isso! O bispo desliza pela diagonal."
+    },
+    {
+      "fen": "8/6k1/8/8/5p2/8/8/2B1K3 w - - 0 1",
+      "instruction": "O bispo captura na diagonal. Ele toma a peça adversária que estiver na diagonal dele e fica na casa dela. Capture o peão preto em f4.",
+      "expected": ["c1f4"],
+      "hint": "O peão está na diagonal do bispo: de c1, passe por d2 e e3 até f4.",
+      "success": "Capturou! O bispo alcança longe pela diagonal."
+    },
+    {
+      "fen": "8/6k1/8/1p6/8/8/6PP/2B1KB2 w - - 0 1",
+      "instruction": "Um bispo para cada cor. O bispo que nasce em casa clara nunca pisa nas escuras, e o outro é o contrário. O peão preto em b5 está em casa clara: capture com o bispo de f1.",
+      "expected": ["f1b5"],
+      "hint": "Só o bispo das casas claras chega em b5. Ele sai de f1.",
+      "success": "Isso! Cada bispo cuida das casas de uma cor."
+    },
+    {
+      "fen": "8/6k1/8/8/8/8/1P1P4/2B1K3 w - - 0 1",
+      "instruction": "O bispo não salta. Preso atrás dos próprios peões, ele não tem lance. Avance o peão de d2 e abra a diagonal para o bispo sair.",
+      "expected": ["d2d3", "d2d4"],
+      "hint": "Quem anda agora é o peão de d2. Assim a diagonal do bispo fica livre.",
+      "success": "Diagonal aberta! Agora o bispo tem por onde sair."
+    },
+    {
+      "fen": "r5k1/5ppp/8/8/8/5B2/5PPP/6K1 w - - 0 1",
+      "instruction": "De ponta a ponta. A diagonal longa atravessa o tabuleiro inteiro, e o bispo chega ao outro canto num lance só. Capture a torre em a8.",
+      "expected": ["f3a8"],
+      "hint": "A torre está no fim da diagonal do bispo: de f3 até a8.",
+      "success": "Que alcance! De longe, o bispo capturou a torre."
+    }
+  ]
+}

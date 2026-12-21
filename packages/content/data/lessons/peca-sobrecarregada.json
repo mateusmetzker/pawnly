@@ -1,0 +1,36 @@
+{
+  "id": "peca-sobrecarregada",
+  "title": "Peça sobrecarregada",
+  "minutes": 5,
+  "icon": "target",
+  "steps": [
+    {
+      "fen": "3q2k1/5p1p/5np1/3b2B1/8/7P/5PP1/2QR2K1 w - - 0 1",
+      "instruction": "Tarefas demais. A dama preta defende o cavalo e o bispo ao mesmo tempo. Capture o cavalo e obrigue a dama a escolher.",
+      "expected": ["g5f6"],
+      "hint": "Comece pela peça em f6, usando o seu bispo.",
+      "success": "A dama vai recapturar e largar o bispo."
+    },
+    {
+      "fen": "6k1/5p1p/5qp1/3b4/8/7P/5PP1/2QR2K1 w - - 0 2",
+      "instruction": "Agora o outro alvo. A dama saiu para f6 e o bispo ficou sem ninguém. Capture-o.",
+      "expected": ["d1d5"],
+      "hint": "Sua torre tem a coluna d aberta.",
+      "success": "Peça ganha! A dama não deu conta das duas tarefas."
+    },
+    {
+      "fen": "2r3k1/5ppp/8/2n5/8/8/5PPP/2R1R1K1 w - - 0 1",
+      "instruction": "A torre faz dois turnos. A torre preta defende o cavalo e também a última fila. Capture o cavalo.",
+      "expected": ["c1c5"],
+      "hint": "Capture em c5 com a torre de c1.",
+      "success": "Se a torre preta recapturar, a última fila fica aberta."
+    },
+    {
+      "fen": "6k1/5ppp/8/2r5/8/8/5PPP/4R1K1 w - - 0 2",
+      "instruction": "Castigue a última fila. A torre preta saiu de c8 para recapturar. Agora ninguém protege o rei.",
+      "expected": ["e1e8"],
+      "hint": "Leve a torre de e1 até o fim da coluna.",
+      "success": "Xeque-mate! Sobrecarregar o defensor decide."
+    }
+  ]
+}

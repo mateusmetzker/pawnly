@@ -1,0 +1,50 @@
+{
+  "id": "valor-das-pecas",
+  "title": "O valor das peças",
+  "minutes": 5,
+  "icon": "scale",
+  "steps": [
+    {
+      "fen": "6k1/3n4/8/8/p2R4/8/8/6K1 w - - 0 1",
+      "instruction": "Cada peça tem um valor. O peão vale 1 ponto e o cavalo vale 3. Sua torre pode capturar um dos dois: escolha o que vale mais e capture o cavalo de d7.",
+      "expected": ["d4d7"],
+      "hint": "Compare: peão vale 1, cavalo vale 3. A torre alcança os dois, e o cavalo está na mesma coluna dela, a coluna d.",
+      "success": "Boa! Três pontos valem mais que um: na dúvida, capture a peça mais valiosa."
+    },
+    {
+      "fen": "r7/p3k2n/8/8/4B3/8/5PPP/4K3 w - - 0 1",
+      "instruction": "A torre vale 5. Bispo e cavalo valem 3 cada um. Seu bispo ataca a torre de a8 e o cavalo de h7, e nenhum dos dois tem defesa. Capture a peça que vale mais.",
+      "expected": ["e4a8"],
+      "hint": "A torre vale 5 e o cavalo vale 3. Siga a diagonal longa do bispo até o canto a8.",
+      "success": "Isso! Cinco pontos no bolso: a torre vale mais que bispo ou cavalo."
+    },
+    {
+      "fen": "3rk3/8/8/8/n7/8/8/3Q2K1 w - - 0 1",
+      "instruction": "A dama vale 9. Ela é a peça mais forte, então não vale trocá-la por menos. A torre de d8 tem a defesa do rei: capturá-la custaria a dama. Capture o cavalo de a4, que está solto.",
+      "expected": ["d1a4"],
+      "hint": "Dama por torre é trocar 9 por 5. Procure a peça sem defesa: o cavalo, na casa a4.",
+      "success": "Perfeito! Você ganhou 3 pontos de graça e ainda deu xeque."
+    },
+    {
+      "fen": "6k1/5ppp/8/8/8/2b5/1P3PPP/6K1 w - - 0 1",
+      "instruction": "Troca igual. As Pretas acabaram de capturar seu cavalo com o bispo. Cavalo e bispo valem 3: recapture o bispo em c3 com o peão e a troca fica 3 por 3.",
+      "expected": ["b2c3"],
+      "hint": "O bispo preto parou em c3. Seu peão de b2 captura na diagonal.",
+      "success": "Boa! Três por três: ninguém saiu ganhando, é uma troca igual."
+    },
+    {
+      "fen": "6k1/6pp/5r2/3N4/8/8/5PPP/6K1 w - - 0 1",
+      "instruction": "Ganhe a qualidade. Trocar uma peça de 3 por uma torre de 5 chama-se ganhar a qualidade. A torre de f6 tem a defesa do peão, mas vale a pena: capture a torre com o cavalo.",
+      "expected": ["d5f6"],
+      "hint": "Você entrega 3 e recebe 5. O cavalo de d5 alcança a torre em f6 com um salto em L.",
+      "success": "Ótimo negócio! Cavalo por torre: você ganhou a qualidade."
+    },
+    {
+      "fen": "6k1/8/4p3/3n4/4P3/8/8/3Q2K1 w - - 0 1",
+      "instruction": "Capture com a peça mais barata. O cavalo de d5 tem a defesa do peão de e6. Se a dama capturar, as Pretas recapturam e você troca 9 por 3. Capture com o peão, que vale só 1.",
+      "expected": ["e4d5"],
+      "hint": "Dois atacantes miram d5: a dama e o peão de e4. Comece pelo que vale menos.",
+      "success": "Isso! Peão por cavalo, e a dama ainda recaptura em d5 depois."
+    }
+  ]
+}

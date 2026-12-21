@@ -1,0 +1,57 @@
+{
+  "id": "a-oposicao",
+  "title": "A oposição",
+  "minutes": 6,
+  "icon": "pawn",
+  "steps": [
+    {
+      "fen": "8/8/4k3/8/3K4/4P3/8/8 w - - 0 1",
+      "instruction": "Reis frente a frente. Oposição é quando os reis ficam frente a frente, com uma casa entre eles. Quem não tem a vez leva vantagem: o outro precisa ceder passagem. Tome a oposição em e4.",
+      "expected": ["d4e4"],
+      "hint": "O rei preto está em e6. Para ficar de frente para ele com uma casa no meio, vá para e4.",
+      "success": "Oposição! Agora o rei preto tem que sair da frente."
+    },
+    {
+      "fen": "8/8/3k4/8/4K3/4P3/8/8 w - - 2 2",
+      "instruction": "Contorne pelo outro lado. O rei preto escolheu um lado e liberou o outro. Avance o rei na diagonal, para f5: ele passa à frente do peão e abre o caminho da promoção.",
+      "expected": ["e4f5"],
+      "hint": "O rei preto foi para d6. Entre pelo lado oposto: de e4 para f5.",
+      "success": "Isso! Com o rei na frente, o peão avança protegido."
+    },
+    {
+      "fen": "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1",
+      "instruction": "O peão passa a vez. Os reis já estão frente a frente, mas a vez é sua, e quem joga cede a oposição. Você tem um lance de reserva: avance o peão uma casa e devolva a vez às Pretas.",
+      "expected": ["e2e3"],
+      "hint": "Deixe o rei em e4. O peão de e2 anda só uma casa, até e3.",
+      "success": "Lance de espera! A oposição agora é sua e o rei preto precisa recuar."
+    },
+    {
+      "fen": "8/8/8/8/3kp3/8/4K3/8 w - - 0 1",
+      "instruction": "A oposição também defende. Agora você tem só o rei, contra rei e peão. Se o rei preto passar à frente do peão, ele promove. Fique frente a frente com ele: jogue o rei para d2.",
+      "expected": ["e2d2"],
+      "hint": "O rei preto está em d4. Fique na mesma coluna, com uma casa entre os dois: d2.",
+      "success": "Empate garantido! Mantendo a oposição, o rei preto não consegue passar."
+    },
+    {
+      "fen": "4k3/8/3KP3/8/8/8/8/8 w - - 0 1",
+      "instruction": "Sétima fila sem xeque. Regra de ouro: se o peão chega à sétima fila sem dar xeque, ele promove. Aqui o rei preto será obrigado a sair da frente. Avance o peão para e7.",
+      "expected": ["e6e7"],
+      "hint": "O peão de e6 avança uma casa. Em e7 ele não ataca o rei de e8, então não é xeque.",
+      "success": "Isso! O rei preto só tem uma casa, e ela abre o caminho do peão."
+    },
+    {
+      "fen": "8/4Pk2/3K4/8/8/8/8/8 w - - 1 2",
+      "instruction": "Proteja a casa de promoção. O rei preto saiu da frente, mas ainda vigia e8. Leve o seu rei a d7: ele protege o peão e a casa onde a nova dama vai nascer.",
+      "expected": ["d6d7"],
+      "hint": "Se promover agora, o rei preto captura a dama. Primeiro o rei vai a d7, ao lado do peão.",
+      "success": "Perfeito! Com o rei em d7, ninguém impede a promoção."
+    },
+    {
+      "fen": "8/3KP3/5k2/8/8/8/8/8 w - - 3 3",
+      "instruction": "Promova o peão. O caminho está livre e a casa e8 tem a proteção do seu rei. Avance o peão e escolha a dama: com dama e rei contra rei, o mate é questão de técnica.",
+      "expected": ["e7e8q"],
+      "hint": "Leve o peão de e7 para e8 e escolha a dama.",
+      "success": "Dama nova! A oposição abriu o caminho e o peão virou a peça mais forte."
+    }
+  ]
+}

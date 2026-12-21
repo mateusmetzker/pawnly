@@ -1,0 +1,36 @@
+{
+  "id": "casas-fracas",
+  "title": "Casas fracas",
+  "minutes": 5,
+  "icon": "board",
+  "steps": [
+    {
+      "fen": "r4rk1/pp3ppp/3p4/4p3/4P3/2N5/PPP2PPP/R4RK1 w - - 0 1",
+      "instruction": "Ocupe o posto avançado. Casa fraca é a que nenhum peão adversário defende. Instale o cavalo em d5.",
+      "expected": ["c3d5"],
+      "hint": "Olhe a casa à frente do peão atrasado das Pretas.",
+      "success": "Um cavalo assim vale muito, e nenhum peão o expulsa."
+    },
+    {
+      "fen": "5rk1/pp1r1p1p/4p1p1/3pP3/4N3/8/PPP2PPP/4R1K1 w - - 0 1",
+      "instruction": "Buracos perto do rei. Com o peão em g6, as casas f6 e h6 ficaram fracas. Entre com o cavalo.",
+      "expected": ["e4f6"],
+      "hint": "Procure o salto que dá xeque e ataca a torre de d7.",
+      "success": "Garfo saído de uma casa fraca!"
+    },
+    {
+      "fen": "5rk1/pp3p1p/5Bp1/8/7Q/8/PPP2PPP/6K1 w - - 0 1",
+      "instruction": "Casas escuras. O bispo já está em f6 e as casas escuras do rei não têm defensor. Aproxime a dama.",
+      "expected": ["h4h6"],
+      "hint": "Leve a dama a h6 e ameace entrar em g7.",
+      "success": "Não há como defender g7!"
+    },
+    {
+      "fen": "2r3k1/pp3p1p/5BpQ/8/8/8/PPP2PPP/6K1 w - - 2 2",
+      "instruction": "Entre na casa fraca. As Pretas não conseguiram cobrir g7. Dê o mate.",
+      "expected": ["h6g7"],
+      "hint": "A dama vai à casa apoiada pelo bispo.",
+      "success": "Xeque-mate na casa fraca!"
+    }
+  ]
+}

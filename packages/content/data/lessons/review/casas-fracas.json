@@ -1,0 +1,20 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Cd5"]
+    },
+    {
+      "moves": ["Cf6+"],
+      "fork": ["g8", "d7"]
+    },
+    {
+      "moves": ["Dh6"],
+      "mateNext": true
+    },
+    {
+      "moves": ["Dg7#"],
+      "follows": true
+    }
+  ]
+}

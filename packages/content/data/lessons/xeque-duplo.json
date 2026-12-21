@@ -1,0 +1,57 @@
+{
+  "id": "xeque-duplo",
+  "title": "Xeque duplo",
+  "minutes": 6,
+  "icon": "king",
+  "steps": [
+    {
+      "fen": "4kb2/ppp2ppp/8/8/4N3/8/PPP2PPP/4R1K1 w - - 0 1",
+      "instruction": "Dois xeques de uma vez. No xeque duplo, a peça que sai dá xeque e a que estava atrás também. O peão de g7 vigia a casa f6, mas não vai poder capturar: a torre também dá xeque. Salte com o cavalo para f6.",
+      "expected": ["e4f6"],
+      "hint": "O cavalo sai da coluna e, onde está a torre, e precisa dar xeque também. Olhe a casa f6.",
+      "success": "Xeque duplo! Capturar o cavalo não resolve o xeque da torre: só o rei pode andar."
+    },
+    {
+      "fen": "3k1b2/ppp2ppp/5N2/8/8/8/PPP2PPP/4R1K1 w - - 2 2",
+      "instruction": "Só o rei pôde responder. Contra o xeque duplo não adianta capturar nem bloquear, e o rei fugiu para o lado. Agora o cavalo protege a casa e8: entre com a torre e dê o mate.",
+      "expected": ["e1e8"],
+      "hint": "A torre sobe a coluna e até a última fila. O cavalo de f6 protege essa casa.",
+      "success": "Mate! O xeque duplo tirou o rei do lugar e a torre fechou a porta."
+    },
+    {
+      "fen": "5qrk/7p/6P1/4N3/8/8/1B3PPP/6K1 w - - 0 1",
+      "instruction": "Xeque duplo e mate. A dama preta poderia capturar o cavalo ou bloquear o bispo, mas não consegue fazer as duas coisas no mesmo lance. E o rei não tem para onde ir. Dê o mate em f7.",
+      "expected": ["e5f7"],
+      "hint": "O cavalo sai da diagonal do bispo e dá xeque no rei em h8. Uma casa faz isso: f7.",
+      "success": "Mate! Contra dois xeques só o rei pode responder, e ele está preso."
+    },
+    {
+      "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+      "instruction": "Prepare o xeque duplo. Esta posição é de uma partida famosa de 1910. A torre e o bispo estão alinhados na coluna d. Falta trazer o rei preto para essa coluna: entregue a dama em d8.",
+      "expected": ["d3d8"],
+      "hint": "Parece loucura, mas confie: a dama vai a d8 com xeque e o rei é obrigado a capturá-la.",
+      "success": "Que sacrifício! O rei foi atraído para a coluna da torre."
+    },
+    {
+      "fen": "rnbk1b1r/pp3ppp/2p5/4q3/4n3/8/PPPB1PPP/2KR1BNR w - - 0 10",
+      "instruction": "Agora o xeque duplo. O bispo sai da frente da torre e também dá xeque. As Pretas não podem capturar o bispo, porque a torre continua dando xeque. Leve o bispo a g5.",
+      "expected": ["d2g5"],
+      "hint": "O bispo de d2 precisa dar xeque ao sair. A diagonal que chega ao rei em d8 passa por g5.",
+      "success": "Xeque duplo! O rei só tem duas casas, e nas duas ele leva mate."
+    },
+    {
+      "fen": "rnb1kb1r/pp3ppp/2p5/4q1B1/4n3/8/PPP2PPP/2KR1BNR w - - 2 11",
+      "instruction": "Mate com a torre. O rei voltou para e8. O bispo de g5 protege a casa d8 e vigia e7. Entre com a torre em d8 e dê o mate.",
+      "expected": ["d1d8"],
+      "hint": "A torre sobe a coluna d inteira, até a última fila, com o bispo dando apoio.",
+      "success": "Xeque-mate! Dama entregue, xeque duplo e mate: uma combinação completa."
+    },
+    {
+      "fen": "rnb2b1r/ppk2ppp/2p5/4q1B1/4n3/8/PPP2PPP/2KR1BNR w - - 2 11",
+      "instruction": "E se o rei fugisse para c7? Na partida, as Pretas escolheram esta casa. A torre vigia a coluna d e o bispo fecha a rede. Dê o mate com o bispo em d8.",
+      "expected": ["g5d8"],
+      "hint": "O bispo volta para a coluna d, na última fila, protegido pela torre de d1.",
+      "success": "Mate! Foi assim que Réti venceu Tartakower em apenas 11 lances."
+    }
+  ]
+}

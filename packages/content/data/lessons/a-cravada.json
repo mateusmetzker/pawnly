@@ -1,0 +1,50 @@
+{
+  "id": "a-cravada",
+  "title": "A cravada",
+  "minutes": 5,
+  "icon": "bolt",
+  "steps": [
+    {
+      "fen": "4k3/pp3ppp/2n5/8/8/8/PP3PPP/4KB2 w - - 0 1",
+      "instruction": "Cravar é prender uma peça. Se o cavalo de c6 sair do lugar, o rei que está atrás dele fica em xeque, e isso é proibido. Leve o bispo a b5 e crave o cavalo no rei.",
+      "expected": ["f1b5"],
+      "hint": "Procure a diagonal que passa pelo cavalo e termina no rei em e8. O bispo entra nela por b5.",
+      "success": "Cravado! Esse cavalo não pode se mexer enquanto o rei estiver atrás."
+    },
+    {
+      "fen": "4k3/ppp2ppp/2n5/1B6/3P4/8/PPP2PPP/4K3 w - - 0 1",
+      "instruction": "Ataque a peça cravada. O cavalo de c6 está cravado pelo bispo e não pode fugir. Quando uma peça está presa, traga mais um atacante, de preferência o mais barato. Avance o peão até d5.",
+      "expected": ["d4d5"],
+      "hint": "O cavalo não pode sair de c6. Um peão que chega a d5 ataca essa casa na diagonal.",
+      "success": "Isso! O cavalo está atacado e não pode se mexer: ele vai cair."
+    },
+    {
+      "fen": "4k3/ppp2ppp/2n5/1B6/3q4/5N2/PPP2PPP/4K3 w - - 0 1",
+      "instruction": "Peça cravada não defende. A dama preta parece protegida pelo cavalo de c6. Só que ele está cravado: se capturar, deixa o rei em xeque. Capture a dama com o seu cavalo.",
+      "expected": ["f3d4"],
+      "hint": "O cavalo de c6 não pode sair da diagonal do bispo. Então a dama em d4 está solta.",
+      "success": "Dama capturada! Uma peça cravada só finge que defende."
+    },
+    {
+      "fen": "4k3/ppp2ppp/8/4q3/8/2N5/PPP2PPP/3R1K2 w - - 0 1",
+      "instruction": "Crave a dama. A torre também crava, em colunas e filas. A dama preta está na mesma coluna do rei: se a torre atacar por ali, a dama não pode sair. Leve a torre a e1.",
+      "expected": ["d1e1"],
+      "hint": "Dama em e5 e rei em e8 estão na coluna e. A torre entra nela por e1, protegida pelo seu rei.",
+      "success": "Cravada! A dama não pode sair da coluna e vai ser trocada pela sua torre."
+    },
+    {
+      "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 6",
+      "instruction": "Cravada relativa. Aqui atrás do cavalo está a dama, não o rei. O cavalo até pode sair, mas custaria a dama. Esta posição aparece em muitas aberturas: leve o bispo a g5 e crave o cavalo de f6.",
+      "expected": ["c1g5"],
+      "hint": "O bispo de c1 tem a diagonal livre até g5. De lá ele olha para o cavalo e, atrás dele, para a dama.",
+      "success": "Boa! O cavalo de f6 ficou preso à dama: mexer nele sai caro."
+    },
+    {
+      "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p1B1/2B1P3/2NP1N2/PPP2PPP/R2QK2R w KQ - 2 7",
+      "instruction": "Empilhe ataques na peça cravada. As Pretas fizeram o roque e o cavalo continua cravado. Traga mais uma peça contra ele: o seu cavalo salta para o centro e ataca f6 pela segunda vez.",
+      "expected": ["c3d5"],
+      "hint": "O cavalo de c3 salta para d5. De lá ele ataca o cavalo cravado, que não pode fugir.",
+      "success": "Pressão dupla! O cavalo cravado não pode fugir e o roque preto fica em perigo."
+    }
+  ]
+}

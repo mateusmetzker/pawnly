@@ -1,0 +1,32 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Re4"],
+      "opposition": true
+    },
+    {
+      "moves": ["Rf5"],
+      "follows": true
+    },
+    {
+      "moves": ["e3"],
+      "opposition": true
+    },
+    {
+      "moves": ["Rd2"],
+      "opposition": true
+    },
+    {
+      "moves": ["e7"]
+    },
+    {
+      "moves": ["Rd7"],
+      "follows": true
+    },
+    {
+      "moves": ["e8=D"],
+      "follows": true
+    }
+  ]
+}

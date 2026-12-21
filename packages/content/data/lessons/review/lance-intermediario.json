@@ -1,0 +1,24 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Txe8#"]
+    },
+    {
+      "moves": ["Bxd5"]
+    },
+    {
+      "moves": ["Tfxd1", "Taxd1"],
+      "follows": true
+    },
+    {
+      "moves": ["Bxh7+"],
+      "sacrifice": true,
+      "discovered": ["d1", "d4"]
+    },
+    {
+      "moves": ["Dxd4"],
+      "follows": true
+    }
+  ]
+}

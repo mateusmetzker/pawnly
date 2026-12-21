@@ -1,0 +1,43 @@
+{
+  "id": "ataque-ao-roque",
+  "title": "Ataque ao roque",
+  "minutes": 7,
+  "icon": "spark",
+  "steps": [
+    {
+      "fen": "r1bq1rk1/pppn1ppp/4p3/3pP3/3P4/3B1N2/PPP2PPP/R1BQK2R w KQ - 0 1",
+      "instruction": "O presente grego. As Pretas não têm cavalo defendendo h7. Sacrifique o bispo ali, com xeque.",
+      "expected": ["d3h7"],
+      "hint": "O bispo de d3 mira o peão de h7.",
+      "success": "O abrigo do rei foi aberto."
+    },
+    {
+      "fen": "r1bq1r2/pppn1ppk/4p3/3pP3/3P4/5N2/PPP2PPP/R1BQK2R w KQ - 0 2",
+      "instruction": "Traga o cavalo. O rei capturou em h7. Dê xeque com o cavalo para mantê-lo exposto.",
+      "expected": ["f3g5"],
+      "hint": "O cavalo de f3 salta para perto do rei.",
+      "success": "O rei volta ou sai para o meio dos ataques."
+    },
+    {
+      "fen": "r1bq1rk1/pppn1pp1/4p3/3pP1N1/3P4/8/PPP2PPP/R1BQK2R w KQ - 2 3",
+      "instruction": "A dama entra. Ameace mate em h7 levando a dama para a coluna aberta.",
+      "expected": ["d1h5"],
+      "hint": "A diagonal de d1 chega até h5.",
+      "success": "Mate em h7 à vista!"
+    },
+    {
+      "fen": "r1bqr1k1/pppn1pp1/4p3/3pP1NQ/3P4/8/PPP2PPP/R1B1K2R w KQ - 4 4",
+      "instruction": "Invada por f7. A torre preta saiu de f8 para abrir fuga. Capture o peão que ficou, com xeque.",
+      "expected": ["h5f7"],
+      "hint": "A dama captura ao lado do rei, apoiada pelo cavalo.",
+      "success": "O rei preto está encurralado."
+    },
+    {
+      "fen": "r4rk1/pp3p1p/5PpQ/8/8/8/PPP3PP/6K1 w - - 0 1",
+      "instruction": "Casas sem guarda no roque. Um peão em f6 é uma cunha perto do rei. Use a dama para dar mate.",
+      "expected": ["h6g7"],
+      "hint": "A casa g7 está protegida pelo seu peão.",
+      "success": "Xeque-mate! A cunha decidiu o ataque."
+    }
+  ]
+}

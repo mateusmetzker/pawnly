@@ -1,0 +1,26 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Txd4"]
+    },
+    {
+      "moves": ["Txa2"]
+    },
+    {
+      "moves": ["Td1", "Ta4"],
+      "attacks": ["d4"]
+    },
+    {
+      "moves": ["e3"],
+      "defends": ["d4"]
+    },
+    {
+      "moves": ["Bxd4"]
+    },
+    {
+      "moves": ["Txd4"],
+      "follows": true
+    }
+  ]
+}

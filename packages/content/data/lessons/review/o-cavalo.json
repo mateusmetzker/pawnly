@@ -1,0 +1,26 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Cf3"],
+      "attacks": ["e5"]
+    },
+    {
+      "moves": ["Cxe5"]
+    },
+    {
+      "moves": ["Cf3"]
+    },
+    {
+      "moves": ["Cb3"]
+    },
+    {
+      "moves": ["Cc7+"],
+      "fork": ["e8", "a8"]
+    },
+    {
+      "moves": ["Cxa8"],
+      "follows": true
+    }
+  ]
+}

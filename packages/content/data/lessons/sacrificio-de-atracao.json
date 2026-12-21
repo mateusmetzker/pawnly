@@ -1,0 +1,43 @@
+{
+  "id": "sacrificio-de-atracao",
+  "title": "Sacrifício de atração",
+  "minutes": 6,
+  "icon": "spark",
+  "steps": [
+    {
+      "fen": "6k1/5pp1/3q4/6N1/8/8/5PP1/6KR w - - 0 1",
+      "instruction": "Atraia o rei. Às vezes vale entregar uma peça para puxar o rei a uma casa ruim. Dê xeque com a torre em h8: o rei terá que capturar.",
+      "expected": ["h1h8"],
+      "hint": "A torre sobe pela coluna h até a última fila.",
+      "success": "Isca lançada! O rei preto precisa capturar em h8."
+    },
+    {
+      "fen": "7k/5pp1/3q4/6N1/8/8/5PP1/6K1 w - - 0 2",
+      "instruction": "Agora o garfo. O rei capturou a torre e parou em h8. Salte com o cavalo e ataque o rei e a dama ao mesmo tempo.",
+      "expected": ["g5f7"],
+      "hint": "O cavalo de g5 pode capturar um peão com xeque.",
+      "success": "Garfo! A dama não tem como escapar."
+    },
+    {
+      "fen": "6k1/5Np1/3q4/8/8/8/5PP1/6K1 w - - 2 3",
+      "instruction": "Recolha o prêmio. O rei saiu do xeque e a dama ficou para trás. Capture a dama com o cavalo.",
+      "expected": ["f7d6"],
+      "hint": "A dama está em d6, a um salto do cavalo.",
+      "success": "Uma torre por uma dama e um peão. Grande troca!"
+    },
+    {
+      "fen": "5r1k/4Nppp/8/7Q/8/3R4/5PPP/6K1 w - - 0 1",
+      "instruction": "Atraia e dê mate. O cavalo em e7 tira as casas do rei. Entregue a dama em h7 para abrir o caminho da torre.",
+      "expected": ["h5h7"],
+      "hint": "Capture o peão de h7 com a dama, com xeque.",
+      "success": "Que entrega! O rei vem para a coluna h."
+    },
+    {
+      "fen": "5r2/4Nppk/8/8/8/3R4/5PPP/6K1 w - - 0 2",
+      "instruction": "O golpe final. O rei está em h7, sem casas de fuga. Leve a torre para a coluna h.",
+      "expected": ["d3h3"],
+      "hint": "A torre anda pela terceira fila até h3.",
+      "success": "Xeque-mate! A dama valeu cada ponto."
+    }
+  ]
+}

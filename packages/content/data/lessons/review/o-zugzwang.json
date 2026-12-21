@@ -1,0 +1,21 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Rc5"],
+      "attacks": ["d5"]
+    },
+    {
+      "moves": ["Rxd5"],
+      "follows": true
+    },
+    {
+      "moves": ["Ta6"],
+      "mateNext": true
+    },
+    {
+      "moves": ["b7#"],
+      "follows": true
+    }
+  ]
+}

@@ -9,3 +9,6 @@
 @media (min-width:1024px){
   .lesson .ah .pill.lesson-pos{display:inline-flex}
 }
+.trail-level .les small{flex-wrap:wrap}
+.lesson-steps-title{margin:.3em 0 0;font-size:1em}
+.lesson-steps{list-style:none;margin:0;padding:0}

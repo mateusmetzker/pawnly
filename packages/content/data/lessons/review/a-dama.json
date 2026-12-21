@@ -1,0 +1,21 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Dd8"]
+    },
+    {
+      "moves": ["Dh5"]
+    },
+    {
+      "moves": ["Dxb7+"]
+    },
+    {
+      "moves": ["Dxa4"]
+    },
+    {
+      "moves": ["Dd5+"],
+      "fork": ["g8", "a8"]
+    }
+  ]
+}

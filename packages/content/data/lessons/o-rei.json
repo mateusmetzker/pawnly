@@ -1,0 +1,43 @@
+{
+  "id": "o-rei",
+  "title": "O rei",
+  "minutes": 4,
+  "icon": "king",
+  "steps": [
+    {
+      "fen": "8/6k1/8/8/8/8/8/4K3 w - - 0 1",
+      "instruction": "O rei anda uma casa. Em qualquer direção, mas só uma casa por vez. Leve o rei de e1 para e2.",
+      "expected": ["e1e2"],
+      "hint": "Um passo só, para frente: de e1 para e2.",
+      "success": "Isso! O rei anda devagar, uma casa por vez."
+    },
+    {
+      "fen": "8/6k1/8/8/8/8/4p3/4K3 w - - 0 1",
+      "instruction": "O rei também captura. Ele toma a peça vizinha que estiver sem defesa. Capture o peão preto em e2.",
+      "expected": ["e1e2"],
+      "hint": "O peão está colado no rei, logo à frente. Capture em e2.",
+      "success": "Capturou! O rei também sabe se defender."
+    },
+    {
+      "fen": "3r1rk1/8/8/8/8/8/8/4K3 w - - 0 1",
+      "instruction": "Só casa segura. O rei nunca pisa numa casa atacada. As torres pretas dominam as colunas d e f inteiras: sobra uma casa livre. Leve o rei para e2.",
+      "expected": ["e1e2"],
+      "hint": "As casas das colunas d e f estão atacadas pelas torres. Fique na coluna e.",
+      "success": "Isso! O rei só anda para casas que ninguém ataca."
+    },
+    {
+      "fen": "8/8/8/4k3/4P3/8/4K3/8 w - - 0 1",
+      "instruction": "O rei protege. Peça defendida pelo seu rei não pode ser capturada pelo rei adversário. O rei preto ataca o peão em e4: chegue com o seu rei a e3 e defenda-o.",
+      "expected": ["e2e3", "e2d3", "e2f3"],
+      "hint": "Encoste o rei no peão. De e3 ele protege a casa e4.",
+      "success": "Protegido! Agora o rei preto não pode capturar o peão."
+    },
+    {
+      "fen": "8/8/8/8/1p6/8/2K5/6k1 w - - 0 1",
+      "instruction": "No final, o rei ataca. Com poucas peças no tabuleiro, o rei sai de casa e vai trabalhar. Leve o rei de c2 para b3 e ataque o peão preto em b4.",
+      "expected": ["c2b3"],
+      "hint": "Um passo na diagonal, de c2 para b3, e o rei encosta no peão.",
+      "success": "Boa! No fim do jogo o rei é uma peça de ataque."
+    }
+  ]
+}

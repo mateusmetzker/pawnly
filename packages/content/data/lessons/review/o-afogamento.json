@@ -1,0 +1,34 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Dh8#"],
+      "wouldStalemate": ["Dc7"]
+    },
+    {
+      "moves": ["Rg6", "Rf6"],
+      "wouldStalemate": ["Df7"],
+      "mateNext": true
+    },
+    {
+      "moves": ["Dg7#", "De8#", "Dd8#"],
+      "follows": true
+    },
+    {
+      "moves": ["Re2"]
+    },
+    {
+      "moves": ["Re1"],
+      "follows": true
+    },
+    {
+      "moves": ["Rd1"],
+      "follows": true,
+      "opposition": true
+    },
+    {
+      "moves": ["Re1"],
+      "follows": true
+    }
+  ]
+}

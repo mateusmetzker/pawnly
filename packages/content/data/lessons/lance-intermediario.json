@@ -1,0 +1,43 @@
+{
+  "id": "lance-intermediario",
+  "title": "O lance intermediário",
+  "minutes": 6,
+  "icon": "bulb",
+  "steps": [
+    {
+      "fen": "4r1k1/5ppp/8/8/8/2b5/1P3PPP/4R1K1 w - - 0 1",
+      "instruction": "Antes de retomar, olhe. O bispo acabou de capturar em c3 e dá vontade de retomar. Há um lance muito mais forte.",
+      "expected": ["e1e8"],
+      "hint": "Olhe a última fila do rei preto.",
+      "success": "Xeque-mate! Retomar podia esperar para sempre."
+    },
+    {
+      "fen": "r4rk1/ppp2ppp/8/3q4/8/2nP1B2/PPP2PPP/R2Q1RK1 w - - 0 1",
+      "instruction": "Há algo maior. O cavalo capturou em c3 e ataca sua dama. Antes de retomar, veja o que o seu bispo alcança.",
+      "expected": ["f3d5"],
+      "hint": "O bispo de f3 enxerga a dama preta.",
+      "success": "Lance intermediário: a dama primeiro, o cavalo depois."
+    },
+    {
+      "fen": "r4rk1/ppp2ppp/8/3B4/8/3P4/PPP2PPP/R2n1RK1 w - - 0 2",
+      "instruction": "Agora retome. O cavalo levou sua dama e ficou em d1. Recupere o material.",
+      "expected": ["f1d1", "a1d1"],
+      "hint": "Qualquer uma das suas torres alcança d1.",
+      "success": "Você terminou com uma peça a mais."
+    },
+    {
+      "fen": "r4rk1/ppp2ppp/8/8/3n4/3B4/PPP2PPP/3Q1RK1 w - - 0 1",
+      "instruction": "Saia da frente com xeque. O cavalo capturou em d4, e seu bispo atrapalha a dama. Mova o bispo dando xeque.",
+      "expected": ["d3h7"],
+      "hint": "O peão de h7 está na mira do bispo.",
+      "success": "Enquanto o rei responde, a dama fica livre."
+    },
+    {
+      "fen": "r4r2/ppp2ppk/8/8/3n4/8/PPP2PPP/3Q1RK1 w - - 0 2",
+      "instruction": "Retome com juros. O rei capturou o bispo. Agora a dama pega o cavalo.",
+      "expected": ["d1d4"],
+      "hint": "A coluna d está aberta para a dama.",
+      "success": "Cavalo de volta e um peão de lucro!"
+    }
+  ]
+}

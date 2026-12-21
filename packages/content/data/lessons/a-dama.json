@@ -1,0 +1,43 @@
+{
+  "id": "a-dama",
+  "title": "A dama",
+  "minutes": 4,
+  "icon": "crown",
+  "steps": [
+    {
+      "fen": "8/6k1/8/8/8/8/8/3QK3 w - - 0 1",
+      "instruction": "A dama anda como a torre. Em linha reta, quantas casas quiser. Leve a dama de d1 até d8, no fim da coluna.",
+      "expected": ["d1d8"],
+      "hint": "Suba pela coluna d, de d1 até d8.",
+      "success": "Isso! Em linha reta a dama anda como uma torre."
+    },
+    {
+      "fen": "8/6k1/8/8/8/8/8/3QK3 w - - 0 1",
+      "instruction": "E também como o bispo. Na diagonal, quantas casas quiser. Por isso a dama é a peça mais forte. Leve a dama de d1 para h5.",
+      "expected": ["d1h5"],
+      "hint": "Siga a diagonal a partir de d1: e2, f3, g4 e h5.",
+      "success": "Boa! Torre e bispo numa peça só: essa é a dama."
+    },
+    {
+      "fen": "8/1r4k1/8/8/8/8/8/1Q2K3 w - - 0 1",
+      "instruction": "A dama captura em qualquer linha. Coluna, fileira ou diagonal: se a peça está na linha da dama e sem defesa, é sua. Capture a torre preta em b7.",
+      "expected": ["b1b7"],
+      "hint": "A torre está na mesma coluna da dama. Suba de b1 até b7.",
+      "success": "Capturou! E ainda deu xeque no rei."
+    },
+    {
+      "fen": "6k1/5ppp/4p3/3p4/n7/8/5PPP/3Q2K1 w - - 0 1",
+      "instruction": "Peça solta primeiro. A dama vale muito: capturar o peão em d5, que está defendido, custaria a própria dama. O cavalo em a4 está sem defesa: capture-o.",
+      "expected": ["d1a4"],
+      "hint": "Olhe a diagonal da dama para a esquerda: de d1 até a4.",
+      "success": "Isso! Peça sem defesa se captura; peça defendida, pense duas vezes."
+    },
+    {
+      "fen": "r5k1/6pp/8/8/8/8/5PPP/3Q2K1 w - - 0 1",
+      "instruction": "Duas ameaças num lance. Como alcança todas as linhas, a dama ataca duas peças de uma vez com facilidade. Leve a dama a d5: xeque no rei e ataque à torre.",
+      "expected": ["d1d5"],
+      "hint": "Procure a casa de onde a dama enxerga o rei em g8 e a torre em a8, cada um numa diagonal.",
+      "success": "Ataque duplo! O rei sai do xeque e a torre fica para a dama."
+    }
+  ]
+}

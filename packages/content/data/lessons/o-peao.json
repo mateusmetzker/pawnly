@@ -1,33 +1,40 @@
 {
   "id": "o-peao",
   "title": "O peão",
-  "minutes": 3,
+  "minutes": 4,
   "icon": "pawn",
   "steps": [
     {
-      "fen": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
-      "instruction": "O peão anda para frente. No primeiro lance dele, pode andar duas casas. Leve o peão de e2 para e4.",
+      "fen": "7k/8/8/8/3K4/8/4P3/8 w - - 0 1",
+      "instruction": "O peão anda para frente. Cada casa tem um nome: a letra da coluna e o número da fileira. No primeiro lance dele, o peão pode andar duas casas. Leve o peão de e2 para e4.",
       "expected": ["e2e4"],
       "hint": "Toque no peão em e2 e depois na casa e4, duas casas à frente.",
       "success": "Isso! No primeiro lance o peão pode andar duas casas."
     },
     {
-      "fen": "4k3/8/8/8/4P3/8/8/4K3 w - - 0 1",
-      "instruction": "Depois do primeiro lance, o peão anda uma casa por vez, sempre para frente. Avance o peão de e4 para e5.",
+      "fen": "7k/8/8/8/3KP3/8/8/8 w - - 0 1",
+      "instruction": "Uma casa por vez. Depois do primeiro lance, o peão anda só uma casa, sempre para frente, e nunca volta. Avance o peão de e4 para e5.",
       "expected": ["e4e5"],
       "hint": "O peão não volta nem anda de lado: leve de e4 para e5.",
       "success": "Boa! Agora é uma casa por vez, sempre para frente."
     },
     {
-      "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
-      "instruction": "O peão captura na diagonal, uma casa à frente. Capture o peão preto em d5.",
+      "fen": "7k/8/8/3p4/4P3/3K4/8/8 w - - 0 1",
+      "instruction": "O peão captura na diagonal. Ele anda reto, mas captura diferente: uma casa na diagonal, para frente. Capture o peão preto em d5.",
       "expected": ["e4d5"],
       "hint": "Para capturar, o peão vai uma casa na diagonal: de e4 para d5.",
       "success": "Muito bem, o peão captura na diagonal!"
     },
     {
+      "fen": "7k/8/8/3pp3/4P3/3K4/8/8 w - - 0 1",
+      "instruction": "De frente, o peão trava. Ele não captura a peça que está bem na frente dele: o peão preto em e5 fecha o caminho. A diagonal continua aberta: capture em d5.",
+      "expected": ["e4d5"],
+      "hint": "De frente o peão fica parado. Olhe a diagonal: de e4 para d5.",
+      "success": "Isso! Travado de frente, o peão ainda captura na diagonal."
+    },
+    {
       "fen": "8/4P1k1/8/8/8/8/8/4K3 w - - 0 1",
-      "instruction": "Quando chega à última fileira, o peão é promovido e vira outra peça. Avance até e8 e escolha a dama.",
+      "instruction": "A promoção. O peão que chega à última fileira vira outra peça, e quase sempre a melhor escolha é a dama. Avance até e8 e escolha a dama.",
       "expected": ["e7e8q"],
       "hint": "Leve o peão de e7 para e8 e escolha a dama, a peça mais forte.",
       "success": "Promovido! O peão virou dama."

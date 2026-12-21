@@ -1,0 +1,29 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Bb5"],
+      "pin": ["c6", "e8"]
+    },
+    {
+      "moves": ["d5"],
+      "attacks": ["c6"]
+    },
+    {
+      "moves": ["Cxd4"]
+    },
+    {
+      "moves": ["Te1"],
+      "pin": ["e5", "e8"]
+    },
+    {
+      "moves": ["Bg5"],
+      "pin": ["f6", "d8"]
+    },
+    {
+      "moves": ["Cd5"],
+      "follows": true,
+      "attacks": ["f6"]
+    }
+  ]
+}

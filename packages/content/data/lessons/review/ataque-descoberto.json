@@ -1,0 +1,27 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Bb5+"],
+      "discovered": ["d1", "d4"]
+    },
+    {
+      "moves": ["Cf6+"],
+      "discovered": ["g2", "b7"]
+    },
+    {
+      "moves": ["Bxb7+"],
+      "discovered": ["e1", "e8"]
+    },
+    {
+      "moves": ["Cd7+"],
+      "discovered": ["e1", "e8"],
+      "attacks": ["c5"]
+    },
+    {
+      "moves": ["Cc6+"],
+      "discovered": ["e2", "e8"],
+      "attacks": ["d8"]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "reviewedBy": "revisão automática",
+  "steps": [
+    {
+      "moves": ["Bxc6"],
+      "removesDefender": ["c6", "e5"]
+    },
+    {
+      "moves": ["b5"],
+      "attacks": ["c6"]
+    },
+    {
+      "moves": ["Bxf6"],
+      "removesDefender": ["f6", "h7"]
+    },
+    {
+      "moves": ["Cxf6+"],
+      "removesDefender": ["f6", "d5"]
+    },
+    {
+      "moves": ["Txe8"],
+      "removesDefender": ["e8", "g7"],
+      "sacrifice": true
+    }
+  ]
+}
