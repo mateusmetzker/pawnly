@@ -68,6 +68,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque só o rei defende h7. Entregar o bispo arranca o rei para fora do abrigo.",
+          "voz": "6d4bf47f1328",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d3h7",
+              "casas": ["h7"],
+              "aponta": "h7"
+            }
+          ]
         }
       }
     },
@@ -138,6 +150,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo chega com xeque perto do rei exposto e abre a diagonal para a dama.",
+          "voz": "ab66edf57ed3",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f3g5",
+              "casas": ["g5"],
+              "aponta": "g5"
+            }
+          ]
         }
       }
     },
@@ -195,6 +219,18 @@
             {
               "em": "Mate",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a dama em h5 ameaça mate em h7. As Pretas não têm tempo para mais nada.",
+          "voz": "34db1dcd33d0",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1h5",
+              "casas": ["h5"],
+              "aponta": "h5"
             }
           ]
         }
@@ -267,6 +303,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo protege f7. A dama entra ao lado do rei e ele não pode capturá-la.",
+          "voz": "fde868bd3223",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "h5f7",
+              "casas": ["f7"],
+              "aponta": "f7"
+            }
+          ]
         }
       }
     },
@@ -335,6 +383,18 @@
             {
               "em": "Xeque",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o peão de f6 defende g7. A dama entra ali protegida e é mate.",
+          "voz": "33b78157b9da",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "h6g7",
+              "casas": ["g7"],
+              "aponta": "g7"
             }
           ]
         }

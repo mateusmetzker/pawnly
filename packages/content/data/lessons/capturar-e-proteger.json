@@ -61,6 +61,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo não tem nenhum defensor. Capturar peça solta é ganho limpo.",
+          "voz": "4d1ee65e6d68",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1d4",
+              "casas": ["d4"],
+              "aponta": "d4"
+            }
+          ]
         }
       }
     },
@@ -128,6 +140,18 @@
             {
               "em": "Boa",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o bispo é a peça sem defesa. A outra tem quem recapture.",
+          "voz": "38550725ea3b",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a1a2",
+              "casas": ["a2"],
+              "aponta": "a2"
             }
           ]
         }
@@ -207,6 +231,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a torre foge do ataque e, no mesmo lance, ameaça o bispo. Defender atacando é melhor.",
+          "voz": "28bc91507e8e",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a1d1",
+              "casas": ["d1"],
+              "aponta": "d1"
+            }
+          ]
         }
       }
     },
@@ -269,6 +305,18 @@
             {
               "em": "Defendido",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o peão é o defensor mais barato. Quem capturar o cavalo perde mais do que ganha.",
+          "voz": "fc3817fe0a19",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e2e3",
+              "casas": ["e3"],
+              "aponta": "e3"
             }
           ]
         }
@@ -346,6 +394,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque na troca vale a ordem: comece pela peça de menor valor e deixe a torre por último.",
+          "voz": "d9dcd8cc739e",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e3d4",
+              "casas": ["d4"],
+              "aponta": "d4"
+            }
+          ]
         }
       }
     },
@@ -403,6 +463,18 @@
             {
               "em": "Conta",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o bispo não tem defesa. Sua torre captura e não leva nada em troca.",
+          "voz": "259e05406ac8",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1d4",
+              "casas": ["d4"],
+              "aponta": "d4"
             }
           ]
         }

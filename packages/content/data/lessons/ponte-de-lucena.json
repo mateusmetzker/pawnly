@@ -65,6 +65,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a torre afasta o rei preto uma coluna, abrindo espaço para o seu rei sair.",
+          "voz": "a2088bf33c8f",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c1d1",
+              "casas": ["d1"],
+              "aponta": "d1"
+            }
+          ]
         }
       }
     },
@@ -116,6 +128,18 @@
             {
               "em": "A",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a torre na quarta fileira vai servir de escudo: é a ponte.",
+          "voz": "87ac15d4fb80",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1d4",
+              "casas": ["d4"],
+              "aponta": "d4"
             }
           ]
         }
@@ -175,6 +199,18 @@
             {
               "em": "O",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o rei sai da frente do peão para ele poder promover.",
+          "voz": "0232c43bd796",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "b8c7",
+              "casas": ["c7"],
+              "aponta": "c7"
             }
           ]
         }
@@ -237,6 +273,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o rei desce protegendo o peão enquanto foge dos xeques.",
+          "voz": "4011bba6188d",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c7b6",
+              "casas": ["b6"],
+              "aponta": "b6"
+            }
+          ]
         }
       }
     },
@@ -289,6 +337,18 @@
             {
               "em": "Os",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o rei se aproxima da torre preta, onde os xeques vão acabar.",
+          "voz": "98b2babdcb39",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "b6c6",
+              "casas": ["c6"],
+              "aponta": "c6"
             }
           ]
         }
@@ -348,6 +408,18 @@
             {
               "em": "Posição",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque em b5 o rei fica ao alcance da sua torre, pronta para tapar o xeque.",
+          "voz": "710d8d587830",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c6b5",
+              "casas": ["b5"],
+              "aponta": "b5"
             }
           ]
         }
@@ -412,6 +484,18 @@
             {
               "em": "Ponte",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a torre bloqueia o xeque. A ponte está feita e o peão promove.",
+          "voz": "dd5e32d81dc4",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d4b4",
+              "casas": ["b4"],
+              "aponta": "b4"
             }
           ]
         }

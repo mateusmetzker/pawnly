@@ -1,6 +1,7 @@
 import './trilha.css'
 import {
   checkStepMove,
+  consequenceOf,
   describeMove,
   type Lesson,
   type LockInfo,
@@ -59,11 +60,26 @@ interface Run {
   target: string | null
   announcement: string
   feedback: Feedbacks
+  /** O lance errado sendo mostrado no tabuleiro, com a resposta do adversário (CLB-06). */
+  preview: { fen: string; lastMove: string; said: string | null } | null
 }
+
+/** Quanto tempo o lance errado e a resposta ficam no tabuleiro antes de a posição voltar. */
+const REPLY_MS = 700
+const BACK_MS = 2200
 
 /** Um passo novo. A frase do último lance fica na região do leitor de tela até o próximo lance. */
 function freshRun(index: number, announcement = ''): Run {
-  return { index, phase: 'playing', playedFen: null, lastMove: null, target: null, announcement, feedback: null }
+  return {
+    index,
+    phase: 'playing',
+    playedFen: null,
+    lastMove: null,
+    target: null,
+    announcement,
+    feedback: null,
+    preview: null,
+  }
 }
 
 function delay(ms: number): Promise<void> {
@@ -89,12 +105,18 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
     return () => {
       alive.current = false
       if (timer.current !== null) clearTimeout(timer.current)
+      for (const pending of previewTimers.current) clearTimeout(pending)
     }
   }, [])
 
   const aula = useAula(lesson, run.index)
   /** Os passos em que já houve erro nesta visita: a revisão guarda o primeiro. */
   const missed = useRef(new Set<number>())
+  const previewTimers = useRef<ReturnType<typeof setTimeout>[]>([])
+  const stopPreview = () => {
+    for (const timer of previewTimers.current) clearTimeout(timer)
+    previewTimers.current = []
+  }
   const total = lesson.steps.length
   const step = lesson.steps[run.index]
   const position = useMemo(() => {
@@ -161,8 +183,10 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
       }).catch(() => undefined)
     }
     if (step.aula) aula.controlador.dizer([step.aula.acerto])
+    stopPreview()
     setRun({
       index: run.index,
+      preview: null,
       phase: 'advancing',
       playedFen: played.pos.fen,
       lastMove: uci,
@@ -188,16 +212,37 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
     setRun((current) => ({ ...current, target, feedback: { kind: 'hint', text: step.aula?.dica.texto ?? step.hint } }))
   }
 
+  /** Mostra no tabuleiro o que o lance errado custa, pelas regras; a posição volta sozinha. */
+  const showConsequence = (uci: string) => {
+    const result = consequenceOf(position, uci)
+    if (result.kind === 'illegal' || result.kind === 'quiet') return
+    const victim = result.reply.captured
+    const said = t(`trilha.licao.consequence.${result.kind}`, {
+      piece: victim ? t(`trilha.licao.piece.${victim}`) : '',
+      square: result.reply.to,
+    })
+    const index = run.index
+    const at = (preview: Run['preview']) =>
+      setRun((current) => (current.index === index && current.phase === 'playing' ? { ...current, preview } : current))
+    stopPreview()
+    at({ fen: result.after.fen, lastMove: uci, said })
+    previewTimers.current = [
+      setTimeout(() => at({ fen: result.final.fen, lastMove: result.reply.uci, said }), REPLY_MS),
+      setTimeout(() => at(null), BACK_MS),
+    ]
+  }
+
   /** Um erro não custa nada agora (LES-04); o passo entra na revisão quando for resolvido. */
-  const miss = () => {
+  const miss = (uci?: string) => {
     missed.current.add(run.index)
     showHint()
+    if (uci) showConsequence(uci)
   }
 
   const onAttempt = (uci: string) => {
-    if (run.phase !== 'playing') return
+    if (run.phase !== 'playing' || run.preview) return
     if (checkStepMove(step, uci) === 'expected') playExpected(uci)
-    else miss()
+    else miss(uci)
   }
 
   const onTyped = (text: string): boolean => {
@@ -219,17 +264,19 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
   return (
     <div className="split lesson">
       <Board
-        fen={run.playedFen ?? position.fen}
+        fen={run.preview?.fen ?? run.playedFen ?? position.fen}
         orientation={turnOf(position)}
-        movable={playing}
+        movable={playing && !run.preview}
         dests={legalDests(position)}
-        lastMove={run.lastMove}
+        lastMove={run.preview?.lastMove ?? run.lastMove}
         target={run.target}
         label={t('trilha.licao.board', { title: lesson.title, step: stepNumber })}
         announcement={run.announcement}
         onMoveAttempt={(attempt: MoveAttempt) => onAttempt(`${attempt.from}${attempt.to}${attempt.promotion ?? ''}`)}
         overlay={
-          aula.aula && playing ? <Palco estado={aula.estado} fen={position.fen} orientacao={turnOf(position)} /> : null
+          aula.aula && playing && !run.preview ? (
+            <Palco estado={aula.estado} fen={position.fen} orientacao={turnOf(position)} />
+          ) : null
         }
         onIllegalAttempt={() => miss()}
       />
@@ -265,6 +312,11 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
             {run.feedback.text}
           </PipSay>
         ) : null}
+        {run.preview?.said ? (
+          <Feedback tone="no" icon="bolt" role="status">
+            {run.preview.said}
+          </Feedback>
+        ) : null}
         {run.feedback?.kind === 'hint' ? <PipSay mood="pensando">{run.feedback.text}</PipSay> : null}
         {run.feedback?.kind === 'unreadable' ? (
           <Feedback tone="info" icon="keyboard" role="status">
@@ -286,9 +338,24 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
           </Button>
           <Button
             variant="ghost"
+            icon="arrow"
+            className="voltar-passo"
+            disabled={!playing || run.index === 0}
+            onClick={() => {
+              stopPreview()
+              setRun(freshRun(run.index - 1, run.announcement))
+            }}
+          >
+            {t('trilha.licao.previous')}
+          </Button>
+          <Button
+            variant="ghost"
             icon="undo"
             disabled={!playing}
-            onClick={() => setRun(freshRun(run.index, run.announcement))}
+            onClick={() => {
+              stopPreview()
+              setRun(freshRun(run.index, run.announcement))
+            }}
           >
             {t('trilha.licao.redo')}
           </Button>

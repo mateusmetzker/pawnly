@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { type Orientation, parseFen, placeOf, type Square } from '../../../ui/Board/fen'
+import { type Orientation, parseFen, placeOf, type Square, squareAt } from '../../../ui/Board/fen'
 import { PieceShape } from '../../../ui/Board/pieces'
 import { useShowPip } from '../../../ui/Pip/Pip'
 import type { EstadoDaAula } from './controlador'
@@ -7,6 +7,37 @@ import type { EstadoDaAula } from './controlador'
 /** Largura do Pip em unidades do tabuleiro (casa = 10). */
 const LARGURA = 15
 const ESCALA = LARGURA / 120
+
+/** Vizinhas da casa apontada, das que menos tapam à que mais tapa (colunas e linhas na tela). */
+const AO_LADO = [
+  [-1, 0],
+  [1, 0],
+  [-1, 1],
+  [1, 1],
+  [0, 1],
+  [-2, 0],
+  [2, 0],
+] as const
+
+/** Para onde o Pip anda para mostrar uma casa (CLB-05): uma vizinha livre; sem vaga, fica onde está. */
+export function pertoDe(
+  alvo: string | null,
+  fen: string,
+  orientacao: Orientation,
+  acesas: readonly string[],
+): string | null {
+  if (!alvo) return null
+  const { col, row } = placeOf(alvo as Square, orientacao)
+  const pecas = parseFen(fen).pieces
+  for (const [dc, dr] of AO_LADO) {
+    const c = col + dc
+    const r = row + dr
+    if (c < 0 || c > 7 || r < 0 || r > 7) continue
+    const casa = squareAt(c, r, orientacao)
+    if (!pecas.has(casa) && !acesas.includes(casa)) return casa
+  }
+  return null
+}
 
 interface PalcoProps {
   estado: EstadoDaAula
@@ -57,7 +88,7 @@ export function Palco({ estado, fen, orientacao }: PalcoProps) {
     )
   }
 
-  const onde = canto(estado.pip)
+  const onde = canto(pertoDe(estado.aponta, fen, orientacao, desenho.casas) ?? estado.pip)
   const pip = { x: onde.x + 5 - LARGURA / 2, y: onde.y + 9.5 - 124 * ESCALA }
   const braco = () => {
     if (!estado.aponta) return { ombro: 76, angulo: estado.humor === 'aceno' ? -50 : 0 }

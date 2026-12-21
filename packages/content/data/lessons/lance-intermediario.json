@@ -56,6 +56,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o xeque vem antes da recaptura. As Pretas têm que responder, e o resto espera.",
+          "voz": "9ab54b901b4f",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1e8",
+              "casas": ["e8"],
+              "aponta": "e8"
+            }
+          ]
         }
       }
     },
@@ -121,6 +133,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque antes de recapturar o cavalo, há algo maior: a dama preta está solta.",
+          "voz": "6a8f010606cc",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f3d5",
+              "casas": ["d5"],
+              "aponta": "d5"
+            }
+          ]
         }
       }
     },
@@ -174,6 +198,18 @@
             {
               "em": "Você",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a torre captura o cavalo que ficou preso no fundo. Primeiro a ameaça, depois a cobrança.",
+          "voz": "edead2cc1542",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f1d1",
+              "casas": ["d1"],
+              "aponta": "d1"
             }
           ]
         }
@@ -252,6 +288,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o xeque em h7 ganha um tempo: o rei precisa responder e a sua dama age depois.",
+          "voz": "21f25a3f63aa",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d3h7",
+              "casas": ["h7"],
+              "aponta": "h7"
+            }
+          ]
         }
       }
     },
@@ -309,6 +357,18 @@
             {
               "em": "Cavalo",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o rei saiu para h7 e o cavalo ficou sem defesa. Agora a dama cobra.",
+          "voz": "5b3c48d99d34",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1d4",
+              "casas": ["d4"],
+              "aponta": "d4"
             }
           ]
         }

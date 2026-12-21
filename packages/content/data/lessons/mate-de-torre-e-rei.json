@@ -71,6 +71,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a torre vira uma cerca: o rei preto não consegue mais cruzar a fileira 4.",
+          "voz": "c960e822e917",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a1a4",
+              "casas": ["a4"],
+              "aponta": "a4"
+            }
+          ]
         }
       }
     },
@@ -142,6 +154,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque com os reis frente a frente, o xeque da torre obriga o rei preto a recuar.",
+          "voz": "5d7dce8851ba",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a4a5",
+              "casas": ["a5"],
+              "aponta": "a5"
+            }
+          ]
         }
       }
     },
@@ -211,6 +235,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o seu rei precisa acompanhar. A torre segura a cerca enquanto ele sobe.",
+          "voz": "6bf4beb79fc2",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e3e4",
+              "casas": ["e4"],
+              "aponta": "e4"
+            }
+          ]
         }
       }
     },
@@ -262,6 +298,18 @@
             {
               "em": "Lance",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque um lance de espera passa a vez. O rei preto é obrigado a andar para pior.",
+          "voz": "1e763c684724",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a7b7",
+              "casas": ["b7"],
+              "aponta": "b7"
             }
           ]
         }
@@ -345,6 +393,18 @@
             {
               "em": "Certo",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o rei em g6 força o rei preto para a casa em frente, onde o mate acontece.",
+          "voz": "ca75e69d9e4a",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f6g6",
+              "casas": ["g6"],
+              "aponta": "g6"
             }
           ]
         }
@@ -433,6 +493,18 @@
             {
               "em": "Xeque",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque os reis estão frente a frente: o xeque pela última fileira não tem saída. Mate.",
+          "voz": "3b7411dba38e",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "b7b8",
+              "casas": ["b8"],
+              "aponta": "b8"
             }
           ]
         }

@@ -66,6 +66,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo anda em L, e em f3 ele já ataca o peão do centro.",
+          "voz": "4b8735693f99",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "g1f3",
+              "casas": ["f3"],
+              "aponta": "f3"
+            }
+          ]
         }
       }
     },
@@ -128,6 +140,18 @@
             {
               "em": "Capturou",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o peão está a um L de distância e sem defesa.",
+          "voz": "6af4384775a8",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f3e5",
+              "casas": ["e5"],
+              "aponta": "e5"
             }
           ]
         }
@@ -194,6 +218,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo é a única peça que pula. Os peões não fecham o caminho dele.",
+          "voz": "d7dce27ad776",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "g1f3",
+              "casas": ["f3"],
+              "aponta": "f3"
+            }
+          ]
         }
       }
     },
@@ -258,6 +294,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque no canto o cavalo quase não anda. Sair da borda dá mais casas.",
+          "voz": "6a8bccda7edb",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a1b3",
+              "casas": ["b3"],
+              "aponta": "b3"
+            }
+          ]
         }
       }
     },
@@ -320,6 +368,18 @@
             {
               "em": "Garfo",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque é um garfo: xeque no rei e ataque à torre. O rei foge, a torre fica.",
+          "voz": "e20299f122d6",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d5c7",
+              "casas": ["c7"],
+              "aponta": "c7"
             }
           ]
         }
@@ -390,6 +450,18 @@
             {
               "em": "Torre",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o rei não protege a8. A torre que sobrou do garfo é sua.",
+          "voz": "94ba91f0c48b",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c7a8",
+              "casas": ["a8"],
+              "aponta": "a8"
             }
           ]
         }

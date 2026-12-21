@@ -108,6 +108,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque no primeiro lance o peão pode andar duas casas, e assim já ocupa o centro.",
+          "voz": "97c80ffb8a72",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e2e4",
+              "casas": ["e4"],
+              "aponta": "e4"
+            }
+          ]
         }
       }
     },
@@ -187,6 +199,18 @@
             {
               "em": "Boa",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o peão anda só para frente, uma casa por vez depois da saída.",
+          "voz": "e0782b10592b",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e4e5",
+              "casas": ["e5"],
+              "aponta": "e5"
             }
           ]
         }
@@ -269,6 +293,18 @@
             {
               "em": "Muito",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o peão captura diferente de como anda: uma casa na diagonal.",
+          "voz": "2b15efb7a613",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e4d5",
+              "casas": ["d5"],
+              "aponta": "d5"
             }
           ]
         }
@@ -355,6 +391,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o peão à frente bloqueia o seu. A única saída é capturar na diagonal.",
+          "voz": "754144bbd01e",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e4d5",
+              "casas": ["d5"],
+              "aponta": "d5"
+            }
+          ]
         }
       }
     },
@@ -433,6 +481,18 @@
             {
               "em": "Promovido",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque ao chegar à última fileira o peão é promovido, e a dama é a peça mais forte.",
+          "voz": "016726e787fa",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e7e8",
+              "casas": ["e8"],
+              "aponta": "e8"
             }
           ]
         }

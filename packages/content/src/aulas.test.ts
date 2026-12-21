@@ -11,6 +11,7 @@ const falasDe = (aula: NonNullable<(typeof passos)[number]['passo']['aula']>): F
   aula.vez,
   aula.dica,
   aula.acerto,
+  ...(aula.porque ? [aula.porque] : []),
 ]
 
 describe('aulas animadas', () => {
@@ -53,6 +54,18 @@ describe('aulas animadas', () => {
       if (!passo.aula || onde.startsWith('o-peao ')) continue
       expect(passo.aula.dica.texto, onde).toBe(passo.hint)
       expect(passo.aula.acerto.texto, onde).toBe(passo.success)
+    }
+  })
+
+  it('CLB-05 todo passo responde a "por quê?", com a seta num lance que vale', () => {
+    for (const { onde, passo } of passos) {
+      const porque = passo.aula?.porque
+      expect(porque, onde).toBeDefined()
+      const seta = porque?.cenas[0]?.seta as string
+      expect(
+        passo.expected.some((uci) => uci.startsWith(seta)),
+        onde,
+      ).toBe(true)
     }
   })
 })

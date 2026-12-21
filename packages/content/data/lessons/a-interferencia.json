@@ -73,6 +73,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo dá xeque e ainda fica no caminho da torre preta, cortando a defesa do bispo.",
+          "voz": "505ec9499e60",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c3d5",
+              "casas": ["d5"],
+              "aponta": "d5"
+            }
+          ]
         }
       }
     },
@@ -142,6 +154,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o bispo perdeu a proteção da torre. Agora a sua torre captura sem castigo.",
+          "voz": "85b2afce47c9",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f1f5",
+              "casas": ["f5"],
+              "aponta": "f5"
+            }
+          ]
         }
       }
     },
@@ -207,6 +231,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o peão em e6 fecha a diagonal do bispo. Sem o bispo olhando c8, o outro peão promove.",
+          "voz": "7d9e9c47647d",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e5e6",
+              "casas": ["e6"],
+              "aponta": "e6"
+            }
+          ]
         }
       }
     },
@@ -270,6 +306,18 @@
             {
               "em": "Nova",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o caminho do bispo está fechado. O peão chega à última fileira e vira dama.",
+          "voz": "edc16dc9f5e5",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c7c8",
+              "casas": ["c8"],
+              "aponta": "c8"
             }
           ]
         }

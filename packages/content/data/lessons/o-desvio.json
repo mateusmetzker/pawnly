@@ -66,6 +66,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a torre preta é a guarda da dama ou do cavalo. Puxando-a para e8, o outro lado cai.",
+          "voz": "1826084ecf7f",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1e8",
+              "casas": ["e8"],
+              "aponta": "e8"
+            }
+          ]
         }
       }
     },
@@ -121,6 +133,18 @@
             {
               "em": "Desvio",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o defensor saiu do lugar. O cavalo ficou sem ninguém.",
+          "voz": "50df2586db9e",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1d5",
+              "casas": ["d5"],
+              "aponta": "d5"
             }
           ]
         }
@@ -188,6 +212,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a torre preta tem que capturar ou o peão promove. Saindo de d8, ela libera o caminho.",
+          "voz": "8bb6f1199fc3",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1e8",
+              "casas": ["e8"],
+              "aponta": "e8"
+            }
+          ]
         }
       }
     },
@@ -240,6 +276,18 @@
             {
               "em": "Xeque",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque capturando em e8 o peão promove e leva a torre no mesmo lance.",
+          "voz": "9a19f3ffc917",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d7e8",
+              "casas": ["e8"],
+              "aponta": "e8"
             }
           ]
         }

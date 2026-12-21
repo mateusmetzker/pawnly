@@ -100,6 +100,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque os próprios peões trancam o rei na última fileira. Um xeque ali é mate.",
+          "voz": "4df785bfe17d",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a1a8",
+              "casas": ["a8"],
+              "aponta": "a8"
+            }
+          ]
         }
       }
     },
@@ -162,6 +174,18 @@
             {
               "em": "Mate",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o bispo tira h7 do rei. A torre fecha o resto do corredor.",
+          "voz": "13785b5a9ba5",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1e8",
+              "casas": ["e8"],
+              "aponta": "e8"
             }
           ]
         }
@@ -243,6 +267,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque com duas torres na coluna, a segunda recaptura. A defesa não aguenta.",
+          "voz": "a6ff3b5d10b4",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d2d8",
+              "casas": ["d8"],
+              "aponta": "d8"
+            }
+          ]
         }
       }
     },
@@ -305,6 +341,18 @@
             {
               "em": "Mate",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a torre captura o único defensor da última fileira, e é mate.",
+          "voz": "cbbbd69a46ea",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1d8",
+              "casas": ["d8"],
+              "aponta": "d8"
             }
           ]
         }
@@ -383,6 +431,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a dama vai na frente e a torre atrás: se capturarem a dama, a torre dá o mate.",
+          "voz": "e464ce4e5720",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e5e8",
+              "casas": ["e8"],
+              "aponta": "e8"
+            }
+          ]
         }
       }
     },
@@ -445,6 +505,18 @@
             {
               "em": "Mate",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a torre captura o defensor com xeque e a outra torre garante. A dama preta está longe.",
+          "voz": "a31d71e7f82b",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1e8",
+              "casas": ["e8"],
+              "aponta": "e8"
             }
           ]
         }

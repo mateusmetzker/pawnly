@@ -61,6 +61,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo vale mais que o peão. Entre duas capturas, pegue a maior.",
+          "voz": "a323073bd549",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d4d7",
+              "casas": ["d7"],
+              "aponta": "d7"
+            }
+          ]
         }
       }
     },
@@ -129,6 +141,18 @@
             {
               "em": "Isso",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a torre vale 5 pontos, contra 3 do cavalo.",
+          "voz": "75119cd05d84",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e4a8",
+              "casas": ["a8"],
+              "aponta": "a8"
             }
           ]
         }
@@ -200,6 +224,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque capturar o cavalo é ganho limpo. Trocar a dama pela torre perderia 4 pontos.",
+          "voz": "4f7d3139bbc5",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1a4",
+              "casas": ["a4"],
+              "aponta": "a4"
+            }
+          ]
         }
       }
     },
@@ -259,6 +295,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque bispo por peão é um ótimo negócio: 3 por 1.",
+          "voz": "fc1453889656",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "b2c3",
+              "casas": ["c3"],
+              "aponta": "c3"
+            }
+          ]
         }
       }
     },
@@ -316,6 +364,18 @@
             {
               "em": "Ótimo",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque trocar um cavalo por uma torre rende 2 pontos.",
+          "voz": "6615a379d403",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d5f6",
+              "casas": ["f6"],
+              "aponta": "f6"
             }
           ]
         }
@@ -397,6 +457,18 @@
             {
               "em": "Isso",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o peão captura primeiro: se recapturarem, você perdeu só 1 ponto.",
+          "voz": "2d84ea426332",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e4d5",
+              "casas": ["d5"],
+              "aponta": "d5"
             }
           ]
         }

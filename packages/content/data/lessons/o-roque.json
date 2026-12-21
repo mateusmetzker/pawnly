@@ -71,6 +71,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o roque esconde o rei no canto e põe a torre em jogo, num lance só.",
+          "voz": "24a11bed807c",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1g1",
+              "casas": ["g1"],
+              "aponta": "g1"
+            }
+          ]
         }
       }
     },
@@ -140,6 +152,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o roque também vale para o lado da dama: o rei anda duas e a torre salta.",
+          "voz": "cd8887a006d0",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1c1",
+              "casas": ["c1"],
+              "aponta": "c1"
+            }
+          ]
         }
       }
     },
@@ -207,6 +231,18 @@
             {
               "em": "Caminho",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque só dá para rocar com as casas entre rei e torre vazias. O bispo precisa sair.",
+          "voz": "663649caea2e",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f1e2",
+              "casas": ["e2"],
+              "aponta": "e2"
             }
           ]
         }
@@ -282,6 +318,18 @@
             {
               "em": "Rei",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o caminho ficou livre e nenhuma casa do rei está atacada.",
+          "voz": "91ebac15979b",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1g1",
+              "casas": ["g1"],
+              "aponta": "g1"
             }
           ]
         }
@@ -361,6 +409,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o rei não pode passar por casa atacada. Fechando a diagonal do bispo, f1 fica segura.",
+          "voz": "d2743168f92f",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c2c4",
+              "casas": ["c4"],
+              "aponta": "c4"
+            }
+          ]
         }
       }
     },
@@ -412,6 +472,18 @@
             {
               "em": "Feito",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque agora nada ataca o caminho do rei. Roque liberado.",
+          "voz": "ecac5b185205",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1g1",
+              "casas": ["g1"],
+              "aponta": "g1"
             }
           ]
         }

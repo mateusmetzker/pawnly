@@ -61,6 +61,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo ataca duas peças de uma vez. O rei precisa sair do xeque e a torre fica.",
+          "voz": "c49908a3eac7",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d5e7",
+              "casas": ["e7"],
+              "aponta": "e7"
+            }
+          ]
         }
       }
     },
@@ -125,6 +137,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque só de c7 o salto dá xeque e mira a dama junto.",
+          "voz": "80a4e3ec2d2e",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "b5c7",
+              "casas": ["c7"],
+              "aponta": "c7"
+            }
+          ]
         }
       }
     },
@@ -184,6 +208,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o peão ataca as duas diagonais da frente. As Pretas só salvam uma peça.",
+          "voz": "c61cccaa241d",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e4e5",
+              "casas": ["e5"],
+              "aponta": "e5"
+            }
+          ]
         }
       }
     },
@@ -235,6 +271,18 @@
             {
               "em": "Xeque",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a dama no centro olha em oito direções: daqui ela acerta o rei e a torre.",
+          "voz": "81a3497542c5",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1d5",
+              "casas": ["d5"],
+              "aponta": "d5"
             }
           ]
         }
@@ -314,6 +362,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a torre em d5 ataca o cavalo e o bispo na fileira, um de cada lado.",
+          "voz": "6a2d161ba508",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1d5",
+              "casas": ["d5"],
+              "aponta": "d5"
+            }
+          ]
         }
       }
     },
@@ -381,6 +441,18 @@
             {
               "em": "Perfeito",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o xeque em f6 não deixa escolha, e a dama em d7 também está no alcance.",
+          "voz": "dc4a0ca6223c",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d5f6",
+              "casas": ["f6"],
+              "aponta": "f6"
             }
           ]
         }

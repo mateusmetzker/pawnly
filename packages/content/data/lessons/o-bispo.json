@@ -74,6 +74,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o bispo anda na diagonal, quantas casas quiser, sempre na mesma cor.",
+          "voz": "1361a24173fa",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c1g5",
+              "casas": ["g5"],
+              "aponta": "g5"
+            }
+          ]
         }
       }
     },
@@ -144,6 +156,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o bispo captura na própria diagonal, parando na casa da peça.",
+          "voz": "8fa30e1de646",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c1f4",
+              "casas": ["f4"],
+              "aponta": "f4"
+            }
+          ]
         }
       }
     },
@@ -206,6 +230,18 @@
             {
               "em": "Isso",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o outro bispo anda nas casas escuras e nunca chegaria a b5.",
+          "voz": "326ebd19b9ab",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f1b5",
+              "casas": ["b5"],
+              "aponta": "b5"
             }
           ]
         }
@@ -272,6 +308,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque bispo não pula. Tirando o peão da frente, a diagonal dele abre.",
+          "voz": "23720a33a2c6",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d2d3",
+              "casas": ["d3"],
+              "aponta": "d3"
+            }
+          ]
         }
       }
     },
@@ -334,6 +382,18 @@
             {
               "em": "Que",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a diagonal longa vai de um canto ao outro, e a torre está sem defesa no fim dela.",
+          "voz": "d736e7488f66",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f3a8",
+              "casas": ["a8"],
+              "aponta": "a8"
             }
           ]
         }

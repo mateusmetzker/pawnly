@@ -77,6 +77,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a um salto de cavalo do rei, a dama tira casas dele sem poder ser atacada.",
+          "voz": "e20eb3532d61",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "g1g4",
+              "casas": ["g4"],
+              "aponta": "g4"
+            }
+          ]
         }
       }
     },
@@ -144,6 +156,18 @@
             {
               "em": "Isso",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque repetir o salto de cavalo vai empurrando o rei para a borda, sem risco de afogar.",
+          "voz": "041bbe835149",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "g4f4",
+              "casas": ["f4"],
+              "aponta": "f4"
             }
           ]
         }
@@ -218,6 +242,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque com o rei preto no canto, é o seu rei que precisa chegar. A dama sozinha não dá mate.",
+          "voz": "8b66bfbb5aa2",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f5g6",
+              "casas": ["g6"],
+              "aponta": "g6"
+            }
+          ]
         }
       }
     },
@@ -285,6 +321,18 @@
             {
               "em": "Xeque",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o seu rei apoia a dama. O rei preto não pode capturá-la nem fugir.",
+          "voz": "cd1f6906ffd2",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e7e8",
+              "casas": ["e8"],
+              "aponta": "e8"
             }
           ]
         }
@@ -361,6 +409,18 @@
             {
               "em": "Mate",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque na oitava fileira a dama dá xeque e o seu rei fecha as saídas.",
+          "voz": "6f0f3c5e9242",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "g3g8",
+              "casas": ["g8"],
+              "aponta": "g8"
             }
           ]
         }

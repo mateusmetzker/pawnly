@@ -12,3 +12,4 @@
 .trail-level .les small{flex-wrap:wrap}
 .lesson-steps-title{margin:.3em 0 0;font-size:1em}
 .lesson-steps{list-style:none;margin:0;padding:0}
+.voltar-passo .i{transform:scaleX(-1)}

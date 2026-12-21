@@ -66,6 +66,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a dama anda como a torre pelas colunas, quantas casas quiser, com o caminho livre.",
+          "voz": "519418e9ffde",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1d8",
+              "casas": ["d8"],
+              "aponta": "d8"
+            }
+          ]
         }
       }
     },
@@ -136,6 +148,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a dama também anda como o bispo, pelas diagonais, até onde o caminho permitir.",
+          "voz": "5769d847cbdb",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1h5",
+              "casas": ["h5"],
+              "aponta": "h5"
+            }
+          ]
         }
       }
     },
@@ -198,6 +222,18 @@
             {
               "em": "Capturou",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a torre está sem defesa na linha da dama. Peça solta é peça para capturar.",
+          "voz": "e1f0911aa62d",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "b1b7",
+              "casas": ["b7"],
+              "aponta": "b7"
             }
           ]
         }
@@ -269,6 +305,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo em a4 não tem defensor, e a diagonal da dama chega até ele.",
+          "voz": "0b0bd80e20d1",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1a4",
+              "casas": ["a4"],
+              "aponta": "a4"
+            }
+          ]
         }
       }
     },
@@ -331,6 +379,18 @@
             {
               "em": "Ataque",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque de d5 a dama ataca o rei e a torre ao mesmo tempo. O rei precisa fugir, e a torre cai.",
+          "voz": "3668a3ac7f2c",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1d5",
+              "casas": ["d5"],
+              "aponta": "d5"
             }
           ]
         }

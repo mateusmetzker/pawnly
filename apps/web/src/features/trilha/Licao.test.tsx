@@ -486,3 +486,15 @@ describe('tela da lição: bloqueio e comemoração', () => {
     expect(screen.getByRole('heading', { name: 'Lição concluída' })).toBeInTheDocument()
   })
 })
+
+describe('tela da lição: errar ensina', () => {
+  it('CLB-05 o passo anterior volta um passo, e não há o que voltar no primeiro', async () => {
+    const app = await openLesson('o-peao')
+    const back = screen.getByRole('button', { name: 'Passo anterior' })
+    expect(back).toBeDisabled()
+    await playExpected(app, peao(), 0)
+    await screen.findByText('Passo 2 de 4')
+    await app.user.click(screen.getByRole('button', { name: 'Passo anterior' }))
+    expect(screen.getByTestId('lesson-step')).toHaveTextContent('Passo 1 de 4')
+  })
+})

@@ -66,6 +66,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque nenhum peão preto consegue mais expulsar uma peça de d5. É um posto para o cavalo.",
+          "voz": "f2dfadb30979",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c3d5",
+              "casas": ["d5"],
+              "aponta": "d5"
+            }
+          ]
         }
       }
     },
@@ -153,6 +165,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque em f6 o cavalo dá xeque e ataca a torre ao mesmo tempo, apoiado numa casa fraca.",
+          "voz": "c1728e142084",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e4f6",
+              "casas": ["f6"],
+              "aponta": "f6"
+            }
+          ]
         }
       }
     },
@@ -223,6 +247,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o bispo controla g7. Com a dama em h6, o mate fica na porta.",
+          "voz": "1a4f106a5932",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "h4h6",
+              "casas": ["h6"],
+              "aponta": "h6"
+            }
+          ]
         }
       }
     },
@@ -276,6 +312,18 @@
             {
               "em": "Xeque",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque g7 está fraca e o bispo a defende para você. A dama entra e é mate.",
+          "voz": "16382fb7adfc",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "h6g7",
+              "casas": ["g7"],
+              "aponta": "g7"
             }
           ]
         }

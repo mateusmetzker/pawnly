@@ -53,6 +53,7 @@ export interface Tocador {
   play(): Promise<void>
   pause(): void
   currentTime: number
+  playbackRate?: number
   onended: (() => void) | null
 }
 
@@ -60,7 +61,7 @@ export interface Meios {
   /** O áudio e as marcas de uma fala; `null` quando não há arquivo. */
   carregar(voz: string): Promise<{ audio: Tocador; marcas: Marca[] } | null>
   /** Fala com a voz do aparelho; `null` quando não há. Devolve como calar. */
-  falarNoAparelho(texto: string, fim: () => void): (() => void) | null
+  falarNoAparelho(texto: string, fim: () => void, ritmo?: number): (() => void) | null
 }
 
 const TIQUE = 60
@@ -128,7 +129,16 @@ export class ControladorDaAula {
   /** Muda a cada fala nova ou interrupção: o que chegar de uma fala velha é ignorado. */
   private vez = 0
 
+  /** A velocidade da voz e da legenda: 1 é a normal. */
+  private ritmo = 1
+
   constructor(private readonly meios: Meios) {}
+
+  /** Troca a velocidade; o áudio em andamento muda na hora. */
+  velocidade(ritmo: number): void {
+    this.ritmo = ritmo
+    if (this.audio) this.audio.playbackRate = ritmo
+  }
 
   assinar = (ouvinte: () => void): (() => void) => {
     this.ouvintes.add(ouvinte)
@@ -189,7 +199,7 @@ export class ControladorDaAula {
       this.relogio = setInterval(() => this.tique(), TIQUE)
     }
     const semArquivo = () => {
-      const calar = this.estado.mudo ? null : this.meios.falarNoAparelho(fala.texto, () => this.acabar(vez))
+      const calar = this.estado.mudo ? null : this.meios.falarNoAparelho(fala.texto, () => this.acabar(vez), this.ritmo)
       this.calarAparelho = calar
       comecar(palavrasDaFala(fala.texto), calar ? 'aparelho' : 'legenda')
     }
@@ -204,6 +214,7 @@ export class ControladorDaAula {
         if (vez !== this.vez) return
         if (!arquivo) return semArquivo()
         this.audio = arquivo.audio
+        arquivo.audio.playbackRate = this.ritmo
         arquivo.audio.onended = () => this.acabar(vez)
         comecar(palavrasDaFala(fala.texto, arquivo.marcas), 'audio')
         arquivo.audio.play().catch(() => {
@@ -219,7 +230,7 @@ export class ControladorDaAula {
     const passou = agora - this.antes
     this.antes = agora
     if (this.estado.pausado) return
-    this.ms = this.audio ? this.audio.currentTime * 1000 : this.ms + passou
+    this.ms = this.audio ? this.audio.currentTime * 1000 : this.ms + passou * this.ritmo
     let estado = this.estado
     while (this.feitas < this.cenas.length && (this.cenas[this.feitas]?.ms ?? 0) <= this.ms) {
       estado = aplicar(estado, (this.cenas[this.feitas++] as { cena: Cena }).cena)

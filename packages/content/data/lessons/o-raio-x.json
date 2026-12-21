@@ -77,6 +77,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a torre atrás da dama enxerga e8 através dela. Se capturarem, você recaptura.",
+          "voz": "70c7618138c3",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e2e8",
+              "casas": ["e8"],
+              "aponta": "e8"
+            }
+          ]
         }
       }
     },
@@ -135,6 +147,18 @@
             {
               "em": "Xeque",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a sua torre tem apoio pela coluna, e a defesa preta não basta.",
+          "voz": "f8eaa1e0a0e8",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1e8",
+              "casas": ["e8"],
+              "aponta": "e8"
             }
           ]
         }
@@ -198,6 +222,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque as duas torres na mesma coluna se protegem, mesmo com a de trás escondida.",
+          "voz": "1312f9763241",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d2d8",
+              "casas": ["d8"],
+              "aponta": "d8"
+            }
+          ]
         }
       }
     },
@@ -254,6 +290,18 @@
             {
               "em": "Xeque",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a troca em d8 deixa a última fileira sem defensor, e o mate aparece.",
+          "voz": "b4482455daa3",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1d8",
+              "casas": ["d8"],
+              "aponta": "d8"
             }
           ]
         }

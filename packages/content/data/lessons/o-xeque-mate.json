@@ -73,6 +73,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque é xeque, o rei não tem casa, ninguém captura nem bloqueia. Isso é mate.",
+          "voz": "273426a9b517",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a1a8",
+              "casas": ["a8"],
+              "aponta": "a8"
+            }
+          ]
         }
       }
     },
@@ -165,6 +177,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o seu rei tira as casas da frente, e a dama fecha a fileira.",
+          "voz": "ae404d1bddea",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f1f8",
+              "casas": ["f8"],
+              "aponta": "f8"
+            }
+          ]
         }
       }
     },
@@ -238,6 +262,18 @@
             {
               "em": "Xeque",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque uma torre prende o rei na sétima e a outra dá o xeque na oitava.",
+          "voz": "ddff05269274",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "b1b8",
+              "casas": ["b8"],
+              "aponta": "b8"
             }
           ]
         }
@@ -317,6 +353,18 @@
             {
               "em": "Xeque",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o bispo protege h7, e o rei não pode capturar a dama.",
+          "voz": "ad370b158d0d",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "h5h7",
+              "casas": ["h7"],
+              "aponta": "h7"
             }
           ]
         }
@@ -399,6 +447,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque f7 só é defendida pelo rei, e o bispo apoia a dama. É o mate do pastor.",
+          "voz": "30c67b9413d3",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "h5f7",
+              "casas": ["f7"],
+              "aponta": "f7"
+            }
+          ]
         }
       }
     },
@@ -456,6 +516,18 @@
             {
               "em": "Mate",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque os peões brancos abriram a diagonal do próprio rei. A dama entra e é mate.",
+          "voz": "580c5116f733",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d8h4",
+              "casas": ["h4"],
+              "aponta": "h4"
             }
           ]
         }

@@ -66,6 +66,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o rei é obrigado a ir para h8, justamente onde o garfo funciona.",
+          "voz": "8c1565d43c58",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "h1h8",
+              "casas": ["h8"],
+              "aponta": "h8"
+            }
+          ]
         }
       }
     },
@@ -131,6 +143,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo dá xeque e mira a dama. O rei foi puxado para a armadilha.",
+          "voz": "14d7199b1682",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "g5f7",
+              "casas": ["f7"],
+              "aponta": "f7"
+            }
+          ]
         }
       }
     },
@@ -194,6 +218,18 @@
             {
               "em": "Uma",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o garfo se completa: a dama vale muito mais que a torre entregue.",
+          "voz": "e25848fb9175",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f7d6",
+              "casas": ["d6"],
+              "aponta": "d6"
             }
           ]
         }
@@ -267,6 +303,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o rei precisa capturar a dama e vai parar na coluna aberta.",
+          "voz": "4d1aeab8693e",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "h5h7",
+              "casas": ["h7"],
+              "aponta": "h7"
+            }
+          ]
         }
       }
     },
@@ -330,6 +378,18 @@
             {
               "em": "Xeque",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a torre entra na coluna h e o cavalo cobre a fuga. É mate.",
+          "voz": "374261fe63cd",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d3h3",
+              "casas": ["h3"],
+              "aponta": "h3"
             }
           ]
         }

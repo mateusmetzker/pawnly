@@ -55,6 +55,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque com os reis frente a frente e uma casa no meio, quem tem que andar cede passagem. E quem anda agora é o preto.",
+          "voz": "aa792f16fa25",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d4e4",
+              "casas": ["e4"],
+              "aponta": "e4"
+            }
+          ]
         }
       }
     },
@@ -119,6 +131,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o rei preto abriu um lado. Entrando pelo outro, o seu rei abre caminho para o peão.",
+          "voz": "cb769994d73b",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e4f5",
+              "casas": ["f5"],
+              "aponta": "f5"
+            }
+          ]
         }
       }
     },
@@ -176,6 +200,18 @@
             {
               "em": "Lance",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque mover o peão gasta um lance sem mexer o rei: a vez passa para as Pretas, que têm que ceder.",
+          "voz": "71d0ab49e80f",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e2e3",
+              "casas": ["e3"],
+              "aponta": "e3"
             }
           ]
         }
@@ -245,6 +281,18 @@
             {
               "em": "Empate",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque encarar o rei preto na mesma coluna impede que ele avance. É a oposição defendendo.",
+          "voz": "e81cd597db8e",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e2d2",
+              "casas": ["d2"],
+              "aponta": "d2"
             }
           ]
         }
@@ -322,6 +370,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o peão em e7 não dá xeque: o rei preto fica sem lance bom e o seu rei continua apoiando.",
+          "voz": "f8da66531c17",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e6e7",
+              "casas": ["e7"],
+              "aponta": "e7"
+            }
+          ]
         }
       }
     },
@@ -386,6 +446,18 @@
             {
               "em": "Perfeito",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o rei em d7 protege a casa de promoção. Depois o peão vira dama sem ser capturado.",
+          "voz": "be903a953bad",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d6d7",
+              "casas": ["d7"],
+              "aponta": "d7"
             }
           ]
         }
@@ -458,6 +530,18 @@
             {
               "em": "Dama",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque agora o seu rei defende e8. A dama nasce protegida.",
+          "voz": "469832ab7144",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e7e8",
+              "casas": ["e8"],
+              "aponta": "e8"
             }
           ]
         }

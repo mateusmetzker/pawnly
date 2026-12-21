@@ -66,6 +66,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a torre anda em linha reta, e a coluna a está livre até o fim.",
+          "voz": "9db2a4367bf1",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a1a8",
+              "casas": ["a8"],
+              "aponta": "a8"
+            }
+          ]
         }
       }
     },
@@ -130,6 +142,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a torre também anda de lado, pela fileira, quantas casas quiser.",
+          "voz": "77f5a4f38568",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a4h4",
+              "casas": ["h4"],
+              "aponta": "h4"
+            }
+          ]
         }
       }
     },
@@ -186,6 +210,18 @@
             {
               "em": "Capturou",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o peão está sozinho na mesma fileira. A torre captura parando na casa dele.",
+          "voz": "e8e983e578e6",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a4h4",
+              "casas": ["h4"],
+              "aponta": "h4"
             }
           ]
         }
@@ -252,6 +288,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a torre não pula peças. Com o próprio peão na frente, o caminho é pela fileira.",
+          "voz": "1390ab927a6f",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a1d1",
+              "casas": ["d1"],
+              "aponta": "d1"
+            }
+          ]
         }
       }
     },
@@ -316,6 +364,18 @@
             {
               "em": "Ótimo",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a torre na sétima fileira ataca os peões pretos pelo lado, onde eles não se defendem.",
+          "voz": "d4e927381d30",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1d7",
+              "casas": ["d7"],
+              "aponta": "d7"
             }
           ]
         }

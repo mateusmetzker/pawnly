@@ -19,7 +19,8 @@ const falas = new Map<string, string>()
 for (const licao of Object.values(loadContent().lessons)) {
   for (const { aula } of licao.steps) {
     if (!aula) continue
-    for (const fala of [...aula.explica, aula.vez, aula.dica, aula.acerto]) falas.set(fala.voz, fala.texto)
+    for (const fala of [...aula.explica, aula.vez, aula.dica, aula.acerto, ...(aula.porque ? [aula.porque] : [])])
+      falas.set(fala.voz, fala.texto)
   }
 }
 const pronta = (chave: string) => existsSync(join(WEB, `${chave}.mp3`)) && existsSync(join(WEB, `${chave}.json`))

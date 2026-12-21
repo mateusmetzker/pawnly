@@ -61,6 +61,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a torre na sexta fileira impede o rei branco de avançar antes do peão.",
+          "voz": "e937e842bbc8",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a1a6",
+              "casas": ["a6"],
+              "aponta": "a6"
+            }
+          ]
         }
       }
     },
@@ -113,6 +125,18 @@
             {
               "em": "Paciência",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque enquanto a torre fica na sexta, o rei branco não passa. Ande sem sair dela.",
+          "voz": "7977ffbeb571",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a6c6",
+              "casas": ["c6"],
+              "aponta": "c6"
             }
           ]
         }
@@ -174,6 +198,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o peão já avançou. Agora a torre desce para dar xeques por trás, onde há espaço.",
+          "voz": "ad903f82f10f",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c6c1",
+              "casas": ["c1"],
+              "aponta": "c1"
+            }
+          ]
         }
       }
     },
@@ -227,6 +263,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o xeque por trás não deixa o rei se esconder: o peão não o protege mais.",
+          "voz": "218f3feb8b79",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c1f1",
+              "casas": ["f1"],
+              "aponta": "f1"
+            }
+          ]
         }
       }
     },
@@ -278,6 +326,18 @@
             {
               "em": "Ele",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a cada passo do rei vem outro xeque. Sem abrigo, ele não consegue progredir.",
+          "voz": "aea99c809131",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f1e1",
+              "casas": ["e1"],
+              "aponta": "e1"
             }
           ]
         }
@@ -337,6 +397,18 @@
             {
               "em": "Empate",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque manter a distância é a força da torre. O empate está garantido com xeques.",
+          "voz": "651f0fa4f2ec",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1d1",
+              "casas": ["d1"],
+              "aponta": "d1"
             }
           ]
         }

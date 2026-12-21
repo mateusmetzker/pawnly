@@ -82,6 +82,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o bispo sai com xeque e abre a coluna: enquanto o rei foge, a sua dama captura a preta.",
+          "voz": "1b5484ce6a68",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d3b5",
+              "casas": ["b5"],
+              "aponta": "b5"
+            }
+          ]
         }
       }
     },
@@ -160,6 +172,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque são duas ameaças: o cavalo dá xeque e o bispo, liberado, ataca do outro lado.",
+          "voz": "463e6cc6b95f",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e4f6",
+              "casas": ["f6"],
+              "aponta": "f6"
+            }
+          ]
         }
       }
     },
@@ -231,6 +255,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a torre já dá o xeque. O bispo aproveita que o rei está ocupado e leva material.",
+          "voz": "188dfa3b3a75",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e4b7",
+              "casas": ["b7"],
+              "aponta": "b7"
+            }
+          ]
         }
       }
     },
@@ -297,6 +333,18 @@
             {
               "em": "Lindo",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o xeque é da torre, e o cavalo fica livre para atacar a dama. O rei primeiro, a dama cai.",
+          "voz": "307c6f53e46c",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e5d7",
+              "casas": ["d7"],
+              "aponta": "d7"
             }
           ]
         }
@@ -366,6 +414,18 @@
             {
               "em": "Caiu",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo abre o xeque da dama e ao mesmo tempo ataca a dama preta.",
+          "voz": "1c6b27becf27",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e5c6",
+              "casas": ["c6"],
+              "aponta": "c6"
             }
           ]
         }

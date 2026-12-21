@@ -89,6 +89,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque duas peças dão xeque juntas. Não dá para capturar nem tapar: só mover o rei.",
+          "voz": "016209d1e439",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e4f6",
+              "casas": ["f6"],
+              "aponta": "f6"
+            }
+          ]
         }
       }
     },
@@ -157,6 +169,18 @@
             {
               "em": "Mate",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo protege e8 e o rei preto não tem saída. Mate.",
+          "voz": "08ec2ed86ca8",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1e8",
+              "casas": ["e8"],
+              "aponta": "e8"
             }
           ]
         }
@@ -233,6 +257,18 @@
             {
               "em": "Mate",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo e o bispo dão xeque ao mesmo tempo, e o rei sufocado não escapa.",
+          "voz": "146ec3c824c0",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e5f7",
+              "casas": ["f7"],
+              "aponta": "f7"
             }
           ]
         }
@@ -314,6 +350,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a dama atrai o rei para d8, onde o xeque duplo vai acertar.",
+          "voz": "8c727840b759",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d3d8",
+              "casas": ["d8"],
+              "aponta": "d8"
+            }
+          ]
         }
       }
     },
@@ -387,6 +435,18 @@
             {
               "em": "Xeque",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o bispo sai e abre a torre: são dois xeques de uma vez.",
+          "voz": "fbbd9c2f7407",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d2g5",
+              "casas": ["g5"],
+              "aponta": "g5"
             }
           ]
         }
@@ -483,6 +543,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o bispo apoia a torre na última fileira. É mate.",
+          "voz": "dc9222da9267",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1d8",
+              "casas": ["d8"],
+              "aponta": "d8"
+            }
+          ]
         }
       }
     },
@@ -565,6 +637,18 @@
             {
               "em": "Mate",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o bispo captura, e a torre continua dando apoio na coluna. Mate.",
+          "voz": "bb865a659061",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "g5d8",
+              "casas": ["d8"],
+              "aponta": "d8"
             }
           ]
         }

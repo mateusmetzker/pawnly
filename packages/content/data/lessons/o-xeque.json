@@ -68,6 +68,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque xeque é atacar o rei. A torre faz isso de longe, pela fileira.",
+          "voz": "5563348fbe0b",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a1a8",
+              "casas": ["a8"],
+              "aponta": "a8"
+            }
+          ]
         }
       }
     },
@@ -125,6 +137,18 @@
             {
               "em": "Isso",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a primeira saída do xeque é tirar o rei da linha atacada.",
+          "voz": "e749bcededb9",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1d1",
+              "casas": ["d1"],
+              "aponta": "d1"
             }
           ]
         }
@@ -207,6 +231,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a segunda saída é tapar: o bispo entra entre a torre e o rei.",
+          "voz": "8c5470b1dcf3",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f1e2",
+              "casas": ["e2"],
+              "aponta": "e2"
+            }
+          ]
         }
       }
     },
@@ -270,6 +306,18 @@
             {
               "em": "Capturado",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a terceira saída é capturar quem dá o xeque. Aqui o peão dá conta.",
+          "voz": "9d7aeeef8f4b",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "g2f3",
+              "casas": ["f3"],
+              "aponta": "f3"
             }
           ]
         }
@@ -340,6 +388,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o bispo dá xeque de longe pela diagonal aberta.",
+          "voz": "118099e789a5",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f1c4",
+              "casas": ["c4"],
+              "aponta": "c4"
+            }
+          ]
         }
       }
     },
@@ -402,6 +462,18 @@
             {
               "em": "Que",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a torre captura a atacante e o xeque acaba.",
+          "voz": "bf8284b55bee",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a1d1",
+              "casas": ["d1"],
+              "aponta": "d1"
             }
           ]
         }

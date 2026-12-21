@@ -61,6 +61,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o peão do meio rompe a barreira: qualquer captura abre caminho para outro.",
+          "voz": "50850c90e06a",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "b5b6",
+              "casas": ["b6"],
+              "aponta": "b6"
+            }
+          ]
         }
       }
     },
@@ -126,6 +138,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque de novo, quem capturar tira um peão do caminho do vizinho.",
+          "voz": "e70ec612cf6e",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c5c6",
+              "casas": ["c6"],
+              "aponta": "c6"
+            }
+          ]
         }
       }
     },
@@ -188,6 +212,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque agora esse peão não tem ninguém na frente. Ele virou passado.",
+          "voz": "38dc569a5343",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a5a6",
+              "casas": ["a6"],
+              "aponta": "a6"
+            }
+          ]
         }
       }
     },
@@ -245,6 +281,18 @@
             {
               "em": "Falta",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque peão passado corre. O rei preto está longe demais para pará-lo.",
+          "voz": "8bb6fefe2037",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a6a7",
+              "casas": ["a7"],
+              "aponta": "a7"
             }
           ]
         }
@@ -316,6 +364,18 @@
             {
               "em": "Dama",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque na última fileira ele vira dama, e a partida se decide.",
+          "voz": "9e62ad7d9bb6",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a7a8",
+              "casas": ["a8"],
+              "aponta": "a8"
             }
           ]
         }

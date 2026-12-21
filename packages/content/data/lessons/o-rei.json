@@ -66,6 +66,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o rei anda uma casa em qualquer direção.",
+          "voz": "d1c1cf7484bc",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1e2",
+              "casas": ["e2"],
+              "aponta": "e2"
+            }
+          ]
         }
       }
     },
@@ -122,6 +134,18 @@
             {
               "em": "Capturou",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o peão não tem defensor. O rei também captura.",
+          "voz": "926d9640d3b8",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1e2",
+              "casas": ["e2"],
+              "aponta": "e2"
             }
           ]
         }
@@ -193,6 +217,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o rei nunca pode entrar numa casa atacada. Só a coluna e está segura.",
+          "voz": "15829934f7b5",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1e2",
+              "casas": ["e2"],
+              "aponta": "e2"
+            }
+          ]
         }
       }
     },
@@ -257,6 +293,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque no final o rei é peça forte: perto do peão ele o protege e abre caminho.",
+          "voz": "d518a7cb58a1",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e2e3",
+              "casas": ["e3"],
+              "aponta": "e3"
+            }
+          ]
         }
       }
     },
@@ -319,6 +367,18 @@
             {
               "em": "Boa",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque um passo na diagonal aproxima o rei duas vezes: de lado e para frente.",
+          "voz": "9dbb6d0771fa",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c2b3",
+              "casas": ["b3"],
+              "aponta": "b3"
             }
           ]
         }

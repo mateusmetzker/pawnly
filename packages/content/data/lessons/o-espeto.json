@@ -56,6 +56,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o rei está na frente da torre. Ele é obrigado a sair, e a torre atrás cai.",
+          "voz": "604fcfa168b8",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a1a4",
+              "casas": ["a4"],
+              "aponta": "a4"
+            }
+          ]
         }
       }
     },
@@ -139,6 +151,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque rei e dama estão na mesma diagonal. O rei sai e a dama fica para o bispo.",
+          "voz": "d52582947366",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c1b2",
+              "casas": ["b2"],
+              "aponta": "b2"
+            }
+          ]
         }
       }
     },
@@ -190,6 +214,18 @@
             {
               "em": "Xeque",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o xeque atravessa o rei e mira a torre no canto. É o espeto.",
+          "voz": "e2e17fef6830",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1d4",
+              "casas": ["d4"],
+              "aponta": "d4"
             }
           ]
         }
@@ -275,6 +311,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a dama está no meio da diagonal com a torre atrás. Quando ela sair, a torre cai.",
+          "voz": "abf31bb21880",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c1b2",
+              "casas": ["b2"],
+              "aponta": "b2"
+            }
+          ]
         }
       }
     },
@@ -350,6 +398,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o peão ameaça virar dama. Se a torre preta der xeque, o seu rei se aproxima dela.",
+          "voz": "cc53cb9f27c1",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a8h8",
+              "casas": ["h8"],
+              "aponta": "h8"
+            }
+          ]
         }
       }
     },
@@ -412,6 +472,18 @@
             {
               "em": "Espeto",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o rei e a torre estão na mesma fileira: se ela capturar o peão, o xeque a espeta.",
+          "voz": "063aa67c1f72",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "h8h7",
+              "casas": ["h7"],
+              "aponta": "h7"
             }
           ]
         }

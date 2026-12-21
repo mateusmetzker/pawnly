@@ -72,6 +72,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o xeque na oitava fileira é mate. Um lance quieto poderia afogar o rei.",
+          "voz": "b8907723eb0e",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "h2h8",
+              "casas": ["h8"],
+              "aponta": "h8"
+            }
+          ]
         }
       }
     },
@@ -134,6 +146,18 @@
             {
               "em": "Isso",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o rei se aproxima deixando uma casa livre ao rei preto. Assim não há afogamento.",
+          "voz": "5113170825d1",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f5g6",
+              "casas": ["g6"],
+              "aponta": "g6"
             }
           ]
         }
@@ -205,6 +229,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque colada no rei e protegida, a dama dá xeque sem saída: é mate, não empate.",
+          "voz": "9161a7f7d961",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e7g7",
+              "casas": ["g7"],
+              "aponta": "g7"
+            }
+          ]
         }
       }
     },
@@ -267,6 +303,18 @@
             {
               "em": "Isso",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque na frente do peão o seu rei o detém de vez.",
+          "voz": "06ddb300ba40",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1e2",
+              "casas": ["e2"],
+              "aponta": "e2"
             }
           ]
         }
@@ -336,6 +384,18 @@
             {
               "em": "Perfeito",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque recuando reto você mantém a oposição, e o peão não passa. É empate.",
+          "voz": "0e234a9cd768",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e2e1",
+              "casas": ["e1"],
+              "aponta": "e1"
             }
           ]
         }
@@ -408,6 +468,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque de frente para o rei preto, ele não consegue avançar sem deixar o peão afogar você.",
+          "voz": "63ea4d7ab3cd",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1d1",
+              "casas": ["d1"],
+              "aponta": "d1"
+            }
+          ]
         }
       }
     },
@@ -473,6 +545,18 @@
             {
               "em": "Empate",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque bem diante do peão só resta às Pretas afogar o seu rei ou largar o peão. Empate.",
+          "voz": "ce7b0b3a69b6",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1e1",
+              "casas": ["e1"],
+              "aponta": "e1"
             }
           ]
         }

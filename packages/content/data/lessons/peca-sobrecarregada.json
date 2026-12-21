@@ -60,6 +60,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o defensor tem duas tarefas. Forçando uma, ele abandona a outra.",
+          "voz": "d55f159956a6",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "g5f6",
+              "casas": ["f6"],
+              "aponta": "f6"
+            }
+          ]
         }
       }
     },
@@ -117,6 +129,18 @@
             {
               "em": "Peça",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a dama preta tinha que cuidar de mais de uma peça. O bispo ficou solto.",
+          "voz": "8380ce44b8d5",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1d5",
+              "casas": ["d5"],
+              "aponta": "d5"
             }
           ]
         }
@@ -177,6 +201,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo é defendido por uma torre que também guarda a última fileira.",
+          "voz": "ec10b0ba8752",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c1c5",
+              "casas": ["c5"],
+              "aponta": "c5"
+            }
+          ]
         }
       }
     },
@@ -234,6 +270,18 @@
             {
               "em": "Xeque",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a torre preta saiu da última fileira. A sua entra e é mate.",
+          "voz": "139dbce46993",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1e8",
+              "casas": ["e8"],
+              "aponta": "e8"
             }
           ]
         }

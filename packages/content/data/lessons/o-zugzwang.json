@@ -61,6 +61,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o rei preto vai ter que andar, e qualquer lance larga a defesa do peão dele.",
+          "voz": "52e0f62659d2",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "b5c5",
+              "casas": ["c5"],
+              "aponta": "c5"
+            }
+          ]
         }
       }
     },
@@ -136,6 +148,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque as Pretas são obrigadas a mover o rei para longe do peão. É o zugzwang.",
+          "voz": "13fd1be8358d",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c5d5",
+              "casas": ["d5"],
+              "aponta": "d5"
+            }
+          ]
         }
       }
     },
@@ -193,6 +217,18 @@
             {
               "em": "Brilhante",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque é um lance de espera: se o peão capturar, o seu peão avança e dá mate.",
+          "voz": "fbdec044e0aa",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "a1a6",
+              "casas": ["a6"],
+              "aponta": "a6"
             }
           ]
         }
@@ -264,6 +300,18 @@
             {
               "em": "Xeque",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o peão dá xeque e o rei preto não tem para onde ir.",
+          "voz": "5ae2e0684e21",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "b6b7",
+              "casas": ["b7"],
+              "aponta": "b7"
             }
           ]
         }

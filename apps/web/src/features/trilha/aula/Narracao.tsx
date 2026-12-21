@@ -1,9 +1,11 @@
 import { t } from '../../../lib/i18n'
-import { Button } from '../../../ui'
+import { updateSettings, useSettings, VOICE_RATES, type VoiceRate } from '../../../lib/settings'
+import { Button, Segmented } from '../../../ui'
 import type { Aula } from './useAula'
 
 /** A legenda da fala, com os controles e o aviso de que a voz é de IA. */
 export function Narracao({ aula: { aula, controlador, estado } }: { aula: Aula }) {
+  const { voiceRate } = useSettings()
   if (!aula) return null
   const passo = [...aula.explica, aula.vez]
   // A dica e o elogio já estão no balão do Pip, que é a legenda deles.
@@ -38,6 +40,15 @@ export function Narracao({ aula: { aula, controlador, estado } }: { aula: Aula }
         <Button variant="ghost" fit onClick={() => controlador.dizer(passo)}>
           {t('trilha.aula.repetir')}
         </Button>
+        {aula.porque ? (
+          <Button
+            variant="ghost"
+            fit
+            onClick={() => controlador.dizer([aula.porque as NonNullable<typeof aula.porque>])}
+          >
+            {t('trilha.aula.porque')}
+          </Button>
+        ) : null}
         <Button variant="ghost" fit disabled={!estado.falando} onClick={() => controlador.pular()}>
           {t('trilha.aula.pular')}
         </Button>
@@ -45,6 +56,12 @@ export function Narracao({ aula: { aula, controlador, estado } }: { aula: Aula }
           {t(estado.mudo ? 'trilha.aula.comSom' : 'trilha.aula.mudo')}
         </Button>
       </div>
+      <Segmented
+        options={VOICE_RATES.map((rate) => ({ value: String(rate), label: t(`trilha.aula.ritmo.${rate * 100}`) }))}
+        value={String(voiceRate)}
+        onChange={(value) => updateSettings({ voiceRate: Number(value) as VoiceRate })}
+        label={t('trilha.aula.velocidade')}
+      />
       {estado.modo === 'legenda' ? null : (
         <small className="aula-voz">
           {t(estado.modo === 'audio' ? 'trilha.aula.vozIa' : 'trilha.aula.vozAparelho')}

@@ -46,6 +46,20 @@
         "locked": "Antes desta lição vem \"{title}\". Vamos por ela?",
         "lockedFar": "Antes desta lição vem \"{title}\". A sua próxima é \"{next}\".",
         "missing": "Não achei essa lição, mas a trilha tem outras esperando."
+      },
+      "previous": "Passo anterior",
+      "consequence": {
+        "captured": "Se jogar isso, perde {piece} em {square}.",
+        "mate": "Cuidado: depois desse lance vem mate em {square}.",
+        "loses": "Esse lance deixa o adversário levar {piece} em {square}."
+      },
+      "piece": {
+        "p": "o peão",
+        "n": "o cavalo",
+        "b": "o bispo",
+        "r": "a torre",
+        "q": "a dama",
+        "k": "o rei"
       }
     },
     "home": {
@@ -63,13 +77,20 @@
       "titulo": "Aula com o Pip",
       "pausar": "Pausar",
       "continuar": "Continuar",
-      "repetir": "Repetir",
+      "repetir": "Mostra de novo",
       "pular": "Pular",
       "mudo": "Mudo",
       "comSom": "Com som",
       "ouvir": "Ouvir o Pip",
       "vozIa": "Voz gerada por IA (Speechify).",
-      "vozAparelho": "Voz do aparelho."
+      "vozAparelho": "Voz do aparelho.",
+      "porque": "Por quê?",
+      "velocidade": "Velocidade da voz",
+      "ritmo": {
+        "75": "Devagar",
+        "100": "Normal",
+        "125": "Rápido"
+      }
     }
   }
 }

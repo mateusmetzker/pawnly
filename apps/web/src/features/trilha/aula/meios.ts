@@ -19,7 +19,7 @@ export const meiosDoNavegador: Meios = {
     const audio = new Audio(caminhoDoAudio(voz))
     return { audio: audio as unknown as Tocador, marcas }
   },
-  falarNoAparelho(texto, fim) {
+  falarNoAparelho(texto, fim, ritmo = 1) {
     const sintese = typeof window === 'undefined' ? undefined : window.speechSynthesis
     const vozes = sintese?.getVoices().filter((v) => /^pt/i.test(v.lang)) ?? []
     const voz = vozes.find((v) => /br/i.test(v.lang)) ?? vozes[0]
@@ -27,6 +27,7 @@ export const meiosDoNavegador: Meios = {
     const fala = new SpeechSynthesisUtterance(texto)
     fala.voice = voz
     fala.lang = voz.lang
+    fala.rate = ritmo
     fala.onend = fim
     sintese.cancel()
     sintese.speak(fala)

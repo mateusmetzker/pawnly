@@ -61,6 +61,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque ocupar o centro dá espaço e abre caminho para o bispo e a dama.",
+          "voz": "217d06b967e0",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e2e4",
+              "casas": ["e4"],
+              "aponta": "e4"
+            }
+          ]
         }
       }
     },
@@ -142,6 +154,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo sai para o centro e já ataca o peão de e5.",
+          "voz": "5f47772bb7d3",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "g1f3",
+              "casas": ["f3"],
+              "aponta": "f3"
+            }
+          ]
         }
       }
     },
@@ -204,6 +228,18 @@
             {
               "em": "Isso",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o bispo entra em jogo mirando f7, a casa mais fraca das Pretas.",
+          "voz": "ba5329c07108",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f1c4",
+              "casas": ["c4"],
+              "aponta": "c4"
             }
           ]
         }
@@ -272,6 +308,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o rei fica seguro cedo, antes de o centro abrir.",
+          "voz": "73c178fd31a3",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1g1",
+              "casas": ["g1"],
+              "aponta": "g1"
+            }
+          ]
         }
       }
     },
@@ -334,6 +382,18 @@
             {
               "em": "Tempo",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque você desenvolve uma peça e ganha tempo: a dama que saiu cedo tem que fugir.",
+          "voz": "a58138b905ad",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "b1c3",
+              "casas": ["c3"],
+              "aponta": "c3"
             }
           ]
         }
@@ -427,6 +487,18 @@
             {
               "em": "Defendido",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o peão bloqueia a ameaça de mate e ainda expulsa a dama.",
+          "voz": "22d481bc687e",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "g7g6",
+              "casas": ["g6"],
+              "aponta": "g6"
             }
           ]
         }

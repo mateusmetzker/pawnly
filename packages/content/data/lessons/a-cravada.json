@@ -78,6 +78,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o rei está atrás do cavalo, na mesma diagonal do bispo. Se o cavalo sair, o rei fica em xeque, então ele está preso.",
+          "voz": "76ea906d926a",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f1b5",
+              "casas": ["b5"],
+              "aponta": "b5"
+            }
+          ]
         }
       }
     },
@@ -146,6 +158,18 @@
             {
               "em": "Isso",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque peça cravada não foge. O peão em d5 ataca o cavalo, e ele não pode sair do lugar.",
+          "voz": "0fbff01d2e73",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d4d5",
+              "casas": ["d5"],
+              "aponta": "d5"
             }
           ]
         }
@@ -229,6 +253,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo de c6 parece defender d4, mas está cravado. Sem defensor de verdade, a dama está de graça.",
+          "voz": "097b23a1f73e",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f3d4",
+              "casas": ["d4"],
+              "aponta": "d4"
+            }
+          ]
         }
       }
     },
@@ -301,6 +337,18 @@
             {
               "em": "Cravada",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque a dama está na frente do rei na coluna e. A torre crava a dama: ela não pode sair, e a torre está protegida.",
+          "voz": "b13686cc7926",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "d1e1",
+              "casas": ["e1"],
+              "aponta": "e1"
             }
           ]
         }
@@ -377,6 +425,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque atrás do cavalo está a dama. Se o cavalo sair, o bispo captura a dama.",
+          "voz": "ae44489dbe20",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c1g5",
+              "casas": ["g5"],
+              "aponta": "g5"
+            }
+          ]
         }
       }
     },
@@ -434,6 +494,18 @@
             {
               "em": "Pressão",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo cravado não pode se mexer. Atacar de novo a mesma peça costuma ganhar material.",
+          "voz": "92435d4daa59",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "c3d5",
+              "casas": ["d5"],
+              "aponta": "d5"
             }
           ]
         }

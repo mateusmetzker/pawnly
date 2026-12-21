@@ -7,6 +7,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { AulaPasso, Fala, Lesson } from '@pawnly/core'
 import { DATA_DIR } from '../src/load'
+import { PORQUES } from './porques'
 import { roteiroDoPasso } from './roteiro'
 import { chaveDaFala } from './voz'
 
@@ -28,6 +29,12 @@ for (const nome of readdirSync(pasta).filter((n) => n.endsWith('.json'))) {
             acerto: rechaveada(pronta.acerto),
           }
         : roteiroDoPasso(passo, i === 0)
+    const porque = PORQUES[licao.id]?.[i]
+    if (!porque) throw new Error(`${licao.id} passo ${i + 1}: falta o porquê`)
+    const lance = (passo.expected[0] as string).slice(0, 4)
+    const para = lance.slice(2)
+    const em = /^\S+/.exec(porque)?.[0] as string
+    aula.porque = { texto: porque, voz: chaveDaFala(porque), cenas: [{ em, seta: lance, casas: [para], aponta: para }] }
     return { ...passo, aula }
   })
   writeFileSync(arquivo, `${JSON.stringify(licao, null, 2)}\n`)

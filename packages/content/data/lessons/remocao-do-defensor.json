@@ -79,6 +79,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo é o único guarda do bispo. Sem ele, o bispo cai no lance seguinte.",
+          "voz": "b096cad1d9d0",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "b5c6",
+              "casas": ["c6"],
+              "aponta": "c6"
+            }
+          ]
         }
       }
     },
@@ -143,6 +155,18 @@
             {
               "em": "Isso",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque expulsando o cavalo, a peça que ele defendia fica sozinha.",
+          "voz": "98e0d028dcf6",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "b4b5",
+              "casas": ["b5"],
+              "aponta": "b5"
             }
           ]
         }
@@ -232,6 +256,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque sem o cavalo de f6, o mate em h7 não tem mais quem impeça.",
+          "voz": "d1c975330c07",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "g5f6",
+              "casas": ["f6"],
+              "aponta": "f6"
+            }
+          ]
         }
       }
     },
@@ -307,6 +343,18 @@
             {
               "em": "Isso",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o xeque força a recaptura, e a dama perde o único defensor.",
+          "voz": "6daa7f1974eb",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e4f6",
+              "casas": ["f6"],
+              "aponta": "f6"
             }
           ]
         }
@@ -388,6 +436,18 @@
             {
               "em": "Sem",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o cavalo de e8 é quem protege g7. Tirando-o, a dama ameaça mate.",
+          "voz": "f93ba447b056",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e1e8",
+              "casas": ["e8"],
+              "aponta": "e8"
             }
           ]
         }

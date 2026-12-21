@@ -67,6 +67,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o peão que chega ao fim vira outra peça, e a dama é a mais forte.",
+          "voz": "4ab2fecfca52",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "b7b8",
+              "casas": ["b8"],
+              "aponta": "b8"
+            }
+          ]
         }
       }
     },
@@ -134,6 +146,18 @@
             {
               "em": "Dois",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque capturando na diagonal você leva a torre e promove no mesmo lance.",
+          "voz": "1778fa26da54",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e7d8",
+              "casas": ["d8"],
+              "aponta": "d8"
             }
           ]
         }
@@ -208,6 +232,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque a dama cobre a fileira e a casa f7. É mate.",
+          "voz": "1a90eacde449",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e7e8",
+              "casas": ["e8"],
+              "aponta": "e8"
+            }
+          ]
         }
       }
     },
@@ -279,6 +315,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque nem sempre é dama: só o cavalo dá o garfo no rei e na dama.",
+          "voz": "f2fdebb1eda7",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "f7f8",
+              "casas": ["f8"],
+              "aponta": "f8"
+            }
+          ]
         }
       }
     },
@@ -343,6 +391,18 @@
               "humor": "festa"
             }
           ]
+        },
+        "porque": {
+          "texto": "Porque o peão preto passou pela casa atacada. Só neste lance vale capturar en passant.",
+          "voz": "d08bf1f0fc39",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e5d6",
+              "casas": ["d6"],
+              "aponta": "d6"
+            }
+          ]
         }
       }
     },
@@ -400,6 +460,18 @@
             {
               "em": "Isso",
               "humor": "festa"
+            }
+          ]
+        },
+        "porque": {
+          "texto": "Porque o en passant existe para o peão não escapar andando duas casas.",
+          "voz": "11a4c47d0633",
+          "cenas": [
+            {
+              "em": "Porque",
+              "seta": "e5f6",
+              "casas": ["f6"],
+              "aponta": "f6"
             }
           ]
         }
