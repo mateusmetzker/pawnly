@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "A torre anda em linha reta. Quantas casas quiser, pela coluna ou pela fileira.",
-            "voz": "83566e9b8cae",
+            "voz": "7f16a3660fc7",
             "cenas": [
               {
                 "em": "A",
@@ -36,7 +36,7 @@
         ],
         "vez": {
           "texto": "Leve a torre de a1 até a8, no fim da coluna.",
-          "voz": "e2d0912c2104",
+          "voz": "3d85a7dfedd8",
           "cenas": [
             {
               "em": "torre",
@@ -47,7 +47,7 @@
         },
         "dica": {
           "texto": "Suba com a torre pela coluna a até a última casa, a8.",
-          "voz": "79520c10a07c",
+          "voz": "0d7aae3cdd0d",
           "cenas": [
             {
               "em": "Suba",
@@ -59,7 +59,7 @@
         },
         "acerto": {
           "texto": "Isso! A torre atravessa o tabuleiro num lance só.",
-          "voz": "b706e4fb3de3",
+          "voz": "2155d7beb335",
           "cenas": [
             {
               "em": "Isso",
@@ -79,7 +79,7 @@
         "explica": [
           {
             "texto": "Agora de lado. Pela fileira a torre também vai longe.",
-            "voz": "f9e031210ff3",
+            "voz": "aa0c91161161",
             "cenas": [
               {
                 "em": "Agora",
@@ -100,7 +100,7 @@
         ],
         "vez": {
           "texto": "Leve a torre de a4 até h4, do outro lado do tabuleiro.",
-          "voz": "b37cbcd6de9a",
+          "voz": "91495e0dc03e",
           "cenas": [
             {
               "em": "torre",
@@ -111,7 +111,7 @@
         },
         "dica": {
           "texto": "A torre anda para o lado quantas casas quiser: de a4 até h4.",
-          "voz": "566d3da9edd1",
+          "voz": "de33db7848d2",
           "cenas": [
             {
               "em": "A",
@@ -123,7 +123,7 @@
         },
         "acerto": {
           "texto": "Boa! Coluna ou fileira, a torre vai longe.",
-          "voz": "e3adde9c98a3",
+          "voz": "9fb6a63b63b0",
           "cenas": [
             {
               "em": "Boa",
@@ -143,7 +143,7 @@
         "explica": [
           {
             "texto": "A torre captura no caminho. Ela toma a primeira peça adversária que encontra na linha e fica na casa dela.",
-            "voz": "f02c5103c407",
+            "voz": "dd4382074165",
             "cenas": [
               {
                 "em": "A",
@@ -164,12 +164,12 @@
         ],
         "vez": {
           "texto": "Capture o peão preto em h4.",
-          "voz": "955b5bc7a729",
+          "voz": "e918038ced99",
           "cenas": []
         },
         "dica": {
           "texto": "O peão está na mesma fileira da torre. Vá de a4 até h4.",
-          "voz": "ab0aa480ca02",
+          "voz": "046577d61e45",
           "cenas": [
             {
               "em": "O",
@@ -181,7 +181,7 @@
         },
         "acerto": {
           "texto": "Capturou! A torre para na casa da peça que toma.",
-          "voz": "f6d599fca965",
+          "voz": "19b6fd0f35a9",
           "cenas": [
             {
               "em": "Capturou",
@@ -201,7 +201,7 @@
         "explica": [
           {
             "texto": "A torre não salta. Só o cavalo pula por cima das outras peças.",
-            "voz": "7b51b317ff28",
+            "voz": "f898467c1f44",
             "cenas": [
               {
                 "em": "A",
@@ -222,7 +222,7 @@
         ],
         "vez": {
           "texto": "O peão em a3 fecha a coluna, então a saída é pela fileira: leve a torre de a1 para d1.",
-          "voz": "10c3c067b0a4",
+          "voz": "c4b57d862e65",
           "cenas": [
             {
               "em": "torre",
@@ -233,7 +233,7 @@
         },
         "dica": {
           "texto": "Para cima o caminho está fechado. Ande de lado, de a1 para d1.",
-          "voz": "77151228a98e",
+          "voz": "5aa7094d9bc3",
           "cenas": [
             {
               "em": "Para",
@@ -245,7 +245,7 @@
         },
         "acerto": {
           "texto": "Isso! Com a coluna fechada, a torre sai pela fileira.",
-          "voz": "74e035a301e0",
+          "voz": "1253c2a0ca42",
           "cenas": [
             {
               "em": "Isso",
@@ -265,7 +265,7 @@
         "explica": [
           {
             "texto": "Torre na sétima. A sétima fileira é o lugar preferido da torre: dali ela ataca os peões que ainda não andaram.",
-            "voz": "a6276f794046",
+            "voz": "b2767b9179d6",
             "cenas": [
               {
                 "em": "Torre",
@@ -288,7 +288,7 @@
         ],
         "vez": {
           "texto": "Leve a torre de d1 para d7.",
-          "voz": "7a08e9257a54",
+          "voz": "99cc57c3b057",
           "cenas": [
             {
               "em": "torre",
@@ -299,7 +299,7 @@
         },
         "dica": {
           "texto": "Suba pela coluna d até a fileira dos peões pretos e pare em d7.",
-          "voz": "fb8b83e3b6b6",
+          "voz": "243a671028f4",
           "cenas": [
             {
               "em": "Suba",
@@ -311,7 +311,7 @@
         },
         "acerto": {
           "texto": "Ótimo! Na sétima fileira a torre ataca dois peões de uma vez.",
-          "voz": "b9100a296fe3",
+          "voz": "58552ad0e664",
           "cenas": [
             {
               "em": "Ótimo",

@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "A dama anda como a torre. Em linha reta, quantas casas quiser.",
-            "voz": "de03234298a7",
+            "voz": "d35e83ec1409",
             "cenas": [
               {
                 "em": "A",
@@ -36,7 +36,7 @@
         ],
         "vez": {
           "texto": "Leve a dama de d1 até d8, no fim da coluna.",
-          "voz": "cd093251ed54",
+          "voz": "e0e4ca6dddd6",
           "cenas": [
             {
               "em": "dama",
@@ -47,7 +47,7 @@
         },
         "dica": {
           "texto": "Suba pela coluna d, de d1 até d8.",
-          "voz": "215a3ba68b65",
+          "voz": "0be53759f558",
           "cenas": [
             {
               "em": "Suba",
@@ -59,7 +59,7 @@
         },
         "acerto": {
           "texto": "Isso! Em linha reta a dama anda como uma torre.",
-          "voz": "a5ced45a801d",
+          "voz": "3b3c3cf7b6a4",
           "cenas": [
             {
               "em": "Isso",
@@ -79,7 +79,7 @@
         "explica": [
           {
             "texto": "E também como o bispo. Na diagonal, quantas casas quiser. Por isso a dama é a peça mais forte.",
-            "voz": "6a83fdb5a814",
+            "voz": "816fae37dc56",
             "cenas": [
               {
                 "em": "E",
@@ -106,7 +106,7 @@
         ],
         "vez": {
           "texto": "Leve a dama de d1 para h5.",
-          "voz": "675db5b6f420",
+          "voz": "3675d99510b2",
           "cenas": [
             {
               "em": "dama",
@@ -117,7 +117,7 @@
         },
         "dica": {
           "texto": "Siga a diagonal a partir de d1: e2, f3, g4 e h5.",
-          "voz": "508fb7b05a87",
+          "voz": "264a4c00f58d",
           "cenas": [
             {
               "em": "Siga",
@@ -129,7 +129,7 @@
         },
         "acerto": {
           "texto": "Boa! Torre e bispo numa peça só: essa é a dama.",
-          "voz": "ca52852c64b9",
+          "voz": "3c79febe928d",
           "cenas": [
             {
               "em": "Boa",
@@ -149,7 +149,7 @@
         "explica": [
           {
             "texto": "A dama captura em qualquer linha. Coluna, fileira ou diagonal: se a peça está na linha da dama e sem defesa, é sua.",
-            "voz": "28713d383ff5",
+            "voz": "b89c5b81a48e",
             "cenas": [
               {
                 "em": "A",
@@ -176,12 +176,12 @@
         ],
         "vez": {
           "texto": "Capture a torre preta em b7.",
-          "voz": "8474aea18147",
+          "voz": "2c9cebb8d952",
           "cenas": []
         },
         "dica": {
           "texto": "A torre está na mesma coluna da dama. Suba de b1 até b7.",
-          "voz": "79f9da67c102",
+          "voz": "1f74aa60e5fb",
           "cenas": [
             {
               "em": "A",
@@ -193,7 +193,7 @@
         },
         "acerto": {
           "texto": "Capturou! E ainda deu xeque no rei.",
-          "voz": "35dbae534f36",
+          "voz": "b5df75bf8f82",
           "cenas": [
             {
               "em": "Capturou",
@@ -213,7 +213,7 @@
         "explica": [
           {
             "texto": "Peça solta primeiro. A dama vale muito: capturar o peão em d5, que está defendido, custaria a própria dama.",
-            "voz": "8d1437f01fe0",
+            "voz": "0f526167e56a",
             "cenas": [
               {
                 "em": "Peça",
@@ -245,12 +245,12 @@
         ],
         "vez": {
           "texto": "O cavalo em a4 está sem defesa: capture-o.",
-          "voz": "f7dcdc4a70ad",
+          "voz": "9b08db68983d",
           "cenas": []
         },
         "dica": {
           "texto": "Olhe a diagonal da dama para a esquerda: de d1 até a4.",
-          "voz": "2fc8fb4d6a37",
+          "voz": "c18d10a8b6b1",
           "cenas": [
             {
               "em": "Olhe",
@@ -262,7 +262,7 @@
         },
         "acerto": {
           "texto": "Isso! Peça sem defesa se captura; peça defendida, pense duas vezes.",
-          "voz": "3b51ceef4cb7",
+          "voz": "3394f113cbda",
           "cenas": [
             {
               "em": "Isso",
@@ -282,7 +282,7 @@
         "explica": [
           {
             "texto": "Duas ameaças num lance. Como alcança todas as linhas, a dama ataca duas peças de uma vez com facilidade.",
-            "voz": "2c6622a31422",
+            "voz": "94344cfbd149",
             "cenas": [
               {
                 "em": "Duas",
@@ -303,7 +303,7 @@
         ],
         "vez": {
           "texto": "Leve a dama a d5: xeque no rei e ataque à torre.",
-          "voz": "19d8a03fbc0e",
+          "voz": "baf589922e96",
           "cenas": [
             {
               "em": "dama",
@@ -314,7 +314,7 @@
         },
         "dica": {
           "texto": "Procure a casa de onde a dama enxerga o rei em g8 e a torre em a8, cada um numa diagonal.",
-          "voz": "e4946b2f0636",
+          "voz": "efecb15d48e2",
           "cenas": [
             {
               "em": "Procure",
@@ -326,7 +326,7 @@
         },
         "acerto": {
           "texto": "Ataque duplo! O rei sai do xeque e a torre fica para a dama.",
-          "voz": "3c25778eca2f",
+          "voz": "5e066967fd37",
           "cenas": [
             {
               "em": "Ataque",

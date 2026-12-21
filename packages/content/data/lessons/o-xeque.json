@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Xeque é atacar o rei. Quando uma peça ameaça o rei, ele está em xeque e precisa resolver isso no lance seguinte.",
-            "voz": "37eb89947412",
+            "voz": "2625f9061036",
             "cenas": [
               {
                 "em": "Xeque",
@@ -38,7 +38,7 @@
         ],
         "vez": {
           "texto": "Leve a torre de a1 para a8 e dê xeque.",
-          "voz": "8e6816bf053a",
+          "voz": "a560907e22ba",
           "cenas": [
             {
               "em": "torre",
@@ -49,7 +49,7 @@
         },
         "dica": {
           "texto": "Suba a torre até a8. Dali ela ataca o rei pela fileira.",
-          "voz": "f6821e8f77e2",
+          "voz": "1113d0486ccf",
           "cenas": [
             {
               "em": "Suba",
@@ -61,7 +61,7 @@
         },
         "acerto": {
           "texto": "Xeque! O rei preto é obrigado a responder.",
-          "voz": "f1a86c78fb89",
+          "voz": "0b997aec6610",
           "cenas": [
             {
               "em": "Xeque",
@@ -81,7 +81,7 @@
         "explica": [
           {
             "texto": "Fuja do xeque. Agora o xeque é no seu rei, vindo da torre.",
-            "voz": "6ed144c0ceaa",
+            "voz": "1c46e9464c47",
             "cenas": [
               {
                 "em": "Fuja",
@@ -103,12 +103,12 @@
         ],
         "vez": {
           "texto": "A primeira saída é andar para uma casa que nenhuma peça adversária ataca: saia da coluna e.",
-          "voz": "839b361b3ed0",
+          "voz": "d43adcb10c67",
           "cenas": []
         },
         "dica": {
           "texto": "O rei precisa sair da coluna e. As casas d1 e f1 estão livres.",
-          "voz": "f1e17daa0c51",
+          "voz": "be3bc67438a7",
           "cenas": [
             {
               "em": "O",
@@ -120,7 +120,7 @@
         },
         "acerto": {
           "texto": "Isso! Fugir para uma casa segura resolve o xeque.",
-          "voz": "3ae2b4c77ede",
+          "voz": "56f8c7a1083d",
           "cenas": [
             {
               "em": "Isso",
@@ -140,7 +140,7 @@
         "explica": [
           {
             "texto": "Bloqueie o xeque. A segunda saída é pôr uma peça entre o rei e quem dá o xeque. Use o bispo: com a dama o bloqueio sairia caro demais.",
-            "voz": "94352210e8a7",
+            "voz": "a6d2a6663b19",
             "cenas": [
               {
                 "em": "Bloqueie",
@@ -177,7 +177,7 @@
         ],
         "vez": {
           "texto": "Ponha o bispo em e2.",
-          "voz": "f6597edbe447",
+          "voz": "69d54397bb0d",
           "cenas": [
             {
               "em": "bispo",
@@ -188,7 +188,7 @@
         },
         "dica": {
           "texto": "O bispo de f1 chega a e2 com um passo na diagonal e tapa a coluna.",
-          "voz": "687e95bfa519",
+          "voz": "d07b326977f9",
           "cenas": [
             {
               "em": "O",
@@ -200,7 +200,7 @@
         },
         "acerto": {
           "texto": "Bloqueado! O bispo ficou entre o rei e a torre.",
-          "voz": "784e92c05306",
+          "voz": "42d3447ddacc",
           "cenas": [
             {
               "em": "Bloqueado",
@@ -220,7 +220,7 @@
         "explica": [
           {
             "texto": "Capture quem dá xeque. A terceira saída é tomar a peça atacante, e o problema acaba ali. Xeque de cavalo nem pode ser bloqueado.",
-            "voz": "548137c7917a",
+            "voz": "19a0199bb0d6",
             "cenas": [
               {
                 "em": "Capture",
@@ -242,7 +242,7 @@
         ],
         "vez": {
           "texto": "Capture o cavalo em f3 com um peão.",
-          "voz": "e7bfdcec446f",
+          "voz": "8a391cbc8dd8",
           "cenas": [
             {
               "em": "peão",
@@ -253,7 +253,7 @@
         },
         "dica": {
           "texto": "Dois peões alcançam f3 na diagonal: o de g2 e o de e2.",
-          "voz": "dfddc3eb6391",
+          "voz": "b66c66350b6e",
           "cenas": [
             {
               "em": "Dois",
@@ -265,7 +265,7 @@
         },
         "acerto": {
           "texto": "Capturado! Tomar quem dá o xeque costuma ser a melhor saída.",
-          "voz": "2800d0b5b43f",
+          "voz": "11213c46d772",
           "cenas": [
             {
               "em": "Capturado",
@@ -285,7 +285,7 @@
         "explica": [
           {
             "texto": "Xeque na diagonal. Toda peça dá xeque do jeito que anda.",
-            "voz": "a95a897d9a09",
+            "voz": "b20218e08d70",
             "cenas": [
               {
                 "em": "Xeque",
@@ -310,7 +310,7 @@
         ],
         "vez": {
           "texto": "Leve o bispo de f1 para c4 e ataque o rei preto pela diagonal.",
-          "voz": "1dedf0336923",
+          "voz": "e460ac0dcb4c",
           "cenas": [
             {
               "em": "bispo",
@@ -321,7 +321,7 @@
         },
         "dica": {
           "texto": "De c4 a diagonal segue por d5, e6 e f7 até o rei em g8.",
-          "voz": "c1e87b8df317",
+          "voz": "82057cd8f9da",
           "cenas": [
             {
               "em": "De",
@@ -333,7 +333,7 @@
         },
         "acerto": {
           "texto": "Xeque de bispo! Cada peça ataca do seu jeito.",
-          "voz": "49f85342b62e",
+          "voz": "1aeee858e749",
           "cenas": [
             {
               "em": "Xeque",
@@ -353,7 +353,7 @@
         "explica": [
           {
             "texto": "Escolha a melhor saída. A dama preta deu xeque, mas entrou numa casa vigiada pela sua torre.",
-            "voz": "872106908c24",
+            "voz": "b1a7ac0d4211",
             "cenas": [
               {
                 "em": "Escolha",
@@ -380,12 +380,12 @@
         ],
         "vez": {
           "texto": "Fugir não dá e bloquear também não: capture a dama.",
-          "voz": "81a36499dab0",
+          "voz": "ffae7b8ad6bd",
           "cenas": []
         },
         "dica": {
           "texto": "A torre de a1 e a dama estão na mesma fileira. Capture em d1.",
-          "voz": "d6098cc5c036",
+          "voz": "f0ce1cdff7a6",
           "cenas": [
             {
               "em": "A",
@@ -397,7 +397,7 @@
         },
         "acerto": {
           "texto": "Que troca! O xeque custou a dama às Pretas.",
-          "voz": "51f4587cfe40",
+          "voz": "03487092c7ee",
           "cenas": [
             {
               "em": "Que",

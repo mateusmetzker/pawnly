@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "O espeto é o inverso da cravada. A peça mais valiosa fica na frente: quando ela sai da linha, a de trás é capturada.",
-            "voz": "0a5df7f66d61",
+            "voz": "8ce88d3ca25d",
             "cenas": [
               {
                 "em": "O",
@@ -26,7 +26,7 @@
         ],
         "vez": {
           "texto": "Dê xeque na fila 4 e ganhe a torre que está atrás do rei.",
-          "voz": "545958df31c2",
+          "voz": "6d8bc98c98a1",
           "cenas": [
             {
               "em": "torre",
@@ -37,7 +37,7 @@
         },
         "dica": {
           "texto": "Rei e torre pretos estão na mesma fila. Sua torre entra nessa fila por a4.",
-          "voz": "3f6528b1d89f",
+          "voz": "dce10ab40ec6",
           "cenas": [
             {
               "em": "Rei",
@@ -49,7 +49,7 @@
         },
         "acerto": {
           "texto": "Espeto! O rei sai do xeque e a torre de h4 fica sem proteção.",
-          "voz": "d928d25a779c",
+          "voz": "28f7fe582d52",
           "cenas": [
             {
               "em": "Espeto",
@@ -69,7 +69,7 @@
         "explica": [
           {
             "texto": "Espeto na diagonal. O bispo também faz espeto: rei na frente, dama atrás, na mesma diagonal. Dê o xeque em b2.",
-            "voz": "4a806fdac100",
+            "voz": "6bef3945e1ab",
             "cenas": [
               {
                 "em": "Espeto",
@@ -115,12 +115,12 @@
         ],
         "vez": {
           "texto": "Quando o rei sair, a dama fica na mira.",
-          "voz": "aaf8f4c9327e",
+          "voz": "20c31b2b8c0b",
           "cenas": []
         },
         "dica": {
           "texto": "Rei em d4 e dama em g7 estão na grande diagonal. O bispo entra nela pela casa b2.",
-          "voz": "840c5a60e17f",
+          "voz": "fe20239f8d09",
           "cenas": [
             {
               "em": "Rei",
@@ -132,7 +132,7 @@
         },
         "acerto": {
           "texto": "Que espeto! O rei sai da diagonal e o bispo captura a dama.",
-          "voz": "76dfc2005a7d",
+          "voz": "42a23fc5dec2",
           "cenas": [
             {
               "em": "Que",
@@ -152,7 +152,7 @@
         "explica": [
           {
             "texto": "A dama espeta de longe. Ela faz espeto em filas, colunas e diagonais.",
-            "voz": "038f7ce62434",
+            "voz": "79fbfac63c46",
             "cenas": [
               {
                 "em": "A",
@@ -168,12 +168,12 @@
         ],
         "vez": {
           "texto": "O rei preto e a torre estão na mesma diagonal: dê o xeque de uma casa segura e ganhe a torre.",
-          "voz": "3cb28bf4d358",
+          "voz": "74475fbd6777",
           "cenas": []
         },
         "dica": {
           "texto": "A diagonal passa por d4, f6 e h8. Sua dama chega a d4 subindo pela coluna d.",
-          "voz": "00b3db4879a7",
+          "voz": "69211e86f731",
           "cenas": [
             {
               "em": "A",
@@ -185,7 +185,7 @@
         },
         "acerto": {
           "texto": "Xeque e espeto! O rei se afasta e a torre de h8 é sua.",
-          "voz": "67fe977bf6d6",
+          "voz": "f44cd5da1981",
           "cenas": [
             {
               "em": "Xeque",
@@ -205,7 +205,7 @@
         "explica": [
           {
             "texto": "Espeto sem xeque. A peça da frente não precisa ser o rei: basta valer mais que a de trás. A dama preta e a torre de h8 estão na mesma diagonal.",
-            "voz": "c8603f157f0e",
+            "voz": "61ed041eb1d5",
             "cenas": [
               {
                 "em": "Espeto",
@@ -245,7 +245,7 @@
         ],
         "vez": {
           "texto": "Ataque a dama com o bispo, em b2.",
-          "voz": "627bf1111410",
+          "voz": "658c4012de2d",
           "cenas": [
             {
               "em": "bispo",
@@ -256,7 +256,7 @@
         },
         "dica": {
           "texto": "A grande diagonal vai de a1 a h8 e passa pela dama em e5. O bispo entra nela por b2, protegido pelo rei.",
-          "voz": "caae58a592b1",
+          "voz": "566a5fd9e396",
           "cenas": [
             {
               "em": "A",
@@ -268,7 +268,7 @@
         },
         "acerto": {
           "texto": "Boa! A dama precisa sair da diagonal, e a torre do canto fica para o bispo.",
-          "voz": "69a4da9342b3",
+          "voz": "db6f8ff3d03e",
           "cenas": [
             {
               "em": "Boa",
@@ -288,7 +288,7 @@
         "explica": [
           {
             "texto": "Prepare o espeto. Seu peão quer promover, mas a torre de a8 está na frente dele.",
-            "voz": "1886a296b9d9",
+            "voz": "2079da547278",
             "cenas": [
               {
                 "em": "Prepare",
@@ -320,7 +320,7 @@
         ],
         "vez": {
           "texto": "Jogue a torre para h8: se as Pretas capturarem o peão, rei e torre ficam na mesma fila.",
-          "voz": "b51caa4fcdd2",
+          "voz": "e752fe07be60",
           "cenas": [
             {
               "em": "torre",
@@ -331,7 +331,7 @@
         },
         "dica": {
           "texto": "Saia com a torre para o canto h8. O peão fica livre para promover e você arma o truque.",
-          "voz": "a5dfd8c39de3",
+          "voz": "3ec24539573a",
           "cenas": [
             {
               "em": "Saia",
@@ -343,7 +343,7 @@
         },
         "acerto": {
           "texto": "Isso! Agora o peão ameaça virar dama, e capturá-lo custa caro.",
-          "voz": "5ca5f210fec7",
+          "voz": "cd409c4f76be",
           "cenas": [
             {
               "em": "Isso",
@@ -363,7 +363,7 @@
         "explica": [
           {
             "texto": "Feche o espeto. As Pretas capturaram o peão, e agora o rei e a torre estão na sétima fila.",
-            "voz": "5067fb00ccee",
+            "voz": "1bfe8672a518",
             "cenas": [
               {
                 "em": "Feche",
@@ -384,7 +384,7 @@
         ],
         "vez": {
           "texto": "Dê xeque com a torre nessa fila e ganhe a torre de a7.",
-          "voz": "7a08723c3613",
+          "voz": "160ab7751d3f",
           "cenas": [
             {
               "em": "torre",
@@ -395,7 +395,7 @@
         },
         "dica": {
           "texto": "Rei em f7 e torre em a7 estão na mesma fila. Sua torre desce uma casa, até h7.",
-          "voz": "1c8351c52758",
+          "voz": "e23ff0d889b4",
           "cenas": [
             {
               "em": "Rei",
@@ -407,7 +407,7 @@
         },
         "acerto": {
           "texto": "Espeto perfeito! O rei sai do xeque e você captura a torre.",
-          "voz": "524b38799eff",
+          "voz": "f34d4a7270f1",
           "cenas": [
             {
               "em": "Espeto",

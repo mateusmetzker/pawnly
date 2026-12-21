@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Comece pelo centro. As quatro casas do meio valem ouro: dali as peças alcançam o tabuleiro todo.",
-            "voz": "d67a4cca4218",
+            "voz": "8af06358a0fb",
             "cenas": [
               {
                 "em": "Comece",
@@ -31,7 +31,7 @@
         ],
         "vez": {
           "texto": "Avance dois passos o peão do rei, até e4, e abra caminho para o bispo e a dama.",
-          "voz": "956b3941294b",
+          "voz": "3ff05d111572",
           "cenas": [
             {
               "em": "peão",
@@ -42,7 +42,7 @@
         },
         "dica": {
           "texto": "Os peões centrais estão em d2 e e2. Leve um deles duas casas à frente.",
-          "voz": "b292a9867544",
+          "voz": "1a1bd66419e1",
           "cenas": [
             {
               "em": "Os",
@@ -54,7 +54,7 @@
         },
         "acerto": {
           "texto": "Ótimo começo! Um peão no centro e duas peças com caminho livre.",
-          "voz": "5218158fea00",
+          "voz": "7db6e33c1d72",
           "cenas": [
             {
               "em": "Ótimo",
@@ -74,7 +74,7 @@
         "explica": [
           {
             "texto": "Cavalos antes dos bispos. Desenvolver é tirar as peças da fila de trás. O cavalo já sabe a melhor casa dele: f3, de onde ataca o peão de e5 e olha para o centro.",
-            "voz": "ee670183978f",
+            "voz": "59fa57da6bc4",
             "cenas": [
               {
                 "em": "Cavalos",
@@ -112,7 +112,7 @@
         ],
         "vez": {
           "texto": "Leve o cavalo de g1 a f3.",
-          "voz": "10ef439a8581",
+          "voz": "ba0d156bafec",
           "cenas": [
             {
               "em": "cavalo",
@@ -123,7 +123,7 @@
         },
         "dica": {
           "texto": "O cavalo de g1 salta em L para f3. Na borda, em h3, ele alcançaria menos casas.",
-          "voz": "e3fe83208208",
+          "voz": "e770ce9eb6c7",
           "cenas": [
             {
               "em": "O",
@@ -135,7 +135,7 @@
         },
         "acerto": {
           "texto": "Boa! Peça desenvolvida e uma ameaça de quebra: o peão de e5 está atacado.",
-          "voz": "7351e8385fa6",
+          "voz": "ece6d3ae183f",
           "cenas": [
             {
               "em": "Boa",
@@ -155,7 +155,7 @@
         "explica": [
           {
             "texto": "Agora o bispo. Cada lance da abertura deve pôr uma peça nova em jogo.",
-            "voz": "b36a6abb84a9",
+            "voz": "19212ebaab44",
             "cenas": [
               {
                 "em": "Agora",
@@ -176,7 +176,7 @@
         ],
         "vez": {
           "texto": "Tire o bispo de f1: em c4 ele mira o ponto fraco f7, ao lado do rei preto, e libera o roque.",
-          "voz": "87ec081a8d91",
+          "voz": "38c56a39a567",
           "cenas": [
             {
               "em": "bispo",
@@ -187,7 +187,7 @@
         },
         "dica": {
           "texto": "O bispo sai pela diagonal aberta pelo peão de e4. Pare em c4, apontando para f7.",
-          "voz": "808508095852",
+          "voz": "92f4fc8931da",
           "cenas": [
             {
               "em": "O",
@@ -199,7 +199,7 @@
         },
         "acerto": {
           "texto": "Isso! Três lances, três peças úteis, e o roque já está liberado.",
-          "voz": "510c11b3aeb6",
+          "voz": "34017c006489",
           "cenas": [
             {
               "em": "Isso",
@@ -219,7 +219,7 @@
         "explica": [
           {
             "texto": "Rei em segurança. No centro o rei fica na linha de tiro. O roque o leva para trás dos peões e ainda põe a torre em jogo.",
-            "voz": "b1879c84dbd9",
+            "voz": "81feb82603a9",
             "cenas": [
               {
                 "em": "Rei",
@@ -242,7 +242,7 @@
         ],
         "vez": {
           "texto": "As casas entre rei e torre já estão livres: faça o roque pequeno.",
-          "voz": "4a2d47fe8c28",
+          "voz": "22e335085542",
           "cenas": [
             {
               "em": "rei",
@@ -253,7 +253,7 @@
         },
         "dica": {
           "texto": "Toque no rei e leve-o duas casas para a direita, até g1. A torre pula para o outro lado.",
-          "voz": "2a72b85aa9c1",
+          "voz": "57d772926620",
           "cenas": [
             {
               "em": "Toque",
@@ -265,7 +265,7 @@
         },
         "acerto": {
           "texto": "Roque feito! Centro, peças desenvolvidas e rei seguro: a abertura ideal.",
-          "voz": "b169ad4823c3",
+          "voz": "0cc55394becc",
           "cenas": [
             {
               "em": "Roque",
@@ -285,7 +285,7 @@
         "explica": [
           {
             "texto": "A dama não sai cedo. As Pretas trouxeram a dama para o centro logo no segundo lance. Aproveite: desenvolva uma peça atacando a dama e ganhe um lance de presente.",
-            "voz": "4ead5641ae63",
+            "voz": "dd059e52276c",
             "cenas": [
               {
                 "em": "A",
@@ -306,7 +306,7 @@
         ],
         "vez": {
           "texto": "Leve o cavalo a c3.",
-          "voz": "f9ca13b0d213",
+          "voz": "2d046c13a0e9",
           "cenas": [
             {
               "em": "cavalo",
@@ -317,7 +317,7 @@
         },
         "dica": {
           "texto": "O cavalo de b1 salta para c3 e ataca a dama em d5. Ela vai ter que andar de novo.",
-          "voz": "243dff1c57e2",
+          "voz": "cc6e60c73a7f",
           "cenas": [
             {
               "em": "O",
@@ -329,7 +329,7 @@
         },
         "acerto": {
           "texto": "Tempo ganho! Você desenvolveu uma peça e a dama preta precisa fugir.",
-          "voz": "be0c8ad3de11",
+          "voz": "f412d2b3b1b3",
           "cenas": [
             {
               "em": "Tempo",
@@ -349,7 +349,7 @@
         "explica": [
           {
             "texto": "Defenda o ponto f7. Você joga de Pretas. A dama de h5 e o bispo de c4 miram f7, e a ameaça é mate em um lance: o mate do pastor.",
-            "voz": "737bd1e88299",
+            "voz": "7ae3442658f9",
             "cenas": [
               {
                 "em": "Defenda",
@@ -399,7 +399,7 @@
         ],
         "vez": {
           "texto": "Feche o caminho da dama com o peão: jogue g6.",
-          "voz": "6665fa825430",
+          "voz": "f24c2a28031e",
           "cenas": [
             {
               "em": "peão",
@@ -410,7 +410,7 @@
         },
         "dica": {
           "texto": "A dama branca quer capturar em f7. O peão de g7 avança uma casa, bloqueia e ainda ataca a dama.",
-          "voz": "10fd5ac3a65e",
+          "voz": "e41211c867fd",
           "cenas": [
             {
               "em": "A",
@@ -422,7 +422,7 @@
         },
         "acerto": {
           "texto": "Defendido! Quem sai cedo com a dama acaba fugindo com ela.",
-          "voz": "de17057fece8",
+          "voz": "cad8735ecf55",
           "cenas": [
             {
               "em": "Defendido",

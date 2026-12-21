@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Oi! Eu sou o Pip, e sou um peão. Vou te mostrar como eu ando.",
-            "voz": "546df8f65247",
+            "voz": "7192a6dfb2e0",
             "cenas": [
               {
                 "em": "Oi",
@@ -30,7 +30,7 @@
           },
           {
             "texto": "O peão anda para frente. Cada casa tem um nome: a letra da coluna e o número da fileira. Esta é a casa e2.",
-            "voz": "086d5643ffd5",
+            "voz": "7776a96bb528",
             "cenas": [
               {
                 "em": "frente",
@@ -55,7 +55,7 @@
           },
           {
             "texto": "No primeiro lance, ele pode andar duas casas. Olha só: de e2 até e4.",
-            "voz": "df928f8562fb",
+            "voz": "d19cb85d58e2",
             "cenas": [
               {
                 "em": "duas",
@@ -73,7 +73,7 @@
         ],
         "vez": {
           "texto": "Agora é você. Leve o peão de e2 para e4.",
-          "voz": "838b0f8ccf6a",
+          "voz": "de95c9dd9694",
           "cenas": [
             {
               "em": "Leve",
@@ -84,7 +84,7 @@
         },
         "dica": {
           "texto": "Quase! Toque no peão em e2 e depois na casa e4, duas casas à frente.",
-          "voz": "f7e00043e6d0",
+          "voz": "00ea6ca62369",
           "cenas": [
             {
               "em": "Toque",
@@ -101,7 +101,7 @@
         },
         "acerto": {
           "texto": "Isso! No primeiro lance o peão pode andar duas casas.",
-          "voz": "f5e306bbc727",
+          "voz": "78d379219f66",
           "cenas": [
             {
               "em": "Isso",
@@ -121,7 +121,7 @@
         "explica": [
           {
             "texto": "Depois do primeiro lance, o peão anda só uma casa, sempre para frente.",
-            "voz": "e20ddb8c57e9",
+            "voz": "96f9f5b0d932",
             "cenas": [
               {
                 "em": "Depois",
@@ -142,7 +142,7 @@
           },
           {
             "texto": "E ele nunca volta. Para trás, não dá.",
-            "voz": "40120ff1bbb8",
+            "voz": "6d5eb6c517f8",
             "cenas": [
               {
                 "em": "nunca",
@@ -155,7 +155,7 @@
         ],
         "vez": {
           "texto": "Sua vez: avance o peão de e4 para e5.",
-          "voz": "5f5f57b0ece7",
+          "voz": "f97685c7740c",
           "cenas": [
             {
               "em": "avance",
@@ -166,7 +166,7 @@
         },
         "dica": {
           "texto": "O peão não volta nem anda de lado. Leve de e4 para e5.",
-          "voz": "4b50142f14d7",
+          "voz": "2154fdeabfb0",
           "cenas": [
             {
               "em": "volta",
@@ -182,7 +182,7 @@
         },
         "acerto": {
           "texto": "Boa! Agora é uma casa por vez, sempre para frente.",
-          "voz": "451da95dccd7",
+          "voz": "eb40ddf6a232",
           "cenas": [
             {
               "em": "Boa",
@@ -202,7 +202,7 @@
         "explica": [
           {
             "texto": "Aqui está o truque. O peão anda reto, mas captura diferente.",
-            "voz": "6c2950350b12",
+            "voz": "43fcc636717a",
             "cenas": [
               {
                 "em": "Aqui",
@@ -225,7 +225,7 @@
           },
           {
             "texto": "Uma casa na diagonal, para frente. Assim.",
-            "voz": "a36d8ae1663d",
+            "voz": "7657fa6166a8",
             "cenas": [
               {
                 "em": "diagonal",
@@ -241,7 +241,7 @@
         ],
         "vez": {
           "texto": "Agora capture o peão preto em d5.",
-          "voz": "ae7332e90ec9",
+          "voz": "ad456cb1e6f7",
           "cenas": [
             {
               "em": "preto",
@@ -252,7 +252,7 @@
         },
         "dica": {
           "texto": "Para capturar, o peão vai uma casa na diagonal: de e4 para d5.",
-          "voz": "5387bc3042d2",
+          "voz": "4c2f39ac4962",
           "cenas": [
             {
               "em": "diagonal",
@@ -264,7 +264,7 @@
         },
         "acerto": {
           "texto": "Muito bem, o peão captura na diagonal!",
-          "voz": "be81077b7582",
+          "voz": "1d1846ae36a0",
           "cenas": [
             {
               "em": "Muito",
@@ -284,7 +284,7 @@
         "explica": [
           {
             "texto": "E quando tem alguém bem na minha frente? Eu travo.",
-            "voz": "184b0e248857",
+            "voz": "44bb47798d58",
             "cenas": [
               {
                 "em": "E",
@@ -304,7 +304,7 @@
           },
           {
             "texto": "Não capturo de frente. Mas a diagonal continua aberta.",
-            "voz": "863a375673cc",
+            "voz": "d6d838a40082",
             "cenas": [
               {
                 "em": "Não",
@@ -321,7 +321,7 @@
         ],
         "vez": {
           "texto": "Sua vez: ache a captura.",
-          "voz": "5f2f79221564",
+          "voz": "536875802a1b",
           "cenas": [
             {
               "em": "Sua",
@@ -332,7 +332,7 @@
         },
         "dica": {
           "texto": "De frente o peão fica parado. Olhe a diagonal: de e4 para d5.",
-          "voz": "b3f3980b6b79",
+          "voz": "aaec1f411516",
           "cenas": [
             {
               "em": "parado",
@@ -348,7 +348,7 @@
         },
         "acerto": {
           "texto": "Isso! Travado de frente, o peão ainda captura na diagonal.",
-          "voz": "7fadfa868762",
+          "voz": "c7f1a9d695f8",
           "cenas": [
             {
               "em": "Isso",
@@ -368,7 +368,7 @@
         "explica": [
           {
             "texto": "O meu momento preferido: a promoção.",
-            "voz": "744cbe49140a",
+            "voz": "821af5884f83",
             "cenas": [
               {
                 "em": "O",
@@ -384,7 +384,7 @@
           },
           {
             "texto": "O peão que chega à última fileira vira outra peça. Quase sempre, a melhor escolha é a dama.",
-            "voz": "24563d45117d",
+            "voz": "f5feebb6fc04",
             "cenas": [
               {
                 "em": "última",
@@ -404,7 +404,7 @@
         ],
         "vez": {
           "texto": "Agora você. Avance até e8 e escolha a dama.",
-          "voz": "aff2b9bbdb4f",
+          "voz": "cc3bdb822943",
           "cenas": [
             {
               "em": "Avance",
@@ -416,7 +416,7 @@
         },
         "dica": {
           "texto": "Leve o peão de e7 para e8 e escolha a dama, a peça mais forte.",
-          "voz": "c156099b690f",
+          "voz": "3aef407d4e9b",
           "cenas": [
             {
               "em": "Leve",
@@ -428,7 +428,7 @@
         },
         "acerto": {
           "texto": "Promovido! O peão virou dama. E assim termina a sua primeira lição.",
-          "voz": "4549f09131e9",
+          "voz": "bde3ea222cb4",
           "cenas": [
             {
               "em": "Promovido",

@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "O bispo anda na diagonal. Quantas casas quiser, sempre em diagonal.",
-            "voz": "becf2e6286b3",
+            "voz": "3f7c46665da2",
             "cenas": [
               {
                 "em": "O",
@@ -44,7 +44,7 @@
         ],
         "vez": {
           "texto": "Leve o bispo de c1 para g5.",
-          "voz": "ef05d449e71b",
+          "voz": "10e7c8b99166",
           "cenas": [
             {
               "em": "bispo",
@@ -55,7 +55,7 @@
         },
         "dica": {
           "texto": "Siga a diagonal a partir de c1: d2, e3, f4 e, por fim, g5.",
-          "voz": "323ae18f28cd",
+          "voz": "06aa18fcbe28",
           "cenas": [
             {
               "em": "Siga",
@@ -67,7 +67,7 @@
         },
         "acerto": {
           "texto": "Isso! O bispo desliza pela diagonal.",
-          "voz": "79bf964ab15d",
+          "voz": "3c4a3cab73ed",
           "cenas": [
             {
               "em": "Isso",
@@ -87,7 +87,7 @@
         "explica": [
           {
             "texto": "O bispo captura na diagonal. Ele toma a peça adversária que estiver na diagonal dele e fica na casa dela.",
-            "voz": "237515dbf884",
+            "voz": "2489950d9b16",
             "cenas": [
               {
                 "em": "O",
@@ -120,12 +120,12 @@
         ],
         "vez": {
           "texto": "Capture o peão preto em f4.",
-          "voz": "ed3d7a1dfc3f",
+          "voz": "baaaa3388d2e",
           "cenas": []
         },
         "dica": {
           "texto": "O peão está na diagonal do bispo: de c1, passe por d2 e e3 até f4.",
-          "voz": "0aa8772379dd",
+          "voz": "a0c7c72122c5",
           "cenas": [
             {
               "em": "O",
@@ -137,7 +137,7 @@
         },
         "acerto": {
           "texto": "Capturou! O bispo alcança longe pela diagonal.",
-          "voz": "455050597095",
+          "voz": "71793a6f36ac",
           "cenas": [
             {
               "em": "Capturou",
@@ -157,7 +157,7 @@
         "explica": [
           {
             "texto": "Um bispo para cada cor. O bispo que nasce em casa clara nunca pisa nas escuras, e o outro é o contrário.",
-            "voz": "ae328e13d44d",
+            "voz": "3780991eb107",
             "cenas": [
               {
                 "em": "Um",
@@ -178,7 +178,7 @@
         ],
         "vez": {
           "texto": "O peão preto em b5 está em casa clara: capture com o bispo de f1.",
-          "voz": "85a1b6fd53ba",
+          "voz": "35c1537a0886",
           "cenas": [
             {
               "em": "bispo",
@@ -189,7 +189,7 @@
         },
         "dica": {
           "texto": "Só o bispo das casas claras chega em b5. Ele sai de f1.",
-          "voz": "3b1f91840195",
+          "voz": "1b406295ae79",
           "cenas": [
             {
               "em": "Só",
@@ -201,7 +201,7 @@
         },
         "acerto": {
           "texto": "Isso! Cada bispo cuida das casas de uma cor.",
-          "voz": "db8286dbea64",
+          "voz": "33326dd84954",
           "cenas": [
             {
               "em": "Isso",
@@ -221,7 +221,7 @@
         "explica": [
           {
             "texto": "O bispo não salta. Preso atrás dos próprios peões, ele não tem lance.",
-            "voz": "b4cbe10586c0",
+            "voz": "d06350481dc1",
             "cenas": [
               {
                 "em": "O",
@@ -242,7 +242,7 @@
         ],
         "vez": {
           "texto": "Avance o peão de d2 e abra a diagonal para o bispo sair.",
-          "voz": "de18e16e532a",
+          "voz": "fa3d7849ebba",
           "cenas": [
             {
               "em": "peão",
@@ -253,7 +253,7 @@
         },
         "dica": {
           "texto": "Quem anda agora é o peão de d2. Assim a diagonal do bispo fica livre.",
-          "voz": "1dd2f26d3b74",
+          "voz": "5be37c1667da",
           "cenas": [
             {
               "em": "Quem",
@@ -265,7 +265,7 @@
         },
         "acerto": {
           "texto": "Diagonal aberta! Agora o bispo tem por onde sair.",
-          "voz": "b6c81bff0dc0",
+          "voz": "1ffae707cade",
           "cenas": [
             {
               "em": "Diagonal",
@@ -285,7 +285,7 @@
         "explica": [
           {
             "texto": "De ponta a ponta. A diagonal longa atravessa o tabuleiro inteiro, e o bispo chega ao outro canto num lance só.",
-            "voz": "1cad1ce92d53",
+            "voz": "4372fec5353e",
             "cenas": [
               {
                 "em": "De",
@@ -312,12 +312,12 @@
         ],
         "vez": {
           "texto": "Capture a torre em a8.",
-          "voz": "290ec429a3ef",
+          "voz": "e955df3d67d9",
           "cenas": []
         },
         "dica": {
           "texto": "A torre está no fim da diagonal do bispo: de f3 até a8.",
-          "voz": "816adf7c7e4f",
+          "voz": "c9344d9e576e",
           "cenas": [
             {
               "em": "A",
@@ -329,7 +329,7 @@
         },
         "acerto": {
           "texto": "Que alcance! De longe, o bispo capturou a torre.",
-          "voz": "bdf3a23a8cfe",
+          "voz": "2960208f800f",
           "cenas": [
             {
               "em": "Que",

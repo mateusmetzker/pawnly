@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Xeque sem saída. No xeque-mate o rei não pode fugir, ninguém bloqueia e ninguém captura: a partida acaba. Os peões pretos prendem o próprio rei.",
-            "voz": "e2e71c9684ef",
+            "voz": "6a9d05271841",
             "cenas": [
               {
                 "em": "Xeque",
@@ -43,7 +43,7 @@
         ],
         "vez": {
           "texto": "Leve a torre a a8.",
-          "voz": "68691181c8ae",
+          "voz": "c4f0d5a61b70",
           "cenas": [
             {
               "em": "torre",
@@ -54,7 +54,7 @@
         },
         "dica": {
           "texto": "Suba a torre até a última fileira. O rei preto não tem para onde ir.",
-          "voz": "a868451aca35",
+          "voz": "5ecf95f48a3d",
           "cenas": [
             {
               "em": "Suba",
@@ -66,7 +66,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! O rei ficou preso atrás dos próprios peões.",
-          "voz": "7bc4b8cb9c6f",
+          "voz": "25d002ae2d98",
           "cenas": [
             {
               "em": "Xeque",
@@ -86,7 +86,7 @@
         "explica": [
           {
             "texto": "A dama precisa de apoio. Sozinha ela dá xeque; com o rei por perto, dá mate. O seu rei já tira as casas g7 e h7 do rei preto.",
-            "voz": "e7347c2804c8",
+            "voz": "677a68baa67d",
             "cenas": [
               {
                 "em": "A",
@@ -135,7 +135,7 @@
         ],
         "vez": {
           "texto": "Leve a dama a f8.",
-          "voz": "c9367b9a28d3",
+          "voz": "23bfaa0002fd",
           "cenas": [
             {
               "em": "dama",
@@ -146,7 +146,7 @@
         },
         "dica": {
           "texto": "Suba a dama pela coluna f até a última fileira.",
-          "voz": "c4173fe2ed1e",
+          "voz": "2dee6d19eff0",
           "cenas": [
             {
               "em": "Suba",
@@ -158,7 +158,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! Dama e rei trabalharam juntos.",
-          "voz": "2edcaa6d65b0",
+          "voz": "c935e497cd3a",
           "cenas": [
             {
               "em": "Xeque",
@@ -178,7 +178,7 @@
         "explica": [
           {
             "texto": "A escadinha das torres. Uma torre fecha a sétima fileira e a outra dá o xeque na oitava: o rei não tem degrau para descer.",
-            "voz": "246fe139bc29",
+            "voz": "676969abb14a",
             "cenas": [
               {
                 "em": "A",
@@ -210,7 +210,7 @@
         ],
         "vez": {
           "texto": "Leve a torre de b1 para b8.",
-          "voz": "941736e4008b",
+          "voz": "a9632273a73e",
           "cenas": [
             {
               "em": "torre",
@@ -221,7 +221,7 @@
         },
         "dica": {
           "texto": "A torre de a7 já prende o rei. Suba a outra até b8.",
-          "voz": "9b6bae6a916e",
+          "voz": "9c0b4fcf5ac9",
           "cenas": [
             {
               "em": "A",
@@ -233,7 +233,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! Duas torres em fileiras vizinhas fazem a escadinha.",
-          "voz": "b80276b22d67",
+          "voz": "bd494ecb63b2",
           "cenas": [
             {
               "em": "Xeque",
@@ -253,7 +253,7 @@
         "explica": [
           {
             "texto": "Mate em dupla. A dama pode entrar em h7 porque o bispo a protege de longe: o rei não consegue capturá-la, e a torre preta tira a casa de fuga.",
-            "voz": "cd32d05d41ee",
+            "voz": "a551f3bbc1bf",
             "cenas": [
               {
                 "em": "Mate",
@@ -295,12 +295,12 @@
         ],
         "vez": {
           "texto": "Capture o peão em h7.",
-          "voz": "ed519b75e9bf",
+          "voz": "937aa9a34bb3",
           "cenas": []
         },
         "dica": {
           "texto": "Suba a dama pela coluna h, de h5 até o peão em h7.",
-          "voz": "f1602513d77a",
+          "voz": "0f4e2c10a8fe",
           "cenas": [
             {
               "em": "Suba",
@@ -312,7 +312,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! O bispo protegeu a dama lá de longe.",
-          "voz": "e1c768bb8799",
+          "voz": "87c16edd0eda",
           "cenas": [
             {
               "em": "Xeque",
@@ -332,7 +332,7 @@
         "explica": [
           {
             "texto": "O mate do pastor. No começo do jogo, a casa f7 só tem o rei como defensor. A dama e o bispo miram juntos nela.",
-            "voz": "a8ecd2675c1e",
+            "voz": "0906c3bf1020",
             "cenas": [
               {
                 "em": "O",
@@ -369,7 +369,7 @@
         ],
         "vez": {
           "texto": "Capture em f7 com a dama.",
-          "voz": "6ff5e28e55a0",
+          "voz": "ab5f5c6f368f",
           "cenas": [
             {
               "em": "dama",
@@ -380,7 +380,7 @@
         },
         "dica": {
           "texto": "A dama vai de h5 a f7 pela diagonal, e o bispo de c4 a protege.",
-          "voz": "e053595cda54",
+          "voz": "f2be0e540b46",
           "cenas": [
             {
               "em": "A",
@@ -392,7 +392,7 @@
         },
         "acerto": {
           "texto": "Mate do pastor! Agora você conhece o truque e sabe se defender dele.",
-          "voz": "a8d191e2e7fa",
+          "voz": "82549146878b",
           "cenas": [
             {
               "em": "Mate",
@@ -412,7 +412,7 @@
         "explica": [
           {
             "texto": "O mate mais rápido. Agora você joga de Pretas.",
-            "voz": "9d66e420c02d",
+            "voz": "9466762cdbbf",
             "cenas": [
               {
                 "em": "O",
@@ -428,7 +428,7 @@
         ],
         "vez": {
           "texto": "As Brancas abriram a diagonal do próprio rei em dois lances: leve a dama de d8 a h4 e dê mate.",
-          "voz": "9eca4a7ae5bd",
+          "voz": "b11951ed05fb",
           "cenas": [
             {
               "em": "dama",
@@ -439,7 +439,7 @@
         },
         "dica": {
           "texto": "A dama sai de d8 pela diagonal: e7, f6, g5 e h4.",
-          "voz": "8c5e2bb020c9",
+          "voz": "b32c0fd12a30",
           "cenas": [
             {
               "em": "A",
@@ -451,7 +451,7 @@
         },
         "acerto": {
           "texto": "Mate em dois lances! Abrir os peões do rei cedo demais sai caro.",
-          "voz": "88e906d54c25",
+          "voz": "c1ba7114a3ac",
           "cenas": [
             {
               "em": "Mate",

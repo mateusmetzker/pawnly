@@ -4,7 +4,7 @@
  * `~/.config/pawnly/speechify.key` e nunca é impressa. Cada fala vira `<chave>.mp3` e `<chave>.json`
  * (tempo de cada palavra); o que já existe não é gerado de novo. Os arquivos ficam fora do git.
  */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -84,6 +84,13 @@ if (!process.argv.includes('--contar')) {
     }
     // um pedido de cada vez: o plano grátis limita a taxa
     await trabalhar()
+  }
+  // o que sobrou de outra voz ou de um texto antigo não vai no build
+  for (const pasta of [WEB, APP]) {
+    for (const nome of readdirSync(pasta)) {
+      const [chave = '', tipo] = nome.split('.')
+      if ((tipo === 'mp3' || tipo === 'json') && !falas.has(chave)) rmSync(join(pasta, nome))
+    }
   }
   for (const chave of falas.keys()) {
     for (const nome of [`${chave}.mp3`, `${chave}.json`]) copyFileSync(join(WEB, nome), join(APP, nome))

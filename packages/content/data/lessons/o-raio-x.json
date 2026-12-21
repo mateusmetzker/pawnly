@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Força através da peça. A torre atrás da dama apoia a casa e8, como um raio X.",
-            "voz": "0e04d8118ed1",
+            "voz": "7eea7ad8ed07",
             "cenas": [
               {
                 "em": "Força",
@@ -47,7 +47,7 @@
         ],
         "vez": {
           "texto": "Entre com a dama na última fila.",
-          "voz": "da7c9939e13d",
+          "voz": "4029ed01eaff",
           "cenas": [
             {
               "em": "dama",
@@ -58,7 +58,7 @@
         },
         "dica": {
           "texto": "A dama vai à frente e a torre garante a recaptura.",
-          "voz": "83d9b47e78f5",
+          "voz": "446ad61ba04d",
           "cenas": [
             {
               "em": "A",
@@ -70,7 +70,7 @@
         },
         "acerto": {
           "texto": "A torre preta é obrigada a capturar.",
-          "voz": "22e21181808b",
+          "voz": "107898f31b40",
           "cenas": [
             {
               "em": "A",
@@ -90,7 +90,7 @@
         "explica": [
           {
             "texto": "Recapture com mate. A dama saiu da frente e a torre agora alcança e8.",
-            "voz": "de99f298b44c",
+            "voz": "9fd48b368889",
             "cenas": [
               {
                 "em": "Recapture",
@@ -113,12 +113,12 @@
         ],
         "vez": {
           "texto": "Termine a partida.",
-          "voz": "98e42d63ae45",
+          "voz": "c5f1fe2b1284",
           "cenas": []
         },
         "dica": {
           "texto": "Capture em e8 com a torre.",
-          "voz": "b2dd61d8f6e8",
+          "voz": "9b1a5b757ea0",
           "cenas": [
             {
               "em": "Capture",
@@ -130,7 +130,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! A torre já mirava e8 o tempo todo.",
-          "voz": "2d7abe564acd",
+          "voz": "66c148f551f0",
           "cenas": [
             {
               "em": "Xeque",
@@ -150,7 +150,7 @@
         "explica": [
           {
             "texto": "Torres em fila. Duas torres na mesma coluna se apoiam uma através da outra.",
-            "voz": "94c496633480",
+            "voz": "518d8e75dc4d",
             "cenas": [
               {
                 "em": "Torres",
@@ -168,7 +168,7 @@
         ],
         "vez": {
           "texto": "Entre em d8 com a torre da frente.",
-          "voz": "97c6a838e46a",
+          "voz": "e1d1d2600497",
           "cenas": [
             {
               "em": "torre",
@@ -179,7 +179,7 @@
         },
         "dica": {
           "texto": "A torre de d2 vai à última fila; a de d1 dá o apoio.",
-          "voz": "1f9e1e3ef1a3",
+          "voz": "f77d821931d7",
           "cenas": [
             {
               "em": "A",
@@ -191,7 +191,7 @@
         },
         "acerto": {
           "texto": "A torre preta precisa capturar em d8.",
-          "voz": "d3f0ef6b7d2d",
+          "voz": "0a9ec48c5612",
           "cenas": [
             {
               "em": "A",
@@ -211,7 +211,7 @@
         "explica": [
           {
             "texto": "A segunda torre chega.",
-            "voz": "53cfa0b7694c",
+            "voz": "1a73e6b4b15c",
             "cenas": [
               {
                 "em": "A",
@@ -232,12 +232,12 @@
         ],
         "vez": {
           "texto": "Capture em d8 e veja o rei sem saída.",
-          "voz": "0b5b25bbd5e1",
+          "voz": "c0f1f1297a2d",
           "cenas": []
         },
         "dica": {
           "texto": "Use a torre que ficou na coluna d.",
-          "voz": "6b30571ceed7",
+          "voz": "49bac9db0252",
           "cenas": [
             {
               "em": "Use",
@@ -249,7 +249,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate na última fila!",
-          "voz": "ba01b602e385",
+          "voz": "89adb0ab8284",
           "cenas": [
             {
               "em": "Xeque",

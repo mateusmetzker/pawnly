@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Passe a vez. Zugzwang é quando qualquer lance piora a posição.",
-            "voz": "c4d3213dbc28",
+            "voz": "4e9d84527c17",
             "cenas": [
               {
                 "em": "Passe",
@@ -31,7 +31,7 @@
         ],
         "vez": {
           "texto": "Leve o rei a c5 e deixe as Pretas obrigadas a jogar.",
-          "voz": "9f8d896b6865",
+          "voz": "dcab9e79c771",
           "cenas": [
             {
               "em": "rei",
@@ -42,7 +42,7 @@
         },
         "dica": {
           "texto": "Seu rei deve atacar o peão preto sem largar o seu.",
-          "voz": "3a94784ae061",
+          "voz": "389f408219c1",
           "cenas": [
             {
               "em": "Seu",
@@ -54,7 +54,7 @@
         },
         "acerto": {
           "texto": "Zugzwang! O rei preto tem que abandonar o peão.",
-          "voz": "75def29e1d8b",
+          "voz": "3a9705ddb965",
           "cenas": [
             {
               "em": "Zugzwang",
@@ -74,7 +74,7 @@
         "explica": [
           {
             "texto": "Colha o peão. O rei preto se afastou e o peão de d5 ficou sem defesa.",
-            "voz": "808512bf9d74",
+            "voz": "2bf6d01a6993",
             "cenas": [
               {
                 "em": "Colha",
@@ -106,7 +106,7 @@
         ],
         "vez": {
           "texto": "Capture com o rei.",
-          "voz": "faf74700d451",
+          "voz": "100bd785adce",
           "cenas": [
             {
               "em": "rei",
@@ -117,7 +117,7 @@
         },
         "dica": {
           "texto": "O peão preto está ao lado do seu rei.",
-          "voz": "d0c6f5fb8de6",
+          "voz": "3c34bc5c7175",
           "cenas": [
             {
               "em": "O",
@@ -129,7 +129,7 @@
         },
         "acerto": {
           "texto": "Peão ganho, e com ele o final.",
-          "voz": "0179d0bd6f99",
+          "voz": "aa2492f2c982",
           "cenas": [
             {
               "em": "Peão",
@@ -149,7 +149,7 @@
         "explica": [
           {
             "texto": "O lance de Morphy. As Pretas quase não têm lances.",
-            "voz": "3f08e78aae59",
+            "voz": "64a43cdff5c7",
             "cenas": [
               {
                 "em": "O",
@@ -165,7 +165,7 @@
         ],
         "vez": {
           "texto": "Ponha a torre em a6: qualquer resposta delas perde.",
-          "voz": "e0a085a851ef",
+          "voz": "330d6e0af204",
           "cenas": [
             {
               "em": "torre",
@@ -176,7 +176,7 @@
         },
         "dica": {
           "texto": "Não dê xeque ainda. Ofereça a torre ao peão de b7.",
-          "voz": "ff7c2b5ad19e",
+          "voz": "42570f15a16d",
           "cenas": [
             {
               "em": "Não",
@@ -188,7 +188,7 @@
         },
         "acerto": {
           "texto": "Brilhante! Agora qualquer lance preto leva mate.",
-          "voz": "a397d745d846",
+          "voz": "d487a8b73b49",
           "cenas": [
             {
               "em": "Brilhante",
@@ -208,7 +208,7 @@
         "explica": [
           {
             "texto": "Mate de peão. O peão preto capturou a torre e saiu de b7.",
-            "voz": "1fb6b0cfbb9d",
+            "voz": "683cc9ba101d",
             "cenas": [
               {
                 "em": "Mate",
@@ -236,7 +236,7 @@
         ],
         "vez": {
           "texto": "Avance o seu peão.",
-          "voz": "6bb0e5689bf2",
+          "voz": "3cca1162bc28",
           "cenas": [
             {
               "em": "peão",
@@ -247,7 +247,7 @@
         },
         "dica": {
           "texto": "O peão de b6 anda uma casa com xeque.",
-          "voz": "79b49da951fa",
+          "voz": "492eb16667b3",
           "cenas": [
             {
               "em": "O",
@@ -259,7 +259,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate com um simples peão!",
-          "voz": "fbd7e1637156",
+          "voz": "8d561a95b37c",
           "cenas": [
             {
               "em": "Xeque",

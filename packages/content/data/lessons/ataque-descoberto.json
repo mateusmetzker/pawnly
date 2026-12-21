@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Ataque descoberto. Uma peça sai do caminho e abre a linha de outra que estava atrás. Seu bispo esconde o ataque da dama de d1 contra a dama preta.",
-            "voz": "875c6a9b34de",
+            "voz": "6f8aa21e66e1",
             "cenas": [
               {
                 "em": "Ataque",
@@ -52,7 +52,7 @@
         ],
         "vez": {
           "texto": "Tire o bispo com xeque, em b5.",
-          "voz": "cc4d668f2c09",
+          "voz": "f0445e867efc",
           "cenas": [
             {
               "em": "bispo",
@@ -63,7 +63,7 @@
         },
         "dica": {
           "texto": "O bispo precisa sair da coluna d fazendo uma ameaça forte. Um xeque em b5 resolve.",
-          "voz": "69fb75478c69",
+          "voz": "86aa5c36cff2",
           "cenas": [
             {
               "em": "O",
@@ -75,7 +75,7 @@
         },
         "acerto": {
           "texto": "Descoberto! As Pretas saem do xeque e sua dama captura a dama em d4.",
-          "voz": "6c5f0da3f4f8",
+          "voz": "5346a6b963ff",
           "cenas": [
             {
               "em": "Descoberto",
@@ -95,7 +95,7 @@
         "explica": [
           {
             "texto": "Xeque na frente, captura atrás. O melhor descoberto vem com xeque: o adversário cuida do rei e não salva a outra peça. Seu cavalo esconde o bispo, que mira a torre de b7.",
-            "voz": "945ca29ab569",
+            "voz": "eca4431ff7dd",
             "cenas": [
               {
                 "em": "Xeque",
@@ -130,7 +130,7 @@
         ],
         "vez": {
           "texto": "Dê xeque com o cavalo.",
-          "voz": "f65863e8fcf8",
+          "voz": "8f153ae67609",
           "cenas": [
             {
               "em": "cavalo",
@@ -141,7 +141,7 @@
         },
         "dica": {
           "texto": "O cavalo sai de e4 e abre a diagonal do bispo. Escolha o salto que dá xeque no rei em g8.",
-          "voz": "5202eb7f6d79",
+          "voz": "2caed7900ddd",
           "cenas": [
             {
               "em": "O",
@@ -153,7 +153,7 @@
         },
         "acerto": {
           "texto": "Isso! O rei foge do cavalo e o bispo captura a torre.",
-          "voz": "de2d8b1b084b",
+          "voz": "7f470ecc97ba",
           "cenas": [
             {
               "em": "Isso",
@@ -173,7 +173,7 @@
         "explica": [
           {
             "texto": "Xeque descoberto. Agora a peça escondida ataca o rei. Enquanto a torre dá xeque, o bispo fica livre para capturar o que quiser.",
-            "voz": "43617fdf91aa",
+            "voz": "cddb54bc6226",
             "cenas": [
               {
                 "em": "Xeque",
@@ -207,12 +207,12 @@
         ],
         "vez": {
           "texto": "Capture o peão de b7 e mire a torre do canto.",
-          "voz": "9d287fbce406",
+          "voz": "b2eddfae64f6",
           "cenas": []
         },
         "dica": {
           "texto": "O bispo sai da coluna e, e a torre dá xeque sozinha. Aproveite e capture em b7.",
-          "voz": "f7d0b1605411",
+          "voz": "1b6fe9d59695",
           "cenas": [
             {
               "em": "O",
@@ -224,7 +224,7 @@
         },
         "acerto": {
           "texto": "Xeque da torre e ataque do bispo: a torre de a8 não escapa.",
-          "voz": "e8bb58533795",
+          "voz": "50cc15032328",
           "cenas": [
             {
               "em": "Xeque",
@@ -244,7 +244,7 @@
         "explica": [
           {
             "texto": "Xeque descoberto que ganha a dama. O cavalo pode ir a qualquer casa, porque as Pretas precisam responder ao xeque da torre.",
-            "voz": "8574508370e1",
+            "voz": "0ebbe74d2ae7",
             "cenas": [
               {
                 "em": "Xeque",
@@ -269,7 +269,7 @@
         ],
         "vez": {
           "texto": "Leve o cavalo a d7, de onde ele ataca a dama de c5.",
-          "voz": "42b9bd951622",
+          "voz": "1c60f84005a8",
           "cenas": [
             {
               "em": "cavalo",
@@ -280,7 +280,7 @@
         },
         "dica": {
           "texto": "A torre dá xeque assim que o cavalo sai. Escolha o salto que ataca a dama: d7, com o apoio do bispo.",
-          "voz": "438abd55b2f1",
+          "voz": "90fccafcb9c9",
           "cenas": [
             {
               "em": "A",
@@ -292,7 +292,7 @@
         },
         "acerto": {
           "texto": "Lindo! O rei cuida do xeque e o cavalo captura a dama.",
-          "voz": "c05f918a5321",
+          "voz": "ac928706026f",
           "cenas": [
             {
               "em": "Lindo",
@@ -312,7 +312,7 @@
         "explica": [
           {
             "texto": "Uma armadilha de abertura. Nesta posição da Defesa Petrov, a dama branca está atrás do cavalo, na coluna do rei preto.",
-            "voz": "362aafe548ff",
+            "voz": "2d9347eabfe1",
             "cenas": [
               {
                 "em": "Uma",
@@ -338,7 +338,7 @@
         ],
         "vez": {
           "texto": "Tire o cavalo com xeque descoberto e ataque a dama de d8.",
-          "voz": "5162b0f7e3fc",
+          "voz": "2b20da374a8c",
           "cenas": [
             {
               "em": "cavalo",
@@ -349,7 +349,7 @@
         },
         "dica": {
           "texto": "A dama dá xeque quando o cavalo sai. De qual casa o cavalo ataca a dama preta? Olhe c6.",
-          "voz": "a77a8ee70253",
+          "voz": "9be69d126b14",
           "cenas": [
             {
               "em": "A",
@@ -361,7 +361,7 @@
         },
         "acerto": {
           "texto": "Caiu na armadilha! As Pretas tapam o xeque e o cavalo captura a dama.",
-          "voz": "5f0e32e52c41",
+          "voz": "16c2b944b324",
           "cenas": [
             {
               "em": "Caiu",

@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Desvie o defensor. A torre preta protege o cavalo.",
-            "voz": "55ef723b698d",
+            "voz": "0cf49691a37a",
             "cenas": [
               {
                 "em": "Desvie",
@@ -36,7 +36,7 @@
         ],
         "vez": {
           "texto": "Force essa torre a sair da coluna d com um xeque em e8.",
-          "voz": "af1e25367be3",
+          "voz": "bf708592fca1",
           "cenas": [
             {
               "em": "torre",
@@ -47,7 +47,7 @@
         },
         "dica": {
           "texto": "Leve sua torre até a última fila, mesmo que ela seja capturada.",
-          "voz": "1eed88a7240f",
+          "voz": "5939ac2b4ba8",
           "cenas": [
             {
               "em": "Leve",
@@ -59,7 +59,7 @@
         },
         "acerto": {
           "texto": "A torre preta sai da coluna d e larga o cavalo.",
-          "voz": "475fb97e4922",
+          "voz": "bf47f3d11fc2",
           "cenas": [
             {
               "em": "A",
@@ -79,7 +79,7 @@
         "explica": [
           {
             "texto": "Capture o cavalo. A torre saiu da coluna d e o cavalo preto ficou sem defesa.",
-            "voz": "11d9804b5fe9",
+            "voz": "0d4c0387c022",
             "cenas": [
               {
                 "em": "Capture",
@@ -99,12 +99,12 @@
         ],
         "vez": {
           "texto": "Aproveite agora.",
-          "voz": "9eb5524f24a2",
+          "voz": "56b32cb73d4a",
           "cenas": []
         },
         "dica": {
           "texto": "Sua dama tem o caminho livre pela coluna d.",
-          "voz": "67862bb976a9",
+          "voz": "fc1119c3fc66",
           "cenas": [
             {
               "em": "Sua",
@@ -116,7 +116,7 @@
         },
         "acerto": {
           "texto": "Desvio perfeito: um cavalo de lucro!",
-          "voz": "833bd1658882",
+          "voz": "59520b0a0219",
           "cenas": [
             {
               "em": "Desvio",
@@ -136,7 +136,7 @@
         "explica": [
           {
             "texto": "Desvie o bloqueio. A torre preta segura o seu peão.",
-            "voz": "f5723866a584",
+            "voz": "fc74ea8fd2f0",
             "cenas": [
               {
                 "em": "Desvie",
@@ -158,7 +158,7 @@
         ],
         "vez": {
           "texto": "Um xeque em e8 obriga a torre a mudar de casa.",
-          "voz": "5a5263a3fde3",
+          "voz": "80c5ce3ce314",
           "cenas": [
             {
               "em": "torre",
@@ -169,7 +169,7 @@
         },
         "dica": {
           "texto": "Dê xeque na última fila com a sua torre.",
-          "voz": "fa59fbdbd978",
+          "voz": "326e838ea5ea",
           "cenas": [
             {
               "em": "Dê",
@@ -181,7 +181,7 @@
         },
         "acerto": {
           "texto": "A torre preta só pode capturar em e8.",
-          "voz": "2b93c4c4b926",
+          "voz": "cb7f28c6d4df",
           "cenas": [
             {
               "em": "A",
@@ -201,7 +201,7 @@
         "explica": [
           {
             "texto": "Promova com mate.",
-            "voz": "de2d6779fd34",
+            "voz": "49ce7fedb4a4",
             "cenas": [
               {
                 "em": "Promova",
@@ -212,7 +212,7 @@
         ],
         "vez": {
           "texto": "Seu peão agora pode capturar na diagonal e chegar ao fim do tabuleiro.",
-          "voz": "ecf3168d4f3e",
+          "voz": "7b1350701842",
           "cenas": [
             {
               "em": "peão",
@@ -223,7 +223,7 @@
         },
         "dica": {
           "texto": "Capture a torre de e8 com o peão.",
-          "voz": "784577b9f9cb",
+          "voz": "cfdd3b5b44c4",
           "cenas": [
             {
               "em": "Capture",
@@ -235,7 +235,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate com o peão promovido!",
-          "voz": "e497e8542989",
+          "voz": "05138bba2707",
           "cenas": [
             {
               "em": "Xeque",

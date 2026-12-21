@@ -18,7 +18,7 @@ Funciona sem conta: o progresso de convidado fica no aparelho. Com conta, o mesm
 
 ## Voz das aulas
 
-O Pip fala com uma voz de IA (Speechify, voz Letícia, `simba-3.5`). O áudio é pré-gerado e fica fora do git, porque não há permissão de redistribuição; o app nunca chama o Speechify.
+O Pip fala com uma voz de IA (Speechify, voz Fábio, `simba-3.5`). O áudio é pré-gerado e fica fora do git, porque não há permissão de redistribuição; o app nunca chama o Speechify.
 
 ```bash
 echo "$SUA_CHAVE" > ~/.config/pawnly/speechify.key   # ou SPEECHIFY_API_KEY

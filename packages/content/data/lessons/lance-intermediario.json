@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Antes de retomar, olhe. O bispo acabou de capturar em c3 e dá vontade de retomar.",
-            "voz": "34f05d9358a3",
+            "voz": "68afe56db415",
             "cenas": [
               {
                 "em": "Antes",
@@ -32,12 +32,12 @@
         ],
         "vez": {
           "texto": "Há um lance muito mais forte.",
-          "voz": "ffec57d293d6",
+          "voz": "e34d4b45c217",
           "cenas": []
         },
         "dica": {
           "texto": "Olhe a última fila do rei preto.",
-          "voz": "6c200ea764d4",
+          "voz": "945326eab63e",
           "cenas": [
             {
               "em": "Olhe",
@@ -49,7 +49,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! Retomar podia esperar para sempre.",
-          "voz": "d4d0933cf34b",
+          "voz": "58369fdfb717",
           "cenas": [
             {
               "em": "Xeque",
@@ -69,7 +69,7 @@
         "explica": [
           {
             "texto": "Há algo maior. O cavalo capturou em c3 e ataca sua dama.",
-            "voz": "45063eb72933",
+            "voz": "e4708712090f",
             "cenas": [
               {
                 "em": "Há",
@@ -91,7 +91,7 @@
         ],
         "vez": {
           "texto": "Antes de retomar, veja o que o seu bispo alcança.",
-          "voz": "ca1c76fe4dd6",
+          "voz": "eb811deb8f8a",
           "cenas": [
             {
               "em": "bispo",
@@ -102,7 +102,7 @@
         },
         "dica": {
           "texto": "O bispo de f3 enxerga a dama preta.",
-          "voz": "8454236ab95a",
+          "voz": "14f68f5c65dc",
           "cenas": [
             {
               "em": "O",
@@ -114,7 +114,7 @@
         },
         "acerto": {
           "texto": "Lance intermediário: a dama primeiro, o cavalo depois.",
-          "voz": "61ba2d3f9614",
+          "voz": "d09f090d33c4",
           "cenas": [
             {
               "em": "Lance",
@@ -134,7 +134,7 @@
         "explica": [
           {
             "texto": "Agora retome. O cavalo levou sua dama e ficou em d1.",
-            "voz": "f53af7b64221",
+            "voz": "e3995d931909",
             "cenas": [
               {
                 "em": "Agora",
@@ -152,12 +152,12 @@
         ],
         "vez": {
           "texto": "Recupere o material.",
-          "voz": "c1f86d0cfab3",
+          "voz": "c86fc6866ac9",
           "cenas": []
         },
         "dica": {
           "texto": "Qualquer uma das suas torres alcança d1.",
-          "voz": "a16b2ee9a2de",
+          "voz": "030211d6a272",
           "cenas": [
             {
               "em": "Qualquer",
@@ -169,7 +169,7 @@
         },
         "acerto": {
           "texto": "Você terminou com uma peça a mais.",
-          "voz": "cdd41072acd0",
+          "voz": "109df5b2481e",
           "cenas": [
             {
               "em": "Você",
@@ -189,7 +189,7 @@
         "explica": [
           {
             "texto": "Saia da frente com xeque. O cavalo capturou em d4, e seu bispo atrapalha a dama.",
-            "voz": "eccaf1fac2b1",
+            "voz": "76319c074808",
             "cenas": [
               {
                 "em": "Saia",
@@ -222,7 +222,7 @@
         ],
         "vez": {
           "texto": "Mova o bispo dando xeque.",
-          "voz": "b636f5d6d789",
+          "voz": "ccfaa95a3c0c",
           "cenas": [
             {
               "em": "bispo",
@@ -233,7 +233,7 @@
         },
         "dica": {
           "texto": "O peão de h7 está na mira do bispo.",
-          "voz": "43c32a8b6cb1",
+          "voz": "66aae12cd63f",
           "cenas": [
             {
               "em": "O",
@@ -245,7 +245,7 @@
         },
         "acerto": {
           "texto": "Enquanto o rei responde, a dama fica livre.",
-          "voz": "e8fab13087b4",
+          "voz": "44ad235b07d7",
           "cenas": [
             {
               "em": "Enquanto",
@@ -265,7 +265,7 @@
         "explica": [
           {
             "texto": "Retome com juros. O rei capturou o bispo.",
-            "voz": "92af736ea8e7",
+            "voz": "36d54191594f",
             "cenas": [
               {
                 "em": "Retome",
@@ -281,7 +281,7 @@
         ],
         "vez": {
           "texto": "Agora a dama pega o cavalo.",
-          "voz": "6368e628650b",
+          "voz": "87c0123a7db7",
           "cenas": [
             {
               "em": "dama",
@@ -292,7 +292,7 @@
         },
         "dica": {
           "texto": "A coluna d está aberta para a dama.",
-          "voz": "79e0000f61a7",
+          "voz": "025e833c6061",
           "cenas": [
             {
               "em": "A",
@@ -304,7 +304,7 @@
         },
         "acerto": {
           "texto": "Cavalo de volta e um peão de lucro!",
-          "voz": "5883fb2cef0e",
+          "voz": "cd4046320dbb",
           "cenas": [
             {
               "em": "Cavalo",

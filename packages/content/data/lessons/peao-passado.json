@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "A ruptura. Três peões contra três podem abrir passagem.",
-            "voz": "4392d32e7df7",
+            "voz": "bde2a49f1e44",
             "cenas": [
               {
                 "em": "A",
@@ -31,7 +31,7 @@
         ],
         "vez": {
           "texto": "Avance o peão do meio e ofereça a troca.",
-          "voz": "92a3c116e61a",
+          "voz": "dbae2864a485",
           "cenas": [
             {
               "em": "peão",
@@ -42,7 +42,7 @@
         },
         "dica": {
           "texto": "Comece pelo peão de b5.",
-          "voz": "213db7b83123",
+          "voz": "8c0774c60af8",
           "cenas": [
             {
               "em": "Comece",
@@ -54,7 +54,7 @@
         },
         "acerto": {
           "texto": "As Pretas precisam capturar.",
-          "voz": "a956d05658f1",
+          "voz": "fc9b6eadf2c6",
           "cenas": [
             {
               "em": "As",
@@ -74,7 +74,7 @@
         "explica": [
           {
             "texto": "Ofereça outro. Um peão preto capturou em b6.",
-            "voz": "a88a016b6614",
+            "voz": "4c19f81dd459",
             "cenas": [
               {
                 "em": "Ofereça",
@@ -96,7 +96,7 @@
         ],
         "vez": {
           "texto": "Avance o peão de c5 para desviar o de b7.",
-          "voz": "e7292fa0ac58",
+          "voz": "f8803fce0662",
           "cenas": [
             {
               "em": "peão",
@@ -107,7 +107,7 @@
         },
         "dica": {
           "texto": "O peão de c5 anda uma casa.",
-          "voz": "f4bec9786782",
+          "voz": "3575bf8883c1",
           "cenas": [
             {
               "em": "O",
@@ -119,7 +119,7 @@
         },
         "acerto": {
           "texto": "Mais uma isca. A coluna a vai se abrir.",
-          "voz": "9974b9517645",
+          "voz": "54f3490108ff",
           "cenas": [
             {
               "em": "Mais",
@@ -139,7 +139,7 @@
         "explica": [
           {
             "texto": "Nasce o peão passado. Nenhum peão preto pode mais parar o da coluna a.",
-            "voz": "d420ae6cca98",
+            "voz": "9a958aa52351",
             "cenas": [
               {
                 "em": "Nasce",
@@ -164,12 +164,12 @@
         ],
         "vez": {
           "texto": "Avance.",
-          "voz": "5daa6f766aaa",
+          "voz": "677c80bf667e",
           "cenas": []
         },
         "dica": {
           "texto": "O peão de a5 segue em frente.",
-          "voz": "e3c923141cdf",
+          "voz": "9679e6539242",
           "cenas": [
             {
               "em": "O",
@@ -181,7 +181,7 @@
         },
         "acerto": {
           "texto": "Peão passado! Nada de peão preto à frente dele.",
-          "voz": "c4cd914bd138",
+          "voz": "141be20239fb",
           "cenas": [
             {
               "em": "Peão",
@@ -201,7 +201,7 @@
         "explica": [
           {
             "texto": "Não pare. O rei preto está longe demais.",
-            "voz": "235f62688e9d",
+            "voz": "e78c8fe5b700",
             "cenas": [
               {
                 "em": "Não",
@@ -217,7 +217,7 @@
         ],
         "vez": {
           "texto": "Leve o peão até a sétima fila.",
-          "voz": "af7560407ccc",
+          "voz": "6971acd2eb8d",
           "cenas": [
             {
               "em": "peão",
@@ -228,7 +228,7 @@
         },
         "dica": {
           "texto": "Uma casa de cada vez: o peão está em a6.",
-          "voz": "b2f6d6c48ff6",
+          "voz": "1a0843665053",
           "cenas": [
             {
               "em": "Uma",
@@ -240,7 +240,7 @@
         },
         "acerto": {
           "texto": "Falta um passo para a coroação.",
-          "voz": "c421b1e34c44",
+          "voz": "27c727b00940",
           "cenas": [
             {
               "em": "Falta",
@@ -260,7 +260,7 @@
         "explica": [
           {
             "texto": "Coroe o peão. A casa a8 está livre.",
-            "voz": "bd84ca6e737a",
+            "voz": "140efdc97c02",
             "cenas": [
               {
                 "em": "Coroe",
@@ -288,7 +288,7 @@
         ],
         "vez": {
           "texto": "Transforme o peão em dama.",
-          "voz": "01e77387ada5",
+          "voz": "b4d1d0f2163e",
           "cenas": [
             {
               "em": "peão",
@@ -299,7 +299,7 @@
         },
         "dica": {
           "texto": "Avance para a8 e escolha a dama.",
-          "voz": "39bd6b85883e",
+          "voz": "9eddb05101ce",
           "cenas": [
             {
               "em": "Avance",
@@ -311,7 +311,7 @@
         },
         "acerto": {
           "texto": "Dama nova! A ruptura venceu a partida.",
-          "voz": "ba63e5214da5",
+          "voz": "213e9d91476b",
           "cenas": [
             {
               "em": "Dama",

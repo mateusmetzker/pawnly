@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Salte em L. O cavalo anda duas casas numa direção e uma para o lado, formando um L.",
-            "voz": "e7f2500ddef7",
+            "voz": "8d3d09017a61",
             "cenas": [
               {
                 "em": "Salte",
@@ -36,7 +36,7 @@
         ],
         "vez": {
           "texto": "Leve o cavalo de g1 para f3 e ataque o peão preto.",
-          "voz": "709fbf39bd1f",
+          "voz": "8552a1f959c2",
           "cenas": [
             {
               "em": "cavalo",
@@ -47,7 +47,7 @@
         },
         "dica": {
           "texto": "Quase lá, pense em dois passos para frente e um para o lado.",
-          "voz": "2cbf0964f3f7",
+          "voz": "7c198373d69f",
           "cenas": [
             {
               "em": "Quase",
@@ -59,7 +59,7 @@
         },
         "acerto": {
           "texto": "Muito bem, o cavalo ataca o peão em e5!",
-          "voz": "2e951e2620c0",
+          "voz": "c843c9dc0572",
           "cenas": [
             {
               "em": "Muito",
@@ -79,7 +79,7 @@
         "explica": [
           {
             "texto": "Capture em L. O cavalo captura do mesmo jeito que anda.",
-            "voz": "5668b26ef207",
+            "voz": "330b2af3265b",
             "cenas": [
               {
                 "em": "Capture",
@@ -100,7 +100,7 @@
         ],
         "vez": {
           "texto": "O peão preto em e5 está na ponta de um L: capture com o cavalo de f3.",
-          "voz": "4f500d5059d3",
+          "voz": "5e1c35f68629",
           "cenas": [
             {
               "em": "cavalo",
@@ -111,7 +111,7 @@
         },
         "dica": {
           "texto": "De f3, o L que chega em e5 é dois passos para frente e um para o lado.",
-          "voz": "d1947714bae3",
+          "voz": "f7a849e87f56",
           "cenas": [
             {
               "em": "De",
@@ -123,7 +123,7 @@
         },
         "acerto": {
           "texto": "Capturou! O cavalo toma a peça da casa onde pousa.",
-          "voz": "bd8e83580353",
+          "voz": "705cf4ee6e18",
           "cenas": [
             {
               "em": "Capturou",
@@ -143,7 +143,7 @@
         "explica": [
           {
             "texto": "O cavalo pula por cima. É a única peça que salta sobre as outras.",
-            "voz": "ae341f61859e",
+            "voz": "dde9e7c96e7d",
             "cenas": [
               {
                 "em": "O",
@@ -164,7 +164,7 @@
         ],
         "vez": {
           "texto": "Mesmo com os peões na frente, o cavalo de g1 sai de casa: pule para f3.",
-          "voz": "0a2734e82458",
+          "voz": "564e2bbccd22",
           "cenas": [
             {
               "em": "cavalo",
@@ -175,7 +175,7 @@
         },
         "dica": {
           "texto": "Os peões não atrapalham o salto. De g1, vá duas casas para frente e uma para a esquerda.",
-          "voz": "e423cfb1cb6d",
+          "voz": "9792870c4d27",
           "cenas": [
             {
               "em": "Os",
@@ -187,7 +187,7 @@
         },
         "acerto": {
           "texto": "Saltou! Nenhuma outra peça passa por cima das companheiras.",
-          "voz": "1e5128c878c2",
+          "voz": "a10b1926bc99",
           "cenas": [
             {
               "em": "Saltou",
@@ -207,7 +207,7 @@
         "explica": [
           {
             "texto": "Na borda, poucas casas. No canto o cavalo só tem dois saltos; no centro ele tem oito.",
-            "voz": "cc5a86783238",
+            "voz": "ccfec35013c9",
             "cenas": [
               {
                 "em": "Na",
@@ -228,7 +228,7 @@
         ],
         "vez": {
           "texto": "Traga o cavalo de a1 para b3, mais perto do centro.",
-          "voz": "1d163f5c327a",
+          "voz": "93407eb5eb8a",
           "cenas": [
             {
               "em": "cavalo",
@@ -239,7 +239,7 @@
         },
         "dica": {
           "texto": "Do canto só há duas casas. A pedida é b3: dois passos para frente e um para o lado.",
-          "voz": "f271b1e92b7b",
+          "voz": "e5b1dad26b01",
           "cenas": [
             {
               "em": "Do",
@@ -251,7 +251,7 @@
         },
         "acerto": {
           "texto": "Isso! No centro o cavalo alcança muito mais casas.",
-          "voz": "20d018fc0e4c",
+          "voz": "557983425950",
           "cenas": [
             {
               "em": "Isso",
@@ -271,7 +271,7 @@
         "explica": [
           {
             "texto": "O garfo. O cavalo ataca duas peças de uma vez, e só dá para salvar uma.",
-            "voz": "4a800aec4ec6",
+            "voz": "b82830c02ebb",
             "cenas": [
               {
                 "em": "O",
@@ -292,7 +292,7 @@
         ],
         "vez": {
           "texto": "Leve o cavalo a c7: xeque no rei e ataque à torre.",
-          "voz": "f990fe7d96b1",
+          "voz": "14ff40fb630d",
           "cenas": [
             {
               "em": "cavalo",
@@ -303,7 +303,7 @@
         },
         "dica": {
           "texto": "Procure a casa de onde o cavalo ataca o rei em e8 e a torre em a8 ao mesmo tempo.",
-          "voz": "77bd3e2a7e69",
+          "voz": "0a11110f7f57",
           "cenas": [
             {
               "em": "Procure",
@@ -315,7 +315,7 @@
         },
         "acerto": {
           "texto": "Garfo! O rei precisa sair do xeque e a torre fica para o cavalo.",
-          "voz": "719b6a2599fa",
+          "voz": "f9dd482ccffb",
           "cenas": [
             {
               "em": "Garfo",
@@ -335,7 +335,7 @@
         "explica": [
           {
             "texto": "Colha o prêmio. O rei preto saiu do xeque e a torre ficou para trás, sem defesa.",
-            "voz": "1e4c6d71c221",
+            "voz": "2c654b591ee6",
             "cenas": [
               {
                 "em": "Colha",
@@ -362,7 +362,7 @@
         ],
         "vez": {
           "texto": "Capture a torre em a8 com o cavalo.",
-          "voz": "651a881e46f1",
+          "voz": "9eabda032b68",
           "cenas": [
             {
               "em": "cavalo",
@@ -373,7 +373,7 @@
         },
         "dica": {
           "texto": "O cavalo de c7 alcança a8 com um salto em L.",
-          "voz": "39c1fe1f1370",
+          "voz": "5b572357a7eb",
           "cenas": [
             {
               "em": "O",
@@ -385,7 +385,7 @@
         },
         "acerto": {
           "texto": "Torre capturada! O garfo rendeu material.",
-          "voz": "6ba3baf87e26",
+          "voz": "67fb9e6379f5",
           "cenas": [
             {
               "em": "Torre",

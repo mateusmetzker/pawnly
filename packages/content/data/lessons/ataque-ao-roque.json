@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "O presente grego. As Pretas não têm cavalo defendendo h7.",
-            "voz": "c1e5c2317e02",
+            "voz": "5b00456aba99",
             "cenas": [
               {
                 "em": "O",
@@ -38,7 +38,7 @@
         ],
         "vez": {
           "texto": "Sacrifique o bispo ali, com xeque.",
-          "voz": "a164e447b3fe",
+          "voz": "a55b12661aaf",
           "cenas": [
             {
               "em": "bispo",
@@ -49,7 +49,7 @@
         },
         "dica": {
           "texto": "O bispo de d3 mira o peão de h7.",
-          "voz": "07b5725c5cc7",
+          "voz": "962939ad0ca1",
           "cenas": [
             {
               "em": "O",
@@ -61,7 +61,7 @@
         },
         "acerto": {
           "texto": "O abrigo do rei foi aberto.",
-          "voz": "f4fea0275f61",
+          "voz": "7ff73624a45e",
           "cenas": [
             {
               "em": "O",
@@ -81,7 +81,7 @@
         "explica": [
           {
             "texto": "Traga o cavalo. O rei capturou em h7.",
-            "voz": "58b050b45299",
+            "voz": "e5f5a2d3883f",
             "cenas": [
               {
                 "em": "Traga",
@@ -108,7 +108,7 @@
         ],
         "vez": {
           "texto": "Dê xeque com o cavalo para mantê-lo exposto.",
-          "voz": "f208fd00a226",
+          "voz": "aeeae22723bf",
           "cenas": [
             {
               "em": "cavalo",
@@ -119,7 +119,7 @@
         },
         "dica": {
           "texto": "O cavalo de f3 salta para perto do rei.",
-          "voz": "acc484a29283",
+          "voz": "29395e3dcf58",
           "cenas": [
             {
               "em": "O",
@@ -131,7 +131,7 @@
         },
         "acerto": {
           "texto": "O rei volta ou sai para o meio dos ataques.",
-          "voz": "9990ba66430a",
+          "voz": "9d22d554add3",
           "cenas": [
             {
               "em": "O",
@@ -151,7 +151,7 @@
         "explica": [
           {
             "texto": "A dama entra.",
-            "voz": "501cf10db51e",
+            "voz": "8feed60c13bb",
             "cenas": [
               {
                 "em": "A",
@@ -167,7 +167,7 @@
         ],
         "vez": {
           "texto": "Ameace mate em h7 levando a dama para a coluna aberta.",
-          "voz": "8c1c27e4a068",
+          "voz": "0d867dc8174d",
           "cenas": [
             {
               "em": "dama",
@@ -178,7 +178,7 @@
         },
         "dica": {
           "texto": "A diagonal de d1 chega até h5.",
-          "voz": "980f54b465d0",
+          "voz": "eb20e3f77d68",
           "cenas": [
             {
               "em": "A",
@@ -190,7 +190,7 @@
         },
         "acerto": {
           "texto": "Mate em h7 à vista!",
-          "voz": "16aa0a2a65ab",
+          "voz": "443ad5965b22",
           "cenas": [
             {
               "em": "Mate",
@@ -210,7 +210,7 @@
         "explica": [
           {
             "texto": "Invada por f7. A torre preta saiu de f8 para abrir fuga.",
-            "voz": "f6f33b7f1c14",
+            "voz": "fb5d6aab393d",
             "cenas": [
               {
                 "em": "Invada",
@@ -243,12 +243,12 @@
         ],
         "vez": {
           "texto": "Capture o peão que ficou, com xeque.",
-          "voz": "2d8554de5d84",
+          "voz": "d177662725cf",
           "cenas": []
         },
         "dica": {
           "texto": "A dama captura ao lado do rei, apoiada pelo cavalo.",
-          "voz": "ebcb96938bd0",
+          "voz": "101c339a7314",
           "cenas": [
             {
               "em": "A",
@@ -260,7 +260,7 @@
         },
         "acerto": {
           "texto": "O rei preto está encurralado.",
-          "voz": "0f6adada36a5",
+          "voz": "84a1db9bc440",
           "cenas": [
             {
               "em": "O",
@@ -280,7 +280,7 @@
         "explica": [
           {
             "texto": "Casas sem guarda no roque. Um peão em f6 é uma cunha perto do rei.",
-            "voz": "fa1898f248d8",
+            "voz": "7c38080940bd",
             "cenas": [
               {
                 "em": "Casas",
@@ -307,7 +307,7 @@
         ],
         "vez": {
           "texto": "Use a dama para dar mate.",
-          "voz": "50e9ae22cd6e",
+          "voz": "336c7d73df6b",
           "cenas": [
             {
               "em": "dama",
@@ -318,7 +318,7 @@
         },
         "dica": {
           "texto": "A casa g7 está protegida pelo seu peão.",
-          "voz": "f6bb2d9ce703",
+          "voz": "f0ac0821467b",
           "cenas": [
             {
               "em": "A",
@@ -330,7 +330,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! A cunha decidiu o ataque.",
-          "voz": "a47ccebdf629",
+          "voz": "673e4397dcad",
           "cenas": [
             {
               "em": "Xeque",

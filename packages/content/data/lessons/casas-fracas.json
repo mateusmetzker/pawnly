@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Ocupe o posto avançado. Casa fraca é a que nenhum peão adversário defende.",
-            "voz": "ec49c245ed7e",
+            "voz": "98ba58bc7327",
             "cenas": [
               {
                 "em": "Ocupe",
@@ -36,7 +36,7 @@
         ],
         "vez": {
           "texto": "Instale o cavalo em d5.",
-          "voz": "6831de1a0048",
+          "voz": "e1ecbaffc443",
           "cenas": [
             {
               "em": "cavalo",
@@ -47,7 +47,7 @@
         },
         "dica": {
           "texto": "Olhe a casa à frente do peão atrasado das Pretas.",
-          "voz": "7872c2604e68",
+          "voz": "98966e5bc0b6",
           "cenas": [
             {
               "em": "Olhe",
@@ -59,7 +59,7 @@
         },
         "acerto": {
           "texto": "Um cavalo assim vale muito, e nenhum peão o expulsa.",
-          "voz": "e2d7bf0fa6ff",
+          "voz": "825e6e7de2dc",
           "cenas": [
             {
               "em": "Um",
@@ -79,7 +79,7 @@
         "explica": [
           {
             "texto": "Buracos perto do rei. Com o peão em g6, as casas f6 e h6 ficaram fracas.",
-            "voz": "4b17cec59a65",
+            "voz": "d612fe593346",
             "cenas": [
               {
                 "em": "Buracos",
@@ -123,7 +123,7 @@
         ],
         "vez": {
           "texto": "Entre com o cavalo.",
-          "voz": "edc2195abec3",
+          "voz": "c71e0709ee24",
           "cenas": [
             {
               "em": "cavalo",
@@ -134,7 +134,7 @@
         },
         "dica": {
           "texto": "Procure o salto que dá xeque e ataca a torre de d7.",
-          "voz": "b42f39b6fa98",
+          "voz": "fcebc069a62f",
           "cenas": [
             {
               "em": "Procure",
@@ -146,7 +146,7 @@
         },
         "acerto": {
           "texto": "Garfo saído de uma casa fraca!",
-          "voz": "98316657241d",
+          "voz": "10b04837c577",
           "cenas": [
             {
               "em": "Garfo",
@@ -166,7 +166,7 @@
         "explica": [
           {
             "texto": "Casas escuras. O bispo já está em f6 e as casas escuras do rei não têm defensor.",
-            "voz": "e202896f6d59",
+            "voz": "e329394a231c",
             "cenas": [
               {
                 "em": "Casas",
@@ -193,7 +193,7 @@
         ],
         "vez": {
           "texto": "Aproxime a dama.",
-          "voz": "4ce5fd2b81bb",
+          "voz": "fb70b4e0a4bc",
           "cenas": [
             {
               "em": "dama",
@@ -204,7 +204,7 @@
         },
         "dica": {
           "texto": "Leve a dama a h6 e ameace entrar em g7.",
-          "voz": "ec22b60ec16e",
+          "voz": "604bb3548efe",
           "cenas": [
             {
               "em": "Leve",
@@ -216,7 +216,7 @@
         },
         "acerto": {
           "texto": "Não há como defender g7!",
-          "voz": "708a1bf5dd9a",
+          "voz": "6061e008ff8e",
           "cenas": [
             {
               "em": "Não",
@@ -236,7 +236,7 @@
         "explica": [
           {
             "texto": "Entre na casa fraca. As Pretas não conseguiram cobrir g7.",
-            "voz": "0882106b3092",
+            "voz": "d7d96ca46494",
             "cenas": [
               {
                 "em": "Entre",
@@ -254,12 +254,12 @@
         ],
         "vez": {
           "texto": "Dê o mate.",
-          "voz": "63f8486089a2",
+          "voz": "c4d396a3b0a2",
           "cenas": []
         },
         "dica": {
           "texto": "A dama vai à casa apoiada pelo bispo.",
-          "voz": "6d3f10dc5fed",
+          "voz": "fa2a2de18aba",
           "cenas": [
             {
               "em": "A",
@@ -271,7 +271,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate na casa fraca!",
-          "voz": "143af3a21d5c",
+          "voz": "2f7102664339",
           "cenas": [
             {
               "em": "Xeque",

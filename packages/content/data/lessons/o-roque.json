@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "O roque guarda o rei. É o único lance em que duas peças andam: o rei pula duas casas e a torre passa para o outro lado dele.",
-            "voz": "91a67f456f18",
+            "voz": "ffe1a0a22659",
             "cenas": [
               {
                 "em": "O",
@@ -41,7 +41,7 @@
         ],
         "vez": {
           "texto": "Toque no rei e depois na casa g1.",
-          "voz": "201a76a33802",
+          "voz": "3adc96783aa3",
           "cenas": [
             {
               "em": "rei",
@@ -52,7 +52,7 @@
         },
         "dica": {
           "texto": "No roque quem você move é o rei: de e1 para g1. A torre vai sozinha.",
-          "voz": "dfcc4ce636bf",
+          "voz": "3029241af8f9",
           "cenas": [
             {
               "em": "No",
@@ -64,7 +64,7 @@
         },
         "acerto": {
           "texto": "Roque feito! O rei ficou atrás dos peões e a torre entrou no jogo.",
-          "voz": "ce65370ee5f6",
+          "voz": "d97dd3f0c3ed",
           "cenas": [
             {
               "em": "Roque",
@@ -84,7 +84,7 @@
         "explica": [
           {
             "texto": "Roque grande. Para o lado da dama o caminho da torre é mais comprido, mas a regra é igual: o rei anda duas casas.",
-            "voz": "4651ac16cbb3",
+            "voz": "85c6b0f8dd95",
             "cenas": [
               {
                 "em": "Roque",
@@ -110,7 +110,7 @@
         ],
         "vez": {
           "texto": "Toque no rei e depois na casa c1.",
-          "voz": "968312ad52d2",
+          "voz": "a25b1fd5f1f3",
           "cenas": [
             {
               "em": "rei",
@@ -121,7 +121,7 @@
         },
         "dica": {
           "texto": "O rei anda duas casas para a esquerda: de e1 para c1.",
-          "voz": "b659f8b7d7d8",
+          "voz": "05d40aac5707",
           "cenas": [
             {
               "em": "O",
@@ -133,7 +133,7 @@
         },
         "acerto": {
           "texto": "Roque grande! A torre já sai no centro do tabuleiro.",
-          "voz": "2d0161f299d8",
+          "voz": "38ccf992bab3",
           "cenas": [
             {
               "em": "Roque",
@@ -153,7 +153,7 @@
         "explica": [
           {
             "texto": "Caminho livre. Só dá para rocar se não houver peça entre o rei e a torre, e se nenhum dos dois tiver andado antes.",
-            "voz": "56965dbf3e1c",
+            "voz": "e102c9c73371",
             "cenas": [
               {
                 "em": "Caminho",
@@ -179,7 +179,7 @@
         ],
         "vez": {
           "texto": "Tire o bispo do caminho: leve-o de f1 para e2.",
-          "voz": "ef6826333556",
+          "voz": "bb27ff3c76dd",
           "cenas": [
             {
               "em": "bispo",
@@ -190,7 +190,7 @@
         },
         "dica": {
           "texto": "O bispo está entre o rei e a torre. Um passo na diagonal e ele chega a e2.",
-          "voz": "50bc6f3e6ae8",
+          "voz": "61db7acc9c7e",
           "cenas": [
             {
               "em": "O",
@@ -202,7 +202,7 @@
         },
         "acerto": {
           "texto": "Caminho aberto! Agora nada separa o rei da torre.",
-          "voz": "9263b45b685b",
+          "voz": "31fb0f5973a8",
           "cenas": [
             {
               "em": "Caminho",
@@ -222,7 +222,7 @@
         "explica": [
           {
             "texto": "Agora, roque. As casas f1 e g1 estão vazias, e nem o rei nem a torre andaram ainda.",
-            "voz": "6050206d0c83",
+            "voz": "bd9a6b01d7ba",
             "cenas": [
               {
                 "em": "Agora",
@@ -260,12 +260,12 @@
         ],
         "vez": {
           "texto": "Faça o roque pequeno.",
-          "voz": "ae886bd2b762",
+          "voz": "270b2180c526",
           "cenas": []
         },
         "dica": {
           "texto": "Toque no rei e depois em g1, duas casas para a direita.",
-          "voz": "8c6e505f03cd",
+          "voz": "516e729170ed",
           "cenas": [
             {
               "em": "Toque",
@@ -277,7 +277,7 @@
         },
         "acerto": {
           "texto": "Rei guardado! Rocar cedo é um dos melhores hábitos do xadrez.",
-          "voz": "b397d35f3a4f",
+          "voz": "426ff4a78cd6",
           "cenas": [
             {
               "em": "Rei",
@@ -297,7 +297,7 @@
         "explica": [
           {
             "texto": "Casa atacada não vale. O rei não pode passar por casa atacada, nem rocar estando em xeque. O bispo preto vigia f1.",
-            "voz": "6b7239d18bb0",
+            "voz": "d90d738ef927",
             "cenas": [
               {
                 "em": "Casa",
@@ -331,7 +331,7 @@
         ],
         "vez": {
           "texto": "Feche a diagonal dele: avance o peão de c2 para c4.",
-          "voz": "9b716509cb9b",
+          "voz": "8cfd18cf241e",
           "cenas": [
             {
               "em": "peão",
@@ -342,7 +342,7 @@
         },
         "dica": {
           "texto": "O peão em c4 entra na diagonal do bispo e fecha a visão dele até f1.",
-          "voz": "ee7577ee3681",
+          "voz": "d03a46eb9319",
           "cenas": [
             {
               "em": "O",
@@ -354,7 +354,7 @@
         },
         "acerto": {
           "texto": "Diagonal fechada! A casa f1 voltou a ser segura para o rei.",
-          "voz": "7df9bad49210",
+          "voz": "418130ea2fc5",
           "cenas": [
             {
               "em": "Diagonal",
@@ -374,7 +374,7 @@
         "explica": [
           {
             "texto": "Roque liberado. Com a diagonal fechada, o rei já não passa por casa atacada.",
-            "voz": "d9f6838880e3",
+            "voz": "b3ecee71de93",
             "cenas": [
               {
                 "em": "Roque",
@@ -390,12 +390,12 @@
         ],
         "vez": {
           "texto": "Faça o roque pequeno.",
-          "voz": "ae886bd2b762",
+          "voz": "270b2180c526",
           "cenas": []
         },
         "dica": {
           "texto": "Toque no rei e depois em g1.",
-          "voz": "704e5b1a5369",
+          "voz": "c6fcb16a74f9",
           "cenas": [
             {
               "em": "Toque",
@@ -407,7 +407,7 @@
         },
         "acerto": {
           "texto": "Feito! Antes de rocar, confira se o caminho do rei está seguro.",
-          "voz": "06ed7033f1f9",
+          "voz": "fe9f083fed2a",
           "cenas": [
             {
               "em": "Feito",

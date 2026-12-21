@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Promoção é prêmio. O peão que atravessa o tabuleiro vira dama, torre, bispo ou cavalo, à sua escolha.",
-            "voz": "95801ec2cb21",
+            "voz": "0b48f472bbcb",
             "cenas": [
               {
                 "em": "Promoção",
@@ -37,7 +37,7 @@
         ],
         "vez": {
           "texto": "Avance o peão de b7 para b8 e escolha a dama.",
-          "voz": "4c21bf7d8df5",
+          "voz": "dc00444269f1",
           "cenas": [
             {
               "em": "peão",
@@ -48,7 +48,7 @@
         },
         "dica": {
           "texto": "Um passo à frente, de b7 para b8, e depois toque em Dama.",
-          "voz": "af67709b3850",
+          "voz": "d1defe01c487",
           "cenas": [
             {
               "em": "Um",
@@ -60,7 +60,7 @@
         },
         "acerto": {
           "texto": "Dama nova! Um peão que chega ao fim vale uma partida.",
-          "voz": "52f6e3c569c3",
+          "voz": "bce0b4063335",
           "cenas": [
             {
               "em": "Dama",
@@ -80,7 +80,7 @@
         "explica": [
           {
             "texto": "Promoção com captura. O peão também captura na diagonal ao chegar à última fileira, e promove do mesmo jeito.",
-            "voz": "c479913d8117",
+            "voz": "650d39227c42",
             "cenas": [
               {
                 "em": "Promoção",
@@ -112,12 +112,12 @@
         ],
         "vez": {
           "texto": "Capture a torre preta em d8 e escolha a dama.",
-          "voz": "553c370b6a4f",
+          "voz": "970a381375dc",
           "cenas": []
         },
         "dica": {
           "texto": "De e7, o peão captura na diagonal em d8. Depois toque em Dama.",
-          "voz": "4b49a25ec946",
+          "voz": "c7f4b19ac9f1",
           "cenas": [
             {
               "em": "De",
@@ -129,7 +129,7 @@
         },
         "acerto": {
           "texto": "Dois ganhos num lance: a torre saiu e a dama entrou.",
-          "voz": "b22504b1fb34",
+          "voz": "2c60ada17e46",
           "cenas": [
             {
               "em": "Dois",
@@ -149,7 +149,7 @@
         "explica": [
           {
             "texto": "Promoção que dá mate. A dama nova já entra jogando. Em e8 ela cobre a fileira e a diagonal ao mesmo tempo.",
-            "voz": "98bcc6fa7729",
+            "voz": "3290cf7bed2e",
             "cenas": [
               {
                 "em": "Promoção",
@@ -178,7 +178,7 @@
         ],
         "vez": {
           "texto": "Avance o peão e escolha a dama.",
-          "voz": "36c78ccf3656",
+          "voz": "fa377d1af1fb",
           "cenas": [
             {
               "em": "peão",
@@ -189,7 +189,7 @@
         },
         "dica": {
           "texto": "A torre não bastaria aqui: sobraria a casa f7. Escolha a dama.",
-          "voz": "53b29b48f9d4",
+          "voz": "0988e59ab7cc",
           "cenas": [
             {
               "em": "A",
@@ -201,7 +201,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! A dama já nasceu vencendo.",
-          "voz": "d852819319c3",
+          "voz": "68e708dc933b",
           "cenas": [
             {
               "em": "Xeque",
@@ -221,7 +221,7 @@
         "explica": [
           {
             "texto": "Nem sempre a dama. Às vezes o cavalo vale mais: ele nasce dando xeque e atacando a dama preta ao mesmo tempo.",
-            "voz": "dac72db334f3",
+            "voz": "60778f5e3546",
             "cenas": [
               {
                 "em": "Nem",
@@ -249,7 +249,7 @@
         ],
         "vez": {
           "texto": "Avance o peão a f8 e escolha o cavalo.",
-          "voz": "5e15eea0ff8b",
+          "voz": "f8f1a8df3ac9",
           "cenas": [
             {
               "em": "peão",
@@ -260,7 +260,7 @@
         },
         "dica": {
           "texto": "Em f8, só o cavalo ataca o rei e a dama juntos. Toque em Cavalo.",
-          "voz": "5549c4e7583a",
+          "voz": "0cba8e118236",
           "cenas": [
             {
               "em": "Em",
@@ -272,7 +272,7 @@
         },
         "acerto": {
           "texto": "Garfo de recém-nascido! Xeque no rei e a dama preta cai.",
-          "voz": "c07d0e89864c",
+          "voz": "4404879573d9",
           "cenas": [
             {
               "em": "Garfo",
@@ -292,7 +292,7 @@
         "explica": [
           {
             "texto": "A captura en passant. O peão preto acabou de andar duas casas e parou ao lado do seu.",
-            "voz": "6633bf75f959",
+            "voz": "b9e4cd26d6d3",
             "cenas": [
               {
                 "em": "A",
@@ -313,7 +313,7 @@
         ],
         "vez": {
           "texto": "Você pode capturá-lo como se ele tivesse andado só uma: leve o peão de e5 para d6.",
-          "voz": "b63f25980dec",
+          "voz": "491b4a7f9ade",
           "cenas": [
             {
               "em": "peão",
@@ -324,7 +324,7 @@
         },
         "dica": {
           "texto": "O seu peão vai na diagonal para d6, a casa por onde o peão preto passou.",
-          "voz": "b25701b337ae",
+          "voz": "ece4b2d43898",
           "cenas": [
             {
               "em": "O",
@@ -336,7 +336,7 @@
         },
         "acerto": {
           "texto": "En passant! O peão preto saiu do tabuleiro mesmo sem estar em d6.",
-          "voz": "95234515e6f2",
+          "voz": "7166e11ab1b1",
           "cenas": [
             {
               "em": "En",
@@ -356,7 +356,7 @@
         "explica": [
           {
             "texto": "Vale só na resposta. O direito ao en passant dura um lance: se você jogar outra coisa, ele acaba.",
-            "voz": "da4a7d1816fb",
+            "voz": "a5e9cd832ef7",
             "cenas": [
               {
                 "em": "Vale",
@@ -372,7 +372,7 @@
         ],
         "vez": {
           "texto": "O peão preto pulou para f5 agora: capture de passagem em f6.",
-          "voz": "22ca3dd07b07",
+          "voz": "f40d9aa18566",
           "cenas": [
             {
               "em": "peão",
@@ -383,7 +383,7 @@
         },
         "dica": {
           "texto": "O seu peão vai de e5 para f6, na diagonal, atrás do peão preto.",
-          "voz": "b3c09e22ede9",
+          "voz": "a6eeed338f2a",
           "cenas": [
             {
               "em": "O",
@@ -395,7 +395,7 @@
         },
         "acerto": {
           "texto": "Isso! En passant se captura na hora, logo depois do salto duplo.",
-          "voz": "949272d73109",
+          "voz": "88bec4ad285d",
           "cenas": [
             {
               "em": "Isso",

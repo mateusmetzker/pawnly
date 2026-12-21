@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Peça solta é presente. Antes de cada lance, veja se alguma peça adversária ficou sem defesa.",
-            "voz": "2638f6a32ca6",
+            "voz": "f9fc91603abe",
             "cenas": [
               {
                 "em": "Peça",
@@ -31,7 +31,7 @@
         ],
         "vez": {
           "texto": "O cavalo preto em d4 não tem quem o proteja: capture com a torre.",
-          "voz": "f45e7473c4a3",
+          "voz": "a88176bebc5b",
           "cenas": [
             {
               "em": "torre",
@@ -42,7 +42,7 @@
         },
         "dica": {
           "texto": "O cavalo está na coluna da torre. Suba de d1 até d4.",
-          "voz": "571f78ba2ec8",
+          "voz": "8cef29fa7ff0",
           "cenas": [
             {
               "em": "O",
@@ -54,7 +54,7 @@
         },
         "acerto": {
           "texto": "Isso! Peça sem defesa a gente captura.",
-          "voz": "84199b0f4526",
+          "voz": "5d10ba64833f",
           "cenas": [
             {
               "em": "Isso",
@@ -74,7 +74,7 @@
         "explica": [
           {
             "texto": "Conte os defensores. O cavalo em d5 está defendido pelo peão: capturá-lo com a torre seria trocar 5 pontos por 3.",
-            "voz": "547b12f6528e",
+            "voz": "b0cc85ab8343",
             "cenas": [
               {
                 "em": "Conte",
@@ -106,12 +106,12 @@
         ],
         "vez": {
           "texto": "O bispo em a2 está solto: capture-o.",
-          "voz": "0bc106b36b83",
+          "voz": "9f983ab961c5",
           "cenas": []
         },
         "dica": {
           "texto": "A peça sem defesa é o bispo. A torre de a1 está logo abaixo dele.",
-          "voz": "86704fa0466f",
+          "voz": "542065f7447e",
           "cenas": [
             {
               "em": "A",
@@ -123,7 +123,7 @@
         },
         "acerto": {
           "texto": "Boa escolha! Você capturou a peça que ninguém defendia.",
-          "voz": "20b272a4995a",
+          "voz": "09c8cd11d0e2",
           "cenas": [
             {
               "em": "Boa",
@@ -143,7 +143,7 @@
         "explica": [
           {
             "texto": "Saia da linha de ataque. O bispo preto em d4 mira a sua torre pela diagonal.",
-            "voz": "eeef78944687",
+            "voz": "01443fe3277a",
             "cenas": [
               {
                 "em": "Saia",
@@ -177,7 +177,7 @@
         ],
         "vez": {
           "texto": "Tire a torre do perigo e aproveite para atacar o bispo: leve-a para d1.",
-          "voz": "78f156004ae1",
+          "voz": "31c2631fd9b4",
           "cenas": [
             {
               "em": "torre",
@@ -188,7 +188,7 @@
         },
         "dica": {
           "texto": "A torre precisa sair da diagonal do bispo. Em d1 ela fica segura e ainda ataca.",
-          "voz": "3563ade1917d",
+          "voz": "5fad852ffa7b",
           "cenas": [
             {
               "em": "A",
@@ -200,7 +200,7 @@
         },
         "acerto": {
           "texto": "Isso! A torre saiu do ataque e agora quem está atacado é o bispo.",
-          "voz": "8bf4b5d7ffd0",
+          "voz": "0013fb85386d",
           "cenas": [
             {
               "em": "Isso",
@@ -220,7 +220,7 @@
         "explica": [
           {
             "texto": "Defenda com um peão. Quando a peça atacada está bem colocada, você pode protegê-la em vez de fugir.",
-            "voz": "5f039e4110b3",
+            "voz": "bfe98898a409",
             "cenas": [
               {
                 "em": "Defenda",
@@ -241,7 +241,7 @@
         ],
         "vez": {
           "texto": "A torre preta ataca o cavalo em d4: avance o peão de e2 para e3.",
-          "voz": "339203f7a7f4",
+          "voz": "57c9cc22b517",
           "cenas": [
             {
               "em": "peão",
@@ -252,7 +252,7 @@
         },
         "dica": {
           "texto": "O peão defende na diagonal. Em e3 ele protege a casa d4.",
-          "voz": "15541ba408e1",
+          "voz": "4c462c2b9caf",
           "cenas": [
             {
               "em": "O",
@@ -264,7 +264,7 @@
         },
         "acerto": {
           "texto": "Defendido! Se a torre capturar o cavalo, o peão captura a torre.",
-          "voz": "d1ef89e420db",
+          "voz": "25a5e3d3eb41",
           "cenas": [
             {
               "em": "Defendido",
@@ -284,7 +284,7 @@
         "explica": [
           {
             "texto": "Dois contra um. A torre preta em d4 tem um defensor, o bispo, e você tem dois atacantes.",
-            "voz": "9f5719e3b622",
+            "voz": "374c649f6eeb",
             "cenas": [
               {
                 "em": "Dois",
@@ -316,7 +316,7 @@
         ],
         "vez": {
           "texto": "Comece pela peça de menor valor: capture com o bispo.",
-          "voz": "08fc99df882d",
+          "voz": "c331f6f5e785",
           "cenas": [
             {
               "em": "bispo",
@@ -327,7 +327,7 @@
         },
         "dica": {
           "texto": "Se o bispo capturar primeiro, a sua torre fica guardada para o fim da troca.",
-          "voz": "d412f4acfe9b",
+          "voz": "01b085d87fa7",
           "cenas": [
             {
               "em": "Se",
@@ -339,7 +339,7 @@
         },
         "acerto": {
           "texto": "Isso! Mais atacantes que defensores, e a peça mais barata na frente.",
-          "voz": "aef455116447",
+          "voz": "914a8984808f",
           "cenas": [
             {
               "em": "Isso",
@@ -359,7 +359,7 @@
         "explica": [
           {
             "texto": "Feche a conta. O bispo preto recapturou, mas agora ele é que ficou sem defesa.",
-            "voz": "640229161495",
+            "voz": "d2db31305ebe",
             "cenas": [
               {
                 "em": "Feche",
@@ -375,7 +375,7 @@
         ],
         "vez": {
           "texto": "Capture o bispo com a torre.",
-          "voz": "a781c672f525",
+          "voz": "5ae0af87e613",
           "cenas": [
             {
               "em": "torre",
@@ -386,7 +386,7 @@
         },
         "dica": {
           "texto": "O bispo está na coluna da torre. Suba de d1 até d4.",
-          "voz": "36baf1794f81",
+          "voz": "42272af2946b",
           "cenas": [
             {
               "em": "O",
@@ -398,7 +398,7 @@
         },
         "acerto": {
           "texto": "Conta fechada! Você terminou a troca com uma torre a mais.",
-          "voz": "240eac288d89",
+          "voz": "d7b18f03ce61",
           "cenas": [
             {
               "em": "Conta",
