@@ -6,7 +6,7 @@ import { UiLink, type UiLinkProps } from './Link'
 interface Look {
   /** Ícone antes do texto. */
   icon?: IconName
-  /** Setinha circular Volt no fim, como no botão principal do protótipo. */
+  /** Setinha no fim, como no botão principal do protótipo. */
   arrow?: boolean
   className?: string
   children?: ReactNode
@@ -16,15 +16,15 @@ type AsButton = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'chi
 type AsLink = Omit<UiLinkProps, 'className' | 'children'>
 
 export type ButtonProps = Look & {
-  /** `primary`: pílula Ink. `ghost`: vidro. */
+  /** `primary`: ciano. `ghost`: neutro. */
   variant?: 'primary' | 'ghost'
   /** Largura do conteúdo, em vez de ocupar a linha. */
   fit?: boolean
 } & (AsButton | AsLink)
 
 export type CtaButtonProps = Look & {
-  /** `primary`: Ink com setinha Volt. `ghost`: vidro. `volt`: Volt, para fundo noturno. */
-  variant?: 'primary' | 'ghost' | 'volt'
+  /** `primary`: ciano. `ghost`: neutro. */
+  variant?: 'primary' | 'ghost'
   /** Altura de 44 px em vez de 54 px. */
   small?: boolean
 } & (AsButton | AsLink)
@@ -62,9 +62,9 @@ export function Button({ variant = 'primary', fit, icon, arrow, className, child
   return render(classes, { icon, arrow, children }, rest)
 }
 
-const CTA = { primary: 'p', ghost: 'g', volt: 'v' } as const
+const CTA = { primary: 'p', ghost: 'g' } as const
 
-/** Botão de página (`.btn.p`, `.g`, `.v`, `.sm`): o das chamadas grandes, fora das telas do app. */
+/** Botão de página (`.btn.p`, `.g`, `.sm`): o das chamadas grandes, fora das telas do app. */
 export function CtaButton({ variant = 'primary', small, icon, arrow, className, children, ...rest }: CtaButtonProps) {
   const classes = cx('btn', CTA[variant], small && 'sm', className)
   return render(classes, { icon, arrow, children }, rest)

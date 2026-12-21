@@ -53,7 +53,7 @@ it('UI-05 o lance digitado sai com Enter, campo vazio não envia e lance recusad
   expect(field).toHaveValue('g1g3')
 })
 
-it('UI-01 o botão principal é a pílula Ink com a setinha, e o fantasma é de vidro', () => {
+it('UI-01 o botão principal é o ciano com a setinha, e o fantasma é neutro', () => {
   const onClick = vi.fn()
   render(
     <>
@@ -63,7 +63,7 @@ it('UI-01 o botão principal é a pílula Ink com a setinha, e o fantasma é de 
       <Button variant="ghost" icon="bulb">
         Dica
       </Button>
-      <CtaButton variant="volt" arrow to="/app">
+      <CtaButton arrow to="/app">
         Fazer a primeira lição
       </CtaButton>
       <CtaButton variant="ghost" small icon="play">
@@ -80,7 +80,7 @@ it('UI-01 o botão principal é a pílula Ink com a setinha, e o fantasma é de 
 
   expect(screen.getByRole('button', { name: 'Dica' })).toHaveClass('pbtn', 'gh')
   const cta = screen.getByRole('link', { name: 'Fazer a primeira lição' })
-  expect(cta).toHaveClass('btn', 'v')
+  expect(cta).toHaveClass('btn', 'p')
   expect(cta).toHaveAttribute('href', '/app')
   expect(screen.getByRole('button', { name: 'Ver as telas' })).toHaveClass('btn', 'g', 'sm')
 })

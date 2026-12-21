@@ -1,65 +1,36 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { t } from '../../lib/i18n'
-import { Card, cx, Icon, type IconName, ListRow, type ListRowState, Pill, PipSay, ProgressBar } from '../../ui'
+import { Card, Icon, type IconName, ListRow, type ListRowState, Pill, PipSay, ProgressBar } from '../../ui'
+import { EmptyStates } from './closing'
+import { Deck } from './Deck'
 import { GameDemo, InstallDemo, OpeningDemo, PuzzleDemo } from './demos'
 import { APP, useAppPath } from './links'
-import { AppMark, Cal, Head, Note, type NoteProps, Phone, Week } from './mock'
-import { Amb, SectionHead } from './sections'
+import { AppMark, Cal, Head, Note, Phone, Week } from './mock'
+import { Rich } from './Rich'
+import { SectionHead } from './sections'
 
-/** As seções "uma área, uma tela": o celular de um lado e o que a área faz do outro. */
-
-interface Point {
-  id: string
-  icon: IconName
-}
-
-interface StepNote {
-  id: string
-  icon: IconName
-  wide?: boolean
-}
+/** As telas do app, em abas: o celular de um lado e o que a área faz do outro. */
 
 interface StepProps {
-  /** A chave i18n da seção: `.area`, `.heading`, `.text`, `.points.*`, `.notes.*`. */
+  /** A chave i18n da aba: `.heading`, `.text`, `.notes.*`. */
   base: string
-  /** O número da área, ou um ícone no lugar dele. */
-  badge: ReactNode
-  points: readonly Point[]
-  notes: readonly StepNote[]
-  noteLook: NoteProps['variant']
-  /** O celular vai à direita. */
-  reverse?: boolean
+  notes: readonly string[]
   children: ReactNode
 }
 
-function Step({ base, badge, points, notes, noteLook, reverse, children }: StepProps) {
+/** O celular de um lado e o que a área faz do outro. */
+function Step({ base, notes, children }: StepProps) {
   return (
-    <div className={cx('step', reverse && 'rev')}>
-      <div className="phonewrap rv">{children}</div>
+    <div className="step">
+      <div className="phonewrap">{children}</div>
       <div className="tx">
-        <span className="ab rv">
-          <i>{badge}</i>
-          {t(`${base}.area`)}
-        </span>
-        <h2 className="rv">{t(`${base}.heading`)}</h2>
-        <p className="rv">{t(`${base}.text`)}</p>
-        <ul className="pts rv">
-          {points.map((point) => (
-            <li key={point.id}>
-              <Icon name={point.icon} />
-              {t(`${base}.points.${point.id}`)}
-            </li>
-          ))}
-        </ul>
-        <div className="notes two">
+        <h3>
+          <Rich text={t(`${base}.heading`)} as="em" />
+        </h3>
+        <p>{t(`${base}.text`)}</p>
+        <div className="notes">
           {notes.map((note) => (
-            <Note
-              key={note.id}
-              variant={noteLook}
-              icon={note.icon}
-              base={`${base}.notes.${note.id}`}
-              wide={note.wide}
-            />
+            <Note key={note} base={`${base}.notes.${note}`} />
           ))}
         </div>
       </div>
@@ -115,150 +86,62 @@ export function LevelHead({ title, count }: { title: string; count: string }) {
   )
 }
 
-export function TrailStep() {
+function TrailStep() {
   return (
-    <section id="trilha" className="sec">
-      <Amb x="88%" y="14%" size="560px" />
-      <div className="wrap">
-        <SectionHead
-          id="telas"
-          tag={t('landing.trail.tag')}
-          title={t('landing.trail.title')}
-          lead={t('landing.trail.lead')}
-        />
-        <Step
-          base="landing.trail"
-          badge={1}
-          noteLook="k"
-          points={[
-            { id: 'iniciante', icon: 'cap' },
-            { id: 'intermediario', icon: 'target' },
-            { id: 'avancado', icon: 'trophy' },
-          ]}
-          notes={[
-            { id: 'levels', icon: 'list' },
-            { id: 'lock', icon: 'lock' },
-            { id: 'resume', icon: 'undo', wide: true },
-          ]}
-        >
-          <Phone tabs="trail">
-            <Head lead={<AppMark />} title={t('landing.trail.screen.title')} sub={t('landing.trail.screen.count')}>
-              <Pill volt icon="cap">
-                {t('landing.trail.screen.level')}
-              </Pill>
-            </Head>
-            <Card>
-              <div className="row sp">
-                <b>{t('landing.trail.screen.progress')}</b>
-                <span className="mut">{t('landing.trail.screen.percent')}</span>
-              </div>
-              <ProgressBar className="gap" value={17} label={t('landing.trail.screen.progress')} />
-            </Card>
-            <LevelHead title={t('landing.trail.screen.level')} count={t('landing.trail.screen.levelCount')} />
-            {TRAIL_ROWS.slice(0, 5).map((row) => (
-              <TrailLesson key={row.id} row={row} />
-            ))}
-            <LevelHead title={t('landing.trail.screen.next')} count={t('landing.trail.screen.locked')} />
-            {NEXT_LEVEL_ROWS.map((row) => (
-              <TrailLesson key={row.id} row={row} />
-            ))}
-          </Phone>
-        </Step>
-      </div>
-    </section>
+    <Step base="landing.trail" notes={['levels', 'lock', 'resume']}>
+      <Phone tabs="trail">
+        <Head lead={<AppMark />} title={t('landing.trail.screen.title')} sub={t('landing.trail.screen.count')}>
+          <Pill volt icon="cap">
+            {t('landing.trail.screen.level')}
+          </Pill>
+        </Head>
+        <Card>
+          <div className="row sp">
+            <b>{t('landing.trail.screen.progress')}</b>
+            <span className="mut">{t('landing.trail.screen.percent')}</span>
+          </div>
+          <ProgressBar className="gap" value={17} label={t('landing.trail.screen.progress')} />
+        </Card>
+        <LevelHead title={t('landing.trail.screen.level')} count={t('landing.trail.screen.levelCount')} />
+        {TRAIL_ROWS.slice(0, 5).map((row) => (
+          <TrailLesson key={row.id} row={row} />
+        ))}
+        <LevelHead title={t('landing.trail.screen.next')} count={t('landing.trail.screen.locked')} />
+        {NEXT_LEVEL_ROWS.map((row) => (
+          <TrailLesson key={row.id} row={row} />
+        ))}
+      </Phone>
+    </Step>
   )
 }
 
-export function PuzzleStep() {
+function PuzzleStep() {
   return (
-    <section id="puzzle-s" className="sec t0">
-      <Amb x="10%" y="30%" size="520px" />
-      <div className="wrap">
-        <Step
-          reverse
-          base="landing.puzzle"
-          badge={2}
-          noteLook="k"
-          points={[
-            { id: 'mate', icon: 'target' },
-            { id: 'fork', icon: 'knight' },
-            { id: 'pin', icon: 'bolt' },
-          ]}
-          notes={[
-            { id: 'turn', icon: 'flag' },
-            { id: 'retry', icon: 'undo' },
-            { id: 'rating', icon: 'chart' },
-            { id: 'source', icon: 'scale' },
-          ]}
-        >
-          <Phone tabs="train">
-            <PuzzleDemo />
-          </Phone>
-        </Step>
-      </div>
-    </section>
+    <Step base="landing.puzzle" notes={['turn', 'retry', 'rating', 'source']}>
+      <Phone tabs="train">
+        <PuzzleDemo />
+      </Phone>
+    </Step>
   )
 }
 
-export function OpeningStep() {
+function OpeningStep() {
   return (
-    <section id="abertura" className="sec dark">
-      <div className="wrap">
-        <Step
-          reverse
-          base="landing.opening"
-          badge={3}
-          noteLook="n"
-          points={[
-            { id: 'giuoco', icon: 'book' },
-            { id: 'dois-cavalos', icon: 'knight' },
-            { id: 'hungara', icon: 'shield' },
-          ]}
-          notes={[
-            { id: 'shuffle', icon: 'shuffle' },
-            { id: 'name', icon: 'flag' },
-            { id: 'why', icon: 'chat' },
-            { id: 'book', icon: 'undo' },
-            { id: 'seen', icon: 'chart', wide: true },
-          ]}
-        >
-          <Phone>
-            <OpeningDemo />
-          </Phone>
-        </Step>
-      </div>
-    </section>
+    <Step base="landing.opening" notes={['shuffle', 'name', 'why', 'book', 'seen']}>
+      <Phone>
+        <OpeningDemo />
+      </Phone>
+    </Step>
   )
 }
 
-export function PlayStep() {
+function PlayStep() {
   return (
-    <section id="partida" className="sec">
-      <Amb x="14%" y="26%" size="560px" />
-      <div className="wrap">
-        <Step
-          base="landing.play"
-          badge={4}
-          noteLook="k"
-          points={[
-            { id: 'levels', icon: 'level' },
-            { id: 'hint', icon: 'bulb' },
-            { id: 'takeback', icon: 'undo' },
-            { id: 'offline', icon: 'wifioff' },
-          ]}
-          notes={[
-            { id: 'levels', icon: 'level' },
-            { id: 'takeback', icon: 'undo' },
-            { id: 'hint', icon: 'bulb' },
-            { id: 'engine', icon: 'clock' },
-          ]}
-        >
-          <Phone tabs="train">
-            <GameDemo />
-          </Phone>
-        </Step>
-      </div>
-    </section>
+    <Step base="landing.play" notes={['levels', 'takeback', 'hint', 'engine']}>
+      <Phone tabs="train">
+        <GameDemo />
+      </Phone>
+    </Step>
   )
 }
 
@@ -339,63 +222,53 @@ function ProgressScreen() {
   )
 }
 
-export function ProgressStep() {
+function ProgressStep() {
   return (
-    <section id="progresso" className="sec t0">
-      <Amb x="90%" y="36%" size="520px" />
-      <div className="wrap">
-        <Step
-          reverse
-          base="landing.progress"
-          badge={5}
-          noteLook="k"
-          points={[
-            { id: 'streak', icon: 'flame' },
-            { id: 'level', icon: 'chart' },
-            { id: 'sync', icon: 'sync' },
-          ]}
-          notes={[
-            { id: 'all', icon: 'chart' },
-            { id: 'day', icon: 'flame' },
-            { id: 'account', icon: 'sync' },
-            { id: 'offline', icon: 'wifioff' },
-          ]}
-        >
-          <Phone tabs="progress">
-            <ProgressScreen />
-          </Phone>
-        </Step>
-      </div>
-    </section>
+    <Step base="landing.progress" notes={['all', 'day', 'account', 'offline']}>
+      <Phone tabs="progress">
+        <ProgressScreen />
+      </Phone>
+    </Step>
   )
 }
 
-export function InstallStep() {
+function InstallStep() {
   const appPath = useAppPath()
   return (
-    <section id="instalar" className="sec t0">
-      <Amb x="12%" y="40%" size="520px" />
+    <Step base="landing.install" notes={['steps', 'offline', 'notice', 'update']}>
+      <Phone>
+        <InstallDemo installTo={appPath(APP.install)} />
+      </Phone>
+    </Step>
+  )
+}
+
+const PANES = [
+  ['trilha', TrailStep],
+  ['puzzle-s', PuzzleStep],
+  ['abertura', OpeningStep],
+  ['partida', PlayStep],
+  ['progresso', ProgressStep],
+  ['instalar', InstallStep],
+  ['vazios', EmptyStates],
+] as const
+
+/** As telas do app, uma por aba. */
+export function Screens() {
+  return (
+    <section id="trilha-s" className="sec">
       <div className="wrap">
-        <Step
-          base="landing.install"
-          badge={<Icon name="download" />}
-          noteLook="k"
-          points={[
-            { id: 'android', icon: 'phone' },
-            { id: 'ios', icon: 'phone' },
-            { id: 'desktop', icon: 'monitor' },
-          ]}
-          notes={[
-            { id: 'steps', icon: 'download' },
-            { id: 'offline', icon: 'wifioff' },
-            { id: 'notice', icon: 'wifi' },
-            { id: 'update', icon: 'sync' },
-          ]}
-        >
-          <Phone>
-            <InstallDemo installTo={appPath(APP.install)} />
-          </Phone>
-        </Step>
+        <SectionHead id="telas" title={t('landing.screens.title')} />
+        <Deck
+          rail
+          label={t('landing.screens.label')}
+          panes={PANES.map(([id, Pane]) => ({
+            id,
+            tab: t(`landing.screens.tabs.${id}`),
+            meta: id === 'progresso' || id === 'vazios' ? undefined : t(`landing.screens.meta.${id}`),
+            content: <Pane />,
+          }))}
+        />
       </div>
     </section>
   )

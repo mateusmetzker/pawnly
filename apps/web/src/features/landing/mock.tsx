@@ -282,26 +282,16 @@ export function Spark({ label }: { label: string }) {
 }
 
 export interface NoteProps {
-  icon: IconName
-  /** `k`: quadrado Ink, nas seções claras. `n`: Volt sobre noturno, nas faixas escuras. */
-  variant?: 'k' | 'n'
   /** A chave i18n do recado, com `.title` e `.text`. */
   base: string
-  /** Ocupa as duas colunas da grade de recados. */
-  wide?: boolean
 }
 
-/** Recado com ícone, título e uma linha (`.it`). */
-export function Note({ icon, variant = 'k', base, wide }: NoteProps) {
+/** Recado: um título e uma linha, separados por um filete (`.it`). */
+export function Note({ base }: NoteProps) {
   return (
-    <div className={cx('it', 'rv', wide && 'w2')}>
-      <span className={cx('ico', variant)}>
-        <Icon name={icon} />
-      </span>
-      <div>
-        <b>{t(`${base}.title`)}</b>
-        <p>{t(`${base}.text`)}</p>
-      </div>
+    <div className="it rv">
+      <b>{t(`${base}.title`)}</b>
+      <p>{t(`${base}.text`)}</p>
     </div>
   )
 }

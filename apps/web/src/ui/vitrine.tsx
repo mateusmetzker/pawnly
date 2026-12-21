@@ -433,9 +433,7 @@ function Kit({ theme, onTheme }: { theme: Theme; onTheme: (theme: Theme) => void
             </CtaButton>
           </div>
           <Card night>
-            <CtaButton variant="volt" arrow>
-              {demo.kit.primeira}
-            </CtaButton>
+            <CtaButton arrow>{demo.kit.primeira}</CtaButton>
           </Card>
           <div className="btns">
             <Button arrow>{demo.kit.proximo}</Button>

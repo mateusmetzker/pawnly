@@ -1,39 +1,14 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { CSSProperties } from 'react'
 import { t } from '../../lib/i18n'
-import { ActionRow, Button, Card, Icon, type IconName, IconSquare, Pill, PipEmpty, PipSay, ProgressBar } from '../../ui'
+import { ActionRow, Button, Card, Icon, IconSquare, Pill, PipEmpty, PipSay, ProgressBar } from '../../ui'
+import { Deck } from './Deck'
 import { GameDemo, InstallSteps, LessonDemo, OpeningDemo, PuzzleDemo } from './demos'
 import { APP, useAppPath } from './links'
-import { Cal, Head, HomeShortcuts, type MockSideItem, Spark, Week, Win } from './mock'
+import { Cal, Head, HomeShortcuts, Spark, Week, Win } from './mock'
 import { LevelHead, TRAIL_ROWS, TrailLesson } from './screens'
-import { Amb, SectionHead } from './sections'
+import { SectionHead } from './sections'
 
 /** As telas de desktop: cada janela é uma tela do app, com a barra lateral de vidro e o tema próprio. */
-
-interface WindowProps {
-  /** O nome da janela nas chaves `landing.desktop.windows.*` e no `id` (`d-<anchor>`). */
-  name: string
-  anchor: string
-  icon: IconName
-  theme: 'light' | 'dark'
-  side: MockSideItem
-  children: ReactNode
-}
-
-function DesktopWindow({ name, anchor, icon, theme, side, children }: WindowProps) {
-  const base = `landing.desktop.windows.${name}`
-  return (
-    <div className="dsk">
-      <div className="cap rv">
-        <IconSquare icon={icon} variant="ink" />
-        <b>{t(`${base}.title`)}</b>
-        <p>{t(`${base}.text`)}</p>
-      </div>
-      <Win id={`d-${anchor}`} theme={theme} url={t(`${base}.url`)} side={side}>
-        {children}
-      </Win>
-    </div>
-  )
-}
 
 function HomeWindow() {
   return (
@@ -315,41 +290,50 @@ function InstallWindow({ installTo, laterTo }: { installTo: string; laterTo: str
 
 export function Desktop() {
   const appPath = useAppPath()
+  const windows = [
+    { name: 'home', anchor: 'home', theme: 'light', side: 'home', screen: <HomeWindow /> },
+    { name: 'lesson', anchor: 'licao', theme: 'dark', side: 'trail', screen: <LessonDemo wide /> },
+    { name: 'opening', anchor: 'abertura', theme: 'light', side: 'openings', screen: <OpeningDemo wide /> },
+    { name: 'puzzle', anchor: 'puzzle', theme: 'dark', side: 'puzzles', screen: <PuzzleDemo wide /> },
+    { name: 'play', anchor: 'partida', theme: 'light', side: 'play', screen: <GameDemo wide /> },
+    { name: 'progress', anchor: 'progresso', theme: 'dark', side: 'progress', screen: <ProgressWindow /> },
+    {
+      name: 'empty',
+      anchor: 'vazio',
+      theme: 'light',
+      side: 'progress',
+      screen: <EmptyWindow trailTo={appPath(APP.trail)} />,
+    },
+    {
+      name: 'install',
+      anchor: 'instalar',
+      theme: 'dark',
+      side: 'home',
+      screen: <InstallWindow installTo={appPath(APP.install)} laterTo={APP.home} />,
+    },
+  ] as const
   return (
     <section id="desktop" className="sec">
-      <Amb x="86%" y="6%" size="640px" />
-      <Amb x="6%" y="46%" size="560px" />
-      <Amb x="94%" y="78%" size="560px" />
       <div className="wrap">
-        <SectionHead
-          tag={t('landing.desktop.tag')}
-          title={t('landing.desktop.title')}
-          lead={t('landing.desktop.lead')}
+        <SectionHead title={t('landing.desktop.title')} lead={t('landing.desktop.lead')} />
+        <Deck
+          label={t('landing.desktop.label')}
+          panes={windows.map((item) => {
+            const base = `landing.desktop.windows.${item.name}`
+            return {
+              id: `tela-${item.anchor}`,
+              tab: t(`${base}.title`),
+              content: (
+                <div className="dsk">
+                  <p className="dcap">{t(`${base}.text`)}</p>
+                  <Win id={`d-${item.anchor}`} theme={item.theme} url={t(`${base}.url`)} side={item.side}>
+                    {item.screen}
+                  </Win>
+                </div>
+              ),
+            }
+          })}
         />
-        <DesktopWindow name="home" anchor="home" icon="home" theme="light" side="home">
-          <HomeWindow />
-        </DesktopWindow>
-        <DesktopWindow name="lesson" anchor="licao" icon="cap" theme="dark" side="trail">
-          <LessonDemo wide />
-        </DesktopWindow>
-        <DesktopWindow name="opening" anchor="abertura" icon="book" theme="light" side="openings">
-          <OpeningDemo wide />
-        </DesktopWindow>
-        <DesktopWindow name="puzzle" anchor="puzzle" icon="puzzle" theme="dark" side="puzzles">
-          <PuzzleDemo wide />
-        </DesktopWindow>
-        <DesktopWindow name="play" anchor="partida" icon="knight" theme="light" side="play">
-          <GameDemo wide />
-        </DesktopWindow>
-        <DesktopWindow name="progress" anchor="progresso" icon="chart" theme="dark" side="progress">
-          <ProgressWindow />
-        </DesktopWindow>
-        <DesktopWindow name="empty" anchor="vazio" icon="smile" theme="light" side="progress">
-          <EmptyWindow trailTo={appPath(APP.trail)} />
-        </DesktopWindow>
-        <DesktopWindow name="install" anchor="instalar" icon="download" theme="dark" side="home">
-          <InstallWindow installTo={appPath(APP.install)} laterTo={APP.home} />
-        </DesktopWindow>
       </div>
     </section>
   )

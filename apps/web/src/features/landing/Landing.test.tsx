@@ -20,6 +20,13 @@ function section(id: string): HTMLElement {
   return found
 }
 
+/** Abre a aba da tela e devolve o painel dela. */
+async function open(app: Awaited<ReturnType<typeof renderApp>>, tab: string, id: string): Promise<HTMLElement> {
+  const tabs = within(screen.getByRole('tablist', { name: 'Telas do app' }))
+  await app.user.click(tabs.getByRole('tab', { name: new RegExp(`^${tab}`) }))
+  return section(id)
+}
+
 /** A casa do tabuleiro de uma seção (a página tem vários tabuleiros). */
 function squareIn(area: HTMLElement, name: string): HTMLElement {
   const found = area.querySelector<HTMLElement>(`[role="grid"] [data-sq="${name}"]`)
@@ -46,45 +53,38 @@ describe('página de apresentação', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Aprenda xadrez, um lance de cada vez.')
 
     const ids = [...document.querySelectorAll('main > section[id]')].map((item) => item.id)
-    expect(ids).toEqual([
-      'inicio',
-      'licao',
-      'recursos',
-      'mascote',
+    expect(ids).toEqual(['inicio', 'licao', 'trilha-s', 'desktop', 'mascote', 'como', 'duvidas', 'comecar'])
+    // o que o protótipo tem em cada trecho: sete telas em abas, oito janelas de desktop, seis expressões
+    // do Pip, três estados vazios, a tabela de convidado e conta, sete dúvidas e o rodapé
+    const tabs = within(screen.getByRole('tablist', { name: 'Telas do app' })).getAllByRole('tab')
+    expect(tabs.map((tab) => tab.getAttribute('aria-controls'))).toEqual([
       'trilha',
       'puzzle-s',
       'abertura',
       'partida',
       'progresso',
       'instalar',
-      'detalhes',
-      'desktop',
       'vazios',
-      'como',
-      'temas',
-      'duvidas',
-      'comecar',
     ])
-    // o que o protótipo tem em cada trecho: faixa de chips, seis expressões do Pip, nove cartões
-    // de detalhe, oito janelas de desktop, três estados vazios, sete dúvidas e o rodapé
-    expect(screen.getByRole('region', { name: 'O que tem no Pawnly' })).toBeInTheDocument()
     expect(section('mascote').querySelectorAll('.pcd')).toHaveLength(6)
-    expect(section('detalhes').querySelectorAll('.bento > .bx')).toHaveLength(9)
     expect(section('desktop').querySelectorAll('.win')).toHaveLength(8)
     expect(section('vazios').querySelectorAll('.trio .iph')).toHaveLength(3)
+    expect(section('como').querySelectorAll('tbody tr')).toHaveLength(6)
     expect(section('duvidas').querySelectorAll('details')).toHaveLength(7)
     expect(screen.getByRole('contentinfo')).toHaveTextContent('Pawnly, licença MIT.')
   })
 
   it('UI-01 as telas de exemplo vêm nas molduras do protótipo: celulares e janelas com a barra lateral', async () => {
-    await renderApp('/')
-    // o palco do topo: a janela de computador, o celular por cima e os cinco chips flutuantes
+    const app = await renderApp('/')
+    // o palco do topo: a janela de computador e o celular por cima
     const stage = section('inicio').querySelector('.stage') as HTMLElement
     expect(stage.querySelector('.win')).toHaveAttribute('aria-hidden', 'true')
     expect(stage.querySelector('.iph.ph-hero')).toHaveAttribute('aria-hidden', 'true')
-    expect(stage.querySelectorAll('.chip')).toHaveLength(5)
     // cada janela de desktop tem a barra lateral com o item da tela marcado
+    const desktop = within(screen.getByRole('tablist', { name: 'Telas de desktop' }))
+    await app.user.click(desktop.getByRole('tab', { name: 'Lição' }))
     expect(within(section('d-licao')).getByRole('link', { name: 'Trilha' })).toHaveAttribute('aria-current', 'page')
+    await app.user.click(desktop.getByRole('tab', { name: 'Progresso' }))
     expect(within(section('d-progresso')).getByRole('link', { name: 'Progresso' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -231,6 +231,7 @@ describe('apresentação: demonstrações ao vivo, com as regras do core', () =>
 
   it('UI-05 na lição ao vivo a pessoa joga digitando o lance e ele é anunciado em texto', async () => {
     const app = await renderApp('/')
+    await app.user.click(screen.getByRole('tab', { name: 'Lição' }))
     const lesson = section('d-licao')
     const field = within(lesson).getByLabelText('Digite o lance')
     // lance que não existe na posição: nada muda
@@ -247,7 +248,7 @@ describe('apresentação: demonstrações ao vivo, com as regras do core', () =>
 
   it('PUZ-03 no quebra-cabeça ao vivo o lance errado conta um erro e a peça volta', async () => {
     const app = await renderApp('/')
-    const puzzle = section('puzzle-s')
+    const puzzle = await open(app, 'Quebra-cabeças', 'puzzle-s')
     expect(within(puzzle).getByText('Brancas jogam · Mate em 1')).toBeInTheDocument()
     await app.user.click(squareIn(puzzle, 'a1'))
     await app.user.click(squareIn(puzzle, 'a7'))
@@ -260,7 +261,7 @@ describe('apresentação: demonstrações ao vivo, com as regras do core', () =>
 
   it('PUZ-06 no quebra-cabeça ao vivo o xeque-mate mostra o rating novo e o ganho', async () => {
     const app = await renderApp('/')
-    const puzzle = section('puzzle-s')
+    const puzzle = await open(app, 'Quebra-cabeças', 'puzzle-s')
     const rating = () => puzzle.querySelector('.ah .pill')?.textContent
     expect(rating()).toBe('Rating 640')
     await app.user.click(squareIn(puzzle, 'a1'))
@@ -273,7 +274,7 @@ describe('apresentação: demonstrações ao vivo, com as regras do core', () =>
 
   it('OPN-02 no treino ao vivo a CPU troca para uma variação diferente da anterior', async () => {
     const app = await renderApp('/')
-    const opening = section('abertura')
+    const opening = await open(app, 'Aberturas', 'abertura')
     const name = () => opening.querySelector('.card.n b')?.textContent ?? ''
     expect(name()).toBe('CPU jogou Bc5 (Giuoco Piano)')
     expect(within(opening).getByText('1 de 3 variações')).toBeInTheDocument()
@@ -295,7 +296,7 @@ describe('apresentação: demonstrações ao vivo, com as regras do core', () =>
 
   it('OPN-05 sair do livro avisa, mostra o lance do livro com o motivo e oferece Desfazer e Continuar mesmo assim', async () => {
     const app = await renderApp('/')
-    const opening = section('abertura')
+    const opening = await open(app, 'Aberturas', 'abertura')
     await app.user.click(within(opening).getByRole('button', { name: 'Sair do livro' }))
     const card = within(opening)
       .getByText('Esse lance sai do livro.', { selector: 'b' })
@@ -311,7 +312,7 @@ describe('apresentação: demonstrações ao vivo, com as regras do core', () =>
 
   it('PLY-07 a dica da partida ao vivo aponta com a seta um lance legal da posição', async () => {
     const app = await renderApp('/')
-    const game = section('partida')
+    const game = await open(app, 'Contra o computador', 'partida')
     expect(game.querySelector('.board .arw')).toBeNull()
     await app.user.click(within(game).getByRole('button', { name: 'Dica' }))
     expect(game.querySelectorAll('.board .arw').length).toBeGreaterThan(0)
@@ -325,7 +326,7 @@ describe('apresentação: demonstrações ao vivo, com as regras do core', () =>
 
   it('PLY-06 voltar desfaz o último par de lances', async () => {
     const app = await renderApp('/')
-    const game = section('partida')
+    const game = await open(app, 'Contra o computador', 'partida')
     // 5. O-O Be7: rei branco em g1 e bispo preto em e7
     expect(pieceIn(game, 'g1')).toBe('wk')
     expect(pieceIn(game, 'e7')).toBe('bb')
@@ -339,7 +340,7 @@ describe('apresentação: demonstrações ao vivo, com as regras do core', () =>
 
   it('PLY-05 desistir pede confirmação antes de encerrar a partida', async () => {
     const app = await renderApp('/')
-    const game = section('partida')
+    const game = await open(app, 'Contra o computador', 'partida')
     await app.user.click(within(game).getByRole('button', { name: 'Desistir' }))
     expect(within(game).getByText('Desistir desta partida?')).toBeInTheDocument()
     expect(within(game).queryByText('Partida encerrada: derrota por desistência.')).not.toBeInTheDocument()
@@ -355,7 +356,7 @@ describe('apresentação: demonstrações ao vivo, com as regras do core', () =>
 
   it('PLY-01 a partida ao vivo deixa escolher o nível da CPU de 1 a 8, com o nome de cada um', async () => {
     const app = await renderApp('/')
-    const game = section('partida')
+    const game = await open(app, 'Contra o computador', 'partida')
     const levels = within(game).getByRole('group', { name: 'Nível do computador' })
     expect(within(levels).getAllByRole('button')).toHaveLength(8)
     expect(within(levels).getByRole('button', { name: 'Nível 3, Praticante' })).toHaveAttribute('aria-pressed', 'true')
@@ -367,7 +368,7 @@ describe('apresentação: demonstrações ao vivo, com as regras do core', () =>
 
   it('MAS-09 na tela de instalar ao vivo, offline, o Pip diz que o que foi baixado continua funcionando', async () => {
     const app = await renderApp('/')
-    const install = section('instalar')
+    const install = await open(app, 'Instalar', 'instalar')
     expect(within(install).getByText('Instale e eu fico na sua tela inicial, até sem internet.')).toBeInTheDocument()
     expect(within(install).queryByText('Offline. O que já foi baixado continua funcionando.')).not.toBeInTheDocument()
 
@@ -406,9 +407,9 @@ describe('apresentação: Pip e movimento', () => {
     const animated = sheet.rules.filter((rule) =>
       Object.keys(rule.decls).some((property) => property === 'animation' || property.startsWith('animation-')),
     )
-    expect(animated.length).toBeGreaterThan(40)
+    expect(animated.length).toBeGreaterThan(5)
     for (const rule of animated) expect(rule.context, rule.selector).toContain(NO_PREFERENCE)
-    expect(sheet.keyframes.length).toBeGreaterThan(30)
+    expect(sheet.keyframes.length).toBeGreaterThan(2)
     for (const frames of sheet.keyframes) expect(frames.context, `@keyframes ${frames.name}`).toContain(NO_PREFERENCE)
     // os blocos que esperam a entrada só ficam invisíveis onde a animação existe
     const hidden = sheet.rules.filter((rule) => rule.decls.opacity === '0' && rule.selector.includes('.rv'))

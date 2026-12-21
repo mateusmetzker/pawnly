@@ -16,7 +16,7 @@ import {
 import { APP, useAppPath } from './links'
 
 /**
- * O que a apresentação, a privacidade e as licenças têm em comum: a navegação em pílula, o rodapé,
+ * O que a apresentação, a privacidade e as licenças têm em comum: a navegação, o rodapé,
  * o botão de tema e o título da aba.
  */
 
@@ -85,14 +85,14 @@ function ThemeToggle() {
   )
 }
 
-const SECTIONS = ['licao', 'recursos', 'mascote', 'telas', 'desktop', 'duvidas'] as const
+const SECTIONS = ['licao', 'telas', 'desktop', 'mascote', 'duvidas'] as const
 const PAGES = [
   { to: '/', key: 'landing.footer.home' },
   { to: '/privacidade', key: 'landing.footer.privacy' },
   { to: '/licencas', key: 'landing.footer.licenses' },
 ] as const
 
-/** A navegação em pílula de vidro. Na apresentação leva às seções; nas outras páginas, às páginas. */
+/** A navegação do topo. Na apresentação leva às seções; nas outras páginas, às páginas. */
 export function SiteNav({ sections }: { sections?: boolean }) {
   const [raised, setRaised] = useState(false)
   useEffect(() => {
@@ -105,7 +105,7 @@ export function SiteNav({ sections }: { sections?: boolean }) {
   return (
     <header className="navw">
       <div className="wrap">
-        <nav className={cx('nav', 'glass', raised && 'up')} aria-label={t('landing.nav.label')}>
+        <nav className={cx('nav', raised && 'up')} aria-label={t('landing.nav.label')}>
           <Brand to={sections ? '#inicio' : '/'} />
           <div className="links">
             {sections
@@ -145,8 +145,6 @@ const ON_PAGE = [
   { id: 'mascot', icon: 'smile', hash: '#mascote' },
   { id: 'desktop', icon: 'monitor', hash: '#desktop' },
   { id: 'empty', icon: 'zzz', hash: '#vazios' },
-  { id: 'themes', icon: 'moon', hash: '#temas' },
-  { id: 'details', icon: 'spark', hash: '#detalhes' },
 ] as const satisfies readonly { id: string; icon: IconName; hash: string }[]
 
 /** O rodapé: as áreas do app, as seções da apresentação e as páginas do projeto. */
