@@ -1,0 +1,26 @@
+/* Aberturas: a lista e o treino. As classes de base (.split, .panel, .card, .mv, .sh, .les) são do kit. */
+.opn-list{margin-top:.2em}
+
+/* treino: no celular os cartões têm a letra um pouco menor, como no protótipo */
+.opening .opn-card{font-size:.92em}
+.opening .opn-card .mut{font-size:1em}
+.opening .opn-card p{margin:0}
+.opening .opn-card .btns{margin-top:.6em}
+.opening .opn-cpu p{margin-top:.4em;color:var(--on-night2)}
+.opening .opn-status .mut{white-space:nowrap}
+.opening .opn-summary{display:grid;gap:.55em}
+.opening .opn-summary h2{margin:0;font-size:1em;font-weight:600}
+.opening .opn-summary h3{margin:.2em 0 0;font-size:.92em;font-weight:600}
+.opening .opn-summary .okl{margin:0;padding:0;list-style:none}
+.opening .opn-summary .okl li{align-items:flex-start}
+.opening .opn-summary .okl .ck{margin-top:.15em}
+
+/* o repertório: no celular só aparece quando a pessoa pede para escolher a variação */
+.opening .opn-rep{display:none;gap:.8em}
+.opening .opn-rep.open{display:grid}
+
+@media (min-width:1024px){
+  .opening .opn-card{font-size:1em}
+  .opening .opn-cpu p{margin-top:.5em}
+  .opening .opn-rep{display:grid}
+}

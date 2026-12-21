@@ -1,0 +1,99 @@
+{
+  "aberturas": {
+    "nav": "Aberturas",
+    "title": "Aberturas",
+    "subtitle": "A CPU varia a resposta a cada treino",
+    "count": {
+      "one": "{seen} de {count} variação",
+      "other": "{seen} de {count} variações"
+    },
+    "color": {
+      "white": "Você joga de Brancas",
+      "black": "Você joga de Pretas"
+    },
+    "side": {
+      "white": "De Brancas",
+      "black": "De Pretas"
+    },
+    "list": {
+      "label": "Aberturas do repertório",
+      "detail": "{side} · {level} · {count}"
+    },
+    "toTrail": "Ver a trilha",
+    "back": "Ver as aberturas",
+    "pip": {
+      "empty": "Ainda não há aberturas por aqui. Enquanto isso, a trilha tem lições prontas."
+    },
+    "home": {
+      "title": "Treinar abertura",
+      "detail": "{name} · {count}"
+    },
+    "treino": {
+      "board": "Abertura {name}, variação {variation}",
+      "variation": "Variação: {name}",
+      "line": "Linha jogada",
+      "move": {
+        "white": "{number}. {san}",
+        "black": "{number}... {san}"
+      },
+      "turn": {
+        "you": "Sua vez",
+        "cpu": "Vez da CPU",
+        "offBook": "Fora do livro",
+        "completed": "Linha concluída",
+        "left": "Treino encerrado"
+      },
+      "you": {
+        "title": "Seu lance, {move}.",
+        "prompt": "Sua vez de jogar.",
+        "promptDetail": "Jogue o lance da abertura. Se ele sair do livro, você vê o lance do livro e o motivo."
+      },
+      "cpu": {
+        "tag": "CPU",
+        "title": "CPU jogou {move} ({variation})",
+        "first": "A CPU abre o jogo.",
+        "waiting": "A CPU responde depois do seu lance."
+      },
+      "offBook": {
+        "title": "Esse lance sai do livro.",
+        "book": "No livro: {move}.",
+        "undo": "Desfazer",
+        "leave": "Continuar mesmo assim"
+      },
+      "typed": {
+        "unreadable": "Não entendi esse lance. Tente algo como Cf3 ou g1f3.",
+        "illegal": "Esse lance não é possível nesta posição."
+      },
+      "repertoire": "Variações do repertório",
+      "repertoireNote": "a CPU não repete a anterior",
+      "state": {
+        "current": "em treino",
+        "seen": "vista",
+        "new": "nova"
+      },
+      "other": "Treinar outra variação",
+      "choose": "Escolher a variação",
+      "repeat": "Repetir esta variação",
+      "summary": {
+        "title": "Resumo da linha",
+        "moves": "Lances da linha",
+        "ideas": "Ideias-chave",
+        "seen": "Variação vista",
+        "notSeen": "Ainda não conta como vista"
+      },
+      "streak": {
+        "one": "{count} dia seguido",
+        "other": "{count} dias seguidos"
+      },
+      "saveFailed": "Não deu para guardar o treino neste aparelho.",
+      "saveRetry": "Tentar de novo",
+      "pip": {
+        "picked": "Variação sorteada: {name}, {tip}.",
+        "chosen": "Variação escolhida: {name}, {tip}.",
+        "done": "Linha concluída! Hoje já conta na sua sequência.",
+        "left": "Treino encerrado fora do livro. A variação fica esperando por você.",
+        "missing": "Não achei essa abertura, mas o repertório tem outras esperando."
+      }
+    }
+  }
+}

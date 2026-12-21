@@ -1,0 +1,265 @@
+{
+  "id": "italiana",
+  "name": "Abertura Italiana",
+  "color": "white",
+  "level": "Iniciante",
+  "summary": "As Brancas desenvolvem rápido, miram f7 com o bispo em c4 e preparam o roque. É uma ótima primeira abertura para aprender os princípios.",
+  "variations": [
+    {
+      "id": "giuoco-piano",
+      "name": "Giuoco Piano",
+      "weight": 3,
+      "tip": "o caminho mais clássico",
+      "keyIdeas": [
+        "O bispo em c4 mira f7, o ponto mais fraco das Pretas.",
+        "c3 e d3 montam um centro firme antes do avanço d4.",
+        "O roque cedo e a torre em e1 dão segurança ao rei e apoio ao centro.",
+        "O cavalo de b1 viaja por d2 e f1 até g3."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "O peão vai a e4, ocupa o centro e abre caminho para a dama e para o bispo de f1."
+        },
+        {
+          "san": "e5",
+          "why": "As Pretas respondem com o peão em e5: disputam o centro e travam o avanço do peão branco. É o ponto de partida de todas as variações da Italiana."
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo salta para f3, ataca o peão de e5 e deixa o roque pequeno mais perto."
+        },
+        {
+          "san": "Nc6",
+          "why": "O cavalo de c6 defende o peão de e5 e desenvolve uma peça. É a defesa mais natural e mantém todas as variações da Italiana possíveis."
+        },
+        {
+          "san": "Bc4",
+          "why": "O bispo vai a c4 e mira f7, o ponto mais fraco das Pretas, defendido só pelo rei. É o lance que dá nome à Abertura Italiana."
+        },
+        {
+          "san": "Bc5",
+          "why": "O bispo vai a c5 e mira f2, o ponto mais fraco das Brancas. É o lance que define o Giuoco Piano: as Pretas desenvolvem do mesmo jeito e disputam o centro."
+        },
+        {
+          "san": "c3",
+          "why": "O peão em c3 prepara o avanço d4 para montar um centro forte e tira a casa b4 das peças pretas."
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6 e ataca o peão de e4. No Giuoco Piano as Pretas desenvolvem com ganho de tempo, antes que o centro branco avance."
+        },
+        {
+          "san": "d3",
+          "why": "O peão em d3 defende e4 com calma. As Brancas escolhem um jogo lento e sólido, e guardam o avanço d4 para depois."
+        },
+        {
+          "san": "d6",
+          "why": "O peão em d6 sustenta e5 e abre a diagonal do bispo de c8. A estrutura fica simétrica, a marca do Giuoco Piano."
+        },
+        {
+          "san": "O-O",
+          "why": "Roque pequeno: o rei fica seguro atrás dos peões e a torre se aproxima do centro."
+        },
+        {
+          "san": "O-O",
+          "why": "As Pretas também fazem o roque pequeno. Com os dois reis seguros, o jogo vira uma luta de manobras, típica desta variação."
+        },
+        {
+          "san": "Re1",
+          "why": "A torre vai a e1, protege o peão de e4 e libera a casa f1 para a manobra do cavalo."
+        },
+        {
+          "san": "a6",
+          "why": "O peão em a6 abre a casa a7 para o bispo recuar sem ser trocado. É um lance de espera útil, típico do Giuoco Piano."
+        },
+        {
+          "san": "Bb3",
+          "why": "O bispo recua para b3 antes de ser atacado e continua na diagonal que mira f7."
+        },
+        {
+          "san": "Ba7",
+          "why": "O bispo recua para a7 e continua de olho em f2, agora a salvo dos peões brancos. As Pretas guardam o bispo para o meio-jogo."
+        },
+        {
+          "san": "Nbd2",
+          "why": "O cavalo vai a d2 e começa a viagem por f1 até g3, de onde ajuda no ataque ao rei preto."
+        }
+      ]
+    },
+    {
+      "id": "dois-cavalos",
+      "name": "Dois Cavalos",
+      "weight": 2,
+      "tip": "um jogo mais agudo",
+      "keyIdeas": [
+        "Cg5 ataca f7 duas vezes, junto com o bispo de c4.",
+        "As Pretas entregam um peão com d5 para ganhar tempo e atividade.",
+        "Recue as peças para casas seguras, com Be2 e Cf3, sem devolver o peão.",
+        "Complete o desenvolvimento antes de atacar de novo."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "O peão vai a e4, ocupa o centro e abre caminho para a dama e para o bispo de f1."
+        },
+        {
+          "san": "e5",
+          "why": "As Pretas respondem com o peão em e5: disputam o centro e travam o avanço do peão branco. É o ponto de partida de todas as variações da Italiana."
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo salta para f3, ataca o peão de e5 e deixa o roque pequeno mais perto."
+        },
+        {
+          "san": "Nc6",
+          "why": "O cavalo de c6 defende o peão de e5 e desenvolve uma peça. É a defesa mais natural e mantém todas as variações da Italiana possíveis."
+        },
+        {
+          "san": "Bc4",
+          "why": "O bispo vai a c4 e mira f7, o ponto mais fraco das Pretas, defendido só pelo rei. É o lance que dá nome à Abertura Italiana."
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6 e ataca o peão de e4 em vez de espelhar o bispo. É o lance que define os Dois Cavalos: as Pretas aceitam um jogo mais agudo."
+        },
+        {
+          "san": "Ng5",
+          "why": "O cavalo salta para g5 e, junto com o bispo de c4, ataca f7 duas vezes. É a tentativa mais direta de punir a saída do cavalo preto."
+        },
+        {
+          "san": "d5",
+          "why": "O peão avança a d5 e fecha a diagonal do bispo de c4. É a defesa principal de f7 nos Dois Cavalos, e as Pretas entregam um peão por atividade."
+        },
+        {
+          "san": "exd5",
+          "why": "O peão captura em d5 e ganha material. Agora as Pretas precisam jogar com energia para justificar a entrega."
+        },
+        {
+          "san": "Na5",
+          "why": "O cavalo vai a a5 e ataca o bispo de c4. Retomar o peão de d5 com o outro cavalo deixaria f7 exposto a um sacrifício; por isso a variação segue com este lance."
+        },
+        {
+          "san": "Bb5+",
+          "why": "O bispo dá xeque em b5 e foge do ataque do cavalo sem perder tempo. As Pretas têm de responder ao xeque antes de qualquer outra coisa."
+        },
+        {
+          "san": "c6",
+          "why": "O peão em c6 bloqueia o xeque e ataca o bispo. As Pretas oferecem mais um peão para abrir linhas: é o espírito dos Dois Cavalos."
+        },
+        {
+          "san": "dxc6",
+          "why": "O peão captura em c6 e mantém a vantagem material. As Brancas aceitam ficar um pouco atrás no desenvolvimento."
+        },
+        {
+          "san": "bxc6",
+          "why": "O peão de b7 retoma em c6 e ataca de novo o bispo de b5. As Pretas ficam com um peão a menos, mas com peças ativas e colunas abertas."
+        },
+        {
+          "san": "Be2",
+          "why": "O bispo recua para e2, a casa mais segura: fica perto do rei e deixa a casa f3 livre para o cavalo de g5 voltar."
+        },
+        {
+          "san": "h6",
+          "why": "O peão em h6 expulsa o cavalo de g5. Nesta variação as Pretas ganham tempo atacando as peças brancas que saíram cedo."
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo volta para f3, a sua melhor casa, de onde defende o rei e vigia o centro."
+        },
+        {
+          "san": "e4",
+          "why": "O peão avança a e4 e ataca o cavalo mais uma vez. As Pretas ganham espaço no centro como compensação pelo peão entregue."
+        },
+        {
+          "san": "Ne5",
+          "why": "O cavalo salta para e5, uma casa central de onde ataca c6 e f7. Recuar para a primeira fila deixaria as Brancas passivas demais."
+        },
+        {
+          "san": "Bd6",
+          "why": "O bispo vai a d6 e ataca o cavalo de e5, desenvolvendo com ganho de tempo. É o plano típico da variação: cada lance preto cria uma ameaça."
+        },
+        {
+          "san": "d4",
+          "why": "O peão vai a d4, sustenta o cavalo de e5 e abre a diagonal do bispo de c1. As Brancas querem completar o desenvolvimento e ficar com o peão a mais."
+        }
+      ]
+    },
+    {
+      "id": "hungara",
+      "name": "Húngara",
+      "weight": 1,
+      "tip": "uma posição calma e sólida",
+      "keyIdeas": [
+        "Contra um jogo passivo, ocupe o centro com os peões em e4 e d4.",
+        "h3 evita a cravada do cavalo de f3.",
+        "Mais espaço dá mais liberdade às suas peças: não tenha pressa de trocar."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "O peão vai a e4, ocupa o centro e abre caminho para a dama e para o bispo de f1."
+        },
+        {
+          "san": "e5",
+          "why": "As Pretas respondem com o peão em e5: disputam o centro e travam o avanço do peão branco. É o ponto de partida de todas as variações da Italiana."
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo salta para f3, ataca o peão de e5 e deixa o roque pequeno mais perto."
+        },
+        {
+          "san": "Nc6",
+          "why": "O cavalo de c6 defende o peão de e5 e desenvolve uma peça. É a defesa mais natural e mantém todas as variações da Italiana possíveis."
+        },
+        {
+          "san": "Bc4",
+          "why": "O bispo vai a c4 e mira f7, o ponto mais fraco das Pretas, defendido só pelo rei. É o lance que dá nome à Abertura Italiana."
+        },
+        {
+          "san": "Be7",
+          "why": "O bispo vai a e7, uma casa modesta e segura. É o lance que define a Defesa Húngara: as Pretas evitam complicações e preparam o roque."
+        },
+        {
+          "san": "d4",
+          "why": "O peão avança a d4 e ataca e5. Como as Pretas jogaram com calma, as Brancas tomam o centro com os dois peões."
+        },
+        {
+          "san": "d6",
+          "why": "O peão em d6 segura e5 sem abrir o jogo. Na Húngara as Pretas aceitam menos espaço em troca de uma posição sem fraquezas."
+        },
+        {
+          "san": "Nc3",
+          "why": "O cavalo vai a c3, desenvolve mais uma peça e reforça o controle de d5 e e4."
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6, ataca e4 e libera o roque. As Pretas completam o desenvolvimento do lado do rei, como pede esta defesa sólida."
+        },
+        {
+          "san": "h3",
+          "why": "O peão em h3 tira a casa g4 do bispo preto, que queria cravar o cavalo de f3 e aumentar a pressão sobre d4."
+        },
+        {
+          "san": "O-O",
+          "why": "Roque pequeno das Pretas: o rei sai do centro antes de a posição abrir. Segurança primeiro é a ideia da variação."
+        },
+        {
+          "san": "O-O",
+          "why": "Roque pequeno: o rei fica seguro e a torre entra no jogo para apoiar o centro."
+        },
+        {
+          "san": "exd4",
+          "why": "O peão captura em d4 e alivia a pressão no centro. As Pretas trocam para dar ar às suas peças, que estavam apertadas."
+        },
+        {
+          "san": "Nxd4",
+          "why": "O cavalo retoma em d4 e fica centralizado. As Brancas saem da abertura com mais espaço e peças mais ativas."
+        }
+      ]
+    }
+  ]
+}

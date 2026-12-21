@@ -1,0 +1,262 @@
+{
+  "id": "siciliana",
+  "name": "Defesa Siciliana",
+  "color": "black",
+  "level": "Avançado",
+  "summary": "As Pretas respondem a e4 pelo flanco, com o peão em c5, e lutam pela iniciativa desde o primeiro lance. É a defesa mais jogada contra e4 e leva a posições desequilibradas.",
+  "variations": [
+    {
+      "id": "najdorf",
+      "name": "Najdorf",
+      "weight": 3,
+      "tip": "a preferida dos campeões mundiais",
+      "keyIdeas": [
+        "c5 disputa d4 pelo flanco e cria uma posição desequilibrada.",
+        "Trocar em d4 dá às Pretas a coluna c semiaberta.",
+        "a6 controla b5 e prepara a expansão na ala da dama.",
+        "Depois de e5, a luta é pela casa d5: Be6 ajuda a controlá-la."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "As Brancas abrem com o peão em e4, o lance mais popular. É contra ele que a Siciliana é jogada."
+        },
+        {
+          "san": "c5",
+          "why": "O peão vai a c5 e disputa a casa d4 pelo flanco, sem espelhar as Brancas. A posição fica desequilibrada, e as duas partes podem jogar para ganhar."
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e prepara a abertura do centro. É o caminho da Siciliana Aberta, o teste mais exigente para as Pretas e a porta da Najdorf."
+        },
+        {
+          "san": "d6",
+          "why": "O peão em d6 controla e5 e abre a diagonal do bispo de c8. Também evita que o peão branco de e4 avance ganhando tempo sobre um cavalo em f6."
+        },
+        {
+          "san": "d4",
+          "why": "O peão avança a d4 e abre o centro. Na Siciliana Aberta as Brancas trocam um peão central por desenvolvimento rápido."
+        },
+        {
+          "san": "cxd4",
+          "why": "O peão captura em d4. As Pretas trocam um peão de flanco por um peão central e ganham a coluna c semiaberta para a torre."
+        },
+        {
+          "san": "Nxd4",
+          "why": "O cavalo retoma em d4 e fica centralizado. As Brancas ganham espaço e peças ativas: é a posição básica da Siciliana Aberta."
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6 e ataca o peão de e4. Isso obriga as Brancas a defendê-lo com o cavalo, o que as impede de avançar o peão de c2 para dominar d5."
+        },
+        {
+          "san": "Nc3",
+          "why": "O cavalo vai a c3 e defende e4. É o lance natural e leva às grandes linhas da Siciliana, como a Najdorf."
+        },
+        {
+          "san": "a6",
+          "why": "O peão em a6 é o lance da Najdorf. Ele tira a casa b5 dos cavalos e do bispo brancos e prepara a expansão na ala da dama."
+        },
+        {
+          "san": "Be2",
+          "why": "O bispo vai a e2, o desenvolvimento mais calmo contra a Najdorf. As Brancas fazem o roque pequeno e jogam uma partida posicional."
+        },
+        {
+          "san": "e5",
+          "why": "O peão avança a e5 e expulsa o cavalo do centro. É a resposta característica da Najdorf: as Pretas ganham espaço e aceitam uma casa fraca em d5."
+        },
+        {
+          "san": "Nb3",
+          "why": "O cavalo recua para b3, longe da ala do rei mas sem atrapalhar as outras peças. Dali ele vigia as casas a5 e c5."
+        },
+        {
+          "san": "Be7",
+          "why": "O bispo vai a e7, defende o peão de d6 e prepara o roque. É um desenvolvimento simples, sem enfraquecer nada."
+        },
+        {
+          "san": "O-O",
+          "why": "Roque pequeno das Brancas. Nesta linha os dois reis ficam do mesmo lado e a luta é pelo controle da casa d5."
+        },
+        {
+          "san": "O-O",
+          "why": "Roque pequeno: o rei fica seguro e a torre entra no jogo. As Pretas estão prontas para desenvolver a ala da dama."
+        },
+        {
+          "san": "Be3",
+          "why": "O bispo vai a e3 e controla as casas d4 e c5. As Brancas completam o desenvolvimento antes de tentar ocupar d5."
+        },
+        {
+          "san": "Be6",
+          "why": "O bispo vai a e6 e disputa a casa d5, o ponto mais importante da posição. Se as Pretas conseguirem avançar o peão de d6, ficam com ótimo jogo."
+        }
+      ]
+    },
+    {
+      "id": "alapin",
+      "name": "Alapin",
+      "weight": 2,
+      "tip": "as Brancas preparam d4 com c3",
+      "keyIdeas": [
+        "Contra c3, ataque e4 com Cf6 antes que as Brancas montem o centro.",
+        "O cavalo em d5 é forte porque nenhum peão o expulsa com facilidade.",
+        "d6 ataca a ponta do centro branco, o peão de e5.",
+        "Bd7 desfaz a cravada e deixa a posição sólida."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "As Brancas abrem com o peão em e4, o lance mais popular. É contra ele que a Siciliana é jogada."
+        },
+        {
+          "san": "c5",
+          "why": "O peão vai a c5 e disputa a casa d4 pelo flanco, sem espelhar as Brancas. A posição fica desequilibrada, e as duas partes podem jogar para ganhar."
+        },
+        {
+          "san": "c3",
+          "why": "O peão em c3 prepara o avanço d4 com apoio: se as Pretas capturarem, um peão retoma. É a Variante Alapin, que evita as linhas mais teóricas."
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6 e ataca o peão de e4, que ficou sem a defesa natural do cavalo, pois a casa c3 está ocupada. É a resposta mais ativa contra a Alapin."
+        },
+        {
+          "san": "e5",
+          "why": "O peão avança a e5 e ataca o cavalo. As Brancas ganham espaço, mas o peão avançado vira alvo: é a troca que a Alapin propõe."
+        },
+        {
+          "san": "Nd5",
+          "why": "O cavalo vai a d5, uma casa central de onde não pode ser expulso com facilidade. O peão branco de e5 ficou longe demais para ser bem defendido."
+        },
+        {
+          "san": "d4",
+          "why": "O peão vai a d4 e forma o centro que a Alapin preparou. As Brancas têm dois peões centrais lado a lado."
+        },
+        {
+          "san": "cxd4",
+          "why": "O peão captura em d4 e abre a coluna c. As Pretas trocam antes que o centro branco fique móvel demais."
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e desenvolve antes de retomar o peão. O peão de d4 não foge: as Brancas ganham um tempo de desenvolvimento."
+        },
+        {
+          "san": "Nc6",
+          "why": "O cavalo vai a c6, defende o peão de d4 por um instante e pressiona e5. As Pretas desenvolvem atacando o centro branco."
+        },
+        {
+          "san": "cxd4",
+          "why": "O peão retoma em d4 e reconstrói o centro. É a estrutura típica da Alapin: peões em d4 e e5 contra o cavalo preto em d5."
+        },
+        {
+          "san": "d6",
+          "why": "O peão em d6 ataca o peão de e5, a ponta do centro branco. É o plano das Pretas na Alapin: minar o centro em vez de ocupá-lo."
+        },
+        {
+          "san": "Bc4",
+          "why": "O bispo vai a c4 e ataca o cavalo de d5. As Brancas desenvolvem com ganho de tempo e miram também f7."
+        },
+        {
+          "san": "Nb6",
+          "why": "O cavalo recua para b6 e ataca o bispo de c4. A peça sai do centro, mas ganha um tempo e segue vigiando d5."
+        },
+        {
+          "san": "Bb5",
+          "why": "O bispo vai a b5 e crava o cavalo de c6, o que tira um atacante do peão de e5. É o recuo mais ativo nesta variação."
+        },
+        {
+          "san": "dxe5",
+          "why": "O peão captura em e5 e desfaz o centro branco. As Pretas aproveitam que o bispo saiu de c4 e não pressiona mais f7."
+        },
+        {
+          "san": "Nxe5",
+          "why": "O cavalo retoma em e5 e ataca o cavalo cravado de c6 pela segunda vez. As Brancas apostam na atividade das peças."
+        },
+        {
+          "san": "Bd7",
+          "why": "O bispo vai a d7, desfaz a cravada e defende o cavalo de c6. As Pretas neutralizam a pressão e ficam com uma posição sólida."
+        }
+      ]
+    },
+    {
+      "id": "fechada",
+      "name": "Fechada",
+      "weight": 1,
+      "tip": "um jogo lento, de manobras",
+      "keyIdeas": [
+        "Contra a Fechada, copie a formação: g6, Bg7 e controle da casa d4.",
+        "e6 e o cavalo em e7 seguram o avanço dos peões brancos na ala do rei.",
+        "O contra-ataque das Pretas é na ala da dama, com o avanço do peão de b7.",
+        "Não tenha pressa: a posição é de manobras."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "As Brancas abrem com o peão em e4, o lance mais popular. É contra ele que a Siciliana é jogada."
+        },
+        {
+          "san": "c5",
+          "why": "O peão vai a c5 e disputa a casa d4 pelo flanco, sem espelhar as Brancas. A posição fica desequilibrada, e as duas partes podem jogar para ganhar."
+        },
+        {
+          "san": "Nc3",
+          "why": "O cavalo vai a c3 e controla d5 sem abrir o centro. É o primeiro passo da Siciliana Fechada, em que as Brancas preferem um jogo lento."
+        },
+        {
+          "san": "Nc6",
+          "why": "O cavalo vai a c6 e aumenta o controle de d4, a casa que a Siciliana disputa desde o primeiro lance."
+        },
+        {
+          "san": "g3",
+          "why": "O peão em g3 prepara a saída do bispo pela grande diagonal. É a formação que define a Fechada: bispo em g2 e centro travado."
+        },
+        {
+          "san": "g6",
+          "why": "O peão em g6 copia o plano: o bispo preto também vai ocupar a grande diagonal, de onde pressiona d4 e a ala da dama."
+        },
+        {
+          "san": "Bg2",
+          "why": "O bispo vai a g2 e reforça o controle de e4 e d5. Na Fechada ele é a peça que sustenta todo o plano das Brancas."
+        },
+        {
+          "san": "Bg7",
+          "why": "O bispo vai a g7 e mira a diagonal até b2. Com o cavalo de c6, ele faz da casa d4 um posto das Pretas."
+        },
+        {
+          "san": "d3",
+          "why": "O peão em d3 defende e4 e abre a diagonal do bispo de c1. O centro fica fechado, como o nome da variação promete."
+        },
+        {
+          "san": "d6",
+          "why": "O peão em d6 controla e5 e abre a diagonal do bispo de c8. As Pretas montam uma estrutura flexível antes de escolher um plano."
+        },
+        {
+          "san": "f4",
+          "why": "O peão avança a f4 e ganha espaço na ala do rei. É o plano principal da Fechada: os peões brancos avançam contra o roque preto."
+        },
+        {
+          "san": "e6",
+          "why": "O peão em e6 prepara a saída do cavalo por e7 e segura um futuro avanço do peão branco da coluna f. É uma formação sólida contra o ataque."
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3, a casa natural, e apoia os avanços na ala do rei. As Brancas ficam prontas para rocar."
+        },
+        {
+          "san": "Nge7",
+          "why": "O cavalo vai a e7 em vez de f6: assim ele não bloqueia o bispo de g7 e ajuda a frear o avanço dos peões brancos."
+        },
+        {
+          "san": "O-O",
+          "why": "Roque pequeno das Brancas. O rei fica atrás dos peões que vão avançar, e a torre apoia a coluna f."
+        },
+        {
+          "san": "O-O",
+          "why": "Roque pequeno: o rei fica seguro e as Pretas podem começar o contra-ataque na ala da dama, com a torre em b8 e o avanço do peão de b7."
+        }
+      ]
+    }
+  ]
+}

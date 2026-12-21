@@ -1,0 +1,258 @@
+{
+  "id": "gambito-da-dama",
+  "name": "Gambito da Dama",
+  "color": "white",
+  "level": "Intermediário",
+  "summary": "As Brancas oferecem o peão de c4 para tirar o peão preto do centro. Não é um sacrifício de verdade: o peão quase sempre volta. O jogo é estratégico, de estruturas sólidas.",
+  "variations": [
+    {
+      "id": "recusado",
+      "name": "Recusado",
+      "weight": 3,
+      "tip": "as Pretas seguram o centro com e6",
+      "keyIdeas": [
+        "c4 ataca d5 pelo lado: o gambito disputa o centro, não o peão.",
+        "Bg5 crava o cavalo que defende d5.",
+        "A torre em c1 espera a abertura da coluna c.",
+        "Se as Pretas capturarem em c4, retome com o bispo e fique com mais espaço."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "d4",
+          "why": "O peão vai a d4 e ocupa o centro. Diferente do peão de e4, ele já nasce defendido pela dama."
+        },
+        {
+          "san": "d5",
+          "why": "As Pretas põem o peão em d5, ocupam o centro e vigiam e4, para o peão branco de e2 não chegar lá de graça. É a resposta que permite o Gambito da Dama."
+        },
+        {
+          "san": "c4",
+          "why": "O peão vai a c4 e ataca d5 pelo lado. É o Gambito da Dama: as Brancas oferecem um peão para desviar o peão preto do centro."
+        },
+        {
+          "san": "e6",
+          "why": "O peão em e6 defende d5 e recusa o gambito. As Pretas mantêm um peão firme no centro, ao custo de prender o bispo de c8."
+        },
+        {
+          "san": "Nc3",
+          "why": "O cavalo vai a c3 e aumenta a pressão sobre d5. Desenvolver atacando o centro é o plano das Brancas no gambito."
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6 e dá mais uma defesa a d5. No Gambito Recusado cada peça preta sai para sustentar esse peão."
+        },
+        {
+          "san": "Bg5",
+          "why": "O bispo vai a g5 e crava o cavalo de f6, o defensor de d5. A pressão sobre o centro aumenta sem mover mais nenhum peão."
+        },
+        {
+          "san": "Be7",
+          "why": "O bispo vai a e7 e desfaz a cravada. É a resposta clássica da variação: simples, sólida e prepara o roque."
+        },
+        {
+          "san": "e3",
+          "why": "O peão em e3 abre a diagonal do bispo de f1 e sustenta d4. O bispo de c1 já saiu, então não fica preso atrás dos peões."
+        },
+        {
+          "san": "O-O",
+          "why": "Roque pequeno das Pretas. O rei fica seguro antes de a luta pelo centro começar de verdade."
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3, a casa natural, e controla e5. As Brancas completam o desenvolvimento sem pressa."
+        },
+        {
+          "san": "Nbd7",
+          "why": "O cavalo vai a d7 e apoia o de f6. Assim, se houver troca em f6, outro cavalo retoma: é a formação ortodoxa do Gambito Recusado."
+        },
+        {
+          "san": "Rc1",
+          "why": "A torre vai a c1, a coluna que deve abrir quando os peões de c e d forem trocados. É um lance de espera que melhora uma peça."
+        },
+        {
+          "san": "c6",
+          "why": "O peão em c6 reforça d5 e tira força da torre de c1. As Pretas montam um centro firme antes de buscar liberdade."
+        },
+        {
+          "san": "Bd3",
+          "why": "O bispo vai a d3 e mira o roque preto. As Brancas terminam o desenvolvimento e ficam prontas para rocar."
+        },
+        {
+          "san": "dxc4",
+          "why": "O peão captura em c4 só agora, depois que o bispo branco já se moveu. As Pretas ganham um tempo e começam a manobra que libera o jogo."
+        },
+        {
+          "san": "Bxc4",
+          "why": "O bispo retoma em c4 e fica ativo, apontando para e6. As Brancas ficam com mais espaço e um centro de peões mais forte."
+        }
+      ]
+    },
+    {
+      "id": "aceito",
+      "name": "Aceito",
+      "weight": 2,
+      "tip": "as Pretas capturam o peão de c4",
+      "keyIdeas": [
+        "O peão de c4 não se sustenta: recupere-o com calma, com e3 e o bispo.",
+        "Cf3 impede que as Pretas se libertem com o avanço do peão de e7.",
+        "Mantenha a tensão no centro e faça o roque antes de abrir o jogo.",
+        "A dama em e2 e a torre em d1 preparam o avanço do peão de e3."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "d4",
+          "why": "O peão vai a d4 e ocupa o centro. Diferente do peão de e4, ele já nasce defendido pela dama."
+        },
+        {
+          "san": "d5",
+          "why": "As Pretas põem o peão em d5, ocupam o centro e vigiam e4, para o peão branco de e2 não chegar lá de graça. É a resposta que permite o Gambito da Dama."
+        },
+        {
+          "san": "c4",
+          "why": "O peão vai a c4 e ataca d5 pelo lado. É o Gambito da Dama: as Brancas oferecem um peão para desviar o peão preto do centro."
+        },
+        {
+          "san": "dxc4",
+          "why": "O peão captura em c4 e aceita o gambito. As Pretas não tentam segurar o peão: querem tempo para desenvolver enquanto as Brancas o recuperam."
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e impede que o peão preto de e7 avance duas casas. Não há pressa: o peão de c4 não tem como ser defendido por muito tempo."
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6 e controla e4, para que as Brancas não tomem o centro inteiro de uma vez. É o desenvolvimento padrão do Gambito Aceito."
+        },
+        {
+          "san": "e3",
+          "why": "O peão em e3 abre a diagonal do bispo de f1, que agora ataca o peão de c4. A recuperação do material é questão de um lance."
+        },
+        {
+          "san": "e6",
+          "why": "O peão em e6 abre caminho para o bispo de f8 e prepara o avanço do peão de c7. As Pretas devolvem o peão e cuidam do desenvolvimento."
+        },
+        {
+          "san": "Bxc4",
+          "why": "O bispo captura em c4 e recupera o peão. As Brancas ficam com dois peões no centro contra um das Pretas."
+        },
+        {
+          "san": "c5",
+          "why": "O peão vai a c5 e ataca d4. É o contragolpe que define a variação: as Pretas cederam o centro para atacá-lo depois."
+        },
+        {
+          "san": "O-O",
+          "why": "Roque pequeno: o rei fica seguro antes de o centro abrir. As Brancas mantêm a tensão entre os peões de d4 e c5."
+        },
+        {
+          "san": "a6",
+          "why": "O peão em a6 prepara a expansão na ala da dama, que vai ganhar espaço e expulsar o bispo de c4. É o plano típico do Gambito Aceito."
+        },
+        {
+          "san": "Qe2",
+          "why": "A dama vai a e2, abre a casa d1 para a torre e apoia o avanço do peão de e3. As Brancas se preparam para abrir o centro."
+        },
+        {
+          "san": "b5",
+          "why": "O peão avança a b5 e ataca o bispo. As Pretas ganham espaço na ala da dama e abrem a casa b7 para o seu bispo."
+        },
+        {
+          "san": "Bb3",
+          "why": "O bispo recua para b3 e continua na diagonal que aponta para e6 e f7. Dali ele apoia a ruptura no centro."
+        },
+        {
+          "san": "Bb7",
+          "why": "O bispo vai a b7 e ocupa a grande diagonal, de olho em e4. É a melhor casa para ele nesta variação."
+        },
+        {
+          "san": "Rd1",
+          "why": "A torre vai a d1, de frente para a dama preta. Com dama, torre e bispo coordenados, o avanço no centro está pronto."
+        }
+      ]
+    },
+    {
+      "id": "eslava",
+      "name": "Eslava",
+      "weight": 2,
+      "tip": "defende d5 sem prender o bispo de c8",
+      "keyIdeas": [
+        "a4 impede o avanço do peão de b7 e garante a recuperação do peão de c4.",
+        "O bispo retoma em c4 e as Brancas ficam com mais centro.",
+        "A luta gira em torno da casa e4: as Brancas querem avançar o peão, as Pretas querem impedir.",
+        "A dama em e2 apoia o avanço central."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "d4",
+          "why": "O peão vai a d4 e ocupa o centro. Diferente do peão de e4, ele já nasce defendido pela dama."
+        },
+        {
+          "san": "d5",
+          "why": "As Pretas põem o peão em d5, ocupam o centro e vigiam e4, para o peão branco de e2 não chegar lá de graça. É a resposta que permite o Gambito da Dama."
+        },
+        {
+          "san": "c4",
+          "why": "O peão vai a c4 e ataca d5 pelo lado. É o Gambito da Dama: as Brancas oferecem um peão para desviar o peão preto do centro."
+        },
+        {
+          "san": "c6",
+          "why": "O peão em c6 defende d5 e deixa aberta a diagonal do bispo de c8. É a ideia da Defesa Eslava: centro firme sem peça presa."
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e controla e5. As Brancas desenvolvem a ala do rei e esperam para ver o plano das Pretas."
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6 e reforça d5. As Pretas desenvolvem do jeito mais natural e guardam a opção de capturar em c4."
+        },
+        {
+          "san": "Nc3",
+          "why": "O cavalo vai a c3 e pressiona d5. As Brancas desenvolvem a segunda peça e deixam o peão de c4 à disposição por mais um lance."
+        },
+        {
+          "san": "dxc4",
+          "why": "O peão captura em c4. Na Eslava as Pretas tomam o peão neste momento porque podem ameaçar defendê-lo com o avanço do peão de b7."
+        },
+        {
+          "san": "a4",
+          "why": "O peão vai a a4 e impede que o peão preto de b7 avance duas casas para defender c4. Assim as Brancas garantem a recuperação do peão."
+        },
+        {
+          "san": "Bf5",
+          "why": "O bispo vai a f5 antes de o peão de e7 avançar. É o lance que caracteriza a Eslava: o bispo fica ativo e controla e4."
+        },
+        {
+          "san": "e3",
+          "why": "O peão em e3 abre a diagonal do bispo de f1, que vai recuperar o peão de c4. O centro fica sólido."
+        },
+        {
+          "san": "e6",
+          "why": "O peão em e6 completa a estrutura das Pretas, agora com o bispo já fora da cadeia de peões. É a diferença da Eslava para as outras defesas do gambito."
+        },
+        {
+          "san": "Bxc4",
+          "why": "O bispo captura em c4 e recupera o peão. As Brancas têm mais centro; as Pretas, todas as peças com boas casas."
+        },
+        {
+          "san": "Bb4",
+          "why": "O bispo vai a b4 e crava o cavalo de c3, que apoiava o avanço no centro. A casa b4 ficou disponível porque o peão branco da coluna a já avançou."
+        },
+        {
+          "san": "O-O",
+          "why": "Roque pequeno: o rei fica seguro e o cavalo de c3 deixa de estar cravado contra ele."
+        },
+        {
+          "san": "O-O",
+          "why": "Roque pequeno das Pretas. Com os dois lados desenvolvidos, a luta passa a ser pelo controle da casa e4."
+        },
+        {
+          "san": "Qe2",
+          "why": "A dama vai a e2 e apoia o avanço do peão de e3. Se ele avançar mais uma casa, as Brancas ganham espaço e expulsam o bispo de f5."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "id": "francesa",
+  "name": "Defesa Francesa",
+  "color": "black",
+  "level": "Intermediário",
+  "summary": "As Pretas seguram o centro com os peões em e6 e d5 e contra-atacam a base da cadeia de peões brancos. É sólida e ensina a jogar com estruturas travadas.",
+  "variations": [
+    {
+      "id": "avanco",
+      "name": "Avanço",
+      "weight": 3,
+      "tip": "as Brancas travam o centro com e5",
+      "keyIdeas": [
+        "Ataque a cadeia de peões pela base: c5 bate em d4.",
+        "O cavalo em c6, a dama em b6 e o cavalo em f5 somam três ataques a d4.",
+        "O cavalo vai a f5 por h6, para não atrapalhar o bispo de f8.",
+        "Trocar em d4 abre a coluna c."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "As Brancas abrem com o peão em e4 e ocupam o centro."
+        },
+        {
+          "san": "e6",
+          "why": "O peão em e6 prepara o avanço do peão de d7 em dois passos, com apoio. A Francesa deixa as Brancas ocuparem o centro para atacá-lo em seguida."
+        },
+        {
+          "san": "d4",
+          "why": "O peão vai a d4 e as Brancas aceitam o convite: dois peões lado a lado no centro."
+        },
+        {
+          "san": "d5",
+          "why": "O peão vai a d5 e ataca e4. Agora as Brancas precisam decidir o que fazer com o peão atacado, e cada escolha é uma variação."
+        },
+        {
+          "san": "e5",
+          "why": "O peão avança a e5 e trava o centro. É a Variante do Avanço: as Brancas ganham espaço e prendem o bispo preto de c8 atrás do peão de e6."
+        },
+        {
+          "san": "c5",
+          "why": "O peão vai a c5 e ataca d4, a base da cadeia de peões brancos. Na Francesa, a regra é atacar a cadeia pela base."
+        },
+        {
+          "san": "c3",
+          "why": "O peão em c3 sustenta d4. Se as Pretas capturarem, outro peão retoma e a cadeia continua inteira."
+        },
+        {
+          "san": "Nc6",
+          "why": "O cavalo vai a c6 e aumenta a pressão sobre d4. Cada peça preta que sai mira esse mesmo peão."
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e defende d4. Na Variante do Avanço as Brancas precisam de cada peça para segurar o centro."
+        },
+        {
+          "san": "Qb6",
+          "why": "A dama vai a b6 e ataca d4 pela terceira vez. De quebra, ela pressiona o peão de b2 e dificulta a saída do bispo de c1."
+        },
+        {
+          "san": "Be2",
+          "why": "O bispo vai a e2 e libera o roque. É o desenvolvimento mais sólido da variação: as Brancas querem o rei seguro antes de tudo."
+        },
+        {
+          "san": "cxd4",
+          "why": "O peão captura em d4. As Pretas trocam agora para abrir a coluna c e fixar como alvo o peão que vai retomar."
+        },
+        {
+          "san": "cxd4",
+          "why": "O peão retoma em d4 e mantém a cadeia. Agora só as peças podem defender esse peão, e é nele que as Pretas vão bater."
+        },
+        {
+          "san": "Nh6",
+          "why": "O cavalo vai a h6 a caminho de f5, de onde ataca d4 mais uma vez. Pela casa e7 ele ficaria no caminho do bispo de f8."
+        },
+        {
+          "san": "Nc3",
+          "why": "O cavalo vai a c3 e desenvolve a última peça menor da ala da dama. As Brancas contam com um salto à casa a4 para incomodar a dama preta."
+        },
+        {
+          "san": "Nf5",
+          "why": "O cavalo chega a f5 e completa o cerco: cavalo de c6, dama e cavalo de f5 atacam d4. É a posição ideal das Pretas contra o Avanço."
+        }
+      ]
+    },
+    {
+      "id": "troca",
+      "name": "Troca",
+      "weight": 2,
+      "tip": "posição simétrica e tranquila",
+      "keyIdeas": [
+        "Retomar com o peão de e6 liberta o bispo de c8.",
+        "Em posição simétrica, desenvolva com calma e dispute a coluna e.",
+        "Responda à cravada apoiando o cavalo de f6 com o outro cavalo em d7.",
+        "c6 deixa o peão de d5 firme."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "As Brancas abrem com o peão em e4 e ocupam o centro."
+        },
+        {
+          "san": "e6",
+          "why": "O peão em e6 prepara o avanço do peão de d7 em dois passos, com apoio. A Francesa deixa as Brancas ocuparem o centro para atacá-lo em seguida."
+        },
+        {
+          "san": "d4",
+          "why": "O peão vai a d4 e as Brancas aceitam o convite: dois peões lado a lado no centro."
+        },
+        {
+          "san": "d5",
+          "why": "O peão vai a d5 e ataca e4. Agora as Brancas precisam decidir o que fazer com o peão atacado, e cada escolha é uma variação."
+        },
+        {
+          "san": "exd5",
+          "why": "O peão captura em d5 e desfaz a tensão. É a Variante da Troca: as Brancas escolhem uma estrutura simétrica e um jogo tranquilo."
+        },
+        {
+          "san": "exd5",
+          "why": "O peão de e6 retoma em d5 e abre a diagonal do bispo de c8, o problema crônico da Francesa. As Pretas já resolveram o seu pior bispo."
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3, a casa natural. Na Troca as Brancas apenas desenvolvem, sem ameaça imediata."
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6 e controla e4. Em posição simétrica, desenvolver com calma e na ordem certa é o que importa."
+        },
+        {
+          "san": "Bd3",
+          "why": "O bispo vai a d3, a diagonal mais ativa, apontando para a ala do rei preto."
+        },
+        {
+          "san": "Bd6",
+          "why": "O bispo vai a d6 e ocupa a diagonal equivalente, de olho na ala do rei branco. As Pretas mantêm a simetria enquanto ela convém."
+        },
+        {
+          "san": "O-O",
+          "why": "Roque pequeno das Brancas, com o rei seguro e a torre pronta para a coluna e, a única aberta."
+        },
+        {
+          "san": "O-O",
+          "why": "Roque pequeno: o rei fica seguro e a torre pode disputar a coluna e, que é a única aberta do tabuleiro."
+        },
+        {
+          "san": "Bg5",
+          "why": "O bispo vai a g5 e crava o cavalo de f6. É a primeira tentativa das Brancas de criar um desconforto na posição simétrica."
+        },
+        {
+          "san": "Bg4",
+          "why": "O bispo vai a g4 e devolve a cravada no cavalo de f3. Enquanto der para copiar com segurança, as Pretas não ficam piores."
+        },
+        {
+          "san": "Nbd2",
+          "why": "O cavalo vai a d2 e defende o cavalo de f3, para que a dama não fique presa à defesa dele."
+        },
+        {
+          "san": "Nbd7",
+          "why": "O cavalo vai a d7 e apoia o cavalo cravado de f6. Se houver troca em f6, uma peça retoma sem estragar os peões do roque."
+        },
+        {
+          "san": "c3",
+          "why": "O peão em c3 sustenta d4 e abre a casa c2 para a dama. As Brancas deixam a estrutura sólida antes de manobrar."
+        },
+        {
+          "san": "c6",
+          "why": "O peão em c6 sustenta d5 e abre a casa c7 para a dama. Com a estrutura firme, o jogo passa a ser de pequenas manobras."
+        }
+      ]
+    },
+    {
+      "id": "tarrasch",
+      "name": "Tarrasch",
+      "weight": 2,
+      "tip": "o cavalo branco vai a d2 e não pode ser cravado",
+      "keyIdeas": [
+        "c5 contra-ataca d4 de imediato.",
+        "Retomar em d5 com o peão de e6 liberta o bispo de c8.",
+        "O peão isolado de d5 é um alvo, mas dá casas ativas às peças.",
+        "O cavalo em e7 evita a cravada e apoia o cavalo de c6."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "As Brancas abrem com o peão em e4 e ocupam o centro."
+        },
+        {
+          "san": "e6",
+          "why": "O peão em e6 prepara o avanço do peão de d7 em dois passos, com apoio. A Francesa deixa as Brancas ocuparem o centro para atacá-lo em seguida."
+        },
+        {
+          "san": "d4",
+          "why": "O peão vai a d4 e as Brancas aceitam o convite: dois peões lado a lado no centro."
+        },
+        {
+          "san": "d5",
+          "why": "O peão vai a d5 e ataca e4. Agora as Brancas precisam decidir o que fazer com o peão atacado, e cada escolha é uma variação."
+        },
+        {
+          "san": "Nd2",
+          "why": "O cavalo vai a d2 e defende e4 sem poder ser cravado por um bispo em b4. É a Variante Tarrasch: sólida, mas o cavalo atrapalha o bispo de c1."
+        },
+        {
+          "san": "c5",
+          "why": "O peão vai a c5 e ataca d4 na hora. Como o cavalo em d2 pressiona menos o centro, as Pretas podem contra-atacar sem preparação."
+        },
+        {
+          "san": "exd5",
+          "why": "O peão captura em d5 e abre o centro. Na Tarrasch as Brancas querem deixar as Pretas com um peão isolado na coluna d."
+        },
+        {
+          "san": "exd5",
+          "why": "O peão de e6 retoma em d5 e liberta o bispo de c8. As Pretas aceitam que este peão fique isolado, em troca de peças ativas."
+        },
+        {
+          "san": "Ngf3",
+          "why": "O cavalo de g1 vai a f3 e controla d4 e e5. As Brancas desenvolvem a ala do rei para rocar logo."
+        },
+        {
+          "san": "Nc6",
+          "why": "O cavalo vai a c6 e pressiona d4. As Pretas desenvolvem com naturalidade, apoiadas no espaço que o peão de d5 garante."
+        },
+        {
+          "san": "Bb5",
+          "why": "O bispo vai a b5 e crava o cavalo de c6. Assim as Brancas diminuem a pressão sobre d4 e preparam o roque."
+        },
+        {
+          "san": "Bd6",
+          "why": "O bispo vai a d6, a casa mais ativa, e prepara o roque. Dali ele também poderá retomar em c5."
+        },
+        {
+          "san": "dxc5",
+          "why": "O peão captura em c5 e o peão preto de d5 fica isolado. É o objetivo da Tarrasch: um alvo fixo para o resto da partida."
+        },
+        {
+          "san": "Bxc5",
+          "why": "O bispo retoma em c5 e fica numa diagonal aberta. O peão de d5 está isolado, mas dá às peças pretas as casas e4 e c4."
+        },
+        {
+          "san": "O-O",
+          "why": "Roque pequeno das Brancas. Com o rei seguro, o plano é bloquear o peão isolado na casa d4 e depois atacá-lo."
+        },
+        {
+          "san": "Ne7",
+          "why": "O cavalo vai a e7 em vez de f6 para não ser cravado pelo bispo de c1 e para apoiar o cavalo de c6. As Pretas ficam prontas para rocar."
+        }
+      ]
+    }
+  ]
+}
