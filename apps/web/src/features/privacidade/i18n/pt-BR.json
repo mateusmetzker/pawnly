@@ -1,0 +1,116 @@
+{
+  "privacidade": {
+    "nav": "Privacidade",
+    "title": "Privacidade",
+    "tag": "Em português, sem letra miúda",
+    "lead": "O Pawnly guarda o mínimo para o app funcionar: e-mail, a senha em forma de hash, o seu progresso e os seus ajustes. Não tem anúncio, não tem analytics e nada é enviado a terceiros.",
+    "updated": "Versão de 21 de dezembro de 2026, para o Pawnly v1.",
+    "pip": {
+      "summary": "Resumo: sem conta, tudo fica no seu aparelho. Com conta, guardamos só o que está nesta página."
+    },
+    "guest": {
+      "title": "Sem conta, no modo convidado",
+      "text": "Você pode usar o Pawnly sem criar conta. Nesse modo o progresso e os ajustes ficam só no seu aparelho, no armazenamento do navegador, e não são enviados ao servidor. O app só busca no servidor o conteúdo das lições, das aberturas e dos quebra-cabeças.",
+      "clear": "Apagar os dados do site no navegador apaga esse progresso."
+    },
+    "account": {
+      "title": "O que guardamos quando você cria uma conta",
+      "intro": "A conta existe para levar o mesmo progresso a outro aparelho. Com ela, o servidor guarda:",
+      "items": {
+        "email": {
+          "title": "E-mail",
+          "text": "Para você entrar na conta, guardado com a data em que ela foi criada. Não enviamos e-mail de propaganda."
+        },
+        "password": {
+          "title": "Hash da senha",
+          "text": "A senha nunca é guardada. Fica só o resultado de um cálculo de mão única (argon2id), que não permite ler a senha de volta."
+        },
+        "progress": {
+          "title": "Progresso",
+          "text": "Cada atividade: passo e lição concluídos, quebra-cabeça resolvido (com a dificuldade dele, os erros e o uso de dica), treino de abertura começado e linha concluída, e partida terminada (nível, cor, resultado, motivo do fim e número de lances), com a data e a hora em que aconteceu e em que chegou ao servidor. A última partida contra o computador também é guardada (lances, nível, cor e se dava para voltar lance), para você continuar em outro aparelho."
+        },
+        "settings": {
+          "title": "Ajustes",
+          "text": "Tema, \"Mostrar o Pip\" e \"Permitir voltar lance\" ficam só no seu aparelho e não vão para o servidor. A única exceção: cada partida guardada leva junto se nela dava para voltar lance."
+        }
+      }
+    },
+    "technical": {
+      "title": "Dados técnicos que o serviço precisa",
+      "intro": "Além da lista acima, o servidor guarda alguns dados técnicos. Nenhum deles é usado para anúncio ou para montar perfil:",
+      "items": {
+        "google": {
+          "title": "Identificador da conta Google",
+          "text": "Só se você entrar com o Google. O Google nos informa o seu e-mail e um identificador da conta; não recebemos a sua senha do Google nem os seus contatos."
+        },
+        "session": {
+          "title": "Hash do token de sessão",
+          "text": "Mantém você conectado por 30 dias. O token fica no seu aparelho; no servidor fica só o hash dele."
+        },
+        "attempts": {
+          "title": "Tentativas de entrar que falharam",
+          "text": "Um hash do e-mail junto com o endereço IP, por até 24 horas, para bloquear quem tenta adivinhar senhas. A limpeza roda de hora em hora e entrar com a senha certa apaga o registro."
+        },
+        "timezone": {
+          "title": "Fuso horário de cada atividade",
+          "text": "Para contar o dia certo na sua sequência de dias."
+        },
+        "logs": {
+          "title": "Registros do servidor web",
+          "text": "Como todo site, o servidor anota cada pedido: endereço IP, data e hora, endereço pedido e navegador. Servem para manter o serviço no ar e investigar abuso."
+        },
+        "cookie": {
+          "title": "Um cookie técnico no login com Google",
+          "text": "Dura 10 minutos e existe só para concluir o login com segurança. Fora isso o Pawnly não usa cookies."
+        }
+      }
+    },
+    "never": {
+      "title": "O que o Pawnly não faz",
+      "items": {
+        "ads": "Não mostra anúncios e não vende nem aluga dados.",
+        "analytics": "Não usa analytics, pixel nem SDK de terceiros.",
+        "origin": "Fontes, imagens e scripts saem do próprio endereço do Pawnly: o seu navegador não faz pedido a outros sites.",
+        "name": "Não pede nome, telefone, data de nascimento nem localização."
+      }
+    },
+    "third": {
+      "title": "Terceiros",
+      "text": "O único terceiro que pode participar é o Google, e só se você escolher entrar com a sua conta Google: nesse caso o seu navegador vai até o Google para você se identificar, pelas regras de privacidade do Google. Sem esse login, nenhum dado sai do Pawnly."
+    },
+    "time": {
+      "title": "Por quanto tempo",
+      "items": {
+        "account": "Conta e progresso: enquanto a conta existir.",
+        "delete": "Excluir a conta, na tela Conta, apaga o e-mail, o hash da senha, o identificador do Google, o progresso, a partida guardada e as sessões na hora da confirmação, e em nenhum caso depois de 30 dias.",
+        "session": "Sessão: 30 dias, ou até você sair da conta.",
+        "attempts": "Tentativas de entrar que falharam: até 24 horas."
+      }
+    },
+    "rights": {
+      "title": "Seus direitos pela LGPD",
+      "intro": "A Lei Geral de Proteção de Dados (Lei 13.709/2018) garante a você:",
+      "items": {
+        "access": "Saber se tratamos os seus dados e ver quais são. A tela de progresso e a tela Conta mostram o seu progresso e os dados da conta.",
+        "fix": "Corrigir dados incompletos ou errados.",
+        "delete": "Apagar os seus dados, excluindo a conta.",
+        "carry": "Pedir uma cópia dos seus dados para levar a outro serviço.",
+        "share": "Saber com quem os dados são compartilhados. A resposta do Pawnly é: com ninguém."
+      },
+      "basis": "Tratamos e-mail, senha e progresso para entregar o serviço que você pediu ao criar a conta (art. 7º, V). Os dados de segurança, como as tentativas de entrar e os registros do servidor, são tratados por legítimo interesse (art. 7º, IX), para proteger as contas.",
+      "controller": "O Pawnly é um projeto de código aberto. O controlador dos dados é quem opera o endereço em que você está usando o Pawnly, e é a essa pessoa ou organização que você pede o exercício dos seus direitos."
+    },
+    "age": {
+      "title": "Idade mínima",
+      "text": "A conta é para quem tem 13 anos ou mais. Ao criar a conta você declara ter essa idade; não pedimos nem guardamos a data de nascimento. O modo convidado não coleta dado nenhum e pode ser usado em qualquer idade."
+    },
+    "changes": {
+      "title": "Mudanças nesta página",
+      "text": "Se o que é coletado mudar, esta página muda antes, com a nova data no topo. O histórico fica no repositório do projeto."
+    },
+    "links": {
+      "licenses": "Ver as licenças",
+      "app": "Abrir o app"
+    }
+  }
+}

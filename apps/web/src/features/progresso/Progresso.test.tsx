@@ -3,7 +3,7 @@ import { emptyProgressState, type ProgressState, ratingDelta, toneProblem } from
 import { act, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { store } from '../../lib/store'
-import { content, renderApp } from '../../test/harness'
+import { content, installFakeApi, renderApp } from '../../test/harness'
 import { mockMatchMedia } from '../../test/setup'
 import { WIDE_QUERY } from '../../ui'
 
@@ -528,5 +528,19 @@ describe('tela de progresso: o convidado', () => {
     expect(await screen.findByText('Conta nova')).toBeInTheDocument()
     expect(screen.getByText('Convidado')).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Criar conta' })).not.toBeInTheDocument()
+  })
+})
+
+describe('lista de aberturas do desktop', () => {
+  it('UI-08 se as aberturas não carregam, o painel mostra o erro com "Tentar de novo" e carrega ao tentar', async () => {
+    mockMatchMedia(WIDE_QUERY, true)
+    const api = installFakeApi()
+    api.fail('/v1/content/openings', 503)
+    const app = await renderApp('/app/progresso', { api })
+    const retry = await screen.findByRole('button', { name: 'Tentar de novo' })
+
+    api.fail('/v1/content/openings', null)
+    await app.user.click(retry)
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Tentar de novo' })).not.toBeInTheDocument())
   })
 })

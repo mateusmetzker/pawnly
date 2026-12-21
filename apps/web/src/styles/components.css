@@ -46,7 +46,7 @@
 
 /* ---------- telas do app ---------- */
 .ah{display:flex;align-items:center;gap:.7em}
-.ah .tt{flex:1}
+.ah .tt{flex:1;min-width:0;overflow-wrap:anywhere}
 .ah :is(h1,h2,h4){font-size:1.4em;font-weight:600;letter-spacing:-.02em;word-spacing:.06em;line-height:1.15}
 .ah small{display:block;font-size:.82em;color:var(--ink3);font-weight:400;letter-spacing:0}
 .amk{width:2.6em;height:2.6em;flex:none}

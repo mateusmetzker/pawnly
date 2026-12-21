@@ -2,3 +2,8 @@
 a.suser{text-decoration:none;color:inherit;border-radius:1em;min-height:44px}
 a.suser:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .suser .av .i{width:1.1em;height:1.1em}
+/* e-mail comprido termina em reticências em vez de alargar a barra lateral */
+.suser>span:last-child{min-width:0}
+.suser b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.suser br{display:none}
+.suser small{display:block}

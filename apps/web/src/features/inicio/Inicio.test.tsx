@@ -1,7 +1,7 @@
 import { act, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { store } from '../../lib/store'
-import { content, renderApp } from '../../test/harness'
+import { content, installFakeApi, renderApp } from '../../test/harness'
 
 afterEach(() => {
   vi.useRealTimers()
@@ -87,6 +87,17 @@ describe('tela inicial', () => {
     await renderAppKeepingProgress()
     expect(await screen.findByTestId('streak-count')).toHaveTextContent('1')
     expect(screen.getByText('Meta de hoje: 1 atividade')).toBeInTheDocument()
+  })
+
+  it('UI-08 se a trilha não carrega, o início mostra o erro com "Tentar de novo" no lugar do cartão', async () => {
+    const api = installFakeApi()
+    api.fail('/v1/content/trail', 503)
+    const app = await renderApp('/app', { api })
+    const retry = await screen.findByRole('button', { name: 'Tentar de novo' })
+
+    api.fail('/v1/content/trail', null)
+    await app.user.click(retry)
+    expect(await screen.findByRole('link', { name: /Começar a lição 1/ })).toBeInTheDocument()
   })
 
   it('LES-02 o cartão da trilha leva à próxima lição disponível', async () => {

@@ -1,14 +1,14 @@
 import './trilha.css'
 import { t } from '../../lib/i18n'
 import { useSnapshot, useTrail } from '../../lib/store'
-import { ActionRow, Card, Icon, isIconName, ProgressBar } from '../../ui'
+import { ActionRow, Card, Icon, isIconName, LoadState, ProgressBar } from '../../ui'
 import { findLesson, lessonPath } from './trail'
 
 /** O cartão principal da tela inicial: continuar (ou começar) a próxima lição da trilha. */
 export function ContinueLessonCard() {
   const trail = useTrail()
   const snapshot = useSnapshot()
-  if (!trail.data) return null
+  if (!trail.data) return <LoadState state={trail.state} onRetry={trail.retry} />
 
   const next = findLesson(trail.data, snapshot.lessons.next)
   if (!next) {

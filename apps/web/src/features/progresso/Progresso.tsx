@@ -196,6 +196,7 @@ function OpeningsPanel({ snapshot, byOpening }: PanelProps & { byOpening: boolea
           {t('progresso.openings.count', { seen, total })}
         </span>
       </div>
+      {openings.data ? null : <LoadState state={openings.state} onRetry={openings.retry} />}
       <div className="stack">
         {(openings.data?.openings ?? []).map((opening) => {
           const item = Object.hasOwn(items, opening.id) ? items[opening.id] : undefined

@@ -160,7 +160,11 @@ describe('casca do app', () => {
   })
 
   it('LES-02 a raiz do site leva ao app enquanto não houver página de apresentação', async () => {
-    const app = await renderApp('/')
+    // Só as features do S1: a apresentação (S8) passou a ocupar `/`.
+    const s1 = buildRegistry(
+      registry.features.filter((item) => ['inicio', 'trilha', 'treinar', 'ajustes'].includes(item.id)),
+    )
+    const app = await renderApp('/', { registry: s1 })
     expect(await screen.findByTestId('streak-count')).toBeInTheDocument()
     expect(app.path()).toBe('/app')
   })

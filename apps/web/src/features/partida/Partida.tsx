@@ -289,8 +289,8 @@ function Playing({ control, game }: { control: GameController; game: Game }) {
         <MoveList moves={game.moves} wide={wide} />
         {control.engineFailed ? (
           // O aviso da falha fica no lugar do recado: "pensando" já não é verdade (PLY-09).
-          <Feedback tone="no" icon="cpu" role="alert" className="game-ask">
-            {t('partida.engineFailed')}
+          <Feedback tone="no" icon="cpu" role="alert" className="game-ask game-failed">
+            <span className="game-ask-text">{t('partida.engineFailed')}</span>
             <span className="btns">
               <Button fit icon="sync" onClick={control.retry}>
                 {t('partida.retry')}

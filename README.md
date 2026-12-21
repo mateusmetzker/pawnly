@@ -1,21 +1,27 @@
 # Pawnly
 
-Aprenda xadrez do zero ao avançado: lições interativas, quebra-cabeças táticos, treino de aberturas e partidas contra o computador. Open source (MIT), interface em português do Brasil.
+Aprenda xadrez do zero ao avançado: lições interativas, quebra-cabeças táticos, treino de aberturas com a CPU variando as respostas e partidas contra o computador. Tudo conta para a mesma sequência de dias. Código aberto (MIT), interface em português do Brasil, sem anúncios e sem enviar dado a terceiros.
 
-Estado: em construção. A primeira fatia já roda: um convidado abre o app, conclui a primeira lição e vê a segunda desbloqueada, com o progresso guardado no aparelho.
+O Pip, um peão vivo, acompanha cada tela: comemora o acerto, explica o erro com calma e nunca cobra.
 
-- Especificação: `.specs/features/pawnly-v1/spec.md`
-- Design técnico: `.specs/features/pawnly-v1/design.md`
-- Protótipo das telas: abra `prototype/index.html` no navegador (sem build, sem rede)
-- Contrato da API: `openapi/pawnly-v1.json`
-- Para quem desenvolve: `docs/desenvolvimento.md`
+## O que tem
+
+| Área | O que faz |
+| --- | --- |
+| Lições | Trilha em três níveis; cada passo é um lance no tabuleiro, com dica quando o lance não é o esperado |
+| Quebra-cabeças | Posições do banco aberto do Lichess, na faixa do seu rating |
+| Aberturas | A CPU sorteia a variação e cada lance vem com a explicação |
+| Jogar | Partida contra o Stockfish em oito níveis, com dica e voltar lance |
+| Progresso | Sequência de dias, semana, lições, rating e aberturas vistas |
+
+Funciona sem conta: o progresso de convidado fica no aparelho. Com conta, o mesmo progresso aparece na web, no PWA e no app Flutter.
 
 ## Como rodar
 
 Precisa de Node 22 e npm 9. Docker só para a stack inteira e para o e2e.
 
 ```bash
-npm install
+npm ci
 ```
 
 ### No Docker (a stack inteira)
@@ -41,6 +47,15 @@ npm run dev:web                        # http://localhost:5173, com proxy de /v1
 
 Com um Postgres de verdade, troque por `DATABASE_URL=postgres://usuario:senha@host:5432/banco`. A api aplica as migrações no boot.
 
+## Páginas
+
+| Endereço | O que é |
+| --- | --- |
+| `/` | Apresentação, com as telas do app funcionando em miniatura |
+| `/app` | O app: início, trilha, treinar, progresso e ajustes |
+| `/privacidade` | O que é coletado, em português, conforme a LGPD |
+| `/licencas` | As licenças do Pawnly e de cada peça de terceiro |
+
 ## Testes
 
 ```bash
@@ -58,9 +73,25 @@ Cada camada tem o seu projeto no vitest: `npx vitest run --project core`, `conte
 | `packages/content` | Lições, aberturas e quebra-cabeças em JSON, com validadores |
 | `apps/api` | API REST `/v1` (Fastify e Postgres) |
 | `apps/web` | Web e PWA (Vite e React) |
+| `apps/mobile` | App Flutter, sobre a mesma API |
 | `e2e` | Testes de ponta a ponta (Playwright) |
 | `docker`, `compose.yaml` | Imagens e a stack |
+| `prototype` | O protótipo de telas aprovado: abra `prototype/index.html` no navegador (sem build, sem rede) |
+
+Documentos:
+
+- Especificação: `.specs/features/pawnly-v1/spec.md`
+- Design técnico e decisões: `.specs/features/pawnly-v1/design.md`
+- Contrato da API: `openapi/pawnly-v1.json`
+- Para quem desenvolve: `docs/desenvolvimento.md`
+- Para quem quer contribuir: `CONTRIBUTING.md`
+
+## Privacidade
+
+O Pawnly coleta só e-mail, o hash da senha, o progresso e os ajustes, e não faz pedido a nenhum outro site: fontes, imagens e scripts saem da própria origem. O detalhe está em `/privacidade`, e os testes de `PRV-01` falham se o build ganhar um endereço de fora.
 
 ## Licença
 
-MIT (`LICENSE`). Componentes de terceiros e as suas licenças estão em `THIRD_PARTY.md`. O motor Stockfish (GPL-3.0) entra como componente separado.
+O código e o conteúdo autoral (lições, explicações, peças, ícones e o Pip) são MIT: veja `LICENSE`.
+
+O motor Stockfish é GPL-3.0 e entra como componente separado; os quebra-cabeças vêm do banco do Lichess (CC0); a fonte Outfit é OFL 1.1. A lista completa, com o caminho até o código-fonte de cada um, está em `THIRD_PARTY.md` e na página `/licencas`.

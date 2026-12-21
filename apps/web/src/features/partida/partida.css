@@ -6,7 +6,12 @@ fieldset.lvl{border:0;margin:0;padding:0;min-inline-size:0}
 .game-moves{max-height:8.6em;overflow-y:auto;overscroll-behavior:contain}
 .mv .game-moves{flex:1;min-width:0;line-height:1.75;max-height:5.3em}
 .mt.game-moves{align-items:center}
+/* sem lances, o recado usa a largura toda, não só a coluna do número */
+.game-moves>.mut{grid-column:1/-1}
 /* pergunta com botões na mesma faixa: desistir e "Tentar de novo" */
 .game-ask>span{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:.5em .7em}
 .game-ask .btns{margin-left:auto;flex-wrap:nowrap}
 .game-done .card.n .big{font-size:1.6em}
+/* no celular o botão desce de linha: o ícone continua na altura do texto, não no meio do cartão */
+.game-failed>.i{align-self:flex-start;margin-top:calc((var(--tap) - 1em)/2)}
+.game-ask-text{display:flex;align-items:center;min-height:var(--tap)}

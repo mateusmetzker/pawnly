@@ -1,0 +1,59 @@
+{
+  "licencas": {
+    "nav": "Licenças",
+    "title": "Licenças",
+    "tag": "Código aberto",
+    "lead": "O código do Pawnly é livre, sob a licença MIT. O que vem de outros projetos está listado aqui, com a licença de cada um e o caminho até o código-fonte.",
+    "pip": {
+      "summary": "Tudo aqui pode ser lido, copiado e melhorado. É assim que eu gosto."
+    },
+    "license": "Licença",
+    "source": "Código-fonte",
+    "sourceBuild": "Código da compilação em WASM",
+    "sourceData": "Onde baixar",
+    "text": "Texto da licença",
+    "pawnly": {
+      "title": "Pawnly",
+      "license": "MIT",
+      "text": "O código, as lições e as explicações de abertura, as peças do tabuleiro, os ícones e o Pip são do projeto e saem sob a licença MIT: pode usar, copiar, mudar e distribuir, mantendo o aviso de direitos autorais. O texto completo está no arquivo LICENSE do repositório.",
+      "copyright": "Copyright (c) 2026 Pawnly contributors"
+    },
+    "stockfish": {
+      "title": "Stockfish",
+      "license": "GPL-3.0",
+      "use": "O computador contra quem você joga.",
+      "text": "O Stockfish é um motor de xadrez livre, sob a GNU General Public License versão 3. Ele entra no Pawnly como componente separado: os arquivos prontos do pacote stockfish 19.0.2 (Stockfish.js, a compilação em WebAssembly feita por Nathan Rugg e Chess.com) são servidos em /engine/ e o app só conversa com eles pelo protocolo UCI. O Pawnly não muda o motor.",
+      "rights": "A GPL garante a você o direito de receber o código-fonte, estudá-lo, mudá-lo e redistribuí-lo. Os links abaixo levam ao código-fonte desta versão."
+    },
+    "lichess": {
+      "title": "Banco de quebra-cabeças do Lichess",
+      "license": "CC0 1.0",
+      "use": "Os quebra-cabeças táticos.",
+      "text": "Os quebra-cabeças vêm do banco aberto do Lichess, dedicado ao domínio público pela licença Creative Commons CC0 1.0. Cada quebra-cabeça guarda a fonte e a licença de onde veio."
+    },
+    "outfit": {
+      "title": "Outfit",
+      "license": "SIL Open Font License 1.1",
+      "use": "A fonte de toda a interface.",
+      "text": "A fonte Outfit é distribuída sob a SIL Open Font License 1.1 e é servida pelo próprio Pawnly, sem pedido a outro site.",
+      "copyright": "Copyright 2021 The Outfit Project Authors"
+    },
+    "libraries": {
+      "title": "Bibliotecas que vêm no app",
+      "text": "O app da web é montado com estas bibliotecas livres:",
+      "items": {
+        "react": "React e React DOM · MIT",
+        "router": "React Router · MIT",
+        "chess": "chess.js (regras do xadrez) · BSD-2-Clause",
+        "zod": "Zod · MIT",
+        "idb": "idb · ISC",
+        "workbox": "Workbox · MIT"
+      },
+      "more": "A lista completa, com o servidor e as ferramentas de teste, está no arquivo THIRD_PARTY.md do repositório."
+    },
+    "links": {
+      "privacy": "Ver a página de privacidade",
+      "app": "Abrir o app"
+    }
+  }
+}

@@ -44,7 +44,9 @@ test.describe('S1: a primeira lição, de ponta a ponta', () => {
   })
 
   test('LES-05 o convidado conclui a primeira lição e vê a segunda desbloqueada', async ({ page, diario }) => {
+    // desde o S8 a raiz é a apresentação; o convidado entra por ela
     await page.goto('/')
+    await page.getByRole('link', { name: 'Começar sem conta' }).click()
     await expect(page).toHaveURL(/\/app$/)
     await page.getByRole('link', { name: 'Trilha', exact: true }).click()
     await expect(page).toHaveURL(/\/app\/trilha$/)
