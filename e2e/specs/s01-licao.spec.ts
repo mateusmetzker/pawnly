@@ -196,7 +196,8 @@ test.describe('S1: a primeira lição, de ponta a ponta', () => {
     await abrirLicao(page, primeira)
     expect(chamadas).toContain('http://localhost/v1/content/trail')
     expect(chamadas).toContain(`http://localhost/v1/content/lessons/${primeira.id}`)
-    for (const url of chamadas) expect(url).toMatch(/^http:\/\/localhost\/v1\//)
+    // fora da api, só os arquivos estáticos das falas da aula
+    for (const url of chamadas) expect(url).toMatch(/^http:\/\/localhost\/(v1\/|voz\/[0-9a-f]{12}\.(json|mp3)$)/)
 
     const saude = await page.request.get('/v1/health')
     expect(saude.status()).toBe(200)

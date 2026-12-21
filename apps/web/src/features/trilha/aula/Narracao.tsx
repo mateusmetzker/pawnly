@@ -6,9 +6,11 @@ import type { Aula } from './useAula'
 export function Narracao({ aula: { aula, controlador, estado } }: { aula: Aula }) {
   if (!aula) return null
   const passo = [...aula.explica, aula.vez]
+  // A dica e o elogio já estão no balão do Pip, que é a legenda deles.
+  const noBalao = estado.fala === aula.dica || estado.fala === aula.acerto
   return (
     <section className="aula-fala card" aria-label={t('trilha.aula.titulo')}>
-      {estado.fala ? (
+      {estado.fala && !noBalao ? (
         <p className="aula-legenda" data-testid="aula-legenda">
           {estado.palavras.map((palavra, i) => (
             <span key={palavra.inicio} className={i < estado.ditas ? 'dita' : undefined}>

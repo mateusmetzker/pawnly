@@ -30,9 +30,9 @@ test.describe('S11: aula animada', () => {
 
     const passo = primeira.steps[0] as Licao['steps'][number]
     await jogarOutroLance(page, passo.expected[0] as string)
-    await expect(legenda).toContainText('Quase!')
+    await expect(page.getByRole('status').filter({ hasText: 'Quase!' })).toBeVisible()
     await jogar(page, passo.expected[0] as string)
-    await expect(legenda).toContainText('Isso!')
+    await expect(page.getByRole('status').filter({ hasText: 'Isso!' })).toBeVisible()
     await expect(page.getByTestId('lesson-step')).toContainText('Passo 2')
     expect(diario.errosDePagina).toEqual([])
     expect(diario.violacoesCsp).toEqual([])

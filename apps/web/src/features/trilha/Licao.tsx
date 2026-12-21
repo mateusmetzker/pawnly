@@ -156,7 +156,7 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
       lastMove: uci,
       target: null,
       announcement: describeMove(played.move),
-      feedback: { kind: 'ok', text: step.success },
+      feedback: { kind: 'ok', text: step.aula?.acerto.texto ?? step.success },
     })
     if (isLast) {
       void finish(STEP_ADVANCE_MS)
@@ -173,7 +173,7 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
   /** Lance diferente do esperado, legal ou não: a peça fica onde estava e vem a dica (LES-04). */
   const showHint = (target: string | null = null) => {
     if (step.aula) aula.controlador.dizer([step.aula.dica])
-    setRun((current) => ({ ...current, target, feedback: { kind: 'hint', text: step.hint } }))
+    setRun((current) => ({ ...current, target, feedback: { kind: 'hint', text: step.aula?.dica.texto ?? step.hint } }))
   }
 
   const onAttempt = (uci: string) => {

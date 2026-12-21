@@ -119,7 +119,7 @@ class _LessonRunState extends State<_LessonRun> {
     // LES-04: lance diferente do esperado, legal ou não, devolve a peça e mostra a dica.
     if (played == null || checkStepMove(_step.expected, played.move.uci) == StepVerdict.other) {
       _comentar(_step.aula?.dica);
-      setState(() => _feedback = (text: _step.hint, ok: false));
+      setState(() => _feedback = (text: _step.aula?.dica.texto ?? _step.hint, ok: false));
       return;
     }
     _comentar(_step.aula?.acerto);
@@ -130,7 +130,7 @@ class _LessonRunState extends State<_LessonRun> {
       _played = played.position;
       _lastMove = played.move.uci;
       _target = null;
-      _feedback = (text: _step.success, ok: true);
+      _feedback = (text: _step.aula?.acerto.texto ?? _step.success, ok: true);
     });
     unawaited(_save(isLast));
   }
@@ -178,7 +178,7 @@ class _LessonRunState extends State<_LessonRun> {
   void _hint() => setState(() {
     _comentar(_step.aula?.dica);
     _target = _step.expected.first.substring(2, 4);
-    _feedback = (text: _step.hint, ok: false);
+    _feedback = (text: _step.aula?.dica.texto ?? _step.hint, ok: false);
   });
 
   void _redo() => setState(() {

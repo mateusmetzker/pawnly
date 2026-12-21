@@ -25,7 +25,8 @@ class Narracao extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (aula.fala != null)
+            // A dica e o elogio já estão no balão do Pip, que é a legenda deles.
+            if (aula.fala != null && aula.fala != passo.dica && aula.fala != passo.acerto)
               Semantics(
                 label: aula.fala!.texto,
                 child: ExcludeSemantics(
