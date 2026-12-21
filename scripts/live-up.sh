@@ -15,6 +15,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 cd "$ROOT"
 
 export COMPOSE_PROJECT_NAME="pawnly-live"
+# A pasta do APK precisa existir antes: criada pelo Docker, ela nasceria do root.
+mkdir -p "${PAWNLY_APK_DIR:-$HOME/.local/share/pawnly/apk}"
 PORT=8480
 TAILSCALE_IP="${LIVE_TAILSCALE_IP:-192.0.2.10}"
 COMPOSE=(docker compose --project-directory "$ROOT" -f "$ROOT/compose.yaml" -f "$ROOT/compose.live.yaml")

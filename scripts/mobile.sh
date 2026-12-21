@@ -3,6 +3,7 @@
 #
 #   scripts/mobile.sh test             # pub get, analyze, testes Dart e o teste de contrato contra a api real
 #   scripts/mobile.sh apk              # APK de debug em apps/mobile/build/app/outputs/flutter-apk/app-debug.apk
+#   scripts/mobile.sh release          # APK release assinado; publica em $PAWNLY_APK_DIR/pawnly.apk
 #   scripts/mobile.sh flutter <args>   # qualquer comando do flutter dentro do container (ex.: flutter pub get)
 #
 # O container roda como o usuário do host, com o repositório montado e os caches (pub, Gradle,
@@ -13,7 +14,9 @@
 #
 # Variáveis:
 #   MOBILE_API_BASE   base da api embutida no APK (padrão: a stack no ar pelo Tailscale)
-#   MOBILE_ABIS       ABIs do APK (padrão: android-arm64,android-x64)
+#   MOBILE_ABIS       ABIs do APK (padrão: android-arm64,android-x64; no release, android-arm64)
+#   PAWNLY_KEYSTORE_DIR  pasta da chave do release (padrão: ~/.local/share/pawnly/keystore); guarde cópia
+#   PAWNLY_APK_DIR    pasta que a stack no ar serve (padrão: ~/.local/share/pawnly/apk)
 #   MOBILE_CPUS       limite de CPU do container (padrão: 4)
 #   MOBILE_CONTRACT   0 pula o teste de contrato e avisa (padrão: 1)
 #   MOBILE_FLUTTER_IMAGE  imagem do Flutter (padrão: ghcr.io/cirruslabs/flutter:3.44.0)
@@ -41,7 +44,7 @@ MOUNTS=(-v "$VOL_HOME":/home/ubuntu -v "$VOL_SDK":/sdks/flutter -v "$VOL_ANDROID
 STACK_UP=0
 
 usage() {
-  sed -n '2,6p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
+  sed -n '2,7p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
   exit 2
 }
 
@@ -142,6 +145,32 @@ case "${1:-}" in
     APK="$ROOT/apps/mobile/build/app/outputs/flutter-apk/app-debug.apk"
     test -f "$APK"
     echo "mobile: APK de debug em $APK ($(du -h "$APK" | cut -f1)), api em $API_BASE"
+    ;;
+  release)
+    lock
+    ensure_volumes
+    KEY_DIR="${PAWNLY_KEYSTORE_DIR:-$HOME/.local/share/pawnly/keystore}"
+    APK_DIR="${PAWNLY_APK_DIR:-$HOME/.local/share/pawnly/apk}"
+    mkdir -p "$KEY_DIR" "$APK_DIR"
+    chmod 700 "$KEY_DIR"
+    # A chave é criada uma vez só: trocar de chave impede instalar a atualização por cima.
+    if [ ! -f "$KEY_DIR/pawnly-release.jks" ]; then
+      (umask 077 && printf 'alias=pawnly\npassword=%s\n' "$(head -c 24 /dev/urandom | base64 | tr -d '/+=')" >"$KEY_DIR/key.properties")
+      in_flutter keygen -v "$KEY_DIR":/keys -- 'umask 077 && keytool -genkeypair -keystore /keys/pawnly-release.jks \
+        -alias pawnly -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Pawnly" \
+        -storepass "$(sed -n "s/^password=//p" /keys/key.properties)" \
+        -keypass "$(sed -n "s/^password=//p" /keys/key.properties)"'
+      echo "mobile: chave nova em $KEY_DIR; guarde uma cópia fora desta máquina." >&2
+    fi
+    in_flutter release -v "$KEY_DIR":/keys:ro -e PAWNLY_KEYSTORE_DIR=/keys -- \
+      "flutter pub get && flutter build apk --release --dart-define=API_BASE='$API_BASE' --target-platform '${MOBILE_ABIS:-android-arm64}'"
+    APK="$ROOT/apps/mobile/build/app/outputs/flutter-apk/app-release.apk"
+    test -f "$APK"
+    cp "$APK" "$APK_DIR/.pawnly.apk.tmp"
+    chmod 644 "$APK_DIR/.pawnly.apk.tmp"
+    mv "$APK_DIR/.pawnly.apk.tmp" "$APK_DIR/pawnly.apk"
+    echo "mobile: APK release em $APK_DIR/pawnly.apk ($(du -h "$APK_DIR/pawnly.apk" | cut -f1)), api em $API_BASE"
+    sha256sum "$APK_DIR/pawnly.apk"
     ;;
   flutter)
     shift

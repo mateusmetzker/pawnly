@@ -16,3 +16,6 @@ services:
     ports:
       - "127.0.0.1:8480:80"
       - "${LIVE_TAILSCALE_IP:-192.0.2.10}:8480:80"
+    # O APK fica numa pasta do host, fora do repositório e da imagem: sobrevive a um novo live-up.
+    volumes:
+      - ${PAWNLY_APK_DIR:-${HOME}/.local/share/pawnly/apk}:/srv/apk:ro
