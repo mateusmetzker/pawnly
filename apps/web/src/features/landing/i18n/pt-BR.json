@@ -789,14 +789,14 @@
         "restart": "Recomeçar"
       },
       "aula": {
-        "title": "O Pip ensina **falando**.",
+        "title": "O Pip ensina **falando.**",
         "lead": "Ele explica, aponta a casa, mostra o lance e passa a vez. Se errar, o tabuleiro mostra o que custaria.",
         "board": "Tabuleiro da primeira aula",
         "listen": "Ouvir a aula",
         "voice": "Voz gerada por IA (Speechify)."
       },
       "lance": {
-        "title": "Um mate **por dia**.",
+        "title": "Um mate **por dia.**",
         "lead": "Todo dia um mate em 1, com um minuto no relógio. Este é o de hoje.",
         "board": "Tabuleiro do lance de hoje",
         "white": "Brancas jogam e dão mate. Qual é?",
@@ -806,14 +806,14 @@
         "cta": "Resolver valendo no app"
       },
       "colegas": {
-        "title": "Cada peça é um **colega**.",
+        "title": "Cada peça é um **colega.**",
         "lead": "Quem abre a lição é o personagem da peça que você vai aprender.",
         "stagesTitle": "O Pip sobe junto com você",
         "stagesText": "Cada lição concluída cola uma figurinha no caderno, e o Pip ganha um acessório novo até virar dama.",
         "cta": "Abrir o caderno do clube"
       },
       "codigo": {
-        "title": "Tudo **aberto**.",
+        "title": "Tudo **aberto.**",
         "lead": "Dá para ler, mudar e hospedar o seu próprio clube.",
         "code": {
           "what": "O código e o conteúdo autoral",
