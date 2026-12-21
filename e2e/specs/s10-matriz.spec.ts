@@ -7,11 +7,11 @@ import { enderecoDe, rotasPresentes } from '../support/rotas'
 import { comecarPartida, usarMotorRoteirizado } from './s05-apoio'
 
 // S10: a matriz do design system (design, "Matriz"). Roda nos quatro projetos: tokens e fonte,
-// nenhum texto em Volt sobre fundo claro, nenhum erro no console, e uma captura de cada tela em
+// nenhum texto em ciano sobre fundo claro, nenhum erro no console, e uma captura de cada tela em
 // `e2e/test-results/telas/` para a conferência contra o protótipo.
 
 const TELAS = join(dirname(fileURLToPath(import.meta.url)), '..', 'test-results', 'telas')
-const VOLT = 'rgb(182, 255, 59)'
+const CIANO = 'rgb(59, 166, 241)'
 
 async function assentar(page: Page): Promise<void> {
   await expect(page.locator('#root :is(h1, h2, [role="grid"])').first()).toBeAttached()
@@ -23,13 +23,13 @@ async function assentar(page: Page): Promise<void> {
 /** O que a tela tem fora do design system. Lista vazia é o que se quer. */
 async function foraDoDesign(page: Page, escuro: boolean): Promise<string[]> {
   return page.evaluate(
-    ({ volt, escuro }) => {
+    ({ ciano, escuro }) => {
       const achados: string[] = []
       const raiz = getComputedStyle(document.documentElement)
       const chao = raiz.getPropertyValue('--bg').trim()
       const chaoEsperado = escuro ? '#0c0a09' : '#fafaf9'
       if (chao !== chaoEsperado) achados.push(`chão ${chao}, esperado ${chaoEsperado}`)
-      if (raiz.getPropertyValue('--volt').trim() !== '#b6ff3b') achados.push('token --volt diferente')
+      if (raiz.getPropertyValue('--cy').trim() !== '#3ba6f1') achados.push('token --cy diferente')
       if (!document.fonts.check('16px Inter')) achados.push('a fonte Inter não carregou')
       if (![...document.fonts].some((f) => f.family.includes('Inter') && f.status === 'loaded')) {
         achados.push('nenhuma face da Inter carregada')
@@ -44,7 +44,7 @@ async function foraDoDesign(page: Page, escuro: boolean): Promise<string[]> {
           if (a > 0) camadas.push([r, g, b, a])
           if (a === 1) break
         }
-        let cor = escuro ? [14, 14, 16] : [235, 235, 237]
+        let cor = escuro ? [12, 10, 9] : [250, 250, 249]
         for (const [r = 0, g = 0, b = 0, a = 1] of camadas.reverse()) {
           cor = [r, g, b].map((canal, i) => canal * a + (cor[i] as number) * (1 - a))
         }
@@ -62,19 +62,20 @@ async function foraDoDesign(page: Page, escuro: boolean): Promise<string[]> {
           achados.push(`fonte ${estilo.fontFamily} em ${nome}`)
         }
         const cor = node instanceof SVGElement ? estilo.fill : estilo.color
-        if (cor === volt && claro(fundo(node))) achados.push(`Volt sobre fundo claro em ${nome}`)
+        if (cor === ciano && claro(fundo(node))) achados.push(`ciano sobre fundo claro em ${nome}`)
       }
 
-      // botões em pílula; os de saída de /licencas e /privacidade (`.docout`) são linhas de duas
-      // alturas com o rótulo quebrado, e usam o raio de cartão
+      // botões com o raio do design (0,8 em); os de saída de /licencas e /privacidade (`.docout`)
+      // são linhas de duas alturas com o rótulo quebrado
       for (const botao of document.querySelectorAll<HTMLElement>('#root .pbtn:not(.docout .pbtn)')) {
         if (!botao.checkVisibility()) continue
         const raio = Number.parseFloat(getComputedStyle(botao).borderTopLeftRadius)
-        if (raio < botao.offsetHeight / 2 - 1) achados.push(`botão sem forma de pílula (${raio}px)`)
+        const esperado = 0.8 * Number.parseFloat(getComputedStyle(botao).fontSize)
+        if (Math.abs(raio - esperado) > 0.5) achados.push(`botão fora do raio do design (${raio}px)`)
       }
       return [...new Set(achados)]
     },
-    { volt: VOLT, escuro },
+    { ciano: CIANO, escuro },
   )
 }
 
@@ -89,7 +90,7 @@ async function capturar(page: Page, projeto: string, nome: string): Promise<void
 }
 
 test.describe('S10: matriz do design system', () => {
-  test('UI-01 todas as telas seguem o design system, sem Volt como texto em fundo claro e sem erro no console', async ({
+  test('UI-01 todas as telas seguem o design system, sem ciano como texto em fundo claro e sem erro no console', async ({
     page,
     diario,
   }, info) => {
