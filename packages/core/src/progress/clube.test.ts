@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import { isCheckmate, positionFromFen, tryUci } from '../chess/position'
 import type { PawnlyEvent } from '../contract/events'
 import { emptyProgressState, ProgressStateSchema } from '../contract/progress'
-import { dailyIndex, PIP_STAGES, pipStage } from './clube'
+import { DAILY_PUZZLES, dailyIndex, PIP_STAGES, pipStage } from './clube'
 import { foldEvents } from './fold'
 import { buildSnapshot, EMPTY_TRAIL } from './snapshot'
 
@@ -71,4 +72,13 @@ it('CLB-07 o Pip muda de fase a cada marco de lições', () => {
 it('CLB-09 estado guardado antes da revisão continua válido', () => {
   const { review, daily, ...old } = emptyProgressState()
   expect(ProgressStateSchema.parse(old)).toMatchObject({ review: {}, daily: { last: null } })
+})
+
+it('CLB-08 todo lance do dia é um mate em 1 de verdade', () => {
+  expect(DAILY_PUZZLES.length).toBeGreaterThan(30)
+  for (const puzzle of DAILY_PUZZLES) {
+    const opened = positionFromFen(puzzle.fen)
+    const played = opened.ok ? tryUci(opened.pos, puzzle.solution) : null
+    expect(played?.ok && isCheckmate(played.pos), puzzle.id).toBe(true)
+  }
 })

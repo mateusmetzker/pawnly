@@ -150,7 +150,7 @@ function Player({ color, name, side, pill }: { color: Color; name: string; side:
       <div className="row">
         <span className={cx('av2', color === 'black' && 'b')}>
           <svg className={color === 'black' ? 'pcb' : 'pcw'} viewBox="0 0 40 40" aria-hidden="true">
-            <PieceShape type="k" />
+            <PieceShape type="k" color={color === 'black' ? 'b' : 'w'} />
           </svg>
         </span>
         <span>

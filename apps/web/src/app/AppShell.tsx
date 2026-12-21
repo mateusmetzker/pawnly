@@ -1,11 +1,22 @@
 import './app.css'
+import { pipStage } from '@pawnly/core'
 import { useMemo } from 'react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { hasText, t, tn } from '../lib/i18n'
 import { UpdatePrompt } from '../lib/pwa'
 import { useSession } from '../lib/session'
 import { store, useCelebration, useSnapshot, useStoreStatus } from '../lib/store'
-import { Card, Feedback, Icon, OfflineNotice, PipCelebration, type ShellItem, ShellLayout, UiLink } from '../ui'
+import {
+  Card,
+  Feedback,
+  Icon,
+  OfflineNotice,
+  PipCelebration,
+  PipStageContext,
+  type ShellItem,
+  ShellLayout,
+  UiLink,
+} from '../ui'
 import { useRegistry } from './useRegistry'
 
 function celebrationText(celebration: NonNullable<ReturnType<typeof useCelebration>>): string | undefined {
@@ -57,6 +68,7 @@ export function AppShell() {
   const { pathname } = useLocation()
   const status = useStoreStatus()
   const celebration = useCelebration()
+  const snapshot = useSnapshot()
 
   const items: ShellItem[] = useMemo(
     () => registry.navItems.map(({ labelKey, ...item }) => ({ ...item, label: t(labelKey) })),
@@ -65,33 +77,35 @@ export function AppShell() {
   const immersive = registry.immersiveBases.some((base) => pathname === base || pathname.startsWith(`${base}/`))
 
   return (
-    <ShellLayout
-      items={items}
-      currentPath={pathname}
-      homeTo="/app"
-      immersive={immersive}
-      sideFooter={<SideFooter />}
-      header={
-        <>
-          <OfflineNotice />
-          {status.ready && !status.persistent ? (
-            <Feedback tone="no" icon="shield" role="status">
-              {t('app.storage.notSaving')}
-            </Feedback>
-          ) : null}
-          <UpdatePrompt />
-          {celebration ? (
-            <PipCelebration
-              celebration={celebration}
-              text={celebrationText(celebration)}
-              onClose={() => store.dismissCelebration()}
-            />
-          ) : null}
-        </>
-      }
-    >
-      <Outlet />
-      <ScrollRestoration />
-    </ShellLayout>
+    <PipStageContext.Provider value={pipStage(snapshot.lessons.done)}>
+      <ShellLayout
+        items={items}
+        currentPath={pathname}
+        homeTo="/app"
+        immersive={immersive}
+        sideFooter={<SideFooter />}
+        header={
+          <>
+            <OfflineNotice />
+            {status.ready && !status.persistent ? (
+              <Feedback tone="no" icon="shield" role="status">
+                {t('app.storage.notSaving')}
+              </Feedback>
+            ) : null}
+            <UpdatePrompt />
+            {celebration ? (
+              <PipCelebration
+                celebration={celebration}
+                text={celebrationText(celebration)}
+                onClose={() => store.dismissCelebration()}
+              />
+            ) : null}
+          </>
+        }
+      >
+        <Outlet />
+        <ScrollRestoration />
+      </ShellLayout>
+    </PipStageContext.Provider>
   )
 }

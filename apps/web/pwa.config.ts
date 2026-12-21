@@ -2,7 +2,7 @@ import type { ManifestOptions, VitePWAOptions } from 'vite-plugin-pwa'
 import texts from './src/features/instalar/i18n/pt-BR.json' with { type: 'json' }
 
 /** O chão dos tokens (`--bg` do tema claro), o mesmo do `theme-color` de `index.html`. */
-const FLOOR = '#fafaf9'
+const FLOOR = '#f7f1e5'
 
 /**
  * O manifesto do app instalável (PWA-01). Os ícones são a marca do Pawnly (`src/ui/Mark.tsx`, o

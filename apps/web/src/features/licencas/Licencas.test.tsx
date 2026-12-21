@@ -38,9 +38,13 @@ describe('arquivos de código aberto', () => {
     expect(row('Stockfish')).toContain('https://github.com/official-stockfish/Stockfish')
     expect(row('Banco de quebra-cabeças do Lichess')).toContain('CC0 1.0')
     expect(row('Banco de quebra-cabeças do Lichess')).toContain('https://database.lichess.org/#puzzles')
-    expect(row('Inter e Inter Tight')).toContain('SIL Open Font License 1.1')
-    expect(row('Inter e Inter Tight')).toContain('`apps/web/src/styles/fonts/`')
-    expect(readdirSync(join(ROOT, 'apps/web/src/styles/fonts')).every((name) => name.startsWith('inter-'))).toBe(true)
+    expect(row('Bricolage Grotesque e Figtree')).toContain('SIL Open Font License 1.1')
+    expect(row('Bricolage Grotesque e Figtree')).toContain('`apps/web/src/styles/fonts/`')
+    expect(
+      readdirSync(join(ROOT, 'apps/web/src/styles/fonts')).every((name) =>
+        /^(bricolage-grotesque|figtree)-\d+\.woff2$|^OFL\.txt$/.test(name),
+      ),
+    ).toBe(true)
     // cada peça que um slice documenta em docs/third-party aparece no índice
     const folder = join(ROOT, 'docs/third-party')
     for (const file of existsSync(folder) ? readdirSync(folder) : []) {
@@ -71,7 +75,7 @@ describe('arquivos de código aberto', () => {
 })
 
 describe('página de licenças', () => {
-  it('OSS-01 /licencas mostra o Pawnly (MIT) e o Stockfish, o Lichess e a Inter com licença e fonte', async () => {
+  it('OSS-01 /licencas mostra o Pawnly (MIT) e o Stockfish, o Lichess e as fontes com licença e fonte', async () => {
     const app = await renderApp('/licencas')
     expect(app.path()).toBe('/licencas')
     expect(screen.getByRole('heading', { level: 1, name: 'Licenças' })).toBeInTheDocument()
@@ -92,7 +96,7 @@ describe('página de licenças', () => {
     ])
     expect(block('Banco de quebra-cabeças do Lichess')).toHaveTextContent('CC0 1.0')
     expect(links('Banco de quebra-cabeças do Lichess')).toContain('https://database.lichess.org/#puzzles')
-    expect(block('Inter e Inter Tight')).toHaveTextContent('SIL Open Font License 1.1')
+    expect(block('Bricolage Grotesque e Figtree')).toHaveTextContent('SIL Open Font License 1.1')
     // link de fora abre em outra aba, sem entregar a página de origem
     for (const link of screen.getAllByRole('link')) {
       if (!link.getAttribute('href')?.startsWith('http')) continue

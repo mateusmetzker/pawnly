@@ -4,6 +4,7 @@
  */
 import type { LocalDate } from '../contract/primitives'
 import { REVIEW_KEPT, type ReviewItem } from '../contract/progress'
+import PUZZLES from './daily-puzzles.json'
 import { daysBetween } from './dates'
 
 /** Dias até a revisão: depois de errar e depois do primeiro acerto. */
@@ -34,4 +35,18 @@ export function pipStage(lessonsDone: number): number {
 export function dailyIndex(today: LocalDate, size: number): number {
   const days = daysBetween('2026-01-01', today)
   return ((days % size) + size) % size
+}
+
+export interface DailyPuzzle {
+  id: string
+  fen: string
+  /** Um dos lances que dão mate; qualquer outro mate também vale. */
+  solution: string
+}
+
+/** Mates em 1 da base do Lichess (CC0), dentro do app: o lance do dia funciona sem rede. */
+export const DAILY_PUZZLES: readonly DailyPuzzle[] = PUZZLES
+
+export function dailyPuzzle(today: LocalDate): DailyPuzzle {
+  return DAILY_PUZZLES[dailyIndex(today, DAILY_PUZZLES.length)] as DailyPuzzle
 }

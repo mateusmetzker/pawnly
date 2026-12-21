@@ -17,23 +17,9 @@ String _paint(String attribute, Color color) {
   return '$attribute="#$hex"$opacity';
 }
 
-/// O SVG de uma peça (`wp`, `bk`...), com as mesmas formas da web e as cores do tema.
-String pieceSvg(String code, PawnlyTokens tokens) {
-  final white = code[0] == 'w';
-  final fill = white ? tokens.pcL : tokens.pcD;
-  final stroke = white ? tokens.pcStroke : tokens.pcDStroke;
-  final buffer = StringBuffer('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">');
-  for (final (cls, tag, attrs) in kPieceShapes[code[1]]!) {
-    final style = switch (cls) {
-      'cf' => '${_paint('fill', fill)} ${_paint('stroke', stroke)} stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"',
-      'cl' => 'fill="none" ${_paint('stroke', stroke)} stroke-width="1.5" stroke-linecap="round"',
-      _ => _paint('fill', stroke),
-    };
-    buffer.write('<$tag $attrs $style/>');
-  }
-  buffer.write('</svg>');
-  return buffer.toString();
-}
+/// O SVG de uma peça (`wp`, `bk`...), com o mesmo desenho da web.
+String pieceSvg(String code) =>
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45">${kPieceSvg[code]!}</svg>';
 
 /// O desenho de uma peça.
 class PieceView extends StatelessWidget {
@@ -43,7 +29,7 @@ class PieceView extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => SvgPicture.string(pieceSvg(code, context.tk), width: size, height: size);
+  Widget build(BuildContext context) => SvgPicture.string(pieceSvg(code), width: size, height: size);
 }
 
 /// O tabuleiro do Pawnly. É um componente controlado: desenha as [pieces] que recebe e avisa a

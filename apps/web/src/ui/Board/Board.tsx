@@ -12,6 +12,7 @@ import {
   useState,
 } from 'react'
 import { t } from '../../lib/i18n'
+import { clack } from '../../lib/sound'
 import { cx } from '../cx'
 import { isLightSquare, isSquare, type Orientation, type Piece, parseFen, placeOf, type Square, squareAt } from './fen'
 import { PieceShape } from './pieces'
@@ -187,6 +188,14 @@ export function Board({
   // Um arrasto que ainda estava no ar acaba quando a posição muda ou o tabuleiro trava.
   // biome-ignore lint/correctness/useExhaustiveDependencies: PLY-02 - roda de propósito a cada posição nova; fen e movable são o gatilho
   useEffect(() => dropPress, [fen, movable])
+
+  // A peça que chega faz barulho; com uma peça a menos, o som é o da captura.
+  const sounded = useRef({ fen, count: position.pieces.size })
+  useEffect(() => {
+    const before = sounded.current
+    sounded.current = { fen, count: position.pieces.size }
+    if (before.fen !== fen && lastMove) clack(position.pieces.size < before.count)
+  }, [fen, lastMove, position.pieces.size])
 
   useEffect(() => {
     if (promo !== null) firstPromoRef.current?.focus()
@@ -406,13 +415,19 @@ export function Board({
     return (
       <g
         key={slides ? `${sq}<${last.from}|${fen}` : `${sq}${piece.color}${piece.type}`}
-        className={cx('pc', piece.color === 'w' ? 'pcw' : 'pcb', slides && 'slide', dragFrom === sq && 'drag')}
+        className={cx(
+          'pc',
+          piece.color === 'w' ? 'pcw' : 'pcb',
+          slides && 'slide',
+          dragFrom === sq && 'drag',
+          selected === sq && 'up',
+        )}
         data-p={sq}
         data-piece={`${piece.color}${piece.type}`}
         style={style}
       >
         <svg x={col * 10} y={row * 10} width="10" height="10" viewBox="0 0 40 40" aria-hidden="true">
-          <PieceShape type={piece.type} />
+          <PieceShape type={piece.type} color={piece.color} />
         </svg>
       </g>
     )
@@ -567,7 +582,7 @@ export function Board({
                     aria-hidden="true"
                     focusable="false"
                   >
-                    <PieceShape type={piece} />
+                    <PieceShape type={piece} color={promoColor ?? 'w'} />
                   </svg>
                 </button>
               ))}

@@ -9,6 +9,7 @@ export {
   PipSay,
   type PipSayProps,
   type PipSize,
+  PipStageContext,
   PipVisibilityContext,
   useShowPip,
 } from './Pip'

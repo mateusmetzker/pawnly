@@ -7,6 +7,9 @@ import { useSyncExternalStore } from 'react'
 
 export type ThemeChoice = 'system' | 'light' | 'dark'
 
+export const VOICE_RATES = [0.75, 1, 1.25] as const
+export type VoiceRate = (typeof VOICE_RATES)[number]
+
 export interface Settings {
   /** `system` segue o aparelho; `light` e `dark` são a escolha da pessoa (UI-02). */
   theme: ThemeChoice
@@ -14,16 +17,22 @@ export interface Settings {
   showPip: boolean
   /** Começa ligado (DA-14). */
   allowTakeback: boolean
+  /** O som da peça na madeira (CLB-02). */
+  sounds: boolean
+  /** A velocidade da voz do Pip nas aulas (CLB-05). */
+  voiceRate: VoiceRate
 }
 
 export const STORAGE_KEYS = {
   theme: 'pawnly-theme',
   showPip: 'pawnly-pip',
   allowTakeback: 'pawnly-takeback',
+  sounds: 'pawnly-sons',
+  voiceRate: 'pawnly-voz-ritmo',
 } as const
 
 /** A cor da barra do navegador em cada tema: o chão dos tokens. */
-const THEME_COLOR = { light: '#fafaf9', dark: '#0c0a09' } as const
+const THEME_COLOR = { light: '#f7f1e5', dark: '#17111c' } as const
 
 const DARK_QUERY = '(prefers-color-scheme: dark)'
 
@@ -50,6 +59,8 @@ function load(): Settings {
     theme: theme === 'light' || theme === 'dark' ? theme : 'system',
     showPip: read(STORAGE_KEYS.showPip) !== '0',
     allowTakeback: read(STORAGE_KEYS.allowTakeback) !== '0',
+    sounds: read(STORAGE_KEYS.sounds) !== '0',
+    voiceRate: VOICE_RATES.find((rate) => String(rate) === read(STORAGE_KEYS.voiceRate)) ?? 1,
   }
 }
 
@@ -86,6 +97,8 @@ export function updateSettings(patch: Partial<Settings>): void {
   if (patch.theme !== undefined) write(STORAGE_KEYS.theme, patch.theme === 'system' ? null : patch.theme)
   if (patch.showPip !== undefined) write(STORAGE_KEYS.showPip, patch.showPip ? '1' : '0')
   if (patch.allowTakeback !== undefined) write(STORAGE_KEYS.allowTakeback, patch.allowTakeback ? '1' : '0')
+  if (patch.sounds !== undefined) write(STORAGE_KEYS.sounds, patch.sounds ? '1' : '0')
+  if (patch.voiceRate !== undefined) write(STORAGE_KEYS.voiceRate, String(patch.voiceRate))
   applyTheme()
   for (const listener of [...listeners]) listener()
 }

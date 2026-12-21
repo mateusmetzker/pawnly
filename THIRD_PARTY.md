@@ -8,9 +8,10 @@ Quando existe um arquivo em `docs/third-party/` com o detalhe de uma peça (vers
 
 | Item | Uso | Licença | Código-fonte | Onde fica |
 | --- | --- | --- | --- | --- |
+| Peças "cburnett", de Colin M.L. Burnett | As peças do tabuleiro | BSD de 3 cláusulas | https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces | `apps/web/src/ui/Board/pieces.tsx` e `apps/mobile/lib/board/piece_shapes.dart`; aviso completo abaixo |
 | Stockfish (pacote npm `stockfish` 19.0.2, Stockfish.js, build lite single-thread em WASM) | O computador contra quem a pessoa joga | GPL-3.0 | https://github.com/official-stockfish/Stockfish (motor) e https://github.com/nmrugg/stockfish.js (compilação em WASM) | Copiado no build para `apps/web/public/engine/` (fora do git) e servido em `/engine/`, junto com o texto da licença (`Copying.txt`). Detalhe em `docs/third-party/stockfish.md` |
 | Banco de quebra-cabeças do Lichess | Os quebra-cabeças táticos | CC0 1.0 | https://database.lichess.org/#puzzles | `packages/content/data/puzzles/`; cada item guarda `source`, `sourceUrl` e `license`. Detalhe em `docs/third-party/lichess.md` |
-| Inter e Inter Tight | As fontes da interface | SIL Open Font License 1.1 | https://github.com/rsms/inter e https://github.com/googlefonts/inter-tight | `apps/web/src/styles/fonts/` (web) e `apps/mobile/assets/fonts/` (app) |
+| Bricolage Grotesque e Figtree | As fontes da interface | SIL Open Font License 1.1 | https://github.com/ateliertriay/bricolage e https://github.com/erikdkennedy/figtree | `apps/web/src/styles/fonts/` (web) e `apps/mobile/assets/fonts/` (app) |
 
 O Stockfish é um componente separado: o Pawnly não muda o motor e só fala com ele pelo protocolo UCI, atrás de uma interface. Os binários distribuídos do motor seguem a GPL-3.0; o resto do código segue MIT.
 
@@ -77,6 +78,18 @@ Usadas para rodar a stack e os testes; não fazem parte do código do Pawnly.
 | `mcr.microsoft.com/playwright` | Apache-2.0 |
 | `ghcr.io/navikt/mock-oauth2-server` (só no e2e) | MIT |
 
+## Aviso das peças (BSD de 3 cláusulas)
+
+Copyright (c) Colin M.L. Burnett
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+3. Neither the name of the author nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
 ## Desenho próprio
 
-As peças do tabuleiro, os ícones, a marca e o Pip são desenhos do próprio projeto, em SVG, sob a licença MIT. Nenhuma imagem de terceiro entra no app.
+Os ícones, a marca, o Pip e os personagens das peças são desenhos do próprio projeto, em SVG, sob a licença MIT.

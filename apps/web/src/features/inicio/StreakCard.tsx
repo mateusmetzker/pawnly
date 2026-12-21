@@ -31,6 +31,10 @@ export function StreakCard({ snapshot }: { snapshot: Snapshot }) {
             </i>
           </span>
         ))}
+        {/* A oitava casa: quem atravessa a semana promove. */}
+        <span aria-hidden="true" className="promo-casa">
+          <Icon name="crown" />
+        </span>
       </div>
     </Card>
   )

@@ -28,7 +28,7 @@ function declared(selector: string, property: string): string | undefined {
 }
 
 function isCyan(value: string | undefined): boolean {
-  return value !== undefined && /^(#3ba6f1|var\(--cy\))$/i.test(value.trim())
+  return value !== undefined && /^(#6d3fa0|var\(--cy\))$/i.test(value.trim())
 }
 
 it('UI-07 toda animação dos estilos mora dentro de prefers-reduced-motion: no-preference', () => {
@@ -138,13 +138,13 @@ it('UI-04 as casas do tabuleiro seguem a largura da tela: de borda a borda no ce
   expect(360 / 8).toBeGreaterThanOrEqual(44)
 })
 
-it('UI-01 os tokens são os do design system: chão de pedra, tinta, um só ciano, Inter e Inter Tight', () => {
-  expect(tokens['--bg']).toBe('#fafaf9')
-  expect(tokens['--ink']).toBe('#0c0a09')
-  expect(tokens['--cy']).toBe('#3ba6f1')
-  expect(tokens['--surf']).toBe('#fff')
-  expect(tokens['--font']).toMatch(/^"Inter"/)
-  expect(tokens['--display']).toMatch(/^"Inter Tight"/)
+it('UI-01 os tokens são os do design system: chão de marfim, ébano, um só destaque, Figtree e Bricolage', () => {
+  expect(tokens['--bg']).toBe('#f7f1e5')
+  expect(tokens['--ink']).toBe('#241a2b')
+  expect(tokens['--cy']).toBe('#6d3fa0')
+  expect(tokens['--surf']).toBe('#fffdf8')
+  expect(tokens['--font']).toMatch(/^"Figtree"/)
+  expect(tokens['--display']).toMatch(/^"Bricolage Grotesque"/)
   expect(declared('body', 'background')).toBe('var(--bg)')
   expect(declared('.glass', 'box-shadow')).toBe('var(--ring)')
 })
@@ -152,9 +152,9 @@ it('UI-01 os tokens são os do design system: chão de pedra, tinta, um só cian
 it('UI-01 as fontes vêm de arquivos da própria origem', () => {
   const fonts = readStyle('fonts.css')
   const urls = [...fonts.matchAll(/url\(([^)]+)\)/g)].map((match) => match[1] ?? '')
-  expect(urls).toHaveLength(4)
+  expect(urls).toHaveLength(5)
   for (const url of urls) {
-    expect(url).toMatch(/^\.\/fonts\/inter(-tight)?-(400|500|600)\.ttf$/)
+    expect(url).toMatch(/^\.\/fonts\/(bricolage-grotesque|figtree)-(500|600|700|800)\.woff2$/)
     expect(existsSync(join(STYLES_DIR, url)), url).toBe(true)
   }
   for (const name of styleFileNames()) {
@@ -162,14 +162,14 @@ it('UI-01 as fontes vêm de arquivos da própria origem', () => {
   }
 })
 
-it('UI-01 o ciano é preenchimento: nunca é cor de texto corrido, e o texto em cima dele é escuro', () => {
+it('UI-01 o destaque é preenchimento: nunca é cor de texto corrido, e o texto em cima dele contrasta', () => {
   const asText = styles.rules.filter((rule) => isCyan(rule.decls.color))
   // Como cor de `color`, só o ícone da barra offline, que fica sobre o fundo invertido.
   expect(asText.map((rule) => rule.selector)).toEqual(['.offl svg'])
   const filled = styles.rules.filter((rule) => isCyan(rule.decls.background) && rule.decls.color !== undefined)
   expect(filled.length).toBeGreaterThan(0)
   for (const rule of filled) expect(rule.decls.color, `${rule.file}: ${rule.selector}`).toBe('var(--on-cy)')
-  expect(tokens['--on-cy']).toBe('#0c0a09')
+  expect(tokens['--on-cy']).toBe('#fffdf8')
 })
 
 it('UI-01 o ícone do quadrado invertido sempre vem com o fundo dele, nos dois temas', () => {
@@ -178,8 +178,8 @@ it('UI-01 o ícone do quadrado invertido sempre vem com o fundo dele, nos dois t
   for (const block of blocks) {
     const pair = [block.decls['--ik'], block.decls['--ik-fg']]
     expect([
-      ['#1c1917', '#fff'],
-      ['#fafaf9', '#0c0a09'],
+      ['#241a2b', '#f7f1e5'],
+      ['#f6eee0', '#17111c'],
     ]).toContainEqual(pair)
   }
   const users = styles.rules.filter((rule) => rule.decls.color === 'var(--ik-fg)')
@@ -195,8 +195,8 @@ it('UI-02 os tokens têm tema claro e escuro: seguem o sistema e obedecem a data
   const dark = sheet.rules.find((rule) => rule.selector === '[data-theme=dark]')
   const light = sheet.rules.find((rule) => rule.selector === '[data-theme=light]')
   expect(system?.context).toEqual(['@media(prefers-color-scheme:dark)'])
-  expect(dark?.decls['--bg']).toBe('#0c0a09')
-  expect(dark?.decls['--ink']).toBe('#fafaf9')
+  expect(dark?.decls['--bg']).toBe('#17111c')
+  expect(dark?.decls['--ink']).toBe('#f6eee0')
   expect(dark?.decls['color-scheme']).toBe('dark')
   expect(light?.decls['--bg']).toBe(tokens['--bg'])
   expect(light?.decls['color-scheme']).toBe('light')

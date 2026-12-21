@@ -31,13 +31,6 @@
       "use": "Os quebra-cabeças táticos.",
       "text": "Os quebra-cabeças vêm do banco aberto do Lichess, dedicado ao domínio público pela licença Creative Commons CC0 1.0. Cada quebra-cabeça guarda a fonte e a licença de onde veio."
     },
-    "inter": {
-      "title": "Inter e Inter Tight",
-      "license": "SIL Open Font License 1.1",
-      "use": "As fontes da interface: Inter no texto, Inter Tight nos títulos.",
-      "text": "As fontes Inter e Inter Tight são distribuídas sob a SIL Open Font License 1.1 e servidas pelo próprio Pawnly, sem pedido a outro site.",
-      "copyright": "Copyright 2020 The Inter Project Authors · Copyright 2022 The Inter Tight Project Authors"
-    },
     "libraries": {
       "title": "Bibliotecas que vêm no app",
       "text": "O app da web é montado com estas bibliotecas livres:",
@@ -54,6 +47,20 @@
     "links": {
       "privacy": "Ver a página de privacidade",
       "app": "Abrir o app"
+    },
+    "fontes": {
+      "title": "Bricolage Grotesque e Figtree",
+      "license": "SIL Open Font License 1.1",
+      "use": "As fontes da interface: Bricolage Grotesque nos títulos, Figtree no texto.",
+      "text": "As fontes Bricolage Grotesque e Figtree são distribuídas sob a SIL Open Font License 1.1 e servidas pelo próprio Pawnly, sem pedido a outro site.",
+      "copyright": "Copyright 2022 The Bricolage Grotesque Project Authors · Copyright 2022 The Figtree Project Authors"
+    },
+    "pecas": {
+      "title": "Peças cburnett",
+      "license": "BSD de 3 cláusulas",
+      "use": "As peças do tabuleiro.",
+      "text": "As peças são o conjunto \"cburnett\", de Colin M.L. Burnett, usado sob a licença BSD de 3 cláusulas.",
+      "copyright": "Copyright Colin M.L. Burnett"
     }
   }
 }

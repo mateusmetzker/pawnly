@@ -1,0 +1,65 @@
+{
+  "clube": {
+    "close": "Fechar",
+    "back": "Voltar ao início",
+    "saveFailed": "Não deu para gravar neste aparelho.",
+    "daily": {
+      "title": "Lance do dia",
+      "open": "Mate em 1 · 1 minuto",
+      "done": "Resolvido hoje",
+      "board": "Tabuleiro do lance do dia",
+      "white": "Brancas jogam e dão mate",
+      "black": "Pretas jogam e dão mate",
+      "clock": "Tempo restante",
+      "restart": "Reiniciar o relógio",
+      "pip": {
+        "go": "Um lance só e acaba. Valendo!",
+        "late": "O minuto passou, mas o mate continua lá.",
+        "wrong": "Esse não dá mate. Olhe por onde o rei foge.",
+        "solved": "Mate! Resolvido em {seconds} s."
+      }
+    },
+    "review": {
+      "title": "Revisão dos erros",
+      "board": "Tabuleiro da revisão",
+      "due": { "one": "1 posição para rever", "other": "{count} posições para rever" },
+      "left": { "one": "Falta 1 posição", "other": "Faltam {count} posições" },
+      "next": "Seguir",
+      "pip": {
+        "ask": "Você já errou aqui. Qual é o lance?",
+        "arrow": "Quase! A seta mostra o caminho.",
+        "clean": "De primeira! Essa volta mais tarde.",
+        "again": "Agora foi. Daqui a dois dias a gente revê.",
+        "empty": "Nada para rever hoje. Volte depois!"
+      }
+    },
+    "album": {
+      "title": "Caderno do clube",
+      "count": "{done} de {total} figurinhas",
+      "got": "Figurinha colada: {title}",
+      "missing": "Falta a figurinha: {title}"
+    },
+    "stages": {
+      "title": "O Pip evolui",
+      "have": "Já liberado",
+      "need": { "one": "Falta 1 lição", "other": "Faltam {count} lições" },
+      "name": {
+        "peao": "Peão",
+        "cachecol": "Cachecol",
+        "oculos": "Óculos",
+        "chapeu": "Chapéu",
+        "capa": "Capa",
+        "dama": "Dama"
+      }
+    },
+    "cast": {
+      "title": "Os colegas",
+      "p": { "name": "Pip, o peão", "line": "Ando reto, capturo de lado." },
+      "n": { "name": "Nina, o cavalo", "line": "Pulo por cima de todo mundo." },
+      "b": { "name": "Bento, o bispo", "line": "Só ando na minha cor." },
+      "r": { "name": "Tuca, a torre", "line": "Reto e sem curva." },
+      "q": { "name": "Dora, a dama", "line": "Vou para qualquer lado." },
+      "k": { "name": "Otto, o rei", "line": "Um passo por vez, com cuidado." }
+    }
+  }
+}

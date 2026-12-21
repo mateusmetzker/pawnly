@@ -17,6 +17,10 @@
     "takeback": {
       "label": "Permitir voltar lance",
       "hint": "Nas partidas contra o computador."
+    },
+    "sounds": {
+      "label": "Som das peças",
+      "hint": "O estalo da peça na madeira. Não muda a voz do Pip."
     }
   }
 }

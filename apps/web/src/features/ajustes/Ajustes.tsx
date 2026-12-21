@@ -46,6 +46,14 @@ export function Ajustes() {
           hint={t('ajustes.takeback.hint')}
         />
       </Card>
+      <Card>
+        <Switch
+          checked={settings.sounds}
+          onChange={(sounds) => updateSettings({ sounds })}
+          label={t('ajustes.sounds.label')}
+          hint={t('ajustes.sounds.hint')}
+        />
+      </Card>
       {settingsLinks.length > 0 ? (
         <nav className="panel" aria-label={t('ajustes.more')}>
           {settingsLinks.map((link) => (

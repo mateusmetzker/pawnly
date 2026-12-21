@@ -1,7 +1,8 @@
 import './trilha.css'
 import { t } from '../../lib/i18n'
-import { useSnapshot, useTrail } from '../../lib/store'
-import { ActionRow, Card, Icon, isIconName, LoadState, ProgressBar } from '../../ui'
+import { useLesson, useSnapshot, useTrail } from '../../lib/store'
+import { ActionRow, Card, Icon, isIconName, LoadState, ProgressBar, UiLink } from '../../ui'
+import { MiniBoard } from '../../ui/MiniBoard'
 import { findLesson, lessonPath } from './trail'
 
 /** O cartão principal da tela inicial: continuar (ou começar) a próxima lição da trilha. */
@@ -26,23 +27,35 @@ export function ContinueLessonCard() {
 
   const { lesson, number } = next
   const step = snapshot.lessons.items[lesson.id]?.step ?? 0
+  const title = t(step > 0 ? 'trilha.home.continue' : 'trilha.home.start', { number })
+  const detail =
+    step > 0
+      ? t('trilha.home.detailInProgress', {
+          title: lesson.title,
+          step: Math.min(step + 1, lesson.steps),
+          total: lesson.steps,
+          minutes: lesson.minutes,
+        })
+      : t('trilha.home.detail', { title: lesson.title, minutes: lesson.minutes })
+  return <FocusCard id={lesson.id} step={step} title={title} detail={detail} icon={lesson.icon} />
+}
+
+/** O foco do Início (CLB-03): o tabuleiro da lição e uma ação, num link só. */
+function FocusCard(props: { id: string; step: number; title: string; detail: string; icon: string }) {
+  const lesson = useLesson(props.id)
+  const fen = (lesson.data?.steps[props.step] ?? lesson.data?.steps[0])?.fen
   return (
-    <ActionRow
-      primary
-      icon={isIconName(lesson.icon) ? lesson.icon : 'board'}
-      title={t(step > 0 ? 'trilha.home.continue' : 'trilha.home.start', { number })}
-      subtitle={
-        step > 0
-          ? t('trilha.home.detailInProgress', {
-              title: lesson.title,
-              step: Math.min(step + 1, lesson.steps),
-              total: lesson.steps,
-              minutes: lesson.minutes,
-            })
-          : t('trilha.home.detail', { title: lesson.title, minutes: lesson.minutes })
-      }
-      to={lessonPath(lesson.id)}
-    />
+    <UiLink className="foco" to={lessonPath(props.id)}>
+      <span className="foco-tit">
+        <Icon name={isIconName(props.icon) ? props.icon : 'board'} />
+        {props.title}
+      </span>
+      <small>{props.detail}</small>
+      {fen ? <MiniBoard fen={fen} orientation={fen.split(' ')[1] === 'b' ? 'black' : 'white'} /> : null}
+      <span className="foco-btn" aria-hidden="true">
+        {t('trilha.home.play')}
+      </span>
+    </UiLink>
   )
 }
 

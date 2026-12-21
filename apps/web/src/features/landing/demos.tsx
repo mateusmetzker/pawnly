@@ -764,7 +764,7 @@ export function GameDemo({ wide }: { wide?: boolean }) {
               <div className="row">
                 <span className="av2 b">
                   <svg className="pcb" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-                    <PieceShape type="k" />
+                    <PieceShape type="k" color="b" />
                   </svg>
                 </span>
                 <span>
@@ -780,7 +780,7 @@ export function GameDemo({ wide }: { wide?: boolean }) {
               <div className="row">
                 <span className="av2">
                   <svg className="pcw" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-                    <PieceShape type="k" />
+                    <PieceShape type="k" color="w" />
                   </svg>
                 </span>
                 <span>

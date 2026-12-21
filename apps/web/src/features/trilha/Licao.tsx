@@ -93,6 +93,8 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
   }, [])
 
   const aula = useAula(lesson, run.index)
+  /** Os passos em que já houve erro nesta visita: a revisão guarda o primeiro. */
+  const missed = useRef(new Set<number>())
   const total = lesson.steps.length
   const step = lesson.steps[run.index]
   const position = useMemo(() => {
@@ -148,6 +150,16 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
     const played = tryUci(position, uci)
     if (!played.ok) return
     const isLast = run.index === total - 1
+    if (missed.current.delete(run.index)) {
+      // Sem conseguir gravar, a lição segue: só a revisão fica sem essa posição.
+      void appendEvent('mistake.made', {
+        source: 'lesson',
+        refId: lesson.id,
+        step: run.index,
+        fen: position.fen,
+        expected: step.expected,
+      }).catch(() => undefined)
+    }
     if (step.aula) aula.controlador.dizer([step.aula.acerto])
     setRun({
       index: run.index,
@@ -176,10 +188,16 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
     setRun((current) => ({ ...current, target, feedback: { kind: 'hint', text: step.aula?.dica.texto ?? step.hint } }))
   }
 
+  /** Um erro não custa nada agora (LES-04); o passo entra na revisão quando for resolvido. */
+  const miss = () => {
+    missed.current.add(run.index)
+    showHint()
+  }
+
   const onAttempt = (uci: string) => {
     if (run.phase !== 'playing') return
     if (checkStepMove(step, uci) === 'expected') playExpected(uci)
-    else showHint()
+    else miss()
   }
 
   const onTyped = (text: string): boolean => {
@@ -187,7 +205,7 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
     const typed = parseTypedMove(text, position)
     if (!typed.ok) {
       if (typed.reason === 'unreadable') setRun((current) => ({ ...current, feedback: { kind: 'unreadable' } }))
-      else showHint()
+      else miss()
       return false
     }
     onAttempt(typed.move.uci)
@@ -213,7 +231,7 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
         overlay={
           aula.aula && playing ? <Palco estado={aula.estado} fen={position.fen} orientacao={turnOf(position)} /> : null
         }
-        onIllegalAttempt={() => showHint()}
+        onIllegalAttempt={() => miss()}
       />
       <div className="panel">
         <PageHeader

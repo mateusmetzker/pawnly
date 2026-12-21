@@ -77,24 +77,11 @@ void main() {
 
   test('MOB-03 as peças do tabuleiro têm as mesmas formas das da web', () {
     final source = readRepo('apps/web/src/ui/Board/pieces.tsx');
-    List<String> shapes(String jsx) => [
-      for (final match in _element.allMatches(jsx.replaceAll('className=', 'class=')))
-        () {
-          final attrs = _attributes(match.group(2)!);
-          final cls = attrs.remove('class')!;
-          return _shape(match.group(1)!, cls, attrs);
-        }(),
-    ];
-    final base = RegExp(r'const BASE = (<rect [^>]*/>)').firstMatch(source)!.group(1)!;
-    for (final MapEntry(key: type, value: app) in kPieceShapes.entries) {
-      final block = RegExp('^  $type: \\(\\n(.*?)^  \\),', multiLine: true, dotAll: true).firstMatch(source);
-      expect(block, isNotNull, reason: 'pieces.tsx sem a peça $type');
-      expect(
-        [for (final (cls, tag, attrs) in app) _shape(tag, cls, _attributes(attrs))],
-        shapes(block!.group(1)!.replaceAll('{BASE}', base)),
-        reason: type,
-      );
-    }
-    expect(kPieceShapes.keys, hasLength(6));
+    final web = {
+      for (final match in RegExp(r"^  ([wb][prnbqk]): '(.*)',$", multiLine: true).allMatches(source))
+        match.group(1)!: match.group(2)!,
+    };
+    expect(kPieceSvg, web);
+    expect(kPieceSvg, hasLength(12));
   });
 }

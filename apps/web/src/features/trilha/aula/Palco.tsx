@@ -50,7 +50,7 @@ export function Palco({ estado, fen, orientacao }: PalcoProps) {
       <g key={desenho.mover} transform={`translate(${b.x} ${b.y})`}>
         <g className={`aula-fantasma ${peca.color === 'w' ? 'pcw' : 'pcb'}`} style={estilo}>
           <svg width="10" height="10" viewBox="0 0 40 40" aria-hidden="true">
-            <PieceShape type={(vira as typeof peca.type | undefined) ?? peca.type} />
+            <PieceShape type={(vira as typeof peca.type | undefined) ?? peca.type} color={peca.color} />
           </svg>
         </g>
       </g>

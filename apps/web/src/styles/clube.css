@@ -1,0 +1,119 @@
+/* O clube de xadrez: o que muda a forma sobre o kit. Contorno de 2px, sombra de adesivo no que se
+   toca, trilha como planilha de lances, mesa de madeira no tabuleiro e a régua de ébano no celular. */
+
+body:has(.shell){background:var(--mesa-luz),var(--app-bg)}
+.shell{font-weight:500;background:var(--mesa-luz),var(--app-bg)}
+b,strong{font-weight:800}
+h1,h2,h3{letter-spacing:-.015em}
+.ah :is(h1,h2,h4),.ihd :is(h1,h2,h4),.big{font-family:var(--display);font-weight:800}
+.shell :focus-visible{outline:3px solid var(--cy);outline-offset:2px;border-radius:12px}
+
+/* superfícies: contorno de 2px no lugar do anel */
+.card,.chip,.say,.idlg{border-radius:18px}
+.card h2,.card h3,.card h5{font-weight:800}
+
+/* botões: pílula com contorno e sombra seca; apertar encosta na sombra */
+.btn,.pbtn{border-radius:999px;font-weight:800;border:2px solid var(--traco);box-shadow:3px 3px 0 var(--traco)}
+.btn{min-height:46px}
+.btn.p,.btn.v,.pbtn{background:var(--cy);color:var(--on-cy)}
+.btn.p:hover,.btn.v:hover,.pbtn:hover{background:var(--act-h);color:var(--on-cy)}
+.btn.g,.pbtn.gh,.ib{background:var(--surf);color:var(--ink);font-weight:700}
+.btn.g:hover,.pbtn.gh:hover,.ib:hover{background:var(--latao-w)}
+.ib{border:2px solid var(--traco);box-shadow:3px 3px 0 var(--traco);border-radius:14px}
+.btn:active,.pbtn:active,.ib:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--traco)}
+:is(.btn,.pbtn,.ib):disabled,:is(.btn,.pbtn,.ib)[aria-disabled=true]{box-shadow:none}
+.fld{border:2px solid var(--line);border-radius:999px}
+
+/* ícones, selos e listas */
+.ico,.av2,.stp i,.les .n{border-radius:12px}
+.ico,.ico.g{background:var(--latao-w);color:var(--ink)}
+.av{background:var(--latao);color:#241a2b;font-weight:800;border:2px solid var(--traco)}
+.pill,.tag{border-radius:999px;border:2px solid var(--line);background:var(--surf);font-weight:800}
+.pill.v{background:var(--latao-w)}
+.abtn{border-radius:14px;border:2px solid var(--line);box-shadow:none;font-weight:700}
+.abtn:hover{background:var(--latao-w)}
+.abtn.p{background:var(--latao-w);border-color:var(--traco);box-shadow:4px 4px 0 var(--traco)}
+.abtn.p .go{background:var(--cy);color:var(--on-cy)}
+
+/* trilha: planilha de lances, pautada */
+.les{border-radius:0;box-shadow:none;background:none;border-bottom:2px solid var(--line)}
+.les.cur{box-shadow:3px 3px 0 var(--traco);border:2px solid var(--traco);border-radius:14px;background:var(--latao-w)}
+:is(a,button).les{border:0;border-bottom:2px solid var(--line)}
+:is(a,button).les.cur{border:2px solid var(--traco)}
+.les b{font-weight:800}
+.les.done .n,.les.done .st{background:var(--wash);color:var(--mk-ink)}
+.les.cur .n,.les.cur .st{background:var(--cy);color:var(--on-cy)}
+
+/* sequência: a fileira de casas; a oitava é a promoção */
+.week{grid-template-columns:repeat(8,1fr);gap:0;border:2px solid var(--traco);border-radius:10px;overflow:hidden}
+.week span{gap:0;aspect-ratio:1;align-content:center;background:var(--sq-l);color:#241a2b;font-weight:800}
+.week span:nth-child(even){background:var(--sq-d)}
+.week i{width:1.7em;height:1.7em;border:0;border-radius:6px;color:#241a2b}
+.week i.on{background:var(--latao);border:0}
+.week i.today{border:2px solid #241a2b}
+.week .promo-casa{color:#241a2b}
+.flm{background:var(--wash);color:var(--mk-ink);border-radius:12px}
+
+/* progresso em oito casas */
+.prog{height:.8em;border-radius:4px;background:repeating-linear-gradient(90deg,var(--soft2) 0 calc(12.5% - 2px),transparent 0 12.5%)}
+.prog i{border-radius:4px;background:repeating-linear-gradient(90deg,var(--cy) 0 10px,var(--act-h) 0 20px)}
+
+/* abas e seletores */
+.seg{border-radius:999px}
+.seg button{border-radius:999px;font-weight:700}
+.seg button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--traco)}
+.lvl button{border-radius:999px;font-weight:700}
+.lvl button[aria-pressed=true]{background:var(--latao);color:#241a2b}
+
+/* barra lateral */
+.side{border-radius:18px;border:2px solid var(--line);box-shadow:none}
+.sbrand{font-family:var(--display);font-size:1.45em;font-weight:800}
+.sn a{font-weight:700;border:2px solid transparent}
+.sn a:hover{background:var(--soft)}
+.sn a[aria-current]{background:var(--latao-w);color:var(--ink);border-color:var(--traco)}
+
+/* barra do celular: régua de ébano encostada, o item ativo é uma casa de latão */
+.tabs{left:0;right:0;bottom:0;max-width:none;gap:.2em;padding:.4em .5em calc(.5em + env(safe-area-inset-bottom));border-radius:0;background:#241a2b;box-shadow:none}
+.tabs a{border-radius:.5em;font-weight:700;color:#d5c9d8}
+.tabs a[aria-current]{background:var(--latao);color:#241a2b}
+
+/* mesa de madeira: moldura com veio em volta das casas */
+.bwrap{padding:12px;border-radius:20px;background:repeating-linear-gradient(96deg,transparent 0 7px,rgba(43,20,8,.12) 7px 9px,transparent 9px 17px,rgba(255,243,215,.06) 17px 21px),linear-gradient(160deg,#8a5a34,#5d381f 70%);box-shadow:inset 0 2px 0 #c28d5c,0 14px 22px -12px rgba(43,20,8,.65)}
+.bwrap>.boardbox{position:relative}
+svg.board{border-radius:4px;box-shadow:0 0 0 2px #2b1408,0 0 0 4px #e9b23c}
+.board .hl{fill:var(--mark);opacity:.55}
+.board .sel{stroke:var(--traco)}
+.board .tgt{fill:var(--cy)}
+.board .co{font:800 1.7px var(--font);stroke:none}
+.board .arw{stroke:#6d3fa0;stroke-width:1.2;opacity:.7}
+.board .dst{fill:#6d3fa0;opacity:.55}
+.board .dstc{stroke:#6d3fa0;opacity:.55}
+.board .pc{filter:drop-shadow(0 .45px .25px rgba(43,20,8,.45));pointer-events:none}
+.board .pc.up,.board .pc.drag{filter:drop-shadow(0 1.8px .7px rgba(43,20,8,.4))}
+.board .pc.up>svg{transform:translateY(-1.4px)}
+@media (max-width:599px){.bwrap{padding:8px}}
+@media (prefers-reduced-motion:no-preference){.board .pc>svg{transition:transform .18s var(--ease)}}
+
+/* Pip: peão de ameixa com colar de latão */
+.pip{--pip-body:var(--pip-fill);--pip-face:var(--pip-line);--pip-shadow:transparent;filter:none}
+.pb{stroke-width:3.6}
+.pv{fill:var(--pip-col)}
+.pvs,.pfs{stroke-width:3.6}
+.say{font-weight:700;border:2px solid var(--line);box-shadow:none}
+.say::before{box-shadow:none;border-left:2px solid var(--line);border-bottom:2px solid var(--line);width:.75em;height:.75em;left:-.46em;clip-path:none;background:var(--surf)}
+.say.up::before{border-bottom:0;border-top:2px solid var(--line);left:50%;top:-.46em}
+.say.ok{background:var(--latao-w);border-color:transparent}
+.say.ok::before{background:var(--latao-w);border-color:transparent}
+.say.nt::before{border-color:transparent;background:var(--tint)}
+
+/* Início com um foco (CLB-03): um cartão grande; o resto é lista com fio. */
+.foco{display:grid;gap:.6em;padding:1em;border:2px solid var(--traco);border-radius:22px;background:var(--surf);box-shadow:4px 4px 0 var(--traco);color:var(--ink);text-decoration:none;min-height:var(--tap)}
+.foco-tit{display:flex;align-items:center;gap:.5em;font:800 1.5em/1.15 var(--display)}
+.foco small{color:var(--ink3);font-weight:700}
+.foco .bwrap{width:min(100%,340px);margin-inline:auto}
+.shell-main .foco .bwrap:not(.inset){margin-inline:auto}
+.foco-btn{display:grid;place-items:center;min-height:52px;border:2px solid var(--traco);border-radius:999px;background:var(--cy);color:var(--on-cy);font-weight:800;box-shadow:3px 3px 0 var(--traco)}
+.foco:active .foco-btn{transform:translate(3px,3px);box-shadow:0 0 0 var(--traco)}
+.home-main .abtn:not(.p),.home-more .abtn{border:0;border-bottom:2px solid var(--line);border-radius:0;background:none}
+.home-main .abtn:not(.p):hover,.home-more .abtn:hover{background:var(--latao-w)}
+.home-main,.home-more{gap:.3em}

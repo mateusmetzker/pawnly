@@ -3,6 +3,7 @@ import { hasText, t } from '../../lib/i18n'
 import { Button } from '../Button'
 import { cx } from '../cx'
 import type { IconName } from '../Icon'
+import { STAGE_BEHIND, STAGE_FRONT } from './characters'
 import { PIP_BODY, PIP_FACES, PIP_SHADOW, type PipMood } from './shapes'
 
 /**
@@ -11,6 +12,9 @@ import { PIP_BODY, PIP_FACES, PIP_SHADOW, type PipMood } from './shapes'
  * some e as frases continuam na tela, em texto.
  */
 export const PipVisibilityContext = createContext<boolean>(true)
+
+/** A fase do Pip (CLB-07), de 0 (peão) a 5 (dama). A casca alimenta com as lições concluídas. */
+export const PipStageContext = createContext(0)
 
 /** Diz se o desenho do Pip aparece: a prop, quando vem, vale mais que o contexto. */
 export function useShowPip(override?: boolean): boolean {
@@ -33,14 +37,18 @@ export interface PipProps {
 /** O desenho do Pip. É sempre decorativo (`aria-hidden`): a frase dele vai em texto, ao lado (MAS-10). */
 export function Pip({ mood = 'feliz', size = 'md', show, className }: PipProps) {
   const visible = useShowPip(show)
+  const stage = useContext(PipStageContext)
   if (!visible) return null
   return (
     <span className={cx('mas', size !== 'md' && size, className)} data-pip={mood}>
       <svg className="pip" viewBox="0 0 120 132" aria-hidden="true" focusable="false">
         {PIP_SHADOW}
         <g className="pip-b">
+          {STAGE_BEHIND[stage]}
           {PIP_BODY}
           {PIP_FACES[mood]}
+          {/* A coroa da vitória e a touca do sono já ocupam a cabeça. */}
+          {stage > 2 && (mood === 'vitoria' || mood === 'sono') ? null : STAGE_FRONT[stage]}
         </g>
       </svg>
     </span>

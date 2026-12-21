@@ -105,16 +105,16 @@ export function Licencas() {
       </ComponentCard>
 
       <ComponentCard
-        id="inter"
+        id="fontes"
         links={[
-          { label: 'licencas.source', href: EXTERNAL_LINKS.interSource, icon: 'code' },
-          { label: 'licencas.source', href: EXTERNAL_LINKS.interTightSource, icon: 'code' },
+          { label: 'licencas.source', href: EXTERNAL_LINKS.bricolageSource, icon: 'code' },
+          { label: 'licencas.source', href: EXTERNAL_LINKS.figtreeSource, icon: 'code' },
           { label: 'licencas.text', href: EXTERNAL_LINKS.ofl, icon: 'scale' },
         ]}
       >
-        <p className="docuse">{t('licencas.inter.use')}</p>
-        <p>{t('licencas.inter.text')}</p>
-        <p className="docmeta">{t('licencas.inter.copyright')}</p>
+        <p className="docuse">{t('licencas.fontes.use')}</p>
+        <p>{t('licencas.fontes.text')}</p>
+        <p className="docmeta">{t('licencas.fontes.copyright')}</p>
       </ComponentCard>
 
       <section className="card" id="bibliotecas">

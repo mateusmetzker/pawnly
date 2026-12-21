@@ -391,6 +391,17 @@ function PuzzleSession() {
     const result = playPuzzleMove(view.run, uci)
     if (result.verdict === 'ignored') return
     if (result.verdict === 'wrong') {
+      // O primeiro erro põe a posição na revisão (CLB-09).
+      const expected = view.run.puzzle.solution[view.run.ply]
+      if (view.run.misses === 0 && expected) {
+        void appendEvent('mistake.made', {
+          source: 'puzzle',
+          refId: view.run.puzzle.id,
+          step: view.run.ply,
+          fen: view.run.pos.fen,
+          expected: [expected],
+        }).catch(() => undefined)
+      }
       setView({ ...view, run: result.run, said: { kind: 'wrong' } })
       void saveHelp(result.run.puzzle.id, result.run).catch(() => {})
       return

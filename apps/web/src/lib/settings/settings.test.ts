@@ -59,9 +59,9 @@ describe('ajustes do aparelho', () => {
     document.head.append(meta)
     try {
       updateSettings({ theme: 'dark' })
-      expect(meta.content).toBe('#0c0a09')
+      expect(meta.content).toBe('#17111c')
       updateSettings({ theme: 'light' })
-      expect(meta.content).toBe('#fafaf9')
+      expect(meta.content).toBe('#f7f1e5')
     } finally {
       meta.remove()
     }
@@ -81,6 +81,6 @@ describe('ajustes do aparelho', () => {
   it('UI-02 valor estranho guardado no aparelho não quebra: vale o padrão', () => {
     localStorage.setItem(STORAGE_KEYS.theme, 'roxo')
     reloadSettings()
-    expect(getSettings()).toEqual({ theme: 'system', showPip: true, allowTakeback: true })
+    expect(getSettings()).toEqual({ theme: 'system', showPip: true, allowTakeback: true, sounds: true, voiceRate: 1 })
   })
 })

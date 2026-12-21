@@ -56,7 +56,8 @@
       "allDone": "Trilha concluída",
       "allDoneDetail": "Reveja qualquer lição quando quiser",
       "summary": "Sua trilha",
-      "summaryLevel": "{level} · {done} de {total}"
+      "summaryLevel": "{level} · {done} de {total}",
+      "play": "Jogar esta lição"
     },
     "aula": {
       "titulo": "Aula com o Pip",
