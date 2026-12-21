@@ -1,0 +1,82 @@
+{
+  "partida": {
+    "nav": "Jogar",
+    "title": "Contra o computador",
+    "level": "Nível {level} · {name}",
+    "levelGroup": "Nível do computador",
+    "levelButton": "Nível {level}, {name}",
+    "empty": {
+      "subtitle": "Nenhuma partida salva",
+      "action": "Jogar contra o computador"
+    },
+    "pip": {
+      "empty": "Nenhuma partida por aqui ainda, vamos jogar a primeira?",
+      "setup": "Escolha a sua cor e o nível do computador. No nível 1 ele ainda está aprendendo.",
+      "win": "Que partida! Você venceu o computador no nível {level}.",
+      "loss": "Faz parte do treino. Cada partida ensina um pouco, e a próxima já começa melhor.",
+      "draw": "Empate! Ninguém cedeu, e segurar a posição também é jogar bem."
+    },
+    "setup": {
+      "subtitle": "Nova partida",
+      "color": "Sua cor",
+      "random": "Aleatório",
+      "start": "Começar a partida"
+    },
+    "turn": {
+      "you": "Sua vez",
+      "cpu": "Computador pensando"
+    },
+    "board": "Partida em andamento, {toMove}",
+    "boardOver": "Posição final da partida",
+    "players": {
+      "cpu": "Computador",
+      "cpuSide": "{color} · Stockfish",
+      "you": "Você"
+    },
+    "moves": {
+      "title": "Lances",
+      "label": "Lances da partida",
+      "none": "Nenhum lance ainda",
+      "count": {
+        "zero": "nenhuma jogada",
+        "one": "{count} jogada",
+        "other": "{count} jogadas"
+      }
+    },
+    "notice": {
+      "start": "Computador no nível {level}. Boa sorte!",
+      "resumed": "Partida retomada no nível {level}. {toMove}.",
+      "thinking": "O computador está pensando…",
+      "cpuMoved": "O computador jogou {move}. Sua vez.",
+      "takeback": "Lance desfeito. Sua vez.",
+      "illegal": "Esse lance não é permitido. A peça voltou e a posição continua a mesma.",
+      "unreadable": "Não entendi esse lance. Tente algo como Cf3 ou g1f3.",
+      "hintPending": "Procurando o melhor lance…",
+      "hint": "Dica: {move}.",
+      "finishing": "Fim de partida. Guardando o resultado…"
+    },
+    "hint": "Dica",
+    "takeback": "Voltar",
+    "takebackDone": "Lance desfeito.",
+    "resign": "Desistir",
+    "resignConfirm": "Desistir desta partida?",
+    "no": "Não",
+    "yes": "Sim",
+    "engineFailed": "O computador não respondeu",
+    "retry": "Tentar de novo",
+    "result": {
+      "summary": "{result} · {reason}",
+      "streak": {
+        "one": "{count} dia seguido",
+        "other": "{count} dias seguidos"
+      },
+      "notSaved": "Não deu para guardar esta partida no aparelho.",
+      "again": "Jogar de novo",
+      "home": "Voltar ao início"
+    },
+    "home": {
+      "title": "Jogar contra o computador",
+      "resume": "Partida em andamento · nível {level}"
+    }
+  }
+}

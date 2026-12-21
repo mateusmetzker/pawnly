@@ -25,3 +25,20 @@ export function goCommand(level: number): string {
   const { depth, movetime } = levelInfo(level)
   return `go depth ${depth} movetime ${movetime}`
 }
+
+/** A busca da dica (PLY-07): o motor em força máxima, até a profundidade 12 ou 1 segundo. */
+export const HINT_SEARCH: Readonly<Pick<CpuLevel, 'skill' | 'depth' | 'movetime'>> = {
+  skill: 20,
+  depth: 12,
+  movetime: 1000,
+}
+
+export function hintGoCommand(): string {
+  return `go depth ${HINT_SEARCH.depth} movetime ${HINT_SEARCH.movetime}`
+}
+
+/** Sem carregar ou sem responder por este tempo, o motor falhou e a tela oferece "Tentar de novo" (PLY-09). */
+export const ENGINE_TIMEOUT_MS = 15_000
+
+/** Folga depois do tempo máximo do nível: passando dela, quem fala com o motor manda `stop`. */
+export const ENGINE_STOP_GRACE_MS = 1500

@@ -1,0 +1,12 @@
+/* Partida contra o computador. As classes de base (.split, .panel, .lvl, .mv, .mt, .fb, .btns) são do kit. */
+fieldset.lvl{border:0;margin:0;padding:0;min-inline-size:0}
+.game-setup{max-width:34em}
+.game-setup .card{display:grid;gap:.7em}
+/* a lista de lances rola dentro da própria caixa quando a partida é longa */
+.game-moves{max-height:8.6em;overflow-y:auto;overscroll-behavior:contain}
+.mv .game-moves{flex:1;min-width:0;line-height:1.75;max-height:5.3em}
+.mt.game-moves{align-items:center}
+/* pergunta com botões na mesma faixa: desistir e "Tentar de novo" */
+.game-ask>span{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:.5em .7em}
+.game-ask .btns{margin-left:auto;flex-wrap:nowrap}
+.game-done .card.n .big{font-size:1.6em}
