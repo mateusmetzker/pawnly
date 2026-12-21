@@ -465,11 +465,6 @@ class _BoardPainter extends CustomPainter {
     }
   }
 
-  void _text(Canvas canvas, String text, Offset center, TextStyle style) {
-    final painter = TextPainter(text: TextSpan(text: text, style: style), textDirection: TextDirection.ltr)..layout();
-    painter.paint(canvas, center - Offset(painter.width / 2, painter.height / 2));
-  }
-
   @override
   bool shouldRepaint(_BoardPainter oldDelegate) => true;
 }
