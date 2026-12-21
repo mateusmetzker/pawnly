@@ -59,7 +59,7 @@ class _TrailScreenState extends State<TrailScreen> {
           leading: const Mark(),
           title: T.yourTrail,
           subtitle: T.lessonsCount(done, lessons.length),
-          trailing: Pill(T.trailLevelNames[current.id] ?? current.title, icon: 'cap', volt: true),
+          trailing: Pill(T.trailLevelNames[current.id] ?? current.title, icon: 'cap', accent: true),
         ),
         if (state.offline) ...[gap, const OfflineNotice()],
         gap,
@@ -72,7 +72,7 @@ class _TrailScreenState extends State<TrailScreen> {
               children: [
                 Row(
                   children: [
-                    Expanded(child: Text(T.trailProgress, style: ts(context, weight: FontWeight.w600))),
+                    Expanded(child: Text(T.trailProgress, style: ts(context, weight: FontWeight.w500))),
                     Text('${(done * 100 / lessons.length).round()}%', style: ts(context, size: .85, color: context.tk.ink3)),
                   ],
                 ),

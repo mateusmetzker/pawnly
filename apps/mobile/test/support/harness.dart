@@ -26,13 +26,19 @@ class Harness {
   final FakeEngine engine;
 }
 
-/// Carrega a Outfit do app, para o texto dos testes ter as medidas da fonte de verdade.
+/// Carrega a Inter e a Inter Tight do app, para o texto dos testes ter as medidas da fonte de verdade.
 Future<void> loadAppFont() async {
-  final loader = FontLoader('Outfit');
-  for (final weight in const [400, 500, 600, 700]) {
-    loader.addFont(Future.value(ByteData.sublistView(File('assets/fonts/outfit-$weight.ttf').readAsBytesSync())));
+  const families = {
+    'Inter': ['inter-400', 'inter-500', 'inter-600'],
+    'Inter Tight': ['inter-tight-500'],
+  };
+  for (final MapEntry(key: family, value: files) in families.entries) {
+    final loader = FontLoader(family);
+    for (final file in files) {
+      loader.addFont(Future.value(ByteData.sublistView(File('assets/fonts/$file.ttf').readAsBytesSync())));
+    }
+    await loader.load();
   }
-  await loader.load();
 }
 
 /// Monta o app inteiro sobre a api falsa e o motor falso.

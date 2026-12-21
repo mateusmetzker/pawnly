@@ -34,8 +34,8 @@ class StreakCard extends StatelessWidget {
                   width: em * 2.7,
                   height: em * 2.7,
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(color: tk.volt, shape: BoxShape.circle),
-                  child: PIcon('flame', size: em * 1.4, color: tk.voltInk),
+                  decoration: BoxDecoration(color: tk.soft, shape: BoxShape.circle),
+                  child: PIcon('flame', size: em * 1.4, color: tk.cye),
                 ),
                 SizedBox(width: em * .7),
                 Expanded(
@@ -48,7 +48,7 @@ class StreakCard extends StatelessWidget {
                           Text(
                             '$streak',
                             key: const ValueKey('streak-count'),
-                            style: ts(context, size: 2.8, weight: FontWeight.w600, height: 1, spacing: -.04),
+                            style: ts(context, size: 2.8, weight: FontWeight.w500, height: 1, spacing: -.04),
                           ),
                           Text(
                             showRecord ? T.streakRecord(streak, snapshot.streakBest) : T.streakLabel(streak),
@@ -59,7 +59,7 @@ class StreakCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (showGoal) Pill(snapshot.activeToday ? T.goalDone : T.goal, volt: true),
+                if (showGoal) Pill(snapshot.activeToday ? T.goalDone : T.goal, accent: true),
               ],
             ),
             SizedBox(height: em * .8),

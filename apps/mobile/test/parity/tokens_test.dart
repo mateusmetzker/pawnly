@@ -8,8 +8,12 @@ import '../support/repo.dart';
 /// `#rrggbb`, `rgba(r,g,b,a)` ou `transparent`, como em tokens.css.
 Color? _color(String value) {
   if (value == 'transparent') return const Color(0x00000000);
-  final hex = RegExp(r'^#([0-9a-fA-F]{6})$').firstMatch(value);
-  if (hex != null) return Color(0xFF000000 | int.parse(hex.group(1)!, radix: 16));
+  final hex = RegExp(r'^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$').firstMatch(value);
+  if (hex != null) {
+    var digits = hex.group(1)!;
+    if (digits.length == 3) digits = [for (final digit in digits.split('')) '$digit$digit'].join();
+    return Color(0xFF000000 | int.parse(digits, radix: 16));
+  }
   final rgba = RegExp(r'^rgba\((\d+),(\d+),(\d+),([0-9.]+)\)$').firstMatch(value.replaceAll(' ', ''));
   if (rgba == null) return null;
   return Color.fromRGBO(
@@ -47,7 +51,7 @@ void main() {
       }
     });
 
-    test('MOB-03 o tema $name do Material usa o chão, a tinta e a Outfit dos tokens', () {
+    test('MOB-03 o tema $name do Material usa o chão, a tinta e a Inter dos tokens', () {
       final theme = materialThemeFor(tokens);
       expect(theme.scaffoldBackgroundColor, tokens.appBg);
       expect(theme.textTheme.bodyMedium!.fontFamily, kFontFamily);
@@ -55,32 +59,33 @@ void main() {
     });
   }
 
-  test('MOB-03 fonte: a Outfit do app é o mesmo arquivo da web, nos quatro pesos', () {
-    for (final weight in const [400, 500, 600, 700]) {
-      final web = repoFile('apps/web/src/styles/fonts/outfit-$weight.ttf').readAsBytesSync();
-      final app = repoFile('apps/mobile/assets/fonts/outfit-$weight.ttf').readAsBytesSync();
-      expect(app, web, reason: 'peso $weight');
+  test('MOB-03 fonte: a Inter e a Inter Tight do app são os mesmos arquivos da web', () {
+    for (final name in const ['inter-400', 'inter-500', 'inter-600', 'inter-tight-500']) {
+      final web = repoFile('apps/web/src/styles/fonts/$name.ttf').readAsBytesSync();
+      final app = repoFile('apps/mobile/assets/fonts/$name.ttf').readAsBytesSync();
+      expect(app, web, reason: name);
     }
   });
 
   test('MOB-03 raios, alvo de toque e curva iguais aos do CSS da web', () {
-    final components = readRepo('apps/web/src/styles/components.css');
-    double radius(String selector) {
-      final rule = RegExp('^${RegExp.escape(selector)}\\{[^}]*?border-radius:([0-9.]+)(em|px)', multiLine: true)
-          .firstMatch(components);
-      expect(rule, isNotNull, reason: 'components.css sem o raio de $selector');
-      return double.parse(rule!.group(1)!);
+    String radius(String file, String selector) {
+      final css = readRepo('apps/web/src/styles/$file');
+      final rule = RegExp('(?:^|[}{])${RegExp.escape(selector)}\\{[^}]*?border-radius:([0-9.]+(?:em|px))', multiLine: true)
+          .firstMatch(css);
+      expect(rule, isNotNull, reason: '$file sem o raio de $selector');
+      return rule!.group(1)!;
     }
 
-    expect(PawnlyRadii.card, radius('.card'));
-    expect(PawnlyRadii.row, radius('.les'));
-    expect(PawnlyRadii.action, radius('.abtn'));
-    expect(PawnlyRadii.feedback, radius('.fb'));
-    expect(PawnlyRadii.pill, radius('.pbtn'));
-    final board = readRepo('apps/web/src/styles/board.css');
-    final pip = readRepo('apps/web/src/styles/pip.css');
-    expect(RegExp(r'\.bwrap\{[^}]*border-radius:([0-9.]+)em').firstMatch(board)!.group(1), '${PawnlyRadii.board}');
-    expect(RegExp(r'\.say\{[^}]*border-radius:([0-9.]+)em').firstMatch(pip)!.group(1), '${PawnlyRadii.balloon}');
+    String px(double value) => '${value.toInt()}px';
+
+    expect(radius('components.css', '.card'), px(PawnlyRadii.card));
+    expect(radius('components.css', '.les'), px(PawnlyRadii.row));
+    expect(radius('components.css', '.abtn'), px(PawnlyRadii.action));
+    expect(radius('components.css', '.fb'), px(PawnlyRadii.feedback));
+    expect(radius('components.css', '.fld'), px(PawnlyRadii.field));
+    expect(radius('components.css', '.pbtn'), '.${(PawnlyRadii.button * 10).toInt()}em');
+    expect(radius('board.css', '.bwrap'), px(PawnlyRadii.board));
+    expect(radius('pip.css', '.say'), px(PawnlyRadii.balloon));
     expect(kTap, double.parse(root()['--tap']!.replaceAll('px', '')));
     expect(root()['--ease'], 'cubic-bezier(.23,1,.32,1)');
     expect([kEase.a, kEase.b, kEase.c, kEase.d], [.23, 1, .32, 1]);

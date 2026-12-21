@@ -1,4 +1,3 @@
-import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -43,7 +42,7 @@ class PIcon extends StatelessWidget {
   }
 }
 
-/// A marca do Pawnly (`.mk`): o peão Volt no quadrado Ink.
+/// A marca do Pawnly (`.mk`): o peão em tinta.
 class Mark extends StatelessWidget {
   const Mark({super.key, this.size});
 
@@ -51,14 +50,11 @@ class Mark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tk = context.tk;
-    final side = size ?? context.em * 2.6;
-    final rim = tk.mkRim.a == 0 ? 'none' : _hex(tk.mkRim);
+    final side = size ?? context.em * 2;
     return ExcludeSemantics(
       child: SvgPicture.string(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">'
-        '<rect x=".5" y=".5" width="47" height="47" rx="14" fill="${_hex(tk.mkBg)}" stroke="$rim"/>'
-        '<g fill="${_hex(tk.volt)}"><circle cx="24" cy="15.2" r="6.2"/><rect x="15" y="22.6" width="18" height="4" rx="2"/>'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 6 32 38">'
+        '<g fill="${_hex(context.tk.mkInk)}"><circle cx="24" cy="15.2" r="6.2"/><rect x="15" y="22.6" width="18" height="4" rx="2"/>'
         '<path d="M19.6 27.8h8.8c.3 3.9 2.3 6.5 4.9 9.1a1.5 1.5 0 0 1-1.1 2.6H15.8a1.5 1.5 0 0 1-1.1-2.6c2.6-2.6 4.6-5.2 4.9-9.1z"/></g>'
         '</svg>',
         width: side,
@@ -68,11 +64,11 @@ class Mark extends StatelessWidget {
   }
 }
 
-enum IcoTone { volt, ink, ghost }
+enum IcoTone { soft, ink, ghost }
 
 /// Quadrado de ícone (`.ico`, `.ico.k`, `.ico.g`).
 class IcoSquare extends StatelessWidget {
-  const IcoSquare(this.icon, {super.key, this.tone = IcoTone.volt, this.size = 2.5});
+  const IcoSquare(this.icon, {super.key, this.tone = IcoTone.soft, this.size = 2.5});
 
   final String icon;
   final IcoTone tone;
@@ -85,45 +81,36 @@ class IcoSquare extends StatelessWidget {
     final tk = context.tk;
     final side = context.em * size;
     final (background, foreground) = switch (tone) {
-      IcoTone.volt => (tk.volt, tk.voltInk),
-      IcoTone.ink => (context.onNight ? tk.volt : tk.ik, context.onNight ? tk.voltInk : tk.ikFg),
-      IcoTone.ghost => (tk.surf2, tk.ink),
+      IcoTone.soft => (tk.soft, tk.ink),
+      IcoTone.ink => (tk.ik, tk.ikFg),
+      IcoTone.ghost => (tk.soft, tk.ink2),
     };
     return Container(
       width: side,
       height: side,
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(side / 3),
-        border: tone == IcoTone.ghost ? Border.all(color: tk.line) : null,
-      ),
+      decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(4)),
       child: PIcon(icon, size: side / 2, color: foreground),
     );
   }
 }
 
-/// Etiqueta em pílula (`.pill`, `.pill.v`).
+/// Etiqueta (`.pill`, `.pill.v`).
 class Pill extends StatelessWidget {
-  const Pill(this.text, {super.key, this.icon, this.volt = false});
+  const Pill(this.text, {super.key, this.icon, this.accent = false});
 
   final String text;
   final String? icon;
-  final bool volt;
+  final bool accent;
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
     final em = context.em;
-    final night = context.onNight;
-    final foreground = volt ? tk.voltInk : (night ? tk.onNight : tk.ink2);
+    final foreground = accent ? tk.ink : tk.ink2;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: em * .8 * .82, vertical: em * .3 * .82),
-      decoration: BoxDecoration(
-        color: volt ? tk.volt : (night ? const Color.fromRGBO(255, 255, 255, .07) : tk.surf),
-        borderRadius: BorderRadius.circular(PawnlyRadii.pill),
-        border: volt ? null : Border.all(color: night ? tk.nightBrd : tk.surfBrd),
-      ),
+      decoration: BoxDecoration(color: accent ? tk.wash : tk.soft, borderRadius: BorderRadius.circular(em * .5)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -190,7 +177,7 @@ class _TappableState extends State<Tappable> {
   }
 }
 
-/// Botão em pílula (`.pbtn`): preto por padrão, de vidro com [ghost]. [arrow] põe a setinha Volt.
+/// Botão (`.pbtn`): ciano por padrão, neutro com [ghost]. [arrow] põe a seta no fim.
 class PButton extends StatelessWidget {
   const PButton(
     this.label, {
@@ -215,27 +202,17 @@ class PButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final em = context.em;
-    final foreground = ghost ? tk.ink : tk.bg;
+    final foreground = ghost ? tk.ink : tk.onCy;
     final side = compact ? em * .6 : (em * 1.1).clamp(22.0, double.infinity);
     return Tappable(
       onTap: onPressed,
       child: Container(
         constraints: const BoxConstraints(minHeight: kTap),
-        padding: EdgeInsets.only(left: side, right: arrow ? side - em * .6 : side),
+        padding: EdgeInsets.symmetric(horizontal: side),
         decoration: BoxDecoration(
-          color: ghost ? tk.surf : tk.ink,
-          borderRadius: BorderRadius.circular(PawnlyRadii.pill),
-          border: ghost ? Border.all(color: tk.surfBrd) : null,
-          boxShadow: ghost
-              ? null
-              : [
-                  BoxShadow(
-                    color: const Color.fromRGBO(14, 14, 16, .55),
-                    offset: Offset(0, em * .9),
-                    blurRadius: em * 1.6,
-                    spreadRadius: -em * .9,
-                  ),
-                ],
+          color: ghost ? tk.soft : tk.cy,
+          borderRadius: BorderRadius.circular(em * PawnlyRadii.button),
+          border: ghost ? null : Border.all(color: tk.cye),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -247,19 +224,10 @@ class PButton extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: ts(context, weight: FontWeight.w600, color: foreground),
+                style: ts(context, weight: FontWeight.w500, color: foreground),
               ),
             ),
-            if (arrow) ...[
-              SizedBox(width: em * .5),
-              Container(
-                width: em * 1.9,
-                height: em * 1.9,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(color: tk.volt, shape: BoxShape.circle),
-                child: PIcon('arrow', size: em, color: tk.voltInk),
-              ),
-            ],
+            if (arrow) ...[SizedBox(width: em * .5), PIcon('arrow', size: em, color: foreground)],
           ],
         ),
       ),
@@ -303,14 +271,15 @@ class IconBtn extends StatelessWidget {
         width: side,
         height: side,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: tk.surf, shape: BoxShape.circle, border: Border.all(color: tk.surfBrd)),
+        decoration: BoxDecoration(color: tk.soft, shape: BoxShape.circle),
         child: PIcon(icon, size: context.em * 1.25, color: tk.ink),
       ),
     );
   }
 }
 
-/// Cartão de vidro (`.card`) ou noturno (`.card.n`, com o halo Volt no topo).
+/// Cartão (`.card`): branco com anel fino. Com [night] (`.card.n`) o conteúdo sabe que está no
+/// cartão de destaque.
 class GlassCard extends StatelessWidget {
   const GlassCard({super.key, required this.child, this.night = false, this.padding});
 
@@ -322,60 +291,20 @@ class GlassCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final em = context.em;
-    final radius = BorderRadius.circular(em * PawnlyRadii.card);
-    final inner = Padding(
-      padding: padding ?? EdgeInsets.symmetric(horizontal: em * 1.1, vertical: em),
-      child: child,
-    );
-    if (!night) {
-      return Container(
-        decoration: BoxDecoration(color: tk.surf, borderRadius: radius, border: Border.all(color: tk.surfBrd)),
-        child: inner,
-      );
-    }
-    return Pawnly(
-      tokens: tk,
-      em: em,
-      night: true,
-      child: ClipRRect(
-        borderRadius: radius,
-        child: Container(
-          decoration: BoxDecoration(color: tk.night, borderRadius: radius, border: Border.all(color: tk.nightBrd)),
-          child: CustomPaint(
-            painter: _NightHaloPainter(),
-            child: DefaultTextStyle.merge(style: TextStyle(color: tk.onNight), child: inner),
-          ),
-        ),
+    final card = Container(
+      decoration: BoxDecoration(
+        color: night ? tk.night : tk.surf,
+        borderRadius: BorderRadius.circular(PawnlyRadii.card),
+        boxShadow: ringShadow(tk),
+      ),
+      child: Padding(
+        padding: padding ?? EdgeInsets.symmetric(horizontal: em * 1.1, vertical: em),
+        child: child,
       ),
     );
+    if (!night) return card;
+    return Pawnly(tokens: tk, em: em, night: true, child: card);
   }
-}
-
-/// `.card.n::before`: radial-gradient(closest-side, rgba(182,255,59,.17), transparent), meio para fora do topo.
-class _NightHaloPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final area = Rect.fromLTWH(size.width * .05, -size.height * .45, size.width * .9, size.height);
-    paintEllipseGlow(canvas, area, const [Color.fromRGBO(182, 255, 59, .17), Color.fromRGBO(182, 255, 59, 0)], const [0, 1]);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-/// Pinta um gradiente radial elíptico que cabe em [area], como `radial-gradient` do CSS.
-void paintEllipseGlow(Canvas canvas, Rect area, List<Color> colors, List<double> stops) {
-  if (area.width <= 0 || area.height <= 0) return;
-  final radius = area.height / 2;
-  final center = area.center;
-  final paint = Paint()
-    ..shader = RadialGradient(colors: colors, stops: stops).createShader(Rect.fromCircle(center: center, radius: radius));
-  canvas.save();
-  canvas.translate(center.dx, center.dy);
-  canvas.scale(area.width / area.height, 1);
-  canvas.translate(-center.dx, -center.dy);
-  canvas.drawCircle(center, radius, paint);
-  canvas.restore();
 }
 
 /// Cabeçalho de tela (`.ah`): ícone ou marca, título, subtítulo e algo no fim.
@@ -403,7 +332,7 @@ class AppHeader extends StatelessWidget {
                   title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: ts(context, size: 1.4, weight: FontWeight.w600, height: 1.15, spacing: -.02),
+                  style: ts(context, size: 1.4, weight: FontWeight.w500, height: 1.15, spacing: -.02).copyWith(fontFamily: kDisplayFamily),
                 ),
               ),
               if (subtitle != null)
@@ -436,12 +365,12 @@ class Avatar extends StatelessWidget {
       height: side,
       alignment: Alignment.center,
       decoration: BoxDecoration(color: context.tk.ik, shape: BoxShape.circle),
-      child: Text(letter.toUpperCase(), style: ts(context, weight: FontWeight.w600, color: context.tk.ikFg)),
+      child: Text(letter.toUpperCase(), style: ts(context, weight: FontWeight.w500, color: context.tk.ikFg)),
     );
   }
 }
 
-/// Barra de progresso (`.prog`): preenchimento Volt.
+/// Barra de progresso (`.prog`): preenchimento ciano.
 class ProgressBar extends StatelessWidget {
   const ProgressBar({super.key, required this.value, required this.label});
 
@@ -460,13 +389,13 @@ class ProgressBar extends StatelessWidget {
         borderRadius: BorderRadius.circular(PawnlyRadii.pill),
         child: Container(
           height: context.em * .6,
-          color: context.onNight ? const Color.fromRGBO(255, 255, 255, .1) : tk.line,
+          color: tk.line,
           alignment: Alignment.centerLeft,
           child: FractionallySizedBox(
             widthFactor: shown,
             heightFactor: 1,
             child: DecoratedBox(
-              decoration: BoxDecoration(color: tk.volt, borderRadius: BorderRadius.circular(PawnlyRadii.pill)),
+              decoration: BoxDecoration(color: tk.cy, borderRadius: BorderRadius.circular(PawnlyRadii.pill)),
             ),
           ),
         ),
@@ -490,10 +419,10 @@ class FeedbackBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final em = context.em * .92;
-    final (background, border, foreground) = switch (tone) {
-      FeedbackTone.ok => (tk.volt, null, tk.voltInk),
-      FeedbackTone.no => (tk.surf2, tk.line, tk.ink),
-      FeedbackTone.info => (tk.surf, tk.surfBrd, tk.ink2),
+    final (background, foreground) = switch (tone) {
+      FeedbackTone.ok => (tk.wash, tk.ink),
+      FeedbackTone.no => (tk.soft, tk.ink),
+      FeedbackTone.info => (tk.surf, tk.ink2),
     };
     return Semantics(
       liveRegion: true,
@@ -501,8 +430,8 @@ class FeedbackBar extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: em * .9, vertical: em * .65),
         decoration: BoxDecoration(
           color: background,
-          borderRadius: BorderRadius.circular(context.em * PawnlyRadii.feedback),
-          border: border == null ? null : Border.all(color: border),
+          borderRadius: BorderRadius.circular(PawnlyRadii.feedback),
+          boxShadow: tone == FeedbackTone.info ? ringShadow(tk) : null,
         ),
         child: Row(
           children: [
@@ -530,12 +459,12 @@ class OfflineNotice extends StatelessWidget {
       liveRegion: true,
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: em, vertical: em * .6),
-        decoration: BoxDecoration(color: tk.night, borderRadius: BorderRadius.circular(PawnlyRadii.pill)),
+        decoration: BoxDecoration(color: tk.soot, borderRadius: BorderRadius.circular(PawnlyRadii.card)),
         child: Row(
           children: [
-            PIcon('wifioff', size: em * 1.2, color: tk.volt),
+            PIcon('wifioff', size: em * 1.2, color: tk.cy),
             SizedBox(width: em * .6),
-            Expanded(child: Text(text ?? T.offlineNotice, style: ts(context, size: .85, color: tk.onNight))),
+            Expanded(child: Text(text ?? T.offlineNotice, style: ts(context, size: .85, color: tk.onSoot))),
           ],
         ),
       ),
@@ -558,7 +487,7 @@ class SectionHeader extends StatelessWidget {
       children: [
         if (icon != null) ...[PIcon(icon!, size: em * 1.15, color: context.tk.ink3), SizedBox(width: em * .5)],
         Expanded(
-          child: Semantics(header: true, child: Text(title, style: ts(context, weight: FontWeight.w600))),
+          child: Semantics(header: true, child: Text(title, style: ts(context, weight: FontWeight.w500))),
         ),
         if (detail != null) Text(detail!, style: ts(context, size: .85, color: context.tk.ink3)),
       ],
@@ -581,7 +510,7 @@ class CardTitle extends StatelessWidget {
       children: [
         PIcon(icon, size: em * 1.15, color: context.fgMuted),
         SizedBox(width: em * .55),
-        Expanded(child: Text(title, style: ts(context, weight: FontWeight.w600))),
+        Expanded(child: Text(title, style: ts(context, weight: FontWeight.w500))),
         if (detail != null) Text(detail!, style: ts(context, size: .85, color: context.fgMuted)),
       ],
     );
@@ -616,12 +545,12 @@ class ActionRow extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: em * .7, vertical: em * .6),
         decoration: BoxDecoration(
           color: tk.surf,
-          borderRadius: BorderRadius.circular(em * PawnlyRadii.action),
-          border: Border.all(color: tk.surfBrd),
+          borderRadius: BorderRadius.circular(PawnlyRadii.action),
+          boxShadow: ringShadow(tk),
         ),
         child: Row(
           children: [
-            IcoSquare(icon, tone: primary ? IcoTone.ink : IcoTone.volt),
+            IcoSquare(icon, tone: primary ? IcoTone.ink : IcoTone.soft),
             SizedBox(width: em * .8),
             Expanded(
               child: Column(
@@ -633,7 +562,7 @@ class ActionRow extends StatelessWidget {
               ),
             ),
             SizedBox(width: em * .8),
-            _RoundMark('arrow', filled: primary),
+            _RoundMark('arrow', accent: primary),
           ],
         ),
       ),
@@ -643,29 +572,31 @@ class ActionRow extends StatelessWidget {
 
 /// O círculo no fim de uma linha (`.go`, `.st`).
 class _RoundMark extends StatelessWidget {
-  const _RoundMark(this.icon, {this.filled = false, this.volt = false, this.bare = false});
+  const _RoundMark(this.icon, {this.filled = false, this.accent = false, this.done = false, this.bare = false});
 
   final String icon;
   final bool filled;
-  final bool volt;
+  final bool accent;
+  final bool done;
   final bool bare;
 
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
     final side = context.em * 2;
-    final background = bare ? null : (volt ? tk.volt : (filled ? tk.ik : tk.surf2));
-    final foreground = volt ? tk.voltInk : (filled ? tk.ikFg : tk.ink2);
+    final (background, foreground) = accent
+        ? (tk.cy, tk.onCy)
+        : filled
+        ? (tk.soot, tk.onSoot)
+        : done
+        ? (tk.soft2, tk.ink)
+        : (tk.soft, tk.ink2);
     return Container(
       width: side,
       height: side,
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: background,
-        shape: BoxShape.circle,
-        border: bare || volt || filled ? null : Border.all(color: tk.line),
-      ),
-      child: PIcon(icon, size: context.em, color: foreground, strokeWidth: volt ? 3 : 2),
+      decoration: BoxDecoration(color: bare ? null : background, shape: BoxShape.circle),
+      child: PIcon(icon, size: context.em, color: bare ? tk.ink2 : foreground, strokeWidth: done ? 2.2 : 1.5),
     );
   }
 }
@@ -705,7 +636,7 @@ class ListRow extends StatelessWidget {
     final done = state == RowState.done;
     Widget? leading;
     if (icon != null) {
-      leading = IcoSquare(icon!, tone: done ? IcoTone.volt : (current ? IcoTone.ink : IcoTone.ghost));
+      leading = IcoSquare(icon!, tone: done ? IcoTone.soft : (current ? IcoTone.ink : IcoTone.ghost));
     } else if (number != null) {
       final side = em * 2.5;
       leading = Container(
@@ -713,22 +644,21 @@ class ListRow extends StatelessWidget {
         height: side,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: done ? tk.volt : (current ? tk.ik : tk.surf2),
-          borderRadius: BorderRadius.circular(em * .85),
-          border: done || current ? null : Border.all(color: tk.line),
+          color: done ? tk.soft2 : (current ? tk.soot : tk.soft),
+          borderRadius: BorderRadius.circular(4),
         ),
         child: done
-            ? PIcon('check', size: em, color: tk.voltInk, strokeWidth: 3)
-            : Text(number!, style: ts(context, weight: FontWeight.w600, color: current ? tk.ikFg : tk.ink2)),
+            ? PIcon('check', size: em, color: tk.ink, strokeWidth: 2.2)
+            : Text(number!, style: ts(context, weight: FontWeight.w500, color: current ? tk.onSoot : tk.ink2)),
       );
     }
     final row = Container(
       constraints: const BoxConstraints(minHeight: kTap),
       padding: EdgeInsets.symmetric(horizontal: em * .7, vertical: em * .6),
       decoration: BoxDecoration(
-        color: current ? tk.surf2 : tk.surf,
-        borderRadius: BorderRadius.circular(em * PawnlyRadii.row),
-        border: Border.all(color: current ? tk.ink : tk.surfBrd, width: current ? 1.5 : 1),
+        color: tk.surf,
+        borderRadius: BorderRadius.circular(PawnlyRadii.row),
+        boxShadow: current ? [BoxShadow(color: tk.cy, spreadRadius: 1.5)] : ringShadow(tk),
       ),
       child: Row(
         children: [
@@ -737,7 +667,7 @@ class ListRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: ts(context, weight: FontWeight.w600, height: 1.2)),
+                Text(title, style: ts(context, weight: FontWeight.w500, height: 1.2)),
                 if (detail != null)
                   Row(
                     children: [
@@ -753,7 +683,7 @@ class ListRow extends StatelessWidget {
           ),
           if (trailingIcon != null) ...[
             SizedBox(width: em * .8),
-            _RoundMark(trailingIcon!, volt: done, filled: current, bare: state == RowState.locked),
+            _RoundMark(trailingIcon!, done: done, filled: current, bare: state == RowState.locked),
           ],
         ],
       ),
@@ -793,8 +723,8 @@ class Field extends StatelessWidget {
     final tk = context.tk;
     final em = context.em;
     final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(PawnlyRadii.pill),
-      borderSide: BorderSide(color: tk.surfBrd),
+      borderRadius: BorderRadius.circular(PawnlyRadii.field),
+      borderSide: BorderSide(color: tk.brd2),
     );
     return Semantics(
       label: label,
@@ -821,7 +751,7 @@ class Field extends StatelessWidget {
           border: border,
           enabledBorder: border,
           disabledBorder: border,
-          focusedBorder: border.copyWith(borderSide: BorderSide(color: tk.ink, width: 1.5)),
+          focusedBorder: border.copyWith(borderSide: BorderSide(color: tk.cy, width: 2)),
         ),
       ),
     );
@@ -883,11 +813,11 @@ class SwitchRow extends StatelessWidget {
                 height: em * 2,
                 padding: EdgeInsets.all(em * .2),
                 alignment: value ? Alignment.centerRight : Alignment.centerLeft,
-                decoration: BoxDecoration(color: value ? tk.ink : tk.line, borderRadius: BorderRadius.circular(PawnlyRadii.pill)),
+                decoration: BoxDecoration(color: value ? tk.soot : tk.line, borderRadius: BorderRadius.circular(PawnlyRadii.pill)),
                 child: Container(
                   width: em * 1.6,
                   height: em * 1.6,
-                  decoration: BoxDecoration(color: value ? tk.volt : tk.chip, shape: BoxShape.circle),
+                  decoration: BoxDecoration(color: tk.surf, shape: BoxShape.circle),
                 ),
               ),
               SizedBox(width: em * .7),
@@ -919,9 +849,8 @@ class Segmented<V> extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(em * .3),
         decoration: BoxDecoration(
-          color: tk.surf,
-          borderRadius: BorderRadius.circular(PawnlyRadii.pill),
-          border: Border.all(color: tk.surfBrd),
+          color: tk.soft,
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
           children: [
@@ -935,12 +864,13 @@ class Segmented<V> extends StatelessWidget {
                     constraints: const BoxConstraints(minHeight: kTap),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: option == value ? tk.ink : null,
-                      borderRadius: BorderRadius.circular(PawnlyRadii.pill),
+                      color: option == value ? tk.surf : null,
+                      borderRadius: BorderRadius.circular(9),
+                      boxShadow: option == value ? ringShadow(tk) : null,
                     ),
                     child: Text(
                       text,
-                      style: ts(context, size: .9, weight: FontWeight.w500, color: option == value ? tk.bg : tk.ink2),
+                      style: ts(context, size: .9, weight: FontWeight.w500, color: option == value ? tk.ink : tk.ink2),
                     ),
                   ),
                 ),
@@ -953,7 +883,7 @@ class Segmented<V> extends StatelessWidget {
   }
 }
 
-/// Os oito níveis da CPU (`.lvl`): o escolhido fica Volt. Em tela estreita viram duas linhas de quatro.
+/// Os oito níveis da CPU (`.lvl`): o escolhido fica em tinta. Em tela estreita viram duas linhas de quatro.
 class LevelPicker extends StatelessWidget {
   const LevelPicker({super.key, required this.value, required this.onChanged, required this.names});
 
@@ -985,14 +915,13 @@ class LevelPicker extends StatelessWidget {
                     height: kTap,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: level == value ? tk.volt : tk.surf,
-                      borderRadius: BorderRadius.circular(PawnlyRadii.pill),
-                      border: level == value ? null : Border.all(color: tk.surfBrd),
+                      color: level == value ? tk.soot : tk.soft,
+                      borderRadius: BorderRadius.circular(8),
                     ),
                     child: ExcludeSemantics(
                       child: Text(
                         '$level',
-                        style: ts(context, size: .9, weight: FontWeight.w600, color: level == value ? tk.voltInk : tk.ink2),
+                        style: ts(context, size: .9, weight: FontWeight.w500, color: level == value ? tk.onSoot : tk.ink2),
                       ),
                     ),
                   ),
@@ -1005,7 +934,7 @@ class LevelPicker extends StatelessWidget {
   }
 }
 
-/// A lista de lances (`.mv`): pares numerados, com o último destacado em Volt (`.cur`).
+/// A lista de lances (`.mv`): pares numerados, com o último destacado (`.cur`).
 class MoveList extends StatelessWidget {
   const MoveList(this.sans, {super.key});
 
@@ -1031,12 +960,12 @@ class MoveList extends StatelessWidget {
             PIcon('list', size: em * 1.2, color: tk.ink3),
             if (sans.isEmpty) Text(T.noMovesYet, style: plain),
             for (var i = 0; i < sans.length; i++) ...[
-              if (i.isEven) Text('${i ~/ 2 + 1}.', style: plain.copyWith(fontWeight: FontWeight.w600, color: tk.ink)),
+              if (i.isEven) Text('${i ~/ 2 + 1}.', style: plain.copyWith(fontWeight: FontWeight.w500, color: tk.ink)),
               if (i == sans.length - 1)
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: em * .55),
-                  decoration: BoxDecoration(color: tk.volt, borderRadius: BorderRadius.circular(PawnlyRadii.pill)),
-                  child: Text(sans[i], style: plain.copyWith(fontWeight: FontWeight.w600, color: tk.voltInk)),
+                  decoration: BoxDecoration(color: tk.wash, borderRadius: BorderRadius.circular(4)),
+                  child: Text(sans[i], style: plain.copyWith(fontWeight: FontWeight.w500, color: tk.ink)),
                 )
               else
                 Text(sans[i], style: plain),
@@ -1069,7 +998,7 @@ class WeekRow extends StatelessWidget {
               Expanded(
                 child: Column(
                   children: [
-                    Text(T.weekdays[index % 7], style: ts(context, size: .72, color: tk.onNight2)),
+                    Text(T.weekdays[index % 7], style: ts(context, size: .72, color: tk.ink2)),
                     SizedBox(height: em * .3),
                     Container(
                       key: ValueKey('week-$index-${day.active ? 'on' : 'off'}'),
@@ -1077,16 +1006,16 @@ class WeekRow extends StatelessWidget {
                       height: em * 2.1,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: day.active ? tk.volt : null,
+                        color: day.active ? tk.soot : null,
                         shape: BoxShape.circle,
                         border: day.active
                             ? null
                             : Border.all(
-                                color: day.today ? tk.onNight : const Color.fromRGBO(255, 255, 255, .25),
+                                color: day.today ? tk.ink : tk.brd2,
                                 width: 1.5,
                               ),
                       ),
-                      child: day.active ? PIcon('check', size: em * 1.1, color: tk.voltInk, strokeWidth: 3) : null,
+                      child: day.active ? PIcon('check', size: em * 1.1, color: tk.onSoot, strokeWidth: 2.2) : null,
                     ),
                   ],
                 ),
@@ -1098,7 +1027,7 @@ class WeekRow extends StatelessWidget {
   }
 }
 
-/// O calendário de atividade (`.cal`): 7 colunas, dia ativo em Volt, hoje com contorno.
+/// O calendário de atividade (`.cal`): 7 colunas, dia ativo em tinta, hoje com contorno.
 class ActivityCalendar extends StatelessWidget {
   const ActivityCalendar({super.key, required this.days});
 
@@ -1128,8 +1057,8 @@ class ActivityCalendar extends StatelessWidget {
                       width: side,
                       height: side,
                       decoration: BoxDecoration(
-                        color: on ? tk.volt : (index == days.length - 1 ? null : tk.line),
-                        borderRadius: BorderRadius.circular(em * .5),
+                        color: on ? tk.soot : (index == days.length - 1 ? null : tk.line),
+                        borderRadius: BorderRadius.circular(4),
                         border: !on && index == days.length - 1 ? Border.all(color: tk.ink, width: 1.5) : null,
                       ),
                     ),
@@ -1268,121 +1197,57 @@ class TabsBar extends StatelessWidget {
     return Semantics(
       label: T.tabsLabel,
       container: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: radius,
-          boxShadow: [
-            BoxShadow(
-              color: const Color.fromRGBO(14, 14, 16, .5),
-              offset: Offset(0, em * 1.2),
-              blurRadius: em * 2,
-              spreadRadius: -em * 1.1,
-            ),
-          ],
-        ),
-        child: ClipRRect(
-          borderRadius: radius,
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-            child: Container(
-              padding: EdgeInsets.all(em * .3),
-              decoration: BoxDecoration(color: tk.navUp, borderRadius: radius, border: Border.all(color: tk.surfBrd)),
-              child: Row(
-                children: [
-                  for (final tab in AppTab.values)
-                    Expanded(
-                      child: Tappable(
-                        key: ValueKey('tab-${tab.name}'),
-                        onTap: () => onSelect(tab),
-                        selected: tab == current,
-                        child: Container(
-                          constraints: const BoxConstraints(minHeight: kTap),
-                          padding: EdgeInsets.symmetric(vertical: em * .25),
-                          decoration: BoxDecoration(
-                            color: tab == current ? tk.surf2 : null,
-                            borderRadius: radius,
-                            boxShadow: tab == current
-                                ? [
-                                    BoxShadow(
-                                      color: const Color.fromRGBO(14, 14, 16, .4),
-                                      offset: Offset(0, em * .5),
-                                      blurRadius: em,
-                                      spreadRadius: -em * .5,
-                                    ),
-                                  ]
-                                : null,
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              PIcon(tab.icon, size: em * .72 * 1.95, color: tk.ink),
-                              SizedBox(height: em * .72 * .12),
-                              Text(
-                                tab.label,
-                                maxLines: 1,
-                                style: ts(
-                                  context,
-                                  size: .72,
-                                  weight: tab == current ? FontWeight.w600 : FontWeight.w500,
-                                  height: 1.2,
-                                ),
-                              ),
-                            ],
+      child: Container(
+        padding: EdgeInsets.all(em * .3),
+        decoration: BoxDecoration(color: tk.surf, borderRadius: radius, boxShadow: ringShadow(tk)),
+        child: Row(
+          children: [
+            for (final tab in AppTab.values)
+              Expanded(
+                child: Tappable(
+                  key: ValueKey('tab-${tab.name}'),
+                  onTap: () => onSelect(tab),
+                  selected: tab == current,
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: kTap),
+                    padding: EdgeInsets.symmetric(vertical: em * .25),
+                    decoration: BoxDecoration(color: tab == current ? tk.soot : null, borderRadius: radius),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        PIcon(tab.icon, size: em * .72 * 1.95, color: tab == current ? tk.onSoot : tk.ink2),
+                        SizedBox(height: em * .72 * .12),
+                        Text(
+                          tab.label,
+                          maxLines: 1,
+                          style: ts(
+                            context,
+                            size: .72,
+                            weight: FontWeight.w500,
+                            color: tab == current ? tk.onSoot : tk.ink2,
+                            height: 1.2,
                           ),
                         ),
-                      ),
+                      ],
                     ),
-                ],
+                  ),
+                ),
               ),
-            ),
-          ),
+          ],
         ),
       ),
     );
   }
 }
 
-/// O chão do app (`.shell`): `--app-bg` com os dois halos Volt nos cantos.
+/// O chão do app (`.shell`): `--app-bg`, liso.
 class ShellBackground extends StatelessWidget {
   const ShellBackground({super.key, required this.child});
 
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: context.tk.appBg,
-    child: CustomPaint(painter: _ShellHaloPainter(context.tk), child: child),
-  );
-}
-
-class _ShellHaloPainter extends CustomPainter {
-  _ShellHaloPainter(this.tokens);
-
-  final PawnlyTokens tokens;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.save();
-    canvas.clipRect(Offset.zero & size);
-    // radial-gradient(120% 46% at 100% 0, var(--halo3), transparent 62%)
-    paintEllipseGlow(
-      canvas,
-      Rect.fromCenter(center: Offset(size.width, 0), width: size.width * 2.4, height: size.height * .92),
-      [tokens.halo3, tokens.halo3.withValues(alpha: 0)],
-      const [0, .62],
-    );
-    // radial-gradient(90% 40% at 0 100%, var(--halo2), transparent 60%)
-    paintEllipseGlow(
-      canvas,
-      Rect.fromCenter(center: Offset(0, size.height), width: size.width * 1.8, height: size.height * .8),
-      [tokens.halo2, tokens.halo2.withValues(alpha: 0)],
-      const [0, .6],
-    );
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_ShellHaloPainter oldDelegate) => oldDelegate.tokens != tokens;
+  Widget build(BuildContext context) => ColoredBox(color: context.tk.appBg, child: child);
 }
 
 /// Uma tela do app: o chão, o conteúdo em coluna com rolagem e, se pedido, as abas no rodapé.

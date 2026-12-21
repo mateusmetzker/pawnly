@@ -298,7 +298,7 @@ class _GameScreenState extends State<GameScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(T.yourColor, style: ts(context, weight: FontWeight.w600)),
+            Text(T.yourColor, style: ts(context, weight: FontWeight.w500)),
             SizedBox(height: em * .5),
             Segmented<String>(
               label: T.yourColor,
@@ -309,7 +309,7 @@ class _GameScreenState extends State<GameScreen> {
             SizedBox(height: em),
             Row(
               children: [
-                Expanded(child: Text(T.cpuLevel, style: ts(context, weight: FontWeight.w600))),
+                Expanded(child: Text(T.cpuLevel, style: ts(context, weight: FontWeight.w500))),
                 Text(
                   T.levelLine(_level, levelName(_level)),
                   key: const ValueKey('level-name'),
@@ -337,7 +337,7 @@ class _GameScreenState extends State<GameScreen> {
     return [
       _header(
         T.levelLine(doc.level, levelName(doc.level)),
-        trailing: Pill(yourTurn ? T.yourTurn : T.cpuTurn, key: const ValueKey('turn'), volt: yourTurn),
+        trailing: Pill(yourTurn ? T.yourTurn : T.cpuTurn, key: const ValueKey('turn'), accent: yourTurn),
       ),
       _board(doc, movable: canAct),
       MoveList([for (final san in _sans) sanPtBr(san)]),
@@ -443,7 +443,7 @@ class _GameScreenState extends State<GameScreen> {
               Text(
                 T.results[finish.result]!,
                 key: const ValueKey('game-result'),
-                style: ts(context, size: 2, weight: FontWeight.w600, height: 1.1, spacing: -.03),
+                style: ts(context, size: 2, weight: FontWeight.w500, height: 1.1, spacing: -.03),
               ),
               Text(
                 T.reasons[finish.reason]!,

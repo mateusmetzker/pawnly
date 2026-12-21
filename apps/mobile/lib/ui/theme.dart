@@ -98,8 +98,8 @@ ThemeData materialThemeFor(PawnlyTokens tokens) => ThemeData(
     brightness: tokens.dark ? Brightness.dark : Brightness.light,
     primary: tokens.ink,
     onPrimary: tokens.bg,
-    secondary: tokens.volt,
-    onSecondary: tokens.voltInk,
+    secondary: tokens.cy,
+    onSecondary: tokens.onCy,
     error: tokens.ink,
     onError: tokens.bg,
     surface: tokens.appBg,
@@ -109,7 +109,7 @@ ThemeData materialThemeFor(PawnlyTokens tokens) => ThemeData(
   highlightColor: Colors.transparent,
   textSelectionTheme: TextSelectionThemeData(
     cursorColor: tokens.ink,
-    selectionColor: tokens.halo,
+    selectionColor: tokens.wash,
     selectionHandleColor: tokens.ink,
   ),
 );

@@ -50,7 +50,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
           subtitle: pending > 0 ? T.pendingCount(pending) : (snapshot != null && snapshot.isEmpty ? T.newAccount : T.syncedNow),
           trailing: pending > 0 || state.offline
               ? const Pill(T.waitingNetwork, key: ValueKey('sync-pill'), icon: 'wifioff')
-              : const Pill(T.upToDate, key: ValueKey('sync-pill'), icon: 'check', volt: true),
+              : const Pill(T.upToDate, key: ValueKey('sync-pill'), icon: 'check', accent: true),
         ),
         if (state.offline) const OfflineNotice(),
         if (snapshot == null) LoadError(text: T.noSnapshot, onRetry: state.sync) else ..._progress(context, snapshot),
@@ -112,10 +112,10 @@ class _ProgressScreenState extends State<ProgressScreen> {
                       child: Text(
                         '${snapshot.puzzleRating}',
                         key: const ValueKey('progress-rating'),
-                        style: ts(context, size: 2, weight: FontWeight.w600, height: 1.2, spacing: -.04),
+                        style: ts(context, size: 2, weight: FontWeight.w500, height: 1.2, spacing: -.04),
                       ),
                     ),
-                    Pill(T.weekGain(snapshot.puzzleWeekGain), volt: true),
+                    Pill(T.weekGain(snapshot.puzzleWeekGain), accent: true),
                     SizedBox(height: em * .35),
                     Text(
                       T.levelLine(snapshot.level, levelName(snapshot.level)),
@@ -139,7 +139,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                           children: [
                             TextSpan(
                               text: '${snapshot.openingsSeen}',
-                              style: ts(context, size: 2, weight: FontWeight.w600, height: 1.2, spacing: -.04),
+                              style: ts(context, size: 2, weight: FontWeight.w500, height: 1.2, spacing: -.04),
                             ),
                             TextSpan(text: ' / ${snapshot.openingsTotal}', style: ts(context, color: context.tk.ink3)),
                           ],
@@ -202,7 +202,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(T.account, style: ts(context, weight: FontWeight.w600, height: 1.25)),
+                    Text(T.account, style: ts(context, weight: FontWeight.w500, height: 1.25)),
                     Text(
                       email,
                       key: const ValueKey('account-email'),

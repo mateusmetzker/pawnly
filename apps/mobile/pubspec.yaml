@@ -30,13 +30,15 @@ dependency_overrides:
 flutter:
   uses-material-design: false
   fonts:
-    - family: Outfit
+    - family: Inter
       fonts:
-        - asset: assets/fonts/outfit-400.ttf
+        - asset: assets/fonts/inter-400.ttf
           weight: 400
-        - asset: assets/fonts/outfit-500.ttf
+        - asset: assets/fonts/inter-500.ttf
           weight: 500
-        - asset: assets/fonts/outfit-600.ttf
+        - asset: assets/fonts/inter-600.ttf
           weight: 600
-        - asset: assets/fonts/outfit-700.ttf
-          weight: 700
+    - family: Inter Tight
+      fonts:
+        - asset: assets/fonts/inter-tight-500.ttf
+          weight: 500

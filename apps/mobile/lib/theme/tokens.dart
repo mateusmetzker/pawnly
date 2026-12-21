@@ -1,10 +1,9 @@
 import 'package:flutter/widgets.dart';
 
-/// Tokens do design system do Pawnly (estilo Minimal Planner): os mesmos nomes e valores de
-/// `apps/web/src/styles/tokens.css`. Um teste de paridade lê o CSS e falha se algo divergir.
+/// Tokens do design system do Pawnly: os mesmos nomes e valores de `apps/web/src/styles/tokens.css`.
+/// Um teste de paridade lê o CSS e falha se algo divergir.
 ///
-/// Chão cinza-claro, vidro fosco, pílulas pretas e Volt só como preenchimento, nunca como cor
-/// de texto sobre fundo claro.
+/// Pedra quente, filetes e um único ciano, que só entra como preenchimento de ação e progresso.
 @immutable
 class PawnlyTokens {
   const PawnlyTokens({
@@ -16,6 +15,8 @@ class PawnlyTokens {
     required this.chip,
     required this.solid,
     required this.surfBrd,
+    required this.brd2,
+    required this.ash,
     required this.hi,
     required this.ink,
     required this.ink2,
@@ -26,18 +27,21 @@ class PawnlyTokens {
     required this.nightBrd,
     required this.onNight,
     required this.onNight2,
-    required this.volt,
-    required this.voltInk,
+    required this.tint,
+    required this.cy,
+    required this.cye,
+    required this.wash,
+    required this.onCy,
+    required this.soot,
+    required this.onSoot,
     required this.appBg,
+    required this.soft,
+    required this.soft2,
     required this.ik0,
     required this.ikf0,
     required this.ik,
     required this.ikFg,
-    required this.mkBg,
-    required this.mkRim,
-    required this.halo,
-    required this.halo2,
-    required this.halo3,
+    required this.mkInk,
     required this.navUp,
     required this.sqL,
     required this.sqD,
@@ -48,94 +52,138 @@ class PawnlyTokens {
   });
 
   final bool dark;
-  final Color bg, bg2, surf, surf2, chip, solid, surfBrd, hi, ink, ink2, ink3, line;
-  final Color night, night2, nightBrd, onNight, onNight2, volt, voltInk, appBg;
-  final Color ik0, ikf0, ik, ikFg, mkBg, mkRim, halo, halo2, halo3, navUp;
-  final Color sqL, sqD, pcL, pcD, pcStroke, pcDStroke;
-
-  static const Color _volt = Color(0xFFB6FF3B);
-  static const Color _ink = Color(0xFF0E0E10);
+  final Color bg;
+  final Color bg2;
+  final Color surf;
+  final Color surf2;
+  final Color chip;
+  final Color solid;
+  final Color surfBrd;
+  final Color brd2;
+  final Color ash;
+  final Color hi;
+  final Color ink;
+  final Color ink2;
+  final Color ink3;
+  final Color line;
+  final Color night;
+  final Color night2;
+  final Color nightBrd;
+  final Color onNight;
+  final Color onNight2;
+  final Color tint;
+  final Color cy;
+  final Color cye;
+  final Color wash;
+  final Color onCy;
+  final Color soot;
+  final Color onSoot;
+  final Color appBg;
+  final Color soft;
+  final Color soft2;
+  final Color ik0;
+  final Color ikf0;
+  final Color ik;
+  final Color ikFg;
+  final Color mkInk;
+  final Color navUp;
+  final Color sqL;
+  final Color sqD;
+  final Color pcL;
+  final Color pcD;
+  final Color pcStroke;
+  final Color pcDStroke;
 
   /// `:root` de tokens.css.
   static const PawnlyTokens light = PawnlyTokens(
     dark: false,
-    bg: Color(0xFFEBEBED),
-    bg2: Color(0xFFE1E1E4),
-    surf: Color.fromRGBO(255, 255, 255, .62),
-    surf2: Color.fromRGBO(255, 255, 255, .85),
-    chip: Color(0xFFFBFBFC),
-    solid: Color(0xFFF6F6F8),
-    surfBrd: Color.fromRGBO(255, 255, 255, .95),
-    hi: Color.fromRGBO(255, 255, 255, .8),
-    ink: _ink,
-    ink2: Color(0xFF45464C),
-    ink3: Color(0xFF64656C),
-    line: Color.fromRGBO(14, 14, 16, .1),
-    night: Color(0xFF0C0C0D),
-    night2: Color(0xFF18181A),
-    nightBrd: Color.fromRGBO(255, 255, 255, .09),
-    onNight: Color(0xFFF4F4F5),
-    onNight2: Color(0xFFA9AAB1),
-    volt: _volt,
-    voltInk: _ink,
-    appBg: Color(0xFFE8E8EA),
-    ik0: _ink,
-    ikf0: _volt,
-    ik: _ink,
-    ikFg: _volt,
-    mkBg: _ink,
-    mkRim: Color(0x00000000),
-    halo: Color.fromRGBO(182, 255, 59, .34),
-    halo2: Color.fromRGBO(182, 255, 59, .1),
-    halo3: Color.fromRGBO(182, 255, 59, .2),
-    navUp: Color.fromRGBO(255, 255, 255, .85),
-    sqL: Color(0xFFF6F6F8),
-    sqD: Color(0xFFB3B4BC),
-    pcL: Color(0xFFFCFCFD),
-    pcD: Color(0xFF18181A),
-    pcStroke: _ink,
-    pcDStroke: Color.fromRGBO(255, 255, 255, .72),
+    bg: Color(0xFFFAFAF9),
+    bg2: Color(0xFFF5F5F4),
+    surf: Color(0xFFFFFFFF),
+    surf2: Color(0xFFFFFFFF),
+    chip: Color(0xFFFFFFFF),
+    solid: Color(0xFFFFFFFF),
+    surfBrd: Color(0xFFE8E6E5),
+    brd2: Color(0xFFD6D3D1),
+    ash: Color(0xFFA8A29E),
+    hi: Color(0x00000000),
+    ink: Color(0xFF0C0A09),
+    ink2: Color(0xFF78716C),
+    ink3: Color(0xFF78716C),
+    line: Color(0xFFE8E6E5),
+    night: Color(0xFFFFFFFF),
+    night2: Color(0xFFFFFFFF),
+    nightBrd: Color(0xFFE8E6E5),
+    onNight: Color(0xFF0C0A09),
+    onNight2: Color(0xFF78716C),
+    tint: Color(0xFFF5F5F4),
+    cy: Color(0xFF3BA6F1),
+    cye: Color(0xFF3398E1),
+    wash: Color(0xFFC1E1F7),
+    onCy: Color(0xFF0C0A09),
+    soot: Color(0xFF1C1917),
+    onSoot: Color(0xFFFFFFFF),
+    appBg: Color(0xFFFAFAF9),
+    soft: Color(0xFFF0EFEE),
+    soft2: Color(0xFFE8E6E5),
+    ik0: Color(0xFF1C1917),
+    ikf0: Color(0xFFFFFFFF),
+    ik: Color(0xFF1C1917),
+    ikFg: Color(0xFFFFFFFF),
+    mkInk: Color(0xFF0C0A09),
+    navUp: Color(0xFFFFFFFF),
+    sqL: Color(0xFFFFFFFF),
+    sqD: Color(0xFFD6D3D1),
+    pcL: Color(0xFFFFFFFF),
+    pcD: Color(0xFF1C1917),
+    pcStroke: Color(0xFF0C0A09),
+    pcDStroke: Color(0xFF0C0A09),
   );
 
   /// `[data-theme=dark]` de tokens.css, por cima de `:root`.
   static const PawnlyTokens darkTheme = PawnlyTokens(
     dark: true,
-    bg: Color(0xFF0E0E10),
-    bg2: Color(0xFF141416),
-    surf: Color.fromRGBO(255, 255, 255, .05),
-    surf2: Color.fromRGBO(255, 255, 255, .08),
-    chip: Color(0xFF1D1D20),
-    solid: Color(0xFF1A1A1D),
-    surfBrd: Color.fromRGBO(255, 255, 255, .09),
-    hi: Color.fromRGBO(255, 255, 255, .07),
-    ink: Color(0xFFF3F3F4),
-    ink2: Color(0xFFC0C1C7),
-    ink3: Color(0xFF93949B),
-    line: Color.fromRGBO(255, 255, 255, .1),
-    night: Color(0xFF18181B),
-    night2: Color(0xFF222226),
-    nightBrd: Color.fromRGBO(255, 255, 255, .09),
-    onNight: Color(0xFFF4F4F5),
-    onNight2: Color(0xFFA9AAB1),
-    volt: _volt,
-    voltInk: _ink,
-    appBg: Color(0xFF131315),
-    ik0: _volt,
-    ikf0: _ink,
-    ik: _volt,
-    ikFg: _ink,
-    mkBg: Color(0xFF1C1C1F),
-    mkRim: Color(0xFF2A2B30),
-    halo: Color.fromRGBO(182, 255, 59, .17),
-    halo2: Color.fromRGBO(182, 255, 59, .05),
-    halo3: Color.fromRGBO(182, 255, 59, .1),
-    navUp: Color.fromRGBO(24, 24, 27, .78),
-    sqL: Color(0xFF56575F),
-    sqD: Color(0xFF2B2B30),
-    pcL: Color(0xFFFCFCFD),
-    pcD: Color(0xFF0E0E10),
-    pcStroke: _ink,
-    pcDStroke: Color.fromRGBO(255, 255, 255, .6),
+    bg: Color(0xFF0C0A09),
+    bg2: Color(0xFF1C1917),
+    surf: Color(0xFF1C1917),
+    surf2: Color(0xFF1C1917),
+    chip: Color(0xFF1C1917),
+    solid: Color(0xFF1C1917),
+    surfBrd: Color(0xFF292524),
+    brd2: Color(0xFF44403C),
+    ash: Color(0xFF78716C),
+    hi: Color(0x00000000),
+    ink: Color(0xFFFAFAF9),
+    ink2: Color(0xFFA8A29E),
+    ink3: Color(0xFFA8A29E),
+    line: Color(0xFF292524),
+    night: Color(0xFF1C1917),
+    night2: Color(0xFF1C1917),
+    nightBrd: Color(0xFF292524),
+    onNight: Color(0xFFFAFAF9),
+    onNight2: Color(0xFFA8A29E),
+    tint: Color(0xFF292524),
+    cy: Color(0xFF3BA6F1),
+    cye: Color(0xFF3398E1),
+    wash: Color(0xFF163B57),
+    onCy: Color(0xFF0C0A09),
+    soot: Color(0xFFFAFAF9),
+    onSoot: Color(0xFF0C0A09),
+    appBg: Color(0xFF0C0A09),
+    soft: Color(0xFF292524),
+    soft2: Color(0xFF3A3532),
+    ik0: Color(0xFFFAFAF9),
+    ikf0: Color(0xFF0C0A09),
+    ik: Color(0xFFFAFAF9),
+    ikFg: Color(0xFF0C0A09),
+    mkInk: Color(0xFFFAFAF9),
+    navUp: Color(0xFF1C1917),
+    sqL: Color(0xFFA8A29E),
+    sqD: Color(0xFF57534E),
+    pcL: Color(0xFFFFFFFF),
+    pcD: Color(0xFF1C1917),
+    pcStroke: Color(0xFF0C0A09),
+    pcDStroke: Color(0xFFE8E6E5),
   );
 
   /// Os tokens pelo nome da variável CSS, para o teste de paridade com tokens.css.
@@ -147,6 +195,8 @@ class PawnlyTokens {
     '--chip': chip,
     '--solid': solid,
     '--surf-brd': surfBrd,
+    '--brd2': brd2,
+    '--ash': ash,
     '--hi': hi,
     '--ink': ink,
     '--ink2': ink2,
@@ -157,18 +207,21 @@ class PawnlyTokens {
     '--night-brd': nightBrd,
     '--on-night': onNight,
     '--on-night2': onNight2,
-    '--volt': volt,
-    '--volt-ink': voltInk,
+    '--tint': tint,
+    '--cy': cy,
+    '--cye': cye,
+    '--wash': wash,
+    '--on-cy': onCy,
+    '--soot': soot,
+    '--on-soot': onSoot,
     '--app-bg': appBg,
+    '--soft': soft,
+    '--soft2': soft2,
     '--ik0': ik0,
     '--ikf0': ikf0,
     '--ik': ik,
     '--ik-fg': ikFg,
-    '--mk-bg': mkBg,
-    '--mk-rim': mkRim,
-    '--halo': halo,
-    '--halo2': halo2,
-    '--halo3': halo3,
+    '--mk-ink': mkInk,
     '--nav-up': navUp,
     '--sq-l': sqL,
     '--sq-d': sqD,
@@ -179,8 +232,11 @@ class PawnlyTokens {
   };
 }
 
-/// `--font`: Outfit, empacotada no app (sem rede).
-const String kFontFamily = 'Outfit';
+/// `--font`: Inter, empacotada no app (sem rede).
+const String kFontFamily = 'Inter';
+
+/// `--display`: Inter Tight, a dos títulos.
+const String kDisplayFamily = 'Inter Tight';
 
 /// `--tap`: alvo de toque mínimo, em px lógicos.
 const double kTap = 44;
@@ -188,14 +244,27 @@ const double kTap = 44;
 /// `--ease`: cubic-bezier(.23,1,.32,1).
 const Cubic kEase = Cubic(.23, 1, .32, 1);
 
-/// Raios dos componentes, em `em`, iguais aos de `apps/web/src/styles/components.css`.
-/// Pílulas (botões, abas, campos, etiquetas) usam [pill].
+/// Raios dos componentes, iguais aos do CSS da web: em px lógicos, menos [button], em `em`.
+/// Abas e navegação usam [pill].
 abstract final class PawnlyRadii {
   static const double pill = 999;
-  static const double card = 1.6;
-  static const double row = 1.45;
-  static const double action = 1.5;
-  static const double feedback = 1.2;
-  static const double balloon = 1.3;
-  static const double board = 1.1;
+  static const double card = 10;
+  static const double row = 10;
+  static const double action = 10;
+  static const double feedback = 10;
+  static const double balloon = 10;
+  static const double board = 6;
+  static const double button = .8;
+  static const double field = 6;
 }
+
+/// `--ring`: o anel fino e a sombra curta no lugar da borda.
+List<BoxShadow> ringShadow(PawnlyTokens tokens) => tokens.dark
+    ? const [
+        BoxShadow(color: Color.fromRGBO(255, 255, 255, .07), spreadRadius: 1),
+        BoxShadow(color: Color.fromRGBO(0, 0, 0, .4), offset: Offset(0, 1), blurRadius: 2),
+      ]
+    : const [
+        BoxShadow(color: Color.fromRGBO(12, 10, 9, .07), spreadRadius: 1),
+        BoxShadow(color: Color.fromRGBO(12, 10, 9, .04), offset: Offset(0, 2), blurRadius: 4),
+      ];

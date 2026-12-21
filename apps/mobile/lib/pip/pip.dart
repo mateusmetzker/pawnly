@@ -17,7 +17,7 @@ String _paint(String attribute, Color color) {
 }
 
 /// O SVG de uma camada do Pip. As classes do sprite viram atributos, com as cores do tema:
-/// corpo em Ink (claro no tema escuro), rosto na cor do fundo e os detalhes em Volt.
+/// adesivo de traço, com o corpo na cor do cartão, contorno em tinta e detalhes em pedra.
 String pipSvg(Iterable<PipShape> shapes, {required Color body, required Color face, required Color shadow}) {
   final buffer = StringBuffer(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${kPipWidth.toInt()} ${kPipHeight.toInt()}">',
@@ -25,19 +25,23 @@ String pipSvg(Iterable<PipShape> shapes, {required Color body, required Color fa
   for (final shape in shapes) {
     final classes = shape.cls.split(' ');
     final style = <String>[];
-    if (classes.contains('pb')) style.add(_paint('fill', body));
+    if (classes.contains('pb')) {
+      style.add(_paint('fill', body));
+      // O brilho do olho (`.pip-e .pb`) não leva contorno.
+      if (shape.layer != PipLayer.eyes) style.add('${_paint('stroke', face)} stroke-width="2.4" stroke-linejoin="round"');
+    }
     if (classes.contains('pf')) style.add(_paint('fill', face));
-    if (classes.contains('pv')) style.add('fill="#b6ff3b"');
+    if (classes.contains('pv')) style.add('fill="#d6d3d1"');
     if (classes.contains('pip-sh')) style.add(_paint('fill', shadow));
     if (classes.contains('pvs')) {
-      style.add('${_paint('stroke', body)} stroke-linejoin="round"');
+      style.add('${_paint('stroke', face)} stroke-linejoin="round"');
       if (!shape.attrs.containsKey('stroke-width')) style.add('stroke-width="2.4"');
     }
     if (classes.contains('pfs')) {
       style.add('fill="none" ${_paint('stroke', face)} stroke-width="3" stroke-linecap="round" stroke-linejoin="round"');
     }
     if (classes.contains('pzs')) {
-      style.add('fill="none" ${_paint('stroke', body)} stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"');
+      style.add('fill="none" ${_paint('stroke', face)} stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"');
     }
     final attrs = [for (final entry in shape.attrs.entries) '${entry.key}="${entry.value}"'].join(' ');
     buffer.write('<${shape.tag} $attrs ${style.join(' ')}/>');
@@ -131,10 +135,9 @@ class _PipState extends State<Pip> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final night = context.onNight;
-    final body = night ? tk.onNight : tk.ink;
-    final face = night ? tk.night : tk.bg;
-    final shadow = night ? const Color.fromRGBO(255, 255, 255, .08) : tk.line;
+    final body = tk.surf;
+    final face = tk.ink;
+    const shadow = Color(0x00000000);
     final width = context.em * widget.size.em;
     final height = width * kPipHeight / kPipWidth;
     final scale = width / kPipWidth;
@@ -187,10 +190,10 @@ class _PipState extends State<Pip> with SingleTickerProviderStateMixin {
 }
 
 enum SayTone {
-  /// Balão de vidro.
+  /// Balão claro.
   plain,
 
-  /// Balão Volt, para o acerto.
+  /// Balão azul claro, para o acerto.
   ok,
 }
 
@@ -210,20 +213,18 @@ class PipBalloon extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final em = context.em * .92;
-    final night = context.onNight;
     final ok = tone == SayTone.ok;
-    final background = ok ? tk.volt : (night ? const Color.fromRGBO(255, 255, 255, .08) : tk.surf2);
-    final border = ok ? null : (night ? tk.nightBrd : tk.surfBrd);
-    final foreground = ok ? tk.voltInk : (night ? tk.onNight : tk.ink);
+    final background = ok ? tk.wash : (context.onNight ? tk.tint : tk.surf);
+    final border = ok || context.onNight ? null : tk.line;
+    final foreground = tk.ink;
     return CustomPaint(
       painter: _BalloonPainter(
         fill: background,
         stroke: border,
-        radius: context.em * PawnlyRadii.balloon,
+        radius: PawnlyRadii.balloon,
         tail: em * .42,
         tailUp: tailUp,
-        // Sem sombra dentro de cartão noturno, como `.say.nt`.
-        shadow: night ? null : const Color.fromRGBO(14, 14, 16, .16),
+        shadow: null,
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: em * .9, vertical: em * .6),

@@ -293,7 +293,7 @@ class _PromotionPicker extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(T.promotionTitle, style: ts(context, size: .95, weight: FontWeight.w600)),
+                Text(T.promotionTitle, style: ts(context, size: .95, weight: FontWeight.w500)),
                 SizedBox(height: em * .6),
                 Row(
                   mainAxisSize: MainAxisSize.min,
@@ -377,7 +377,7 @@ class _BoardPainter extends CustomPainter {
       }
     }
     // .hl: as casas do último lance, em Volt.
-    final highlight = Paint()..color = tokens.volt.withValues(alpha: .7);
+    final highlight = Paint()..color = tokens.cy.withValues(alpha: .35);
     for (final square in highlights) {
       final (col, row) = cellOf(square);
       canvas.drawRect(Rect.fromLTWH(col * 10 * unit, row * 10 * unit, 10 * unit, 10 * unit), highlight);
@@ -385,9 +385,9 @@ class _BoardPainter extends CustomPainter {
     // .co: coordenadas no canto das casas.
     final coord = TextStyle(
       fontFamily: kFontFamily,
-      fontWeight: FontWeight.w600,
+      fontWeight: FontWeight.w500,
       fontSize: 1.7 * unit,
-      color: tokens.ink3.withValues(alpha: .8),
+      color: const Color(0xFF57534E).withValues(alpha: .8),
       height: 1,
     );
     for (var i = 0; i < 8; i++) {
@@ -404,7 +404,7 @@ class _BoardPainter extends CustomPainter {
           Radius.circular(1.5 * unit),
         ),
         Paint()
-          ..color = tokens.volt
+          ..color = tokens.cy
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.2 * unit,
       );
@@ -439,7 +439,7 @@ class _BoardPainter extends CustomPainter {
     final hint = target;
     if (hint != null) {
       final center = _center(hint, unit);
-      canvas.drawCircle(center, 2.2 * unit, Paint()..color = tokens.volt.withValues(alpha: .95));
+      canvas.drawCircle(center, 2.2 * unit, Paint()..color = tokens.cy.withValues(alpha: .95));
       canvas.drawCircle(
         center,
         2.2 * unit,
@@ -459,7 +459,7 @@ class _BoardPainter extends CustomPainter {
         final u = (b - a) / length;
         final n = Offset(-u.dy, u.dx);
         final stroke = Paint()
-          ..color = tokens.volt.withValues(alpha: .95)
+          ..color = tokens.cy.withValues(alpha: .95)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.7 * unit
           ..strokeCap = StrokeCap.round
@@ -508,11 +508,11 @@ class BoardFrame extends StatelessWidget {
         // Em tela larga (tablet), o tabuleiro para de crescer e ganha os cantos arredondados.
         final limit = math.min(box.maxWidth, context.em * 37);
         final bleed = limit >= box.maxWidth;
-        final radius = BorderRadius.circular(bleed ? 0 : context.em * PawnlyRadii.board);
+        final radius = BorderRadius.circular(bleed ? 0 : PawnlyRadii.board);
         return Center(
           child: Container(
             width: limit,
-            foregroundDecoration: BoxDecoration(borderRadius: radius, border: Border.all(color: tk.line)),
+            foregroundDecoration: BoxDecoration(borderRadius: radius, border: Border.all(color: tk.brd2)),
             child: ClipRRect(borderRadius: radius, child: child),
           ),
         );

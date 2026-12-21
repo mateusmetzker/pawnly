@@ -204,7 +204,7 @@ class _TrainingState extends State<_Training> {
                   child: Text.rich(
                     TextSpan(
                       children: [
-                        TextSpan(text: '${T.offBookTitle} ', style: ts(context, size: .92, weight: FontWeight.w600)),
+                        TextSpan(text: '${T.offBookTitle} ', style: ts(context, size: .92, weight: FontWeight.w500)),
                         TextSpan(
                           text: T.offBookMove(_numbered(state.ply, book.san), book.why),
                           style: ts(context, size: .92, color: context.tk.ink3),
@@ -231,7 +231,7 @@ class _TrainingState extends State<_Training> {
               child: Text.rich(
                 TextSpan(
                   children: [
-                    TextSpan(text: '${T.yourMove(sanPtBr(yourLast.san))} ', style: ts(context, size: .92, weight: FontWeight.w600)),
+                    TextSpan(text: '${T.yourMove(sanPtBr(yourLast.san))} ', style: ts(context, size: .92, weight: FontWeight.w500)),
                     TextSpan(text: yourLast.why, style: ts(context, size: .92, color: context.tk.ink3)),
                   ],
                 ),
@@ -248,12 +248,12 @@ class _TrainingState extends State<_Training> {
                   children: [
                     Row(
                       children: [
-                        const Pill(T.cpu, icon: 'cpu', volt: true),
+                        const Pill(T.cpu, icon: 'cpu', accent: true),
                         SizedBox(width: context.em * .7),
                         Expanded(
                           child: Text(
                             T.cpuPlayed(sanPtBr(cpuLast.san), variation.name),
-                            style: ts(context, weight: FontWeight.w600),
+                            style: ts(context, weight: FontWeight.w500),
                           ),
                         ),
                       ],
@@ -314,7 +314,7 @@ class _TrainingState extends State<_Training> {
         header: true,
         child: Text(
           state.completed ? T.lineDoneTitle : T.lineLeftTitle,
-          style: ts(context, size: 1.2, weight: FontWeight.w600),
+          style: ts(context, size: 1.2, weight: FontWeight.w500),
         ),
       ),
       PipSay(
@@ -347,8 +347,8 @@ class _TrainingState extends State<_Training> {
                     width: em * 1.3,
                     height: em * 1.3,
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(color: context.tk.volt, shape: BoxShape.circle),
-                    child: PIcon('check', size: em * .8, color: context.tk.voltInk, strokeWidth: 3),
+                    decoration: BoxDecoration(color: context.tk.soot, shape: BoxShape.circle),
+                    child: PIcon('check', size: em * .8, color: context.tk.onSoot, strokeWidth: 2.2),
                   ),
                   SizedBox(width: em * .6),
                   Expanded(child: Text(idea, style: ts(context, size: .92))),
