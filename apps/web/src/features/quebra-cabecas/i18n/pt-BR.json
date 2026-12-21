@@ -1,0 +1,98 @@
+{
+  "quebra-cabecas": {
+    "nav": "Quebra-cabeças",
+    "title": "Quebra-cabeça",
+    "subtitleGoal": "{turn} · {goal}",
+    "goal": {
+      "mate": "Mate em {moves}"
+    },
+    "find": {
+      "white": "Encontre o melhor lance para as Brancas.",
+      "black": "Encontre o melhor lance para as Pretas."
+    },
+    "board": "Quebra-cabeça, {turn}",
+    "rating": "Rating",
+    "delta": "+{delta}",
+    "misses": "Erros: {count}",
+    "source": "Fonte: {source} · {license}",
+    "sourceName": {
+      "lichess": "Lichess"
+    },
+    "licenseName": {
+      "cc0": "CC0"
+    },
+    "hint": "Dica",
+    "next": "Próximo",
+    "saveFailed": "Não deu para guardar o resultado neste aparelho.",
+    "saveRetry": "Tentar de novo",
+    "noneDownloaded": "Nenhum baixado",
+    "retry": "Tentar de novo",
+    "pip": {
+      "wrong": "Não foi dessa vez, tente de novo.",
+      "hint": "Dica: mova a peça de {square} ({piece}).",
+      "solvedMate": "Xeque-mate, resolvido sem ajuda!",
+      "solvedClean": "Resolvido sem ajuda, muito bem!",
+      "solvedRetry": "Resolvido! Tentar de novo valeu a pena.",
+      "solvedHelp": "Resolvido com ajuda. A dica também ensina.",
+      "offline": "Sem internet e sem quebra-cabeças baixados, conecte-se para baixar 20.",
+      "none": "Não achei quebra-cabeças para o seu rating agora. Tente de novo daqui a pouco."
+    },
+    "chart": {
+      "title": "Seu rating",
+      "last": {
+        "one": "último quebra-cabeça",
+        "other": "últimos {count}"
+      },
+      "label": {
+        "one": "Rating no último quebra-cabeça: de {from} para {to}",
+        "other": "Rating nos últimos {count} quebra-cabeças: de {from} para {to}"
+      }
+    },
+    "recent": {
+      "title": "Recentes",
+      "count": "{count} de {max}",
+      "clean": "+{delta} · {when}",
+      "retry": "+{delta} · com erro · {when}",
+      "help": "+{delta} · resolvido com ajuda · {when}",
+      "today": "hoje",
+      "yesterday": "ontem",
+      "daysAgo": "há {count} dias",
+      "other": "Tática"
+    },
+    "theme": {
+      "fork": "Garfo",
+      "pin": "Cravada",
+      "skewer": "Espeto",
+      "discoveredAttack": "Ataque descoberto",
+      "discoveredCheck": "Xeque descoberto",
+      "doubleCheck": "Xeque duplo",
+      "sacrifice": "Sacrifício",
+      "deflection": "Desvio",
+      "attraction": "Atração",
+      "hangingPiece": "Peça desprotegida",
+      "trappedPiece": "Peça presa",
+      "capturingDefender": "Captura do defensor",
+      "intermezzo": "Lance intermediário",
+      "quietMove": "Lance tranquilo",
+      "xRayAttack": "Raio X",
+      "zugzwang": "Zugzwang",
+      "clearance": "Liberação de linha",
+      "interference": "Interferência",
+      "promotion": "Promoção",
+      "advancedPawn": "Peão avançado",
+      "defensiveMove": "Lance defensivo",
+      "exposedKing": "Rei exposto",
+      "kingsideAttack": "Ataque na ala do rei",
+      "queensideAttack": "Ataque na ala da dama",
+      "rookEndgame": "Final de torres",
+      "pawnEndgame": "Final de peões",
+      "endgame": "Final",
+      "middlegame": "Meio-jogo",
+      "opening": "Abertura"
+    },
+    "home": {
+      "title": "Quebra-cabeça do dia",
+      "rating": "Seu rating: {rating}"
+    }
+  }
+}

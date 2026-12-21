@@ -1,0 +1,10 @@
+/* Quebra-cabeça. As classes de base (.split, .panel, .ah, .fb, .pipb, .les, .sh, .spark) são do kit. */
+.puzzle .pill b{font-weight:600;color:var(--ink)}
+.puzzle-meta{flex-wrap:wrap;row-gap:.2em}
+.puzzle-meta .row{gap:.4em}
+.puzzle .btns>.pbtn{flex:1}
+/* o gráfico do rating só cabe ao lado do tabuleiro, como no protótipo */
+.puzzle-chart{display:none}
+@media (min-width:1024px){
+  .puzzle-chart{display:block}
+}

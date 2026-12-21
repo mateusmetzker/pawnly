@@ -127,7 +127,11 @@ describe('registro de features', () => {
 
 describe('casca do app', () => {
   it('LES-02 no celular a casca mostra as abas das features registradas, com a atual marcada', async () => {
-    await renderApp('/app/trilha')
+    // Só as features do S1: a lista de abas não muda quando outro slice registra a sua.
+    const s1 = buildRegistry(
+      registry.features.filter((item) => ['inicio', 'trilha', 'treinar', 'ajustes'].includes(item.id)),
+    )
+    await renderApp('/app/trilha', { registry: s1 })
     const tabs = await screen.findByRole('navigation', { name: 'Navegação do app' })
     const links = within(tabs).getAllByRole('link')
     expect(links.map((link) => link.textContent)).toEqual(['Início', 'Trilha'])
