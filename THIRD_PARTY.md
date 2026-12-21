@@ -25,6 +25,18 @@ O Stockfish é um componente separado: o Pawnly não muda o motor e só fala com
 | idb 8 | ISC | https://github.com/jakearchibald/idb |
 | Workbox 7 (service worker) | MIT | https://github.com/GoogleChrome/workbox |
 
+## App Flutter
+
+| Item | Uso | Licença | Código-fonte |
+| --- | --- | --- | --- |
+| Stockfish 18 pelo plugin `stockfish` 1.8.1 | O computador no app Android e iOS | GPL-3.0 | https://github.com/ArjanAswal/stockfish e https://github.com/official-stockfish/Stockfish; cópia em `apps/mobile/third_party/stockfish/`. Detalhe em `docs/third-party/stockfish-flutter.md` |
+| Flutter | Framework do app | BSD-3-Clause | https://github.com/flutter/flutter |
+| `chess` 0.8.1 (regras do xadrez) | Regras no app | BSD-2-Clause | https://pub.dev/packages/chess |
+| `flutter_svg` | Desenho das peças e do Pip | MIT | https://pub.dev/packages/flutter_svg |
+| `http` e `shared_preferences` | Rede e armazenamento no aparelho | BSD-3-Clause | https://pub.dev/packages/http e https://pub.dev/packages/shared_preferences |
+
+O APK leva o motor junto, então quem distribuir o APK segue a GPL-3.0.
+
 ## Bibliotecas do servidor
 
 | Item | Licença | Código-fonte |
