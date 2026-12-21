@@ -1,0 +1,36 @@
+{
+  "name": "pawnly",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/core",
+    "packages/content",
+    "apps/api",
+    "apps/web",
+    "e2e"
+  ],
+  "scripts": {
+    "build": "npm run build -w @pawnly/web",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "test": "vitest run",
+    "test:names": "vitest run --reporter=verbose",
+    "gate": "npm run lint && npm run typecheck && npm run test:names",
+    "openapi": "node --import tsx apps/api/scripts/openapi.ts",
+    "dev:api": "npm run dev -w @pawnly/api",
+    "dev:web": "npm run dev -w @pawnly/web"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "22.20.8",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

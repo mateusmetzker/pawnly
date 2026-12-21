@@ -1,0 +1,71 @@
+{
+  "piece": {
+    "p": "Peão",
+    "n": "Cavalo",
+    "b": "Bispo",
+    "r": "Torre",
+    "q": "Dama",
+    "k": "Rei"
+  },
+  "pieceOf": {
+    "p": "peão",
+    "n": "cavalo",
+    "b": "bispo",
+    "r": "torre",
+    "q": "dama",
+    "k": "rei"
+  },
+  "pieceLetter": {
+    "n": "C",
+    "b": "B",
+    "r": "T",
+    "q": "D",
+    "k": "R"
+  },
+  "color": {
+    "white": "Brancas",
+    "black": "Pretas"
+  },
+  "toMove": {
+    "white": "Brancas jogam",
+    "black": "Pretas jogam"
+  },
+  "move": {
+    "plain": "{piece} de {from} para {to}",
+    "capture": "{piece} de {from} captura {target} em {to}",
+    "enPassant": "Peão de {from} captura peão em {to}, en passant",
+    "castleKing": "Roque pequeno",
+    "castleQueen": "Roque grande",
+    "promotion": "{base}, promove a {piece}",
+    "check": "{base}, xeque",
+    "mate": "{base}, xeque-mate"
+  },
+  "level": {
+    "1": "Aprendiz",
+    "2": "Curioso",
+    "3": "Praticante",
+    "4": "Intermediário",
+    "5": "Competidor",
+    "6": "Forte",
+    "7": "Expert",
+    "8": "Mestre"
+  },
+  "trailLevel": {
+    "iniciante": "Iniciante",
+    "intermediario": "Intermediário",
+    "avancado": "Avançado"
+  },
+  "result": {
+    "win": "Vitória",
+    "loss": "Derrota",
+    "draw": "Empate"
+  },
+  "reason": {
+    "checkmate": "Xeque-mate",
+    "stalemate": "Afogamento",
+    "threefold": "Tripla repetição",
+    "fifty_moves": "Regra dos 50 lances",
+    "insufficient_material": "Material insuficiente",
+    "resignation": "Desistência"
+  }
+}

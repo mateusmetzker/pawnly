@@ -1,0 +1,34 @@
+{
+  "inicio": {
+    "nav": "Início",
+    "greeting": {
+      "morning": "Bom dia",
+      "afternoon": "Boa tarde",
+      "evening": "Boa noite"
+    },
+    "settings": "Ajustes",
+    "pip": {
+      "welcome": "Que bom ver você por aqui! A primeira lição leva uns 3 minutos.",
+      "activeToday": "Hoje já teve lance. Quando quiser, tem mais tabuleiro esperando.",
+      "comeBack": "Bom ver você de novo! Um lance hoje e a sequência continua."
+    },
+    "streak": {
+      "label": {
+        "one": "dia seguido",
+        "other": "dias seguidos"
+      },
+      "goal": "Meta de hoje: 1 atividade",
+      "goalDone": "Meta de hoje cumprida",
+      "week": "Dias com atividade nesta semana: {count} de 7",
+      "weekday": {
+        "0": "S",
+        "1": "T",
+        "2": "Q",
+        "3": "Q",
+        "4": "S",
+        "5": "S",
+        "6": "D"
+      }
+    }
+  }
+}

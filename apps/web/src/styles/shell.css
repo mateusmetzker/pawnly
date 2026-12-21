@@ -1,0 +1,37 @@
+/* Pawnly - casca do app. Celular: conteúdo em uma coluna e abas de vidro no rodapé.
+   A partir de 1024px (.shell.wide): barra lateral de vidro e conteúdo ao lado, como no protótipo. */
+.shell{position:relative;isolation:isolate;min-height:100svh;background:var(--app-bg);color:var(--ink);font-size:clamp(14px,calc(100vw*14/390),16px);line-height:1.4;--page-pad:1.2em}
+.shell::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 46% at 100% 0,var(--halo3),transparent 62%),radial-gradient(90% 40% at 0 100%,var(--halo2),transparent 60%)}
+.app{position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+.shell-main{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:.85em;padding:calc(.9em + env(safe-area-inset-top)) var(--page-pad) calc(1.7em + env(safe-area-inset-bottom))}
+.shell.has-tabs .shell-main{padding-bottom:calc(6.6em + env(safe-area-inset-bottom))}
+
+/* o chão do app cobre a página inteira, também onde a rolagem estica */
+body:has(.shell){background:var(--app-bg)}
+
+/* abas do celular */
+.tabs{position:fixed;z-index:6;left:1em;right:1em;bottom:calc(1em + env(safe-area-inset-bottom));max-width:30em;margin-inline:auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:.3em;border-radius:999px;background:var(--surf);border:1px solid var(--surf-brd);-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);box-shadow:inset 0 1px 0 var(--hi),0 1.2em 2em -1.1em rgba(14,14,16,.5)}
+.tabs a{display:grid;justify-items:center;align-content:center;gap:.12em;min-height:var(--tap);min-width:var(--tap);border-radius:999px;font-size:.72em;font-weight:500;color:var(--ink);text-decoration:none}
+.tabs a svg{font-size:1.95em}
+.tabs a[aria-current]{background:var(--surf2);color:var(--ink);font-weight:600;box-shadow:inset 0 1px 0 var(--hi),0 .5em 1em -.5em rgba(14,14,16,.4)}
+@media (hover:none){.tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--solid)}}
+
+/* barra lateral do desktop */
+.side{display:flex;flex-direction:column;gap:.95em;margin:.8em 0 .8em .8em;padding:.95em;border-radius:1.6em;align-self:start;position:sticky;top:.8em;max-height:calc(100svh - 1.6em);overflow-y:auto;box-shadow:inset 0 1px 0 var(--hi),var(--sh-card)}
+.sn{display:grid;gap:.27em}
+.sn a{display:flex;align-items:center;gap:.7em;min-height:var(--tap);min-width:var(--tap);padding:0 .9em;border-radius:999px;text-decoration:none;color:var(--ink2);font-weight:500;transition:background-color .2s ease}
+.sn a svg{font-size:1.25em}
+.sn a:hover{background:var(--surf2)}
+.sn a[aria-current]{background:var(--ink);color:var(--bg);box-shadow:0 .9em 1.6em -.9em rgba(14,14,16,.55)}
+.sbrand{display:flex;align-items:center;gap:.6em;min-height:var(--tap);min-width:var(--tap);text-decoration:none;font-size:1.2em;letter-spacing:-.02em;padding:.1em .2em .45em}
+.sbrand svg{width:2em;height:2em;display:block}
+.suser{padding:0 .27em}
+.sfoot{margin-top:1.2em}
+
+.shell.wide{font-size:16px;line-height:1.45;--page-pad:0px}
+.shell.wide::before{background:radial-gradient(44em 30em at 0 0,var(--halo3),transparent 70%),radial-gradient(40em 26em at 100% 100%,var(--halo2),transparent 70%)}
+.shell.wide .app{grid-template-columns:15.5em minmax(0,1fr);max-width:92em;margin-inline:auto}
+.shell.wide .shell-main{padding:1.6em;gap:1.2em}
+.shell.wide .shell-main .ah{flex-wrap:wrap}
+.shell.wide .shell-main .ah :is(h1,h2,h4){font-size:1.6em}
+.shell.wide .shell-main .ah small{font-size:.87em}

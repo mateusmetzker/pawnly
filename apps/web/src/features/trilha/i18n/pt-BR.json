@@ -1,0 +1,56 @@
+{
+  "trilha": {
+    "nav": "Trilha",
+    "title": "Sua trilha",
+    "count": {
+      "one": "{done} de {count} lição",
+      "other": "{done} de {count} lições"
+    },
+    "progress": "Progresso da trilha",
+    "levelCount": "{done} de {total}",
+    "lesson": {
+      "done": "{minutes} min · concluída",
+      "inProgress": "{minutes} min · passo {step} de {total}",
+      "available": "{minutes} min · disponível",
+      "locked": "Conclua \"{title}\" antes"
+    },
+    "pip": {
+      "empty": "A trilha ainda não tem lições por aqui. Volte daqui a pouco."
+    },
+    "licao": {
+      "step": "Passo {step} de {total}",
+      "position": "Lição {number} · {level}",
+      "close": "Fechar lição",
+      "board": "Lição {title}, passo {step}",
+      "progress": "Passos concluídos",
+      "hint": "Dica",
+      "redo": "Refazer",
+      "unreadable": "Não entendi esse lance. Tente algo como Cf3 ou g1f3.",
+      "saveFailed": "Não deu para guardar a lição neste aparelho.",
+      "saveRetry": "Tentar de novo",
+      "next": "Próxima lição: {title}",
+      "back": "Voltar à trilha",
+      "goTo": "Ir para \"{title}\"",
+      "doneTitle": "Lição concluída",
+      "streak": {
+        "one": "{count} dia seguido",
+        "other": "{count} dias seguidos"
+      },
+      "pip": {
+        "done": "Lição concluída! Hoje já conta na sua sequência.",
+        "locked": "Antes desta lição vem \"{title}\". Vamos por ela?",
+        "missing": "Não achei essa lição, mas a trilha tem outras esperando."
+      }
+    },
+    "home": {
+      "continue": "Continuar a lição {number}",
+      "start": "Começar a lição {number}",
+      "detailInProgress": "{title} · passo {step} de {total} · {minutes} min",
+      "detail": "{title} · {minutes} min",
+      "allDone": "Trilha concluída",
+      "allDoneDetail": "Reveja qualquer lição quando quiser",
+      "summary": "Sua trilha",
+      "summaryLevel": "{level} · {done} de {total}"
+    }
+  }
+}

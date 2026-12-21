@@ -1,0 +1,29 @@
+/* ---------- base ---------- */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,h5,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{text-wrap:balance;font-weight:600}
+h1{font-size:clamp(40px,11vw,84px);line-height:1;letter-spacing:-.045em;max-width:16ch}
+h2{font-size:clamp(32px,6.4vw,60px);line-height:1.04;letter-spacing:-.035em}
+h3{font-size:20px;line-height:1.2;letter-spacing:-.015em}
+/* dentro do app os títulos seguem o texto; cada componente (.ah, .card, .ihd) dá o tamanho */
+:where(.shell) :is(h1,h2,h3,h4,h5){font-size:1em;line-height:inherit;letter-spacing:normal;max-width:none;font-weight:600;text-wrap:balance}
+.lead{font-size:clamp(17px,2.2vw,20px);line-height:1.5;color:var(--ink2);text-wrap:pretty;max-width:36em}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+code{font:500 .92em ui-monospace,SFMono-Regular,Menlo,monospace;padding:.1em .4em;border-radius:6px;background:var(--line)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:12px}
+[data-theme]{color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mk{display:block;flex:none;width:36px;height:36px}
+.mkb{fill:var(--mk-bg);stroke:var(--mk-rim)}.mkf{fill:#b6ff3b}
+
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+@media (min-width:1600px){.wrap{max-width:1280px}}
+
+/* movimento reduzido: nenhuma transição anda (UI-07); as animações já moram em no-preference */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}

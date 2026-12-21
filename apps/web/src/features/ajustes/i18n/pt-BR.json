@@ -1,0 +1,22 @@
+{
+  "ajustes": {
+    "title": "Ajustes",
+    "subtitle": "Valem só neste aparelho",
+    "more": "Mais",
+    "theme": {
+      "title": "Tema",
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Escuro"
+    },
+    "pip": {
+      "label": "Mostrar o Pip",
+      "hint": "Desligado, o desenho some e as frases dele continuam em texto.",
+      "sample": "Oi, eu sou o Pip! Com ou sem o meu desenho, as dicas chegam do mesmo jeito."
+    },
+    "takeback": {
+      "label": "Permitir voltar lance",
+      "hint": "Nas partidas contra o computador."
+    }
+  }
+}

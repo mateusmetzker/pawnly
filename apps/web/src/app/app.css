@@ -1,0 +1,4 @@
+/* Casca do app: só o que o kit não traz. A linha da pessoa na barra lateral é um link para os ajustes. */
+a.suser{text-decoration:none;color:inherit;border-radius:1em;min-height:44px}
+a.suser:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.suser .av .i{width:1.1em;height:1.1em}

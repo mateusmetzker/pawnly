@@ -1,0 +1,36 @@
+{
+  "id": "o-cavalo",
+  "title": "O cavalo",
+  "minutes": 4,
+  "icon": "knight",
+  "steps": [
+    {
+      "fen": "4k3/8/8/4p3/8/8/8/4K1N1 w - - 0 1",
+      "instruction": "Salte em L. Leve o cavalo de g1 para f3 e ataque o peão preto.",
+      "expected": ["g1f3"],
+      "hint": "Quase lá, pense em dois passos para frente e um para o lado.",
+      "success": "Muito bem, o cavalo ataca o peão em e5!"
+    },
+    {
+      "fen": "4k3/8/8/4p3/8/5N2/8/4K3 w - - 0 1",
+      "instruction": "O cavalo captura do mesmo jeito que anda: em L. Capture o peão preto em e5.",
+      "expected": ["f3e5"],
+      "hint": "De f3, o L que chega em e5 é dois passos para frente e um para o lado.",
+      "success": "Capturou! O cavalo toma a peça da casa onde pousa."
+    },
+    {
+      "fen": "4k3/8/8/8/8/8/8/N3K3 w - - 0 1",
+      "instruction": "Na borda o cavalo tem poucas casas. Traga o cavalo de a1 para b3, mais perto do centro.",
+      "expected": ["a1b3"],
+      "hint": "Do canto só há duas casas. A pedida é b3: dois passos para frente e um para o lado.",
+      "success": "Isso! No centro o cavalo alcança muito mais casas."
+    },
+    {
+      "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
+      "instruction": "Garfo: o cavalo ataca duas peças de uma vez. Leve o cavalo a c7 e ataque o rei e a torre.",
+      "expected": ["d5c7"],
+      "hint": "Procure a casa de onde o cavalo ataca o rei em e8 e a torre em a8 ao mesmo tempo.",
+      "success": "Garfo! O rei sai do xeque e a torre fica para o cavalo."
+    }
+  ]
+}

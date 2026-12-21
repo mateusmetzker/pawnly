@@ -1,0 +1,21 @@
+# Contexto de build das imagens (docker/api.Dockerfile e docker/web.Dockerfile): a raiz do repo.
+.git
+.specs
+.claude
+**/node_modules
+**/dist
+**/coverage
+**/*.tsbuildinfo
+apps/web/public/engine
+apps/web/dev-dist
+apps/mobile
+prototype
+docs
+openapi
+scripts
+*.md
+.env
+*.local
+# Do e2e a imagem só precisa do package.json, para o `npm ci` enxergar o workspace.
+e2e/*
+!e2e/package.json

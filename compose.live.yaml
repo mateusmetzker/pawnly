@@ -1,0 +1,18 @@
+# Stack no ar nesta VPS, somada a compose.yaml por scripts/live-up.sh (projeto `pawnly-live`).
+# É o único arquivo que publica porta: a web em 127.0.0.1:8480 e no endereço do Tailscale.
+#
+# Pelo endereço do Tailscale (http fora de localhost) não há service worker; para ver o PWA
+# use http://localhost:8480 por túnel SSH.
+
+services:
+  db:
+    restart: unless-stopped
+
+  api:
+    restart: unless-stopped
+
+  web:
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8480:80"
+      - "${LIVE_TAILSCALE_IP:-192.0.2.10}:8480:80"

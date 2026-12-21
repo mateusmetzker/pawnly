@@ -1,0 +1,19 @@
+{
+  "name": "@pawnly/content",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@pawnly/core": "0.1.0",
+    "chess.js": "1.4.0",
+    "zod": "4.6.7"
+  }
+}

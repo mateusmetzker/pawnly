@@ -1,0 +1,32 @@
+{
+  "app": {
+    "storage": {
+      "notSaving": "Este navegador não está guardando o seu progresso. O que você fizer vale só até fechar a aba."
+    },
+    "celebration": {
+      "pip": {
+        "level_up": "Você subiu para o nível {level}, {name}. Que conquista!",
+        "trail_level_done": "Você concluiu o nível {title} da trilha. Que conquista!"
+      }
+    },
+    "side": {
+      "streak": {
+        "one": "{count} dia",
+        "other": "{count} dias"
+      },
+      "goal": "Meta de hoje: 1 atividade",
+      "goalDone": "Meta de hoje cumprida",
+      "guest": "Convidado",
+      "level": "Nível {level}",
+      "settings": "Ajustes"
+    },
+    "notFound": {
+      "pip": "Essa página não existe por aqui, mas o tabuleiro continua no lugar.",
+      "action": "Voltar ao início"
+    },
+    "crash": {
+      "text": "Algo saiu do lugar nesta tela.",
+      "action": "Tentar de novo"
+    }
+  }
+}

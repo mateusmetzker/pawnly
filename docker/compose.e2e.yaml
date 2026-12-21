@@ -1,0 +1,61 @@
+# O que é só do e2e, somado a compose.yaml por scripts/e2e-docker.sh. Nada daqui chega
+# à stack no ar: motor falso, provedor OIDC falso, limites de taxa altos e a chave de offline.
+#
+# Os caminhos são relativos à raiz do repositório (o script passa --project-directory).
+
+services:
+  api:
+    environment:
+      PUBLIC_ORIGIN: http://localhost
+      GOOGLE_ISSUER: http://mock-oidc:8080/default
+      GOOGLE_CLIENT_ID: pawnly-e2e
+      GOOGLE_CLIENT_SECRET: pawnly-e2e-secret
+      # Liga `allowInsecureRequests` do openid-client: o provedor falso fala http.
+      OIDC_ALLOW_INSECURE: "1"
+      # Todos os testes saem do mesmo IP: sem isto o limite de taxa derrubaria a suíte.
+      RATE_LIMIT_PUBLIC: "100000"
+      RATE_LIMIT_AUTH: "100000"
+      RATE_LIMIT_ACCOUNT: "100000"
+    depends_on:
+      mock-oidc:
+        condition: service_started
+
+  web:
+    build:
+      args:
+        VITE_ALLOW_FAKE_ENGINE: "1"
+    volumes:
+      - e2e-ctl:/ctl
+
+  # Provedor OIDC falso, com tela de login em que o teste digita o usuário e as claims.
+  # O navegador do e2e e a api enxergam o mesmo endereço, então o `issuer` bate.
+  mock-oidc:
+    image: ghcr.io/navikt/mock-oauth2-server:8.1.0
+    environment:
+      SERVER_PORT: "8080"
+      JSON_CONFIG: '{"interactiveLogin": true}'
+
+  # Playwright na imagem oficial, na mesma rede do `web`: abre http://localhost, que é
+  # contexto seguro (o service worker registra) e mesma origem da api. Usa o repositório
+  # e o node_modules do host, com o uid do host.
+  e2e:
+    image: mcr.microsoft.com/playwright:v1.66.1-noble
+    profiles: ["e2e"]
+    network_mode: "service:web"
+    depends_on:
+      web:
+        condition: service_healthy
+    user: "${E2E_UID:-1000}:${E2E_GID:-1000}"
+    init: true
+    shm_size: "1gb"
+    working_dir: /work/e2e
+    environment:
+      HOME: /tmp
+      CI: "1"
+    volumes:
+      - .:/work
+      - e2e-ctl:/ctl
+    command: ["bash", "support/run-suite.sh"]
+
+volumes:
+  e2e-ctl:

@@ -1,0 +1,11 @@
+{
+  "treinar": {
+    "nav": "Treinar",
+    "title": "Treinar",
+    "subtitle": "Escolha um treino",
+    "toTrail": "Ver a trilha",
+    "pip": {
+      "empty": "Nenhum treino por aqui ainda. Enquanto isso, a trilha tem lições prontas."
+    }
+  }
+}

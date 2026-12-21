@@ -1,0 +1,36 @@
+{
+  "id": "o-peao",
+  "title": "O peão",
+  "minutes": 3,
+  "icon": "pawn",
+  "steps": [
+    {
+      "fen": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+      "instruction": "O peão anda para frente. No primeiro lance dele, pode andar duas casas. Leve o peão de e2 para e4.",
+      "expected": ["e2e4"],
+      "hint": "Toque no peão em e2 e depois na casa e4, duas casas à frente.",
+      "success": "Isso! No primeiro lance o peão pode andar duas casas."
+    },
+    {
+      "fen": "4k3/8/8/8/4P3/8/8/4K3 w - - 0 1",
+      "instruction": "Depois do primeiro lance, o peão anda uma casa por vez, sempre para frente. Avance o peão de e4 para e5.",
+      "expected": ["e4e5"],
+      "hint": "O peão não volta nem anda de lado: leve de e4 para e5.",
+      "success": "Boa! Agora é uma casa por vez, sempre para frente."
+    },
+    {
+      "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+      "instruction": "O peão captura na diagonal, uma casa à frente. Capture o peão preto em d5.",
+      "expected": ["e4d5"],
+      "hint": "Para capturar, o peão vai uma casa na diagonal: de e4 para d5.",
+      "success": "Muito bem, o peão captura na diagonal!"
+    },
+    {
+      "fen": "8/4P1k1/8/8/8/8/8/4K3 w - - 0 1",
+      "instruction": "Quando chega à última fileira, o peão é promovido e vira outra peça. Avance até e8 e escolha a dama.",
+      "expected": ["e7e8q"],
+      "hint": "Leve o peão de e7 para e8 e escolha a dama, a peça mais forte.",
+      "success": "Promovido! O peão virou dama."
+    }
+  ]
+}

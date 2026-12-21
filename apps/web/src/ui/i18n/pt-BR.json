@@ -1,0 +1,69 @@
+{
+  "ui": {
+    "brand": {
+      "name": "pawnly",
+      "home": "Pawnly, início"
+    },
+    "shell": {
+      "tabs": "Navegação do app",
+      "side": "Barra lateral",
+      "nav": "Navegação principal"
+    },
+    "board": {
+      "label": "Tabuleiro de xadrez",
+      "help": "Setas andam pelas casas, Enter ou Espaço escolhe, Esc cancela.",
+      "square": {
+        "piece": "{square}, {piece}",
+        "empty": "{square}, vazia",
+        "dest": "{name}, lance possível"
+      },
+      "piece": {
+        "wp": "peão branco",
+        "wn": "cavalo branco",
+        "wb": "bispo branco",
+        "wr": "torre branca",
+        "wq": "dama branca",
+        "wk": "rei branco",
+        "bp": "peão preto",
+        "bn": "cavalo preto",
+        "bb": "bispo preto",
+        "br": "torre preta",
+        "bq": "dama preta",
+        "bk": "rei preto"
+      },
+      "illegal": "Esse lance não é permitido. A peça voltou para {square}.",
+      "cancelled": "Escolha cancelada.",
+      "promotion": {
+        "title": "Promover o peão a",
+        "q": "Dama",
+        "r": "Torre",
+        "b": "Bispo",
+        "n": "Cavalo",
+        "cancel": "Cancelar"
+      }
+    },
+    "moveInput": {
+      "label": "Digite o lance",
+      "placeholder": "ou digite: Cf3",
+      "submit": "Jogar"
+    },
+    "loadState": {
+      "loading": "Carregando…",
+      "error": "Não deu para carregar agora.",
+      "retry": "Tentar de novo"
+    },
+    "offline": {
+      "notice": "Offline. O que já foi baixado continua funcionando.",
+      "needsNetwork": "Precisa de internet. Volta a funcionar quando a conexão voltar."
+    },
+    "celebration": {
+      "level_up": "Você subiu de nível, que conquista!",
+      "trail_level_done": "Você fechou um nível da trilha, que conquista!",
+      "generic": "Que conquista!",
+      "close": "Continuar"
+    },
+    "progress": {
+      "label": "Progresso"
+    }
+  }
+}

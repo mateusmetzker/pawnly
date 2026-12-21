@@ -1,0 +1,17 @@
+/* Tela inicial. No celular, uma coluna na ordem do protótipo: sequência, trilha, outras áreas.
+   A partir de 1024 px, duas colunas: a trilha à esquerda; a sequência e os atalhos à direita. */
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:.85em;align-items:start}
+.home-main:empty,.home-more:empty{display:none}
+/* Na coluna estreita do desktop a meta desce para a linha de baixo em vez de cortar. */
+.home-streak>.row.sp{flex-wrap:wrap;row-gap:.6em}
+a.av{text-decoration:none;min-width:44px;min-height:44px}
+a.av .i{width:1.2em;height:1.2em}
+
+@media (min-width:1024px){
+  .home-grid{grid-template-columns:minmax(0,1fr) 18.7em;grid-template-areas:"main streak" "main more";gap:1.35em}
+  .home-main{grid-area:main}
+  .home-streak{grid-area:streak}
+  .home-more{grid-area:more}
+}
+
+.home-card-title{margin:0;font-size:1em;font-weight:600;display:flex;align-items:center;gap:.4em}

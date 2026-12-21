@@ -1,0 +1,11 @@
+/* Trilha e lição. As classes de base (.les, .lvlh, .split, .panel) são do kit. */
+.trail-level{display:grid;gap:.6em}
+.trail-level .lvlh{margin:0;font-size:1em}
+.trail-bar{margin-top:.6em}
+.lesson-instruction{margin:0}
+.lesson-done{display:grid;gap:.85em;align-content:start}
+.lesson-done .big{font-size:1.6em}
+.lesson .ah .pill.lesson-pos{display:none}
+@media (min-width:1024px){
+  .lesson .ah .pill.lesson-pos{display:inline-flex}
+}

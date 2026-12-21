@@ -1,0 +1,20 @@
+{
+  "name": "@pawnly/core",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./i18n/pt-BR.json": "./src/i18n/pt-BR.json",
+    "./game/levels.json": "./src/game/levels.json"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "zod": "4.6.7"
+  }
+}

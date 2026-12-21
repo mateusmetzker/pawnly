@@ -2,8 +2,65 @@
 
 Aprenda xadrez do zero ao avançado: lições interativas, quebra-cabeças táticos, treino de aberturas e partidas contra o computador. Open source (MIT), interface em português do Brasil.
 
-Estado: fase de especificação e protótipo. Ainda não há app nem backend.
+Estado: em construção. A primeira fatia já roda: um convidado abre o app, conclui a primeira lição e vê a segunda desbloqueada, com o progresso guardado no aparelho.
 
 - Especificação: `.specs/features/pawnly-v1/spec.md`
 - Design técnico: `.specs/features/pawnly-v1/design.md`
 - Protótipo das telas: abra `prototype/index.html` no navegador (sem build, sem rede)
+- Contrato da API: `openapi/pawnly-v1.json`
+- Para quem desenvolve: `docs/desenvolvimento.md`
+
+## Como rodar
+
+Precisa de Node 22 e npm 9. Docker só para a stack inteira e para o e2e.
+
+```bash
+npm install
+```
+
+### No Docker (a stack inteira)
+
+Sobe o Postgres, a api e a web atrás do nginx, e publica só em `127.0.0.1:8480`:
+
+```bash
+scripts/live-up.sh           # sobe (ou atualiza) a stack
+scripts/live-up.sh --check   # confere a página e /v1/health
+scripts/live-up.sh --down    # derruba (com -v apaga também o banco)
+```
+
+Abra `http://localhost:8480`. O script publica também num endereço de rede privada, que vem de `LIVE_TAILSCALE_IP`; fora de `localhost` e sem HTTPS o navegador não registra service worker, então instalar e usar offline só funcionam por `http://localhost:8480` (por túnel SSH, se a stack estiver em outra máquina).
+
+### No modo de desenvolvimento
+
+Dois terminais. A api sobe com um Postgres em memória (PGlite), sem Docker:
+
+```bash
+DATABASE_URL=pglite: npm run dev:api   # http://127.0.0.1:3000/v1/health
+npm run dev:web                        # http://localhost:5173, com proxy de /v1 para a api
+```
+
+Com um Postgres de verdade, troque por `DATABASE_URL=postgres://usuario:senha@host:5432/banco`. A api aplica as migrações no boot.
+
+## Testes
+
+```bash
+npm run gate                 # lint, typecheck e todos os testes de unidade, com o nome de cada um
+scripts/e2e-docker.sh        # e2e no Docker: Playwright contra a stack inteira
+```
+
+Cada camada tem o seu projeto no vitest: `npx vitest run --project core`, `content`, `api` ou `web`. O nome de todo teste começa pelo ID do requisito que ele prova (`LES-03 ...`).
+
+## Estrutura
+
+| Pasta | O que é |
+| --- | --- |
+| `packages/core` | As regras, puras e sem I/O: xadrez, progresso, sequência de dias, e o contrato da API |
+| `packages/content` | Lições, aberturas e quebra-cabeças em JSON, com validadores |
+| `apps/api` | API REST `/v1` (Fastify e Postgres) |
+| `apps/web` | Web e PWA (Vite e React) |
+| `e2e` | Testes de ponta a ponta (Playwright) |
+| `docker`, `compose.yaml` | Imagens e a stack |
+
+## Licença
+
+MIT (`LICENSE`). Componentes de terceiros e as suas licenças estão em `THIRD_PARTY.md`. O motor Stockfish (GPL-3.0) entra como componente separado.

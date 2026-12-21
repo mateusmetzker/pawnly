@@ -1,0 +1,67 @@
+# Stack do Pawnly: banco, api e web. Base segura para qualquer ambiente:
+# nenhuma porta publicada aqui e nada que seja só de teste.
+#
+#   e2e:        scripts/e2e-docker.sh   (soma docker/compose.e2e.yaml)
+#   stack no ar: scripts/live-up.sh     (soma compose.live.yaml, que publica a porta)
+#
+# O nome do projeto vem de COMPOSE_PROJECT_NAME (os scripts definem), para vários
+# worktrees rodarem ao mesmo tempo sem colidir.
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: pawnly
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pawnly}
+      POSTGRES_DB: pawnly
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pawnly -d pawnly"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+      start_period: 5s
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    environment:
+      DATABASE_URL: postgres://pawnly:${POSTGRES_PASSWORD:-pawnly}@db:5432/pawnly
+      PORT: "3000"
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:8480}
+      # Opcionais: só entram no container quando definidos no ambiente ou no `.env`.
+      # Sem GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET o botão do Google não existe (DA-21).
+      GOOGLE_CLIENT_ID:
+      GOOGLE_CLIENT_SECRET:
+      GOOGLE_ISSUER:
+      RATE_LIMIT_PUBLIC:
+      RATE_LIMIT_AUTH:
+      RATE_LIMIT_ACCOUNT:
+      LOG_LEVEL:
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3000/v1/health"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+      start_period: 10s
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8081/"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  db-data:

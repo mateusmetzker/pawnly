@@ -1,0 +1,8 @@
+/* Pawnly - design system da web. Importe só este arquivo: `import './styles/index.css'`. */
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+@import "./board.css";
+@import "./pip.css";
+@import "./shell.css";
