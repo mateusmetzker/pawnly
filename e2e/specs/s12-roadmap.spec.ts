@@ -11,7 +11,9 @@ test('RGM-07 RGM-06 do Início ao roteiro: a meta marcada e o rating continuam d
   await page.getByRole('link', { name: /Caminho até Grande Mestre.*Fase 1 de 8/ }).click()
   await expect(page.getByTestId('roadmap-where')).toHaveText('Fase 1 de 8 · Primeiros passos')
 
-  await page.getByRole('checkbox', { name: PECAS }).check()
+  // a caixa só marca depois de o evento ser gravado: clica e espera, em vez de `check()`
+  await page.getByRole('checkbox', { name: PECAS }).click()
+  await expect(page.getByRole('checkbox', { name: PECAS })).toBeChecked()
   await page.getByRole('textbox', { name: 'Seu rating FIDE ou de clube' }).fill('1650')
   await page.getByRole('button', { name: 'Salvar' }).click()
   await expect(page.getByTestId('roadmap-where')).toHaveText('Fase 4 de 8 · Rumo aos 2000')

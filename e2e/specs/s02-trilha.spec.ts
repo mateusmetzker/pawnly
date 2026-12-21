@@ -194,7 +194,7 @@ test.describe('S2: a trilha completa', () => {
     await expect(festa.getByRole('status')).toHaveText(`Você concluiu o nível ${nivel.title} da trilha. Que conquista!`)
     await expect(festa.locator('[data-pip="vitoria"] svg')).toHaveAttribute('aria-hidden', 'true')
     // a coroa: o traço de cinco pontas acima da cabeça do Pip
-    await expect(festa.locator('[data-pip="vitoria"] path[d^="M42 16L45 2"]')).toBeVisible()
+    await expect(festa.locator('[data-pip="vitoria"] [data-layer="rosto-vitoria"]')).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Lição concluída' })).toBeVisible()
     await expect(page.getByRole('link', { name: `Próxima lição: ${seguinte.title}` })).toBeVisible()
     await capturar(page, info, 'nivel-concluido')

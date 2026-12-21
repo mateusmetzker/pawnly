@@ -121,16 +121,24 @@ interface PhaseProps {
 }
 
 function Phase({ phase, progress, number, current }: PhaseProps) {
-  const [open, setOpen] = useState(current)
+  // Enquanto a pessoa não abre nem fecha, só a fase atual fica aberta, mesmo que ela mude depois da carga.
+  const [choice, setChoice] = useState<boolean | null>(null)
+  const open = choice ?? current
   const count = t('roadmap.count', { done: progress.done, total: progress.total })
   return (
     <details
       className={cx('card', 'roteiro-fase', current && 'atual')}
       open={open}
-      onToggle={(event) => setOpen(event.currentTarget.open)}
       data-testid={`roadmap-phase-${phase.id}`}
     >
-      <summary>
+      {/* O clique (e o Enter) no resumo decide; o navegador não abre sozinho. */}
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: `summary` já é um controle nativo */}
+      <summary
+        onClick={(event) => {
+          event.preventDefault()
+          setChoice(!open)
+        }}
+      >
         <span className="n">{number}</span>
         <span>
           <b>{phase.title}</b>

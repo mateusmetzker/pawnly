@@ -40,7 +40,7 @@ test.describe('S5: partida contra o computador', () => {
     const cores = page.getByRole('group', { name: 'Sua cor' }).getByRole('button')
     await expect(cores).toHaveText(['Brancas', 'Pretas', 'Aleatório'])
     const niveis = page.getByRole('group', { name: 'Rating do computador' }).getByRole('button')
-    await expect(niveis).toHaveText(['1', '2', '3', '4', '5', '6', '7', '8'])
+    await expect(niveis).toHaveText(['~800', '~1100', '~1350', '~1500', '~1700', '~2000', '~2500', '3000+'])
     await expect(page.getByRole('button', { name: 'Rating ~800' })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Rating 3000+' })).toBeVisible()
 

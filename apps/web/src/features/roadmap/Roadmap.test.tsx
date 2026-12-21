@@ -42,6 +42,12 @@ describe('tela do roteiro', () => {
     await app.user.clear(field)
     await app.user.type(field, '1650{Enter}')
     await waitFor(() => expect(screen.getByTestId('roadmap-where')).toHaveTextContent('Fase 4 de 8 · Rumo aos 2000'))
+    // a fase aberta acompanha a fase atual, e a pessoa abre outra pelo resumo
+    const first = screen.getByTestId('roadmap-phase-primeiros-passos')
+    expect(screen.getByTestId('roadmap-phase-rumo-aos-2000')).toHaveAttribute('open')
+    expect(first).not.toHaveAttribute('open')
+    await app.user.click(within(first).getByText('Primeiros passos'))
+    expect(first).toHaveAttribute('open')
     await app.user.click(screen.getByRole('button', { name: 'Apagar rating' }))
     await waitFor(() => expect(screen.getByTestId('roadmap-where')).toHaveTextContent('Fase 1 de 8'))
   })
