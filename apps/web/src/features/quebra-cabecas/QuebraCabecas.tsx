@@ -36,7 +36,7 @@ import {
   PipEmpty,
   PipSay,
 } from '../../ui'
-import { dropFromBatch, nextPuzzle, sendToBack } from './batch'
+import { clearHelp, dropFromBatch, nextPuzzle, readHelp, saveHelp, sendToBack } from './batch'
 import { addRecent, RECENT_MAX, type Recent, readRecents } from './recents'
 
 type Said =
@@ -312,7 +312,11 @@ function PuzzleSession() {
         next = { kind: found.kind }
       } else {
         const run = startPuzzle(found.puzzle)
-        if (run) next = { kind: 'play', run, hint: null, said: null, announcement: '' }
+        if (run) {
+          // Erros e dica de antes continuam valendo (PUZ-03, PUZ-04).
+          const help = await readHelp(found.puzzle.id)
+          next = { kind: 'play', run: { ...run, ...help }, hint: null, said: null, announcement: '' }
+        }
       }
     } catch {
       // Banco do aparelho fechado no meio da leitura: a tela oferece tentar de novo.
@@ -352,6 +356,7 @@ function PuzzleSession() {
     const delta = saved.snapshot.puzzles.last?.delta ?? 0
     let stored: Recent[] | null = null
     try {
+      await clearHelp(run.puzzle.id)
       await dropFromBatch(run.puzzle.id)
       stored = await addRecent(run.puzzle, {
         outcome,
@@ -387,6 +392,7 @@ function PuzzleSession() {
     if (result.verdict === 'ignored') return
     if (result.verdict === 'wrong') {
       setView({ ...view, run: result.run, said: { kind: 'wrong' } })
+      void saveHelp(result.run.puzzle.id, result.run).catch(() => {})
       return
     }
     setView({ kind: 'play', run: result.run, hint: null, said: null, announcement: describeMove(result.move) })
@@ -399,6 +405,7 @@ function PuzzleSession() {
     const { run, square } = takePuzzleHint(view.run)
     const piece = square ? pieceAt(run.pos, square) : null
     if (!square || !piece) return
+    void saveHelp(run.puzzle.id, run).catch(() => {})
     setView({
       ...view,
       run,

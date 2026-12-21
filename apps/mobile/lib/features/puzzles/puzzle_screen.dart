@@ -109,8 +109,9 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       _position = position;
       _lastMove = puzzle.lastMove;
       _ply = 0;
-      _misses = 0;
-      _hintUsed = false;
+      final help = state.puzzleHelp(puzzle.id);
+      _misses = help.misses;
+      _hintUsed = help.hintUsed;
       _target = null;
       _wrong = false;
       _solved = false;
@@ -134,6 +135,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
         _misses += 1;
         _wrong = true;
       });
+      _saveHelp(puzzle);
       return;
     }
     final last = played.move.mate || _ply >= puzzle.solution.length - 1;
@@ -177,12 +179,14 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
 
   Future<void> _recordSolved(Puzzle puzzle) async {
     _doneHere.add(puzzle.id);
-    final event = await AppScope.read(context).record(EventKinds.puzzleSolved, {
+    final state = AppScope.read(context);
+    final event = await state.record(EventKinds.puzzleSolved, {
       'puzzleId': puzzle.id,
       'puzzleRating': puzzle.rating,
       'misses': _misses,
       'hintUsed': _hintUsed,
     });
+    await state.savePuzzleHelp(puzzle.id, null);
     if (mounted) setState(() => _solvedEventId = event.id);
   }
 
@@ -195,7 +199,11 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       _wrong = false;
       _target = puzzle.solution[_ply].substring(0, 2);
     });
+    _saveHelp(puzzle);
   }
+
+  void _saveHelp(Puzzle puzzle) =>
+      unawaited(AppScope.read(context).savePuzzleHelp(puzzle.id, (misses: _misses, hintUsed: _hintUsed)));
 
   @override
   Widget build(BuildContext context) {

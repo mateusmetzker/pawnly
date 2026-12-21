@@ -103,4 +103,41 @@ void main() {
     expect(harness.state.pendingEvents.single.payload['puzzleId'], 'pz-1');
     expect(find.textContaining('Resolvido e guardado no aparelho'), findsOneWidget);
   });
+
+  testWidgets('PUZ-03 os erros não zeram ao reabrir o quebra-cabeça nem ao reabrir o app', (tester) async {
+    final harness = await pumpApp(tester);
+    await openPuzzle(tester);
+    await playMove(tester, 'a1', 'a7');
+    await settle(tester);
+
+    await goBack(tester);
+    await tester.tap(find.byKey(const ValueKey('train-puzzles')));
+    await settle(tester);
+    expect(find.text('Erros: 1'), findsOneWidget);
+
+    final stored = <String, Object>{
+      for (final key in harness.state.prefs.getKeys()) key: harness.state.prefs.get(key)!,
+    };
+    await tester.pumpWidget(const SizedBox());
+    final again = await pumpApp(tester, stored: stored);
+    await openPuzzle(tester);
+    expect(find.text('Erros: 1'), findsOneWidget);
+    await playMove(tester, 'a1', 'a8');
+    await settle(tester);
+    expect(eventsOf(again.api, 'puzzle.solved').single['payload'], containsPair('misses', 1));
+  });
+
+  testWidgets('PUZ-04 a dica não é esquecida ao reabrir o quebra-cabeça', (tester) async {
+    final harness = await pumpApp(tester);
+    await openPuzzle(tester);
+    await tapVisible(tester, find.text('Dica'));
+
+    await goBack(tester);
+    await tester.tap(find.byKey(const ValueKey('train-puzzles')));
+    await settle(tester);
+    await playMove(tester, 'a1', 'a8');
+    await settle(tester);
+
+    expect(eventsOf(harness.api, 'puzzle.solved').single['payload'], containsPair('hintUsed', true));
+  });
 }

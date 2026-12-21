@@ -35,6 +35,7 @@ class AppState extends ChangeNotifier {
   static String _snapshotKey(String userId) => 'pawnly.snapshot.$userId';
   static String _gameKey(String userId) => 'pawnly.game.$userId';
   static String _puzzlesKey(String userId) => 'pawnly.puzzles.$userId';
+  static String _puzzleHelpKey(String userId) => 'pawnly.puzzleHelp.$userId';
 
   final ApiClient api;
   final SharedPreferences prefs;
@@ -204,6 +205,7 @@ class AppState extends ChangeNotifier {
     await prefs.remove(_snapshotKey(current.userId));
     await prefs.remove(_gameKey(current.userId));
     await prefs.remove(_puzzlesKey(current.userId));
+    await prefs.remove(_puzzleHelpKey(current.userId));
     api.token = null;
     session = null;
     _outbox = null;
@@ -258,5 +260,28 @@ class AppState extends ChangeNotifier {
     final current = session;
     if (current == null) return;
     await prefs.setString(_puzzlesKey(current.userId), jsonEncode([for (final puzzle in batch) puzzle.toJson()]));
+  }
+
+  // ---- ajuda usada nos quebra-cabeças ainda abertos ----
+
+  Json get _puzzleHelps {
+    final current = session;
+    final saved = current == null ? null : prefs.getString(_puzzleHelpKey(current.userId));
+    return saved == null ? <String, dynamic>{} : (jsonDecode(saved) as Map).cast<String, dynamic>();
+  }
+
+  /// Erros (PUZ-03) e dica (PUZ-04) do quebra-cabeça ainda não resolvido.
+  ({int misses, bool hintUsed}) puzzleHelp(String puzzleId) {
+    final help = _puzzleHelps[puzzleId] as Map?;
+    return (misses: help?['misses'] as int? ?? 0, hintUsed: help?['hintUsed'] as bool? ?? false);
+  }
+
+  /// Guarda a ajuda até o quebra-cabeça ser resolvido, para reabrir não apagar; [help] nulo esquece.
+  Future<void> savePuzzleHelp(String puzzleId, ({int misses, bool hintUsed})? help) async {
+    final current = session;
+    if (current == null) return;
+    final helps = _puzzleHelps..remove(puzzleId);
+    if (help != null) helps[puzzleId] = {'misses': help.misses, 'hintUsed': help.hintUsed};
+    await prefs.setString(_puzzleHelpKey(current.userId), jsonEncode(helps));
   }
 }

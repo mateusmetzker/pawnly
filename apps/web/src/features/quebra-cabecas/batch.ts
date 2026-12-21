@@ -7,6 +7,7 @@ import {
   PuzzleSchema,
   usefulInBatch,
 } from '@pawnly/core'
+import { z } from 'zod'
 import { ApiError, callApi, ROUTES } from '../../lib/api'
 import { kv } from '../../lib/store'
 
@@ -78,4 +79,27 @@ export async function sendToBack(id: string): Promise<void> {
   const skipped = batch.find((puzzle) => puzzle.id === id)
   if (!skipped) return
   await kv.set(KEY, [...batch.filter((puzzle) => puzzle.id !== id), skipped])
+}
+
+/**
+ * A ajuda usada num quebra-cabeça ainda aberto: erros (PUZ-03) e dica (PUZ-04).
+ * Fica no aparelho até ele ser resolvido, para reabrir a tela não apagar. Uma
+ * chave por quebra-cabeça: gravar não lê antes, então dois lances seguidos não se perdem.
+ */
+const HelpSchema = z.object({ misses: z.number().int().min(0), hintUsed: z.boolean() })
+export type Help = z.infer<typeof HelpSchema>
+
+const helpKey = (id: string) => `puzzleHelp:${id}`
+
+export async function readHelp(id: string): Promise<Help | null> {
+  const parsed = HelpSchema.safeParse(await kv.get(helpKey(id)))
+  return parsed.success ? parsed.data : null
+}
+
+export function saveHelp(id: string, { misses, hintUsed }: Help): Promise<void> {
+  return kv.set(helpKey(id), { misses, hintUsed })
+}
+
+export function clearHelp(id: string): Promise<void> {
+  return kv.set(helpKey(id), null)
 }

@@ -223,6 +223,35 @@ describe('tela do quebra-cabeça', () => {
     expect(store.getSnapshot().puzzles.solvedIds).toEqual(['mate1'])
   })
 
+  it('PUZ-03 os erros do quebra-cabeça não zeram ao reabrir: resolvido depois, não soma rating', async () => {
+    const app = await openPuzzles([puzzle('mate1', 600)])
+    await playMove(app.user, 'a1', 'a7')
+    await screen.findByText('Não foi dessa vez, tente de novo.')
+
+    app.unmount()
+    const again = await renderApp('/app/quebra-cabecas', { api: app.api })
+    await screen.findByRole('grid')
+    expect(screen.getByTestId('puzzle-misses')).toHaveTextContent('1')
+    await playMove(again.user, 'a1', 'a8')
+
+    expect(await screen.findByTestId('puzzle-delta')).toHaveTextContent('+0')
+    expect(screen.getByTestId('puzzle-rating')).toHaveTextContent('600')
+  })
+
+  it('PUZ-04 a dica não é esquecida ao reabrir: o quebra-cabeça continua resolvido com ajuda', async () => {
+    const app = await openPuzzles([puzzle('mate1', 600)])
+    await app.user.click(screen.getByRole('button', { name: 'Dica' }))
+
+    app.unmount()
+    const again = await renderApp('/app/quebra-cabecas', { api: app.api })
+    await screen.findByRole('grid')
+    await playMove(again.user, 'a1', 'a8')
+
+    expect(await screen.findByText('Resolvido com ajuda. A dica também ensina.')).toBeInTheDocument()
+    expect(screen.getByTestId('puzzle-delta')).toHaveTextContent('+0')
+    expect(screen.getByTestId('puzzle-rating')).toHaveTextContent('600')
+  })
+
   it('PUZ-05 a pessoa nova começa em 600: a tela pede um lote de 20 para o rating 600', async () => {
     const app = await openPuzzles(batchOf(20))
     expect(screen.getByTestId('puzzle-rating')).toHaveTextContent('600')
