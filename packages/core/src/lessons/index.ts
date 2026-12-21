@@ -1,4 +1,5 @@
 export * from './aula'
+export * from './consequence'
 export * from './states'
 export * from './step'
 export * from './trail'

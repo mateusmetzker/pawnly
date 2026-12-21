@@ -202,6 +202,9 @@
             "minItems": 1,
             "type": "array"
           },
+          "porque": {
+            "$ref": "#/components/schemas/AulaFala"
+          },
           "vez": {
             "$ref": "#/components/schemas/AulaFala"
           }
@@ -230,6 +233,9 @@
             "maxItems": 4,
             "minItems": 1,
             "type": "array"
+          },
+          "porque": {
+            "$ref": "#/components/schemas/AulaFalaInput"
           },
           "vez": {
             "$ref": "#/components/schemas/AulaFalaInput"
@@ -396,7 +402,10 @@
           "puzzle.solved",
           "opening.training_started",
           "opening.line_completed",
-          "game.finished"
+          "game.finished",
+          "mistake.made",
+          "review.solved",
+          "daily.solved"
         ],
         "type": "string"
       },
@@ -407,7 +416,10 @@
           "puzzle.solved",
           "opening.training_started",
           "opening.line_completed",
-          "game.finished"
+          "game.finished",
+          "mistake.made",
+          "review.solved",
+          "daily.solved"
         ],
         "type": "string"
       },
@@ -1763,6 +1775,173 @@
               "payload"
             ],
             "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/Uuid"
+              },
+              "kind": {
+                "const": "mistake.made",
+                "type": "string"
+              },
+              "localDate": {
+                "$ref": "#/components/schemas/LocalDate"
+              },
+              "occurredAt": {
+                "$ref": "#/components/schemas/Instant"
+              },
+              "payload": {
+                "additionalProperties": false,
+                "properties": {
+                  "expected": {
+                    "items": {
+                      "$ref": "#/components/schemas/Uci"
+                    },
+                    "maxItems": 8,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "fen": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "refId": {
+                    "$ref": "#/components/schemas/ContentId"
+                  },
+                  "source": {
+                    "enum": [
+                      "lesson",
+                      "puzzle"
+                    ],
+                    "type": "string"
+                  },
+                  "step": {
+                    "maximum": 63,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "source",
+                  "refId",
+                  "step",
+                  "fen",
+                  "expected"
+                ],
+                "type": "object"
+              },
+              "tz": {
+                "$ref": "#/components/schemas/Tz"
+              }
+            },
+            "required": [
+              "id",
+              "occurredAt",
+              "localDate",
+              "tz",
+              "kind",
+              "payload"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/Uuid"
+              },
+              "kind": {
+                "const": "review.solved",
+                "type": "string"
+              },
+              "localDate": {
+                "$ref": "#/components/schemas/LocalDate"
+              },
+              "occurredAt": {
+                "$ref": "#/components/schemas/Instant"
+              },
+              "payload": {
+                "additionalProperties": false,
+                "properties": {
+                  "clean": {
+                    "type": "boolean"
+                  },
+                  "key": {
+                    "maxLength": 80,
+                    "pattern": "^(lesson|puzzle)\\/[A-Za-z0-9_-]{1,64}\\/\\d{1,2}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "clean"
+                ],
+                "type": "object"
+              },
+              "tz": {
+                "$ref": "#/components/schemas/Tz"
+              }
+            },
+            "required": [
+              "id",
+              "occurredAt",
+              "localDate",
+              "tz",
+              "kind",
+              "payload"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/Uuid"
+              },
+              "kind": {
+                "const": "daily.solved",
+                "type": "string"
+              },
+              "localDate": {
+                "$ref": "#/components/schemas/LocalDate"
+              },
+              "occurredAt": {
+                "$ref": "#/components/schemas/Instant"
+              },
+              "payload": {
+                "additionalProperties": false,
+                "properties": {
+                  "puzzleId": {
+                    "$ref": "#/components/schemas/ContentId"
+                  },
+                  "seconds": {
+                    "maximum": 86400,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "puzzleId",
+                  "seconds"
+                ],
+                "type": "object"
+              },
+              "tz": {
+                "$ref": "#/components/schemas/Tz"
+              }
+            },
+            "required": [
+              "id",
+              "occurredAt",
+              "localDate",
+              "tz",
+              "kind",
+              "payload"
+            ],
+            "type": "object"
           }
         ]
       },
@@ -2082,6 +2261,173 @@
               "payload"
             ],
             "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/UuidInput"
+              },
+              "kind": {
+                "const": "mistake.made",
+                "type": "string"
+              },
+              "localDate": {
+                "$ref": "#/components/schemas/LocalDateInput"
+              },
+              "occurredAt": {
+                "$ref": "#/components/schemas/InstantInput"
+              },
+              "payload": {
+                "additionalProperties": false,
+                "properties": {
+                  "expected": {
+                    "items": {
+                      "$ref": "#/components/schemas/UciInput"
+                    },
+                    "maxItems": 8,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "fen": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "refId": {
+                    "$ref": "#/components/schemas/ContentIdInput"
+                  },
+                  "source": {
+                    "enum": [
+                      "lesson",
+                      "puzzle"
+                    ],
+                    "type": "string"
+                  },
+                  "step": {
+                    "maximum": 63,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "source",
+                  "refId",
+                  "step",
+                  "fen",
+                  "expected"
+                ],
+                "type": "object"
+              },
+              "tz": {
+                "$ref": "#/components/schemas/TzInput"
+              }
+            },
+            "required": [
+              "id",
+              "occurredAt",
+              "localDate",
+              "tz",
+              "kind",
+              "payload"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/UuidInput"
+              },
+              "kind": {
+                "const": "review.solved",
+                "type": "string"
+              },
+              "localDate": {
+                "$ref": "#/components/schemas/LocalDateInput"
+              },
+              "occurredAt": {
+                "$ref": "#/components/schemas/InstantInput"
+              },
+              "payload": {
+                "additionalProperties": false,
+                "properties": {
+                  "clean": {
+                    "type": "boolean"
+                  },
+                  "key": {
+                    "maxLength": 80,
+                    "pattern": "^(lesson|puzzle)\\/[A-Za-z0-9_-]{1,64}\\/\\d{1,2}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "clean"
+                ],
+                "type": "object"
+              },
+              "tz": {
+                "$ref": "#/components/schemas/TzInput"
+              }
+            },
+            "required": [
+              "id",
+              "occurredAt",
+              "localDate",
+              "tz",
+              "kind",
+              "payload"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/UuidInput"
+              },
+              "kind": {
+                "const": "daily.solved",
+                "type": "string"
+              },
+              "localDate": {
+                "$ref": "#/components/schemas/LocalDateInput"
+              },
+              "occurredAt": {
+                "$ref": "#/components/schemas/InstantInput"
+              },
+              "payload": {
+                "additionalProperties": false,
+                "properties": {
+                  "puzzleId": {
+                    "$ref": "#/components/schemas/ContentIdInput"
+                  },
+                  "seconds": {
+                    "maximum": 86400,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "puzzleId",
+                  "seconds"
+                ],
+                "type": "object"
+              },
+              "tz": {
+                "$ref": "#/components/schemas/TzInput"
+              }
+            },
+            "required": [
+              "id",
+              "occurredAt",
+              "localDate",
+              "tz",
+              "kind",
+              "payload"
+            ],
+            "type": "object"
           }
         ]
       },
@@ -2094,6 +2440,28 @@
               "$ref": "#/components/schemas/LocalDate"
             },
             "type": "array"
+          },
+          "daily": {
+            "additionalProperties": false,
+            "default": {
+              "last": null
+            },
+            "properties": {
+              "last": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/LocalDate"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "last"
+            ],
+            "type": "object"
           },
           "events": {
             "maximum": 9007199254740991,
@@ -2258,6 +2626,18 @@
             ],
             "type": "object"
           },
+          "review": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ReviewItem"
+            },
+            "default": {},
+            "propertyNames": {
+              "maxLength": 80,
+              "pattern": "^(lesson|puzzle)\\/[A-Za-z0-9_-]{1,64}\\/\\d{1,2}$",
+              "type": "string"
+            },
+            "type": "object"
+          },
           "schema": {
             "const": 1,
             "type": "number"
@@ -2270,7 +2650,9 @@
           "lessons",
           "puzzles",
           "openings",
-          "games"
+          "games",
+          "review",
+          "daily"
         ],
         "type": "object"
       },
@@ -2283,6 +2665,28 @@
               "$ref": "#/components/schemas/LocalDateInput"
             },
             "type": "array"
+          },
+          "daily": {
+            "additionalProperties": false,
+            "default": {
+              "last": null
+            },
+            "properties": {
+              "last": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/LocalDateInput"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "last"
+            ],
+            "type": "object"
           },
           "events": {
             "maximum": 9007199254740991,
@@ -2445,6 +2849,18 @@
               "gainByDate",
               "last"
             ],
+            "type": "object"
+          },
+          "review": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ReviewItemInput"
+            },
+            "default": {},
+            "propertyNames": {
+              "maxLength": 80,
+              "pattern": "^(lesson|puzzle)\\/[A-Za-z0-9_-]{1,64}\\/\\d{1,2}$",
+              "type": "string"
+            },
             "type": "object"
           },
           "schema": {
@@ -2713,6 +3129,88 @@
         ],
         "type": "object"
       },
+      "ReviewItem": {
+        "additionalProperties": false,
+        "properties": {
+          "box": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "due": {
+            "$ref": "#/components/schemas/LocalDate"
+          },
+          "expected": {
+            "items": {
+              "$ref": "#/components/schemas/Uci"
+            },
+            "type": "array"
+          },
+          "fen": {
+            "type": "string"
+          },
+          "refId": {
+            "$ref": "#/components/schemas/ContentId"
+          },
+          "source": {
+            "enum": [
+              "lesson",
+              "puzzle"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "refId",
+          "fen",
+          "expected",
+          "box",
+          "due"
+        ],
+        "type": "object"
+      },
+      "ReviewItemInput": {
+        "additionalProperties": false,
+        "properties": {
+          "box": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "due": {
+            "$ref": "#/components/schemas/LocalDateInput"
+          },
+          "expected": {
+            "items": {
+              "$ref": "#/components/schemas/UciInput"
+            },
+            "type": "array"
+          },
+          "fen": {
+            "type": "string"
+          },
+          "refId": {
+            "$ref": "#/components/schemas/ContentIdInput"
+          },
+          "source": {
+            "enum": [
+              "lesson",
+              "puzzle"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "refId",
+          "fen",
+          "expected",
+          "box",
+          "due"
+        ],
+        "type": "object"
+      },
       "Session": {
         "additionalProperties": false,
         "properties": {
@@ -2858,6 +3356,21 @@
             "maxItems": 35,
             "minItems": 35,
             "type": "array"
+          },
+          "daily": {
+            "additionalProperties": false,
+            "default": {
+              "done": false
+            },
+            "properties": {
+              "done": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "done"
+            ],
+            "type": "object"
           },
           "games": {
             "additionalProperties": false,
@@ -3113,6 +3626,55 @@
             ],
             "type": "object"
           },
+          "review": {
+            "default": [],
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "box": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "due": {
+                  "$ref": "#/components/schemas/LocalDate"
+                },
+                "expected": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "fen": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "refId": {
+                  "$ref": "#/components/schemas/ContentId"
+                },
+                "source": {
+                  "enum": [
+                    "lesson",
+                    "puzzle"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "source",
+                "refId",
+                "fen",
+                "expected",
+                "box",
+                "due"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
           "schema": {
             "const": 1,
             "type": "number"
@@ -3180,6 +3742,8 @@
           "lessons",
           "puzzles",
           "openings",
+          "review",
+          "daily",
           "games"
         ],
         "type": "object"
@@ -3208,6 +3772,21 @@
             "maxItems": 35,
             "minItems": 35,
             "type": "array"
+          },
+          "daily": {
+            "additionalProperties": false,
+            "default": {
+              "done": false
+            },
+            "properties": {
+              "done": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "done"
+            ],
+            "type": "object"
           },
           "games": {
             "additionalProperties": false,
@@ -3462,6 +4041,55 @@
               "solvedIds"
             ],
             "type": "object"
+          },
+          "review": {
+            "default": [],
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "box": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "due": {
+                  "$ref": "#/components/schemas/LocalDateInput"
+                },
+                "expected": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "fen": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "refId": {
+                  "$ref": "#/components/schemas/ContentIdInput"
+                },
+                "source": {
+                  "enum": [
+                    "lesson",
+                    "puzzle"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "source",
+                "refId",
+                "fen",
+                "expected",
+                "box",
+                "due"
+              ],
+              "type": "object"
+            },
+            "type": "array"
           },
           "schema": {
             "const": 1,

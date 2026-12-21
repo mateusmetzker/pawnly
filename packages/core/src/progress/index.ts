@@ -1,4 +1,5 @@
 export * from './celebrations'
+export * from './clube'
 export * from './dates'
 export * from './event'
 export * from './fold'

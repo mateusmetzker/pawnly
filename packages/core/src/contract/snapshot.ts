@@ -63,6 +63,22 @@ export const SnapshotSchema = z
         }),
       ),
     }),
+    /** As posições em revisão, das que vencem primeiro às que vencem depois. */
+    review: z
+      .array(
+        z.strictObject({
+          key: z.string(),
+          source: z.enum(['lesson', 'puzzle']),
+          refId: ContentIdSchema,
+          fen: z.string(),
+          expected: z.array(z.string()),
+          box: z.number().int().min(0),
+          due: LocalDateSchema,
+        }),
+      )
+      .default([]),
+    /** O lance do dia de `today` já foi resolvido. */
+    daily: z.strictObject({ done: z.boolean() }).default({ done: false }),
     games: z.strictObject({
       played: z.number().int().min(0),
       wins: z.number().int().min(0),

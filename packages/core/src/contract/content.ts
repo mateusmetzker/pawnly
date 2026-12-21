@@ -81,6 +81,8 @@ export const AulaPassoSchema = z
     vez: FalaSchema,
     dica: FalaSchema,
     acerto: FalaSchema,
+    /** A resposta do Pip a "por quê?". */
+    porque: FalaSchema.optional(),
   })
   .meta({ id: 'AulaPasso' })
 export type AulaPasso = z.infer<typeof AulaPassoSchema>

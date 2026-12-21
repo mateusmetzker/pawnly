@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ContentIdSchema, InstantSchema, LocalDateSchema, TzSchema, UuidSchema } from './primitives'
+import { ContentIdSchema, InstantSchema, LocalDateSchema, TzSchema, UciSchema, UuidSchema } from './primitives'
 
 /**
  * Eventos de progresso. Todo progresso é um evento gravado primeiro no
@@ -12,6 +12,9 @@ export const EVENT_KINDS = [
   'opening.training_started',
   'opening.line_completed',
   'game.finished',
+  'mistake.made',
+  'review.solved',
+  'daily.solved',
 ] as const
 export const EventKindSchema = z.enum(EVENT_KINDS).meta({ id: 'EventKind' })
 export type EventKind = z.infer<typeof EventKindSchema>
@@ -22,6 +25,8 @@ export const DAY_COUNTING_KINDS: ReadonlySet<EventKind> = new Set([
   'puzzle.solved',
   'opening.line_completed',
   'game.finished',
+  'review.solved',
+  'daily.solved',
 ])
 
 export const GAME_RESULTS = ['win', 'loss', 'draw'] as const
@@ -39,6 +44,17 @@ export const GAME_END_REASONS = [
 export const GameEndReasonSchema = z.enum(GAME_END_REASONS).meta({ id: 'GameEndReason' })
 export type GameEndReason = z.infer<typeof GameEndReasonSchema>
 
+/** A posição que entra na revisão: de qual lição ou quebra-cabeça veio. */
+export const REVIEW_SOURCES = ['lesson', 'puzzle'] as const
+export const ReviewKeySchema = z
+  .string()
+  .max(80)
+  .regex(/^(lesson|puzzle)\/[A-Za-z0-9_-]{1,64}\/\d{1,2}$/)
+
+export function reviewKey(source: (typeof REVIEW_SOURCES)[number], refId: string, step: number): string {
+  return `${source}/${refId}/${step}`
+}
+
 export const EventPayloadSchemas = {
   /** `step` é o índice do passo concluído, a partir de 0. */
   'lesson.step_done': z.strictObject({ lessonId: ContentIdSchema, step: z.number().int().min(0).max(63) }),
@@ -55,6 +71,17 @@ export const EventPayloadSchemas = {
     chosen: z.boolean(),
   }),
   'opening.line_completed': z.strictObject({ openingId: ContentIdSchema, variationId: ContentIdSchema }),
+  /** O primeiro erro numa posição: ela volta para revisão dias depois. */
+  'mistake.made': z.strictObject({
+    source: z.enum(REVIEW_SOURCES),
+    refId: ContentIdSchema,
+    step: z.number().int().min(0).max(63),
+    fen: z.string().min(1).max(100),
+    expected: z.array(UciSchema).min(1).max(8),
+  }),
+  /** `clean`: acertou de primeira. */
+  'review.solved': z.strictObject({ key: ReviewKeySchema, clean: z.boolean() }),
+  'daily.solved': z.strictObject({ puzzleId: ContentIdSchema, seconds: z.number().int().min(0).max(86400) }),
   /** `result` é do ponto de vista da pessoa. */
   'game.finished': z.strictObject({
     gameId: UuidSchema,
@@ -91,6 +118,9 @@ export const PawnlyEventSchema = z
     eventOf('opening.training_started'),
     eventOf('opening.line_completed'),
     eventOf('game.finished'),
+    eventOf('mistake.made'),
+    eventOf('review.solved'),
+    eventOf('daily.solved'),
   ])
   .meta({ id: 'PawnlyEvent', description: 'Evento de progresso, gerado no aparelho' })
 export type PawnlyEvent = z.infer<typeof PawnlyEventSchema>

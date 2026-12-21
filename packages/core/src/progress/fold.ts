@@ -1,4 +1,4 @@
-import { DAY_COUNTING_KINDS, type PawnlyEvent, PawnlyEventSchema } from '../contract/events'
+import { DAY_COUNTING_KINDS, type PawnlyEvent, PawnlyEventSchema, reviewKey } from '../contract/events'
 import {
   emptyProgressState,
   FINISHED_GAMES_KEPT,
@@ -7,6 +7,8 @@ import {
   type PuzzleOutcome,
 } from '../contract/progress'
 import { ratingDelta } from '../puzzles/rating'
+import { capReview, REVIEW_DAYS } from './clube'
+import { addDays } from './dates'
 
 function clone(state: ProgressState): ProgressState {
   // O estado é dado puro (schema zod): a ida e volta por JSON é uma cópia fiel.
@@ -62,6 +64,34 @@ function apply(state: ProgressState, event: PawnlyEvent): void {
       const opening = own(state.openings, event.payload.openingId) ?? { seen: [], last: null }
       if (!opening.seen.includes(event.payload.variationId)) opening.seen.push(event.payload.variationId)
       state.openings[event.payload.openingId] = opening
+      break
+    }
+    case 'mistake.made': {
+      const { source, refId, step, fen, expected } = event.payload
+      state.review[reviewKey(source, refId, step)] = {
+        source,
+        refId,
+        fen,
+        expected,
+        box: 0,
+        due: addDays(event.localDate, REVIEW_DAYS[0]),
+      }
+      capReview(state.review)
+      break
+    }
+    case 'review.solved': {
+      const item = own(state.review, event.payload.key)
+      if (!item) break
+      // Dois acertos de primeira, com uma semana entre eles, tiram a posição da revisão.
+      if (event.payload.clean && item.box === 1) delete state.review[event.payload.key]
+      else {
+        item.box = event.payload.clean ? 1 : 0
+        item.due = addDays(event.localDate, REVIEW_DAYS[item.box] as number)
+      }
+      break
+    }
+    case 'daily.solved': {
+      state.daily.last = event.localDate
       break
     }
     case 'game.finished': {
