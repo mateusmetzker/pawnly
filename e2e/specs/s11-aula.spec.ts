@@ -29,7 +29,7 @@ test.describe('S11: aula animada', () => {
     await expect(legenda).toContainText('Agora é você')
 
     const passo = primeira.steps[0] as Licao['steps'][number]
-    await jogarOutroLance(page, passo.expected)
+    await jogarOutroLance(page, passo.expected[0] as string)
     await expect(legenda).toContainText('Quase!')
     await jogar(page, passo.expected[0] as string)
     await expect(legenda).toContainText('Isso!')
