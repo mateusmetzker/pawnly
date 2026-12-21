@@ -2,6 +2,8 @@
 /// `openapi/pawnly-v1.json`. O app é fino: não calcula progresso, mostra o [Snapshot] do servidor.
 library;
 
+import '../aula/roteiro.dart';
+
 typedef Json = Map<String, dynamic>;
 
 List<T> _list<T>(Object? value, T Function(Json item) decode) =>
@@ -361,6 +363,7 @@ class LessonStep {
     required this.expected,
     required this.hint,
     required this.success,
+    this.aula,
   });
   final String fen;
   final String instruction;
@@ -369,6 +372,9 @@ class LessonStep {
   final List<String> expected;
   final String hint;
   final String success;
+
+  /// A aula animada do passo (AUL-01).
+  final AulaPasso? aula;
 }
 
 class Lesson {
@@ -387,6 +393,7 @@ class Lesson {
         expected: _strings(step['expected']),
         hint: step['hint'] as String,
         success: step['success'] as String,
+        aula: AulaPasso.fromJson(step['aula']),
       ),
     ),
   );

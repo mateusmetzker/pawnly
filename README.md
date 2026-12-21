@@ -16,6 +16,18 @@ O Pip, um peão vivo, acompanha cada tela: comemora o acerto, explica o erro com
 
 Funciona sem conta: o progresso de convidado fica no aparelho. Com conta, o mesmo progresso aparece na web, no PWA e no app Flutter.
 
+## Voz das aulas
+
+O Pip fala com uma voz de IA (Speechify, voz Letícia, `simba-3.5`). O áudio é pré-gerado e fica fora do git, porque não há permissão de redistribuição; o app nunca chama o Speechify.
+
+```bash
+echo "$SUA_CHAVE" > ~/.config/pawnly/speechify.key   # ou SPEECHIFY_API_KEY
+node --import tsx packages/content/scripts/gerar-voz.ts --contar   # quantos caracteres faltam
+node --import tsx packages/content/scripts/gerar-voz.ts            # grava em apps/web/public/voz e apps/mobile/assets/voz
+```
+
+Gere antes de `scripts/live-up.sh` e de `scripts/mobile.sh apk`, que levam os arquivos junto. Sem eles o app usa a voz do aparelho ou só a legenda. O roteiro das falas está em cada lição de `packages/content/data/lessons/` (`gerar-aulas.ts` o reescreve a partir do texto da lição).
+
 ## Como rodar
 
 Precisa de Node 22 e npm 9. Docker só para a stack inteira e para o e2e.

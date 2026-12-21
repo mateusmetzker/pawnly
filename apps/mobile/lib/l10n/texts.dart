@@ -17,6 +17,14 @@ abstract final class T {
   static const loadError = 'Não deu para carregar agora.';
   static const retry = 'Tentar de novo';
   static const cancel = 'Cancelar';
+  static const aulaPausar = 'Pausar';
+  static const aulaContinuar = 'Continuar';
+  static const aulaRepetir = 'Repetir';
+  static const aulaPular = 'Pular';
+  static const aulaMudo = 'Mudo';
+  static const aulaComSom = 'Com som';
+  static const aulaVozIa = 'Voz gerada por IA (Speechify).';
+  static const aulaVozAparelho = 'Voz do aparelho.';
   static const offlineNotice = 'Offline. O que já foi baixado continua funcionando.';
   static const noMovesYet = 'Nenhum lance ainda';
   static String movesLabel(String moves) => moves.isEmpty ? 'Lances: nenhum ainda' : 'Lances: $moves';

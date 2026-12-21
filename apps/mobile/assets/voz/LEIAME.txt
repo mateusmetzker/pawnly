@@ -1,0 +1,1 @@
+Áudio das aulas: gere com packages/content/scripts/gerar-voz.ts (ver README do repositório).

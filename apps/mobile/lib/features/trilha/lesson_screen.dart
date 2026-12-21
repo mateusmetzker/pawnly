@@ -3,6 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../api/models.dart';
+import '../../aula/controlador.dart';
+import '../../aula/meios.dart';
+import '../../aula/narracao.dart';
+import '../../aula/palco.dart';
+import '../../aula/roteiro.dart';
 import '../../app.dart';
 import '../../board/board.dart';
 import '../../data/events.dart';
@@ -66,6 +71,8 @@ class _LessonRunState extends State<_LessonRun> {
   late final Set<String> _levelsDoneBefore;
   String? _completedEventId;
 
+  late final ControladorDaAula _aula;
+
   Lesson get lesson => widget.lesson;
   LessonStep get _step => lesson.steps[_index];
 
@@ -80,10 +87,25 @@ class _LessonRunState extends State<_LessonRun> {
       for (final level in state.snapshot?.lessonLevels ?? const <TrailLevelProgress>[])
         if (level.complete) level.id,
     };
+    _aula = ControladorDaAula(
+      aulaMeios,
+      mudo: state.prefs.getBool(_chaveMudo) ?? false,
+      aoMudar: (mudo) => unawaited(state.prefs.setBool(_chaveMudo, mudo)),
+    );
+    _abrirPasso();
+  }
+
+  static const _chaveMudo = 'pawnly.aula.muda';
+
+  /// Ao chegar num passo o Pip explica, demonstra e passa a vez.
+  void _abrirPasso() {
+    final aula = _step.aula;
+    if (aula != null) _aula.depois(aula.abertura);
   }
 
   @override
   void dispose() {
+    _aula.dispose();
     _timer?.cancel();
     _typed.dispose();
     super.dispose();
@@ -96,9 +118,11 @@ class _LessonRunState extends State<_LessonRun> {
     final played = position.play(uci);
     // LES-04: lance diferente do esperado, legal ou não, devolve a peça e mostra a dica.
     if (played == null || checkStepMove(_step.expected, played.move.uci) == StepVerdict.other) {
+      _comentar(_step.aula?.dica);
       setState(() => _feedback = (text: _step.hint, ok: false));
       return;
     }
+    _comentar(_step.aula?.acerto);
     _typed.clear();
     final isLast = _index == lesson.steps.length - 1;
     setState(() {
@@ -132,6 +156,11 @@ class _LessonRunState extends State<_LessonRun> {
         _feedback = null;
       }
     });
+    if (!isLast) _abrirPasso();
+  }
+
+  void _comentar(Fala? fala) {
+    if (fala != null) _aula.dizer([fala]);
   }
 
   void _submitTyped() {
@@ -147,6 +176,7 @@ class _LessonRunState extends State<_LessonRun> {
   }
 
   void _hint() => setState(() {
+    _comentar(_step.aula?.dica);
     _target = _step.expected.first.substring(2, 4);
     _feedback = (text: _step.hint, ok: false);
   });
@@ -168,6 +198,7 @@ class _LessonRunState extends State<_LessonRun> {
     final doneSteps = _index + (playing ? 0 : 1);
     return PawnlyPage(
       bleed: const {2},
+
       children: [
         AppHeader(
           leading: IcoSquare(lesson.icon, tone: IcoTone.ink),
@@ -177,7 +208,9 @@ class _LessonRunState extends State<_LessonRun> {
         ),
         ProgressBar(value: doneSteps / total, label: T.stepsDone),
         BoardFrame(
-          child: ChessBoard(
+          child: Stack(
+            children: [
+              ChessBoard(
             key: ValueKey('lesson-board-$_index'),
             pieces: position.pieces,
             orientation: Position.tryFen(_step.fen)?.turn ?? 'white',
@@ -188,9 +221,20 @@ class _LessonRunState extends State<_LessonRun> {
             isPromotion: position.isPromotion,
             onMove: _attempt,
             label: T.lessonBoard(lesson.title, _index + 1),
+              ),
+              if (_step.aula != null && playing)
+                Positioned.fill(
+                  child: PalcoDaAula(
+                    aula: _aula,
+                    pieces: position.pieces,
+                    orientation: Position.tryFen(_step.fen)?.turn ?? 'white',
+                  ),
+                ),
+            ],
           ),
         ),
         GlassCard(child: Text(_step.instruction, style: ts(context))),
+        if (_step.aula case final aula?) Narracao(aula: _aula, passo: aula),
         if (feedback != null)
           PipSay(
             feedback.text,
