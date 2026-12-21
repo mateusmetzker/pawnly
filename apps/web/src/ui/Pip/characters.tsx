@@ -1,10 +1,10 @@
 /**
- * Os colegas do Pip, um por peça (viewBox 120x132, MIT), e o que o Pip ganha em cada fase. Mesmas
- * classes do Pip: `pb` corpo, `pv` latão, `pf` preenchimento do contorno, `pfs` traço.
+ * Os colegas do Pip, um por peça (viewBox 120x132, MIT), e o que o Pip ganha em cada fase. Classes
+ * dos colegas: `pb` corpo, `pv` latão, `pf` preenchimento do contorno, `pfs` traço. O `p` é o Pip.
  */
 import type { ReactNode } from 'react'
+import { faceOf, layer } from './art'
 import { useShowPip } from './Pip'
-import { PIP_BODY, PIP_FACES } from './shapes'
 
 export type CharacterPiece = 'p' | 'n' | 'b' | 'r' | 'q' | 'k'
 
@@ -26,8 +26,8 @@ const rosto = (y: number) => (
 const SHAPES: Record<CharacterPiece, ReactNode> = {
   p: (
     <>
-      {PIP_BODY}
-      {PIP_FACES.feliz}
+      {layer('base')}
+      {faceOf('feliz')}
     </>
   ),
   n: (
@@ -85,33 +85,25 @@ const SHAPES: Record<CharacterPiece, ReactNode> = {
 export function Character({ piece, className }: { piece: CharacterPiece; className?: string }) {
   if (!useShowPip()) return null
   return (
-    <svg className={className ? `pip ${className}` : 'pip'} viewBox="0 0 120 132" aria-hidden="true" focusable="false">
+    <svg
+      className={className ? `pip ${className}` : 'pip'}
+      // O quadro do Pip passa 24 acima do dos colegas.
+      viewBox={piece === 'p' ? '0 -24 120 156' : '0 0 120 132'}
+      aria-hidden="true"
+      focusable="false"
+    >
       {SHAPES[piece]}
     </svg>
   )
 }
 
 /** O que o Pip veste em cada fase, na ordem de `PIP_STAGES`. A capa vai atrás do corpo. */
-export const STAGE_BEHIND: readonly ReactNode[] = [
-  null,
-  null,
-  null,
-  null,
-  <path key="capa" className="pv pvs" d="M40 62L8 118h22l18-52zM80 62l32 56H90L72 66z" />,
-  null,
-]
+export const STAGE_BEHIND: readonly ReactNode[] = [null, null, null, null, layer('fase-capa-atras'), null]
 export const STAGE_FRONT: readonly ReactNode[] = [
   null,
-  <path key="cachecol" className="pv pvs" d="M38 58h44v11H38zM66 66l12 26-11 4-9-27z" />,
-  <g key="oculos">
-    <circle className="pfs" cx="50" cy="33" r="9" />
-    <circle className="pfs" cx="70" cy="33" r="9" />
-    <path className="pfs" d="M59 33h2" />
-  </g>,
-  <g key="chapeu">
-    <path className="pf" d="M40 16h40v6H40zM46 16l3-20h22l3 20z" />
-    <path className="pv" d="M47 9h26v5H47z" />
-  </g>,
+  layer('fase-cachecol'),
+  layer('fase-oculos'),
+  layer('fase-chapeu'),
   null,
-  <path key="dama" className="pv pvs" d="M38 20l-6-28 16 14 12-20 12 20 16-14-6 28z" />,
+  layer('fase-dama'),
 ]

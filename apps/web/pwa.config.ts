@@ -5,8 +5,8 @@ import texts from './src/features/instalar/i18n/pt-BR.json' with { type: 'json' 
 const FLOOR = '#f7f1e5'
 
 /**
- * O manifesto do app instalável (PWA-01). Os ícones são a marca do Pawnly (`src/ui/Mark.tsx`, o
- * peão Volt no quadrado Ink) em PNG, em `public/icons/`: nenhuma imagem vem de fora.
+ * O manifesto do app instalável (PWA-01). Os ícones são o Pip sobre o ébano,
+ * em PNG gerado por `scripts/pip/`, em `public/icons/`: nenhuma imagem vem de fora.
  */
 export const manifest: Partial<ManifestOptions> = {
   name: 'Pawnly',
@@ -41,7 +41,7 @@ const pwa: Partial<VitePWAOptions> = {
   injectManifest: {
     rollupFormat: 'iife',
     // O pré-cache de T-11: o build, as fontes e o motor em `/engine/`. Os ícones e o manifesto o plugin já inclui.
-    globPatterns: ['**/*.{html,js,css,ttf,wasm,txt}'],
+    globPatterns: ['**/*.{html,js,css,ttf,wasm,txt,webp}'],
     // O motor em WASM tem 1,8 MB; o padrão do workbox deixaria de fora arquivo acima de 2 MiB.
     maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
   },

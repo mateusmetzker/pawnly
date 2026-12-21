@@ -111,7 +111,9 @@ describe('Stockfish lite de verdade, em Node', () => {
 
   it('PLY-06 a busca cancelada para logo e o motor segue respondendo', async () => {
     const abort = new AbortController()
-    const cancelled = engine.bestMove({ fen: POSITIONS[1] as string, level: 8, signal: abort.signal })
+    // posição que os testes de antes não buscaram: com ela na tabela do motor, o nível 8 acabaria antes do cancelamento
+    const fresh = 'r2q1rk1/1b1nbppp/p2ppn2/1p6/3NPP2/1BN1B3/PPPQ2PP/2KR3R w - - 0 1'
+    const cancelled = engine.bestMove({ fen: fresh, level: 8, signal: abort.signal })
     const outcome = cancelled.catch((error: unknown) => error)
     setTimeout(() => abort.abort(), 150)
     expect(await outcome).toMatchObject({ name: 'AbortError' })

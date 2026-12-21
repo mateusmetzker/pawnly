@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { type Orientation, parseFen, placeOf, type Square, squareAt } from '../../../ui/Board/fen'
 import { PieceShape } from '../../../ui/Board/pieces'
+import { layer, pipUrl } from '../../../ui/Pip/art'
 import { useShowPip } from '../../../ui/Pip/Pip'
 import type { EstadoDaAula } from './controlador'
 
@@ -147,35 +148,29 @@ export function Palco({ estado, fen, orientacao }: PalcoProps) {
         <g className={estadoDoPip.filter(Boolean).join(' ')} style={{ transform: `translate(${pip.x}px,${pip.y}px)` }}>
           <g transform={`scale(${ESCALA})`}>
             <g className="aula-pip">
-              <ellipse className="sombra" cx="60" cy="126" rx="42" ry="5" />
+              <g className="sombra">{layer('sombra')}</g>
               <g className="corpo">
-                <path className="t" d="M46 60h28c0 18 8 32 18 48H28c10-16 18-30 18-48z" />
-                <rect className="t" x="21" y="106" width="78" height="18" rx="9" />
+                {layer('aula-corpo')}
                 <g className="cabeca">
-                  <circle className="t" cx="60" cy="35" r="24" />
-                  <path className="l sob e" d="M45 22q5-4 11-1" />
-                  <path className="l sob d" d="M64 21q6-3 11 1" />
-                  <g className="olhos">
-                    <circle className="ink" cx="51" cy="31" r="3.8" />
-                    <circle className="ink" cx="69" cy="31" r="3.8" />
-                  </g>
+                  {layer('aula-cabeca')}
+                  <path className="l sob e" d="M45 22q4-3 9-1" />
+                  <path className="l sob d" d="M66 21q5-2 9 1" />
+                  <g className="olhos">{layer('aula-olhos')}</g>
                   <ellipse
                     className="ink boca"
                     cx="60"
-                    cy="45"
-                    rx="6.5"
-                    ry="1.4"
-                    style={{ transform: `scaleY(${1 + estado.boca * 4.5}) scaleX(${1 - estado.boca * 0.25})` }}
+                    cy="45.2"
+                    rx="4.6"
+                    ry="1.2"
+                    style={{ transform: `scaleY(${1 + estado.boca * 3.5}) scaleX(${1 - estado.boca * 0.2})` }}
                   />
                 </g>
-                <rect className="t col" x="33" y="57" width="54" height="11" rx="5.5" />
-                <path className="t coroa" d="M43 15L46 0l7 8 7-10 7 10 7-8 3 15z" />
+                {layer('aula-gola')}
+                <g className="coroa">{layer('aula-coroa')}</g>
               </g>
               <g className="braco" transform={`translate(${ombro} 80)`}>
                 <g className="giro" style={{ transform: `rotate(${angulo}deg)` }}>
-                  <path className="l" d="M0 0Q18-8 34 0" />
-                  <circle className="t" cx="39" cy="0" r="8" />
-                  <path className="l" d="M45-2h11" />
+                  <image href={pipUrl('aula-braco')} x="-8" y="-16" width="64" height="32" />
                 </g>
               </g>
             </g>

@@ -1,20 +1,19 @@
-/* Pip, o mascote (MAS-01..MAS-13). Adesivo de traço: corpo na cor do cartão, contorno em tinta e detalhes
-   em pedra. A respiração e a piscada só existem com prefers-reduced-motion: no-preference. */
+/* Pip, o mascote (MAS-01..MAS-13): o peão de pelúcia em camadas de imagem. As classes de traço
+   são dos colegas. A respiração e a piscada só existem com prefers-reduced-motion: no-preference. */
 /* pip:start */
 .pb{fill:var(--pip-body);stroke:var(--pip-face);stroke-width:2.4;stroke-linejoin:round}.pf{fill:var(--pip-face)}.pv{fill:var(--brd2)}
 .pvs{stroke:var(--pip-face);stroke-width:2.4;stroke-linejoin:round}
 .pfs{fill:none;stroke:var(--pip-face);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .pzs{fill:none;stroke:var(--pip-face);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .pip-sh{fill:var(--pip-shadow)}
-.pip-e .pb{stroke:none}
 @media (prefers-reduced-motion:no-preference){
-.pip-b{transform-box:fill-box;transform-origin:50% 100%;animation:pip-breathe 4.6s ease-in-out infinite}
-.pip-e{transform-box:fill-box;transform-origin:center;animation:pip-blink 5.2s infinite}
+.pip-b{transform-box:view-box;transform-origin:60px 124px;animation:pip-breathe 4.6s ease-in-out infinite}
+.pip-e{transform-box:view-box;transform-origin:60px 34px;animation:pip-blink 5.2s infinite}
 @keyframes pip-breathe{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-1.2px) scale(1.012,1.022)}}
 @keyframes pip-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
 }
 /* pip:end */
-.pip{--pip-body:var(--surf);--pip-face:var(--ink);--pip-shadow:transparent;display:block;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.pip{--pip-body:var(--surf);--pip-face:var(--ink);--pip-shadow:transparent;display:block;overflow:visible}
 
 .mas{display:block;flex:none;width:3.3em;height:3.63em}
 .mas svg{width:100%;height:100%}

@@ -1,3 +1,4 @@
+export { PIP_MOODS, type PipMood } from './art'
 export {
   Pip,
   type PipAction,
@@ -13,4 +14,3 @@ export {
   PipVisibilityContext,
   useShowPip,
 } from './Pip'
-export { PIP_MOODS, type PipMood } from './shapes'

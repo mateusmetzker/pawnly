@@ -7,14 +7,12 @@
 .aula-nome rect{fill:#241a2b}
 .aula-nome text{fill:#fdf0d4;font:500 3px var(--font);text-anchor:middle;dominant-baseline:central}
 .aula-fantasma{opacity:.55}
-.aula-pip .t{fill:var(--pip-fill);stroke:var(--pip-line);stroke-width:3.6;stroke-linejoin:round}
-.aula-pip .col,.aula-pip .coroa{fill:var(--pip-col)}
 .aula-pip .coroa{display:none}
-.aula-pip .l{fill:none;stroke:var(--pip-line);stroke-width:3.6;stroke-linecap:round}
-.aula-pip .ink{fill:var(--pip-line)}
-.aula-pip .sombra{fill:#2b1408;opacity:.14}
-.aula-pip .boca,.aula-pip .olhos,.aula-pip .sob,.aula-pip .cabeca,.aula-pip .corpo{transform-box:fill-box;transform-origin:center}
-.aula-pip .corpo{transform-origin:50% 100%}
+.aula-pip .l{fill:none;stroke:#241a2b;stroke-width:2.6;stroke-linecap:round}
+.aula-pip .ink{fill:#241a2b}
+.aula-pip .boca,.aula-pip .sob{transform-box:fill-box;transform-origin:center}
+.aula-pip .olhos,.aula-pip .cabeca{transform-box:view-box;transform-origin:60px 34px}
+.aula-pip .corpo{transform-box:view-box;transform-origin:60px 124px}
 .aula-pip .braco{opacity:0}
 .aula-pipw.aponta .braco,.aula-pipw.aceno .braco{opacity:1}
 .aula-pipw.festa .coroa{display:block}
@@ -51,7 +49,7 @@
   @keyframes aula-pula{45%{transform:translateY(-30px)}}
   .aula-pipw.nao .cabeca{animation:aula-nega .5s ease-in-out 2}
   @keyframes aula-nega{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-  .aula-pipw.aceno .giro path,.aula-pipw.aceno .giro circle{animation:aula-tchau .5s ease-in-out 4}
+  .aula-pipw.aceno .giro image{animation:aula-tchau .5s ease-in-out 4}
   @keyframes aula-tchau{50%{transform:translateY(-8px)}}
   .aula-pipw.pausado *{animation-play-state:paused!important}
 }

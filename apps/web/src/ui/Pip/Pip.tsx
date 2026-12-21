@@ -3,8 +3,8 @@ import { hasText, t } from '../../lib/i18n'
 import { Button } from '../Button'
 import { cx } from '../cx'
 import type { IconName } from '../Icon'
+import { faceOf, layer, type PipMood } from './art'
 import { STAGE_BEHIND, STAGE_FRONT } from './characters'
-import { PIP_BODY, PIP_FACES, PIP_SHADOW, type PipMood } from './shapes'
 
 /**
  * "Mostrar o Pip" (MAS-13). A casca alimenta com o ajuste da pessoa:
@@ -42,11 +42,11 @@ export function Pip({ mood = 'feliz', size = 'md', show, className }: PipProps) 
   return (
     <span className={cx('mas', size !== 'md' && size, className)} data-pip={mood}>
       <svg className="pip" viewBox="0 0 120 132" aria-hidden="true" focusable="false">
-        {PIP_SHADOW}
+        {layer('sombra')}
         <g className="pip-b">
           {STAGE_BEHIND[stage]}
-          {PIP_BODY}
-          {PIP_FACES[mood]}
+          {layer('base')}
+          {faceOf(mood)}
           {/* A coroa da vitória e a touca do sono já ocupam a cabeça. */}
           {stage > 2 && (mood === 'vitoria' || mood === 'sono') ? null : STAGE_FRONT[stage]}
         </g>

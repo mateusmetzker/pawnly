@@ -35,6 +35,7 @@ flutter:
   assets:
     - assets/voz/
     - assets/sounds/
+    - assets/pip/
     - assets/daily-puzzles.json
   fonts:
     - family: Figtree

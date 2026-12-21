@@ -4,9 +4,9 @@ library;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../board/board.dart';
+import '../pip/pip.dart';
 import '../theme/tokens.dart';
 import '../ui/theme.dart';
 import 'controlador.dart';
@@ -94,12 +94,7 @@ class PalcoDaAula extends StatelessWidget {
                       curve: Curves.easeInOut,
                       left: pip.dx,
                       top: pip.dy,
-                      child: SvgPicture.string(
-                        _pipSvg(pip, size, tk),
-                        width: pipLargura,
-                        height: pipLargura * 132 / 120,
-                        clipBehavior: Clip.none,
-                      ),
+                      child: _pip(pip, size),
                     ),
                   ],
                 );
@@ -111,12 +106,11 @@ class PalcoDaAula extends StatelessWidget {
     );
   }
 
-  String _pipSvg(Offset pip, double size, PawnlyTokens tk) {
-    String hex(Color color) => '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
-    final ink = hex(tk.pipLine);
-    final body = hex(tk.pipFill);
-    final gold = hex(tk.pipCol);
-    final escala = size / 8 * 1.5 / 120;
+  /// O Pip da aula, com as mesmas camadas da web: corpo, cabeça com olhos, sobrancelhas e boca, gola,
+  /// coroa da festa e o braço que aponta.
+  Widget _pip(Offset pip, double size) {
+    final largura = size / 8 * 1.5;
+    final escala = largura / 120;
     var ombro = 76.0;
     var angulo = aula.humor == 'aceno' ? -50.0 : 0.0;
     final aponta = aula.aponta;
@@ -126,31 +120,91 @@ class PalcoDaAula extends StatelessWidget {
       final de = pip + Offset(ombro * escala, 80 * escala);
       angulo = math.atan2(alvo.dy - de.dy, alvo.dx - de.dx) * 180 / math.pi;
     }
-    // a boca em quatro aberturas, para o desenho não mudar a cada tique
-    final boca = (aula.boca * 3).round() / 3;
-    final festa = aula.humor == 'festa';
-    final (sobE, sobD) = switch (aula.humor) {
-      'nao' => ('rotate(-14 50 21)', 'rotate(14 70 21)'),
-      'pensando' => ('', 'translate(0 -4) rotate(-10 70 21)'),
-      _ => ('', ''),
-    };
-    final traco = 'fill="$body" stroke="$ink" stroke-width="3.6" stroke-linejoin="round"';
-    final linha = 'fill="none" stroke="$ink" stroke-width="3.6" stroke-linecap="round"';
-    final braco = aponta == null && aula.humor != 'aceno'
-        ? ''
-        : '<g transform="translate($ombro 80) rotate($angulo)"><path $linha d="M0 0Q18-8 34 0"/>'
-              '<circle $traco cx="39" cy="0" r="8"/><path $linha d="M45-2h11"/></g>';
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 132">'
-        '<ellipse fill="#0c0a09" fill-opacity=".14" cx="60" cy="126" rx="42" ry="5"/>'
-        '<path $traco d="M46 60h28c0 18 8 32 18 48H28c10-16 18-30 18-48z"/>'
-        '<rect $traco x="21" y="106" width="78" height="18" rx="9"/><circle $traco cx="60" cy="35" r="24"/>'
-        '<path $linha transform="$sobE" d="M45 22q5-4 11-1"/><path $linha transform="$sobD" d="M64 21q6-3 11 1"/>'
-        '<circle fill="$ink" cx="51" cy="31" r="3.8"/><circle fill="$ink" cx="69" cy="31" r="3.8"/>'
-        '<ellipse fill="$ink" cx="60" cy="45" rx="${festa ? 7.8 : 6.5 - boca * 1.6}" ry="${festa ? 7 : 1.4 + boca * 6}"/>'
-        '<rect fill="$gold" stroke="$ink" stroke-width="3.6" x="33" y="57" width="54" height="11" rx="5.5"/>'
-        '${festa ? '<path fill="$gold" stroke="$ink" stroke-width="3.6" stroke-linejoin="round" d="M43 15L46 0l7 8 7-10 7 10 7-8 3 15z"/>' : ''}'
-        '$braco</svg>';
+    return SizedBox(
+      width: largura,
+      height: largura * 132 / 120,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          PipLayer('sombra', width: largura),
+          PipLayer('aula-corpo', width: largura),
+          PipLayer('aula-cabeca', width: largura),
+          // a boca em quatro aberturas, para o desenho não mudar a cada tique
+          Positioned.fill(child: CustomPaint(painter: _RostoPainter((aula.boca * 3).round() / 3, aula.humor))),
+          PipLayer('aula-olhos', width: largura),
+          PipLayer('aula-gola', width: largura),
+          if (aula.humor == 'festa') PipLayer('aula-coroa', width: largura),
+          if (aponta != null || aula.humor == 'aceno')
+            Positioned(
+              left: (ombro - 8) * escala,
+              top: (80 - 16) * escala,
+              width: 64 * escala,
+              height: 32 * escala,
+              child: Transform.rotate(
+                angle: angulo * math.pi / 180,
+                alignment: Alignment.topLeft,
+                origin: Offset(8 * escala, 16 * escala),
+                child: Image.asset('assets/pip/aula-braco.webp', fit: BoxFit.fill, gaplessPlayback: true),
+              ),
+            ),
+        ],
+      ),
+    );
   }
+}
+
+/// As sobrancelhas e a boca, no quadro de 120 x 132 do Pip.
+class _RostoPainter extends CustomPainter {
+  const _RostoPainter(this.boca, this.humor);
+
+  final double boca;
+  final String? humor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 120);
+    const tinta = Color(0xFF241A2B);
+    final linha = Paint()
+      ..color = tinta
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.6
+      ..strokeCap = StrokeCap.round;
+    void sobrancelha(Path path, Offset centro, double graus, double dy) {
+      canvas
+        ..save()
+        ..translate(centro.dx, centro.dy + dy)
+        ..rotate(graus * math.pi / 180)
+        ..translate(-centro.dx, -centro.dy)
+        ..drawPath(path, linha)
+        ..restore();
+    }
+
+    final esquerda = Path()
+      ..moveTo(45, 22)
+      ..quadraticBezierTo(49, 19, 54, 21);
+    final direita = Path()
+      ..moveTo(66, 21)
+      ..quadraticBezierTo(71, 19, 75, 22);
+    sobrancelha(esquerda, const Offset(49.5, 21), humor == 'nao' ? -14 : 0, 0);
+    sobrancelha(
+      direita,
+      const Offset(70.5, 21),
+      humor == 'nao' ? 14 : (humor == 'pensando' ? -10 : 0),
+      humor == 'pensando' ? -4 : 0,
+    );
+    final festa = humor == 'festa';
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: const Offset(60, 45.2),
+        width: festa ? 11 : 9.2 * (1 - boca * .2),
+        height: festa ? 10 : 2.4 * (1 + boca * 3.5),
+      ),
+      Paint()..color = tinta,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_RostoPainter old) => old.boca != boca || old.humor != humor;
 }
 
 class _MarcasPainter extends CustomPainter {

@@ -12,6 +12,7 @@
       "!prototype-duolingo",
       "!openapi",
       "!apps/mobile",
+      "!scripts/pip",
       "!apps/web/public",
       "!packages/content/data/puzzles",
       "!**/dist",

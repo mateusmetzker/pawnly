@@ -5,15 +5,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../l10n/texts.dart';
 import '../theme/tokens.dart';
 import 'icon_shapes.dart';
+import '../pip/pip.dart';
 import 'theme.dart';
 
 /// Os componentes do design system no app, com os mesmos nomes de classe do protótipo e da web
 /// (`apps/web/src/styles/components.css`) nos comentários. Medidas em `em`.
-
-String _hex(Color color) {
-  final value = color.toARGB32() & 0xFFFFFF;
-  return '#${value.toRadixString(16).padLeft(6, '0')}';
-}
 
 /// Ícone de traço do kit (`svg.i`), sempre decorativo.
 class PIcon extends StatelessWidget {
@@ -51,14 +47,32 @@ class Mark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final side = size ?? context.em * 2;
+    // O mesmo recorte da web: um quadro de 140 de altura, começando 8 acima.
+    final escala = side / 140;
+    final largura = 120 * escala;
     return ExcludeSemantics(
-      child: SvgPicture.string(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 6 32 38">'
-        '<g fill="${_hex(context.tk.mkInk)}"><circle cx="24" cy="15.2" r="6.2"/><rect x="15" y="22.6" width="18" height="4" rx="2"/>'
-        '<path d="M19.6 27.8h8.8c.3 3.9 2.3 6.5 4.9 9.1a1.5 1.5 0 0 1-1.1 2.6H15.8a1.5 1.5 0 0 1-1.1-2.6c2.6-2.6 4.6-5.2 4.9-9.1z"/></g>'
-        '</svg>',
+      child: SizedBox(
         width: side,
         height: side,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(
+              left: (side - largura) / 2,
+              top: 8 * escala,
+              width: largura,
+              height: 132 * escala,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  PipLayer('base', width: largura),
+                  PipLayer('olhos-feliz', width: largura),
+                  PipLayer('rosto-feliz', width: largura),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

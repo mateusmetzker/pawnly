@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { fireEvent, render, screen } from '@testing-library/react'
@@ -17,17 +17,6 @@ function withoutPip(children: ReactNode) {
   return <PipVisibilityContext.Provider value={false}>{children}</PipVisibilityContext.Provider>
 }
 
-/** Os traços de um desenho, um por linha: etiqueta e atributos em ordem, para comparar dois SVGs. */
-function strokes(root: Element): string[] {
-  return [...root.children].flatMap((node) => {
-    const attributes = [...node.attributes]
-      .map((attribute) => `${attribute.name}=${attribute.value}`)
-      .sort()
-      .join(' ')
-    return [`${node.tagName.toLowerCase()} ${attributes}`, ...strokes(node).map((line) => `  ${line}`)]
-  })
-}
-
 it('MAS-02 o Pip tem as seis expressões: feliz, pensando, errou, vitória, sono e piscando', () => {
   expect([...PIP_MOODS].sort()).toEqual(['errou', 'feliz', 'pensando', 'piscando', 'sono', 'vitoria'])
   const drawings = PIP_MOODS.map((mood) => {
@@ -43,63 +32,39 @@ it('MAS-02 o Pip tem as seis expressões: feliz, pensando, errou, vitória, sono
   expect(new Set(drawings).size).toBe(6)
 })
 
-it('MAS-02 a vitória usa a coroa e o erro vem com o curativo de incentivo', () => {
-  const crown = 'M42 16L45 2l8 8 7-10 7 10 8-8 3 14z'
-  const win = render(<Pip mood="vitoria" />)
-  expect(win.container.querySelector(`path[d="${crown}"]`)?.getAttribute('class')).toBe('pv pvs')
-  win.unmount()
-  for (const mood of PIP_MOODS.filter((item) => item !== 'vitoria')) {
-    const other = render(<Pip mood={mood} />)
-    expect(other.container.querySelector(`path[d="${crown}"]`), mood).toBeNull()
-    other.unmount()
-  }
-  const miss = render(<Pip mood="errou" />)
-  expect(miss.container.querySelector('rect.pv[transform="rotate(-28 42 20)"]')).not.toBeNull()
-})
+/** As camadas de imagem de um desenho, de trás para a frente. */
+const layers = (root: Element | null): string[] =>
+  [...(root?.querySelectorAll('image') ?? [])].map((node) => node.getAttribute('data-layer') ?? '')
 
-it('MAS-01 o Pip é um peão em SVG: cabeça redonda, colarinho, corpo e base, iguais nas seis expressões', () => {
+it('MAS-02 cada expressão tem o seu rosto: a coroa é só da vitória, o curativo só do erro', () => {
   for (const mood of PIP_MOODS) {
     const { container, unmount } = render(<Pip mood={mood} />)
-    const svg = drawing(container)
-    expect(svg?.getAttribute('viewBox')).toBe('0 0 120 132')
-    expect(svg?.querySelector('circle.pb[cx="60"][cy="35"][r="22"]'), `${mood}: cabeça`).not.toBeNull()
-    expect(svg?.querySelector('path.pb[d^="M46 60h28"]'), `${mood}: corpo`).not.toBeNull()
-    expect(svg?.querySelector('rect.pb[y="106"][width="78"]'), `${mood}: base`).not.toBeNull()
-    expect(svg?.querySelector('rect.pv[y="56"][width="54"]'), `${mood}: colarinho`).not.toBeNull()
+    expect(layers(drawing(container)).filter((name) => name.startsWith('rosto-'))).toEqual([`rosto-${mood}`])
     unmount()
   }
 })
 
-it('MAS-01 o Pip é um adesivo de traço em pedra: contorno em tinta, sem ciano', () => {
+it('MAS-01 o Pip é o mesmo peão de pelúcia nas seis expressões: sombra e corpo, depois o rosto', () => {
+  for (const mood of PIP_MOODS) {
+    const { container, unmount } = render(<Pip mood={mood} />)
+    const svg = drawing(container)
+    expect(svg?.getAttribute('viewBox')).toBe('0 0 120 132')
+    expect(layers(svg).slice(0, 2), mood).toEqual(['sombra', 'base'])
+    unmount()
+  }
+})
+
+it('MAS-01 a folha do Pip não traz azul de outro sistema, e o balão do acerto segue com texto em tinta', () => {
   const sheet = parseCss(readStyle('pip.css'), 'pip.css')
   const value = (selector: string, property: string) =>
     sheet.rules.find((rule) => rule.selector === selector && rule.context.length === 0)?.decls[property]
-
-  // Corpo e traço seguem os tokens de superfície e de tinta, que o tema escuro troca.
-  expect(value('.pb', 'fill')).toBe('var(--pip-body)')
-  expect(value('.pb', 'stroke')).toBe('var(--pip-face)')
-  expect(value('.pip', '--pip-body')).toBe('var(--surf)')
-  expect(value('.pip', '--pip-face')).toBe('var(--ink)')
-  expect(value('.pv', 'fill')).toBe('var(--brd2)')
   for (const rule of sheet.rules) {
     for (const [property, declared] of Object.entries(rule.decls)) {
       expect(declared, `${rule.selector} { ${property} }`).not.toMatch(CYAN)
     }
   }
-  // O balão do acerto é o fundo azul claro com texto em tinta.
   expect(value('.say.ok', 'background')).toBe('var(--wash)')
   expect(value('.say.ok', 'color')).toBe('var(--ink)')
-
-  // No desenho, nenhuma cor vem escrita no elemento: tudo passa pelas classes acima.
-  for (const mood of PIP_MOODS) {
-    const { container, unmount } = render(<Pip mood={mood} />)
-    for (const node of container.querySelectorAll('svg.pip *')) {
-      for (const name of ['fill', 'stroke', 'color', 'style']) {
-        expect(node.getAttribute(name), `${mood}: <${node.tagName} ${name}>`).toBeNull()
-      }
-    }
-    unmount()
-  }
 })
 
 it('MAS-10 o desenho do Pip é decorativo (aria-hidden) e a frase fica em texto, como status', () => {
@@ -179,7 +144,7 @@ it('MAS-08 o estado vazio mostra o Pip, uma frase que diz o porquê e um botão 
 it('MAS-06 a comemoração mostra o Pip vitória, de coroa, com a frase', () => {
   const { container } = render(<PipCelebration celebration={{ kind: 'level_up', level: 3 }} />)
   expect(container.querySelector('.mas')?.getAttribute('data-pip')).toBe('vitoria')
-  expect(container.querySelector('path[d="M42 16L45 2l8 8 7-10 7 10 8-8 3 14z"]')).not.toBeNull()
+  expect(layers(drawing(container))).toContain('rosto-vitoria')
   expect(screen.getByRole('status')).toHaveTextContent('Você subiu de nível, que conquista!')
 })
 
@@ -211,18 +176,14 @@ it('MAS-11 o desenho traz o grupo que respira e os olhos que piscam, sem animaç
   expect(svg?.innerHTML).not.toMatch(/animation|style=/)
 })
 
-it('MAS-12 o Pip é um arquivo do repositório, sem imagem externa, e o componente desenha os mesmos traços', () => {
-  const file = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'pip.svg'), 'utf8')
-  // Nenhum pedido de rede: nada de imagem, folha de estilo ou link para fora.
-  expect(file).not.toMatch(/<image|<script|@import|url\(|href="(?!#)/)
-  const sheet = new DOMParser().parseFromString(file, 'image/svg+xml')
+it('MAS-12 toda camada do Pip é um arquivo do repositório, sem imagem de fora', () => {
+  const dir = join(dirname(fileURLToPath(import.meta.url)), 'img')
   for (const mood of PIP_MOODS) {
-    const symbol = sheet.querySelector(`symbol[id="pip-${mood}"]`)
-    expect(symbol, `pip.svg: #pip-${mood}`).not.toBeNull()
     const { container, unmount } = render(<Pip mood={mood} />)
-    const svg = drawing(container)
-    expect(svg?.getAttribute('viewBox')).toBe(symbol?.getAttribute('viewBox'))
-    expect(svg === null ? [] : strokes(svg), mood).toEqual(symbol === null ? [] : strokes(symbol))
+    for (const node of container.querySelectorAll('image')) {
+      expect(node.getAttribute('href')).not.toMatch(/^https?:/)
+      expect(existsSync(join(dir, `${node.getAttribute('data-layer')}.webp`))).toBe(true)
+    }
     unmount()
   }
 })

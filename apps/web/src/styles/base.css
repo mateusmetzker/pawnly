@@ -20,7 +20,6 @@ code{font:500 .92em ui-monospace,SFMono-Regular,Menlo,monospace;padding:.1em .4e
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .mk{display:block;flex:none;width:24px;height:24px}
-.mkb{fill:none;stroke:none}.mkf{fill:var(--mk-ink)}
 
 .wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
 @media (min-width:1600px){.wrap{max-width:1280px}}

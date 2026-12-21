@@ -439,9 +439,6 @@ describe('tela da lição: os passos da lição', () => {
   })
 })
 
-/** O traço da coroa do Pip vitória (`ui/Pip/shapes.tsx`). */
-const CROWN = 'M42 16L45 2l8 8 7-10 7 10 8-8 3 14z'
-
 describe('tela da lição: bloqueio e comemoração', () => {
   it('LES-06 abrir pelo endereço uma lição bloqueada mais adiante diz qual vem antes e leva à que dá para fazer', async () => {
     const app = await renderApp('/app/licao/a-torre')
@@ -464,8 +461,8 @@ describe('tela da lição: bloqueio e comemoração', () => {
     expect(sentence).toHaveAttribute('role', 'status')
     const crowned = sentence.closest('.celeb')?.querySelector('[data-pip="vitoria"] svg')
     expect(crowned).toHaveAttribute('aria-hidden', 'true')
-    // a coroa do kit: cinco pontas acima da cabeça do Pip
-    expect(crowned?.querySelector(`path[d="${CROWN}"]`)).not.toBeNull()
+    // o rosto da vitória já vem com a coroa
+    expect(crowned?.querySelector('[data-layer="rosto-vitoria"]')).not.toBeNull()
     // a lição seguinte, do nível de cima, já está liberada
     expect(screen.getByRole('link', { name: 'Próxima lição: A torre' })).toBeInTheDocument()
   })
