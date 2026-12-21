@@ -4,6 +4,7 @@ import {
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
+  type ReactNode,
   useEffect,
   useId,
   useMemo,
@@ -60,6 +61,8 @@ export interface BoardProps {
   /** Mantém o tabuleiro dentro do recuo da tela no celular, em vez de ir de borda a borda (DA-13). */
   inset?: boolean
   className?: string
+  /** Desenho por cima das casas (a aula animada); não recebe toque. */
+  overlay?: ReactNode
 }
 
 interface Press {
@@ -131,6 +134,7 @@ export function Board({
   showDests = true,
   inset,
   className,
+  overlay,
 }: BoardProps) {
   const position = useMemo(() => parseFen(fen), [fen])
   const [selected, setSelected] = useState<Square | null>(null)
@@ -494,6 +498,7 @@ export function Board({
         {targetAt !== null ? <circle className="tgt" cx={targetAt.x} cy={targetAt.y} r="2.2" /> : null}
         {drawArrow()}
       </svg>
+      {overlay}
       {/* biome-ignore lint/a11y/useSemanticElements: UI-05 - grade ARIA de casas focáveis (https://www.w3.org/WAI/ARIA/apg/patterns/grid/); não é tabela de dados */}
       <div
         ref={gridRef}

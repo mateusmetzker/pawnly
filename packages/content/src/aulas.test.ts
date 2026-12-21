@@ -5,9 +5,7 @@ import { loadContent } from './load'
 
 const content = loadContent()
 const licoes = Object.values(content.lessons)
-const passos = licoes.flatMap((licao) =>
-  licao.steps.map((passo, i) => ({ onde: `${licao.id} passo ${i + 1}`, passo })),
-)
+const passos = licoes.flatMap((licao) => licao.steps.map((passo, i) => ({ onde: `${licao.id} passo ${i + 1}`, passo })))
 const falasDe = (aula: NonNullable<(typeof passos)[number]['passo']['aula']>): Fala[] => [
   ...aula.explica,
   aula.vez,

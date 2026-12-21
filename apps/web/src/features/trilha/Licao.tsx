@@ -38,6 +38,10 @@ import {
   PipSay,
   ProgressBar,
 } from '../../ui'
+import './aula/aula.css'
+import { Narracao } from './aula/Narracao'
+import { Palco } from './aula/Palco'
+import { useAula } from './aula/useAula'
 import { findLesson, lessonPath, type PlacedLesson } from './trail'
 
 type Feedbacks =
@@ -88,6 +92,7 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
     }
   }, [])
 
+  const aula = useAula(lesson, run.index)
   const total = lesson.steps.length
   const step = lesson.steps[run.index]
   const position = useMemo(() => {
@@ -143,6 +148,7 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
     const played = tryUci(position, uci)
     if (!played.ok) return
     const isLast = run.index === total - 1
+    if (step.aula) aula.controlador.dizer([step.aula.acerto])
     setRun({
       index: run.index,
       phase: 'advancing',
@@ -166,6 +172,7 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
 
   /** Lance diferente do esperado, legal ou não: a peça fica onde estava e vem a dica (LES-04). */
   const showHint = (target: string | null = null) => {
+    if (step.aula) aula.controlador.dizer([step.aula.dica])
     setRun((current) => ({ ...current, target, feedback: { kind: 'hint', text: step.hint } }))
   }
 
@@ -203,6 +210,9 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
         label={t('trilha.licao.board', { title: lesson.title, step: stepNumber })}
         announcement={run.announcement}
         onMoveAttempt={(attempt: MoveAttempt) => onAttempt(`${attempt.from}${attempt.to}${attempt.promotion ?? ''}`)}
+        overlay={
+          aula.aula && playing ? <Palco estado={aula.estado} fen={position.fen} orientacao={turnOf(position)} /> : null
+        }
         onIllegalAttempt={() => showHint()}
       />
       <div className="panel">
@@ -231,6 +241,7 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
         <Card>
           <p className="lesson-instruction">{step.instruction}</p>
         </Card>
+        <Narracao aula={aula} />
         {run.feedback?.kind === 'ok' ? (
           <PipSay mood="feliz" tone="ok">
             {run.feedback.text}

@@ -39,7 +39,13 @@ async function gerar(chave: string, texto: string, segredo: string): Promise<voi
     const res = await fetch('https://api.speechify.ai/v1/audio/speech', {
       method: 'POST',
       headers: { Authorization: `Bearer ${segredo}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ input: texto, voice_id: VOZ.id, language: VOZ.idioma, model: VOZ.modelo, audio_format: 'mp3' }),
+      body: JSON.stringify({
+        input: texto,
+        voice_id: VOZ.id,
+        language: VOZ.idioma,
+        model: VOZ.modelo,
+        audio_format: 'mp3',
+      }),
     })
     if (res.ok) {
       const corpo = (await res.json()) as {
@@ -53,8 +59,9 @@ async function gerar(chave: string, texto: string, segredo: string): Promise<voi
       return
     }
     // 402 e 403 são cota ou plano: parar, sem insistir.
-    if ((res.status === 429 || res.status >= 500) && tentativa < 6) {
-      await new Promise((r) => setTimeout(r, tentativa * 2000))
+    if ((res.status === 429 || res.status >= 500) && tentativa < 30) {
+      const espera = Number(res.headers.get('retry-after')) || Math.min(tentativa, 10)
+      await new Promise((r) => setTimeout(r, espera * 1000))
       continue
     }
     const erro = (await res.json().catch(() => ({}))) as { error?: { code?: string } }
@@ -75,7 +82,8 @@ if (!process.argv.includes('--contar')) {
         if (++feitas % 50 === 0) console.log(`${feitas}/${faltam.length}`)
       }
     }
-    await Promise.all([trabalhar(), trabalhar(), trabalhar()])
+    // um pedido de cada vez: o plano grátis limita a taxa
+    await trabalhar()
   }
   for (const chave of falas.keys()) {
     for (const nome of [`${chave}.mp3`, `${chave}.json`]) copyFileSync(join(WEB, nome), join(APP, nome))

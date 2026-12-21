@@ -1,10 +1,13 @@
 // Service worker do Pawnly (design T-11). O `vite-plugin-pwa` compila este arquivo para `/sw.js`
 // e troca `self.__WB_MANIFEST` pela lista do build (`pwa.config.ts`).
+
+import { CacheableResponsePlugin } from 'workbox-cacheable-response'
 import { clientsClaim } from 'workbox-core'
 import { createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching'
+import { RangeRequestsPlugin } from 'workbox-range-requests'
 import { registerRoute } from 'workbox-routing'
-import { StaleWhileRevalidate } from 'workbox-strategies'
-import { CONTENT_CACHE, isAppNavigation, isOfflineContent } from './lib/pwa/cache-rules'
+import { CacheFirst, StaleWhileRevalidate } from 'workbox-strategies'
+import { AUDIO_CACHE, CONTENT_CACHE, isAppNavigation, isLessonAudio, isOfflineContent } from './lib/pwa/cache-rules'
 
 declare let self: ServiceWorkerGlobalScope
 
@@ -24,6 +27,16 @@ registerRoute(
 registerRoute(
   ({ request, url, sameOrigin }) => sameOrigin && isOfflineContent(request.method, url.pathname),
   new StaleWhileRevalidate({ cacheName: CONTENT_CACHE }),
+)
+
+// Falas das aulas: o nome muda quando o texto muda, então o que está guardado vale para sempre.
+// O `<audio>` pede por pedaços, servidos da cópia inteira.
+registerRoute(
+  ({ request, url, sameOrigin }) => sameOrigin && isLessonAudio(request.method, url.pathname),
+  new CacheFirst({
+    cacheName: AUDIO_CACHE,
+    plugins: [new CacheableResponsePlugin({ statuses: [200] }), new RangeRequestsPlugin()],
+  }),
 )
 
 // Na primeira instalação assume a página aberta, para o offline valer desde a primeira visita.

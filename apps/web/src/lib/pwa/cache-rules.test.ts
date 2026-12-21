@@ -1,7 +1,7 @@
 import { type RouteDef, routePath } from '@pawnly/core'
 import { describe, expect, it } from 'vitest'
 import { ROUTES } from '../api'
-import { isAppNavigation, isOfflineContent } from './cache-rules'
+import { isAppNavigation, isLessonAudio, isOfflineContent } from './cache-rules'
 
 const routes = Object.entries(ROUTES) as [string, RouteDef][]
 const pathOf = (route: RouteDef) => routePath(route.url, { id: 'o-peao' })
@@ -67,5 +67,15 @@ describe('o que abre o app sem rede', () => {
     ]) {
       expect(isAppNavigation(path), path).toBe(false)
     }
+  })
+})
+
+describe('o áudio das aulas', () => {
+  it('AUL-14 só as falas em /voz/ entram no cache de áudio, sob demanda', () => {
+    expect(isLessonAudio('GET', '/voz/0123456789ab.mp3')).toBe(true)
+    expect(isLessonAudio('GET', '/voz/0123456789ab.json')).toBe(true)
+    expect(isLessonAudio('POST', '/voz/0123456789ab.mp3')).toBe(false)
+    expect(isLessonAudio('GET', '/voz/outra.mp3')).toBe(false)
+    expect(isLessonAudio('GET', '/v1/content/lessons/o-peao')).toBe(false)
   })
 })

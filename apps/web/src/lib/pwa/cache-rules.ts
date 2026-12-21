@@ -22,3 +22,10 @@ export function isOfflineContent(method: string, pathname: string): boolean {
 export function isAppNavigation(pathname: string): boolean {
   return !pathname.startsWith('/v1/') && !/\.[a-z0-9]+$/i.test(pathname)
 }
+
+/** O cache das falas das aulas: entra ao abrir a lição, não na instalação. */
+export const AUDIO_CACHE = 'pawnly-voz-v1'
+
+export function isLessonAudio(method: string, pathname: string): boolean {
+  return method === 'GET' && /^\/voz\/[0-9a-f]{12}\.(mp3|json)$/.test(pathname)
+}
