@@ -2,6 +2,7 @@ import { ERROR_CODES, ErrorBodySchema, ROUTES, type RouteDef, routePath } from '
 import type { FastifyInstance } from 'fastify'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { Db } from './db'
+import { bearer, signup } from './modules/auth/test-support'
 import { migratedDb, startTestApp } from './test/harness'
 
 const routes = Object.entries(ROUTES) as [string, RouteDef][]
@@ -77,10 +78,12 @@ describe('a api sob /v1', () => {
   })
 
   it('API-01 corpo acima de 256 KB é recusado com 400 validation_error', async () => {
+    // Com sessão válida: sem ela o pedido é recusado antes de o corpo ser lido (API-03).
+    const { token } = await signup(app)
     const response = await app.inject({
       method: 'POST',
       url: '/v1/sync',
-      headers: { 'content-type': 'application/json' },
+      headers: { ...bearer(token), 'content-type': 'application/json' },
       payload: JSON.stringify({ tz: 'UTC', events: [], enchimento: 'x'.repeat(257 * 1024) }),
     })
 

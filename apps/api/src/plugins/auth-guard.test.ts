@@ -85,6 +85,20 @@ describe('guarda de sessão em toda rota protegida', () => {
     expect(ErrorBodySchema.parse(response.json()).error.code).toBe('invalid_token')
   })
 
+  it.each(guarded)('API-03 %s com token inválido e corpo inválido responde 401, não 400', async (_name, def) => {
+    for (const payload of ['{"inesperado":', '{}', '[1]']) {
+      const response = await app.inject({
+        method: def.method,
+        url: routePath(def.url),
+        headers: { ...bearer('nope'), 'content-type': 'application/json' },
+        payload,
+      })
+
+      expect(response.statusCode, payload).toBe(401)
+      expect(response.json().error.code, payload).toBe('invalid_token')
+    }
+  })
+
   it.each(guarded)('API-03 %s com token vencido responde 401 invalid_token', async (name, def) => {
     const account = await signup(app)
     clock.advance(30 * DAY)

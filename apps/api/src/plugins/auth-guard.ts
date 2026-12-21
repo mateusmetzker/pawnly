@@ -6,7 +6,7 @@ import { AppError } from './errors'
 declare module 'fastify' {
   interface FastifyInstance {
     /**
-     * preHandler das rotas protegidas: lê o Bearer, acha a sessão e põe
+     * Hook `onRequest` das rotas protegidas: lê o Bearer, acha a sessão e põe
      * `request.user`. `routeOptions` liga sozinho em toda rota com `auth: true`.
      */
     requireUser: (request: FastifyRequest, reply: FastifyReply) => Promise<void>

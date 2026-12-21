@@ -43,8 +43,7 @@ export interface RouteOptionsOf<R extends RouteDef> {
   method: R['method']
   url: R['url']
   schema: RouteSchema<R>
-  onRequest?: (request: FastifyRequest, reply: FastifyReply) => Promise<unknown>
-  preHandler?: (request: FastifyRequest, reply: FastifyReply) => Promise<unknown>
+  onRequest?: ((request: FastifyRequest, reply: FastifyReply) => Promise<unknown>)[]
 }
 
 export type RouteHandler<R extends RouteDef> = RouteHandlerMethod<
@@ -88,8 +87,9 @@ export function routeSchema<const R extends RouteDef>(def: R): RouteSchema<R> {
 export function routeOptions<const R extends RouteDef>(app: FastifyInstance, def: R): RouteOptionsOf<R> {
   const options: RouteOptionsOf<R> = { method: def.method, url: def.url, schema: routeSchema(def) }
   const limiter = app.rateLimiters[def.rate]
-  if (limiter) options.onRequest = limiter
-  if (def.auth) options.preHandler = app.requireUser
+  // A sessão é conferida antes de o corpo ser lido e validado: sem ela a resposta é 401, nunca 400 (API-03).
+  const onRequest = [...(limiter ? [limiter] : []), ...(def.auth ? [app.requireUser] : [])]
+  if (onRequest.length > 0) options.onRequest = onRequest
   return options
 }
 
