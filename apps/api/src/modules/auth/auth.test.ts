@@ -167,6 +167,10 @@ describe('e-mail já cadastrado', () => {
     const owner = await signup(app)
     let created = 0
     let refused = 0
+    // uma volta fora da conta: a primeira chamada de cada caminho paga o aquecimento, que não é o
+    // trabalho que se compara
+    await post('/v1/auth/signup', { email: newEmail(), password: PASSWORD, age13: true })
+    await post('/v1/auth/signup', { email: owner.email, password: PASSWORD, age13: true })
     // alternados, para o que mais estiver rodando na máquina pesar igual nos dois
     for (let round = 0; round < 4; round++) {
       created += await cpuOf(() => post('/v1/auth/signup', { email: newEmail(), password: PASSWORD, age13: true }))
