@@ -1,0 +1,105 @@
+{
+  "progresso": {
+    "nav": "Progresso",
+    "title": "Seu progresso",
+    "count": "{done} de {total}",
+    "header": {
+      "guest": "Guardado neste aparelho",
+      "guestNew": "Conta nova",
+      "guestPill": "Convidado",
+      "synced": "Sincronizado",
+      "syncedPill": "Em dia",
+      "syncing": "Sincronizando",
+      "syncingPill": "Enviando",
+      "pending": {
+        "zero": "Sem conexão agora, nada esperando para enviar",
+        "one": "{count} atividade esperando para enviar",
+        "other": "{count} atividades esperando para enviar"
+      },
+      "pendingPill": "Pendente",
+      "expired": "Sessão expirada",
+      "expiredAction": "Entrar de novo"
+    },
+    "pip": {
+      "empty": "Ainda não tem nada por aqui, e o primeiro lance é sempre o mais fácil.",
+      "sleepy": "Hoje ainda não teve lance. Uma lição curtinha e a sequência segue.",
+      "activeToday": "Hoje já teve lance e o dia está contado. Bom trabalho!",
+      "restart": "Bom ver você de volta! Um lance hoje começa uma sequência nova."
+    },
+    "empty": {
+      "action": "Fazer a primeira lição"
+    },
+    "streak": {
+      "label": {
+        "one": "dia seguido",
+        "other": "dias seguidos"
+      },
+      "withBest": {
+        "one": "dia seguido · recorde {best}",
+        "other": "dias seguidos · recorde {best}"
+      }
+    },
+    "week": {
+      "label": "Dias com atividade nesta semana: {count} de 7",
+      "day": {
+        "0": "S",
+        "1": "T",
+        "2": "Q",
+        "3": "Q",
+        "4": "S",
+        "5": "S",
+        "6": "D"
+      }
+    },
+    "lessons": {
+      "title": "Lições",
+      "bar": "Lições concluídas",
+      "levelBar": "Lições concluídas no nível {level}"
+    },
+    "puzzles": {
+      "title": "Quebra-cabeças",
+      "level": "rating · nível {level}, {name}",
+      "initial": "rating inicial",
+      "weekGain": "+{gain} na semana"
+    },
+    "openings": {
+      "title": "Aberturas",
+      "of": " / {total}",
+      "seen": "variações vistas",
+      "count": "{seen} de {total} variações",
+      "bar": "Variações vistas em {name}"
+    },
+    "games": {
+      "title": "Partidas",
+      "played": {
+        "zero": "nenhuma jogada",
+        "one": "{count} jogada",
+        "other": "{count} jogadas"
+      },
+      "wins": {
+        "one": "vitória",
+        "other": "vitórias"
+      },
+      "draws": {
+        "one": "empate",
+        "other": "empates"
+      },
+      "losses": {
+        "one": "derrota",
+        "other": "derrotas"
+      }
+    },
+    "calendar": {
+      "title": "Últimos {total} dias",
+      "count": {
+        "one": "{count} dia",
+        "other": "{count} dias"
+      },
+      "label": "Calendário de atividade: {count} dos últimos {total} dias com atividade"
+    },
+    "invite": {
+      "text": "Crie uma conta para levar o seu progresso a outro aparelho.",
+      "action": "Criar conta"
+    }
+  }
+}

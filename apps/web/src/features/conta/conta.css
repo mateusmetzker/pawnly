@@ -1,0 +1,30 @@
+/* Telas de conta: entrar, criar conta, conta e a volta do Google. O protótipo não as desenha;
+   são montadas com as classes do kit (.ah, .card, .idlg, .lbl, .fld, .sw, .pbtn, .fb, .pipb). */
+
+/* o cartão do formulário fica no meio no desktop e ocupa a coluna no celular */
+.conta-card.idlg{width:100%;margin-block:0}
+.conta-form{display:grid;grid-template-columns:minmax(0,1fr);gap:.85em}
+.conta-form .pbtn{flex:none;width:100%}
+
+/* "ou", entre a senha e o Google */
+.conta-or{display:flex;align-items:center;gap:.8em;color:var(--ink3);font-size:.85em}
+.conta-or::before,.conta-or::after{content:"";flex:1;border-top:1px solid var(--line)}
+
+/* a linha de baixo: "Ainda não tem conta? Criar conta" */
+.conta-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.2em .5em;font-size:.92em;color:var(--ink2)}
+.conta-alt a{display:inline-flex;align-items:center;min-height:var(--tap);min-width:var(--tap);font-weight:600;color:var(--ink)}
+
+/* painel da conta */
+.conta-who{display:flex;align-items:center;gap:.8em;min-width:0}
+.conta-who .t{min-width:0;line-height:1.3}
+.conta-who b{display:block;overflow-wrap:anywhere}
+.conta-who small{display:block;color:var(--ink3);font-size:.85em}
+.conta-card h2{margin:0;font-size:1em;font-weight:600}
+.conta-card p{margin:0}
+.conta-text{color:var(--ink2);font-size:.92em;line-height:1.4}
+.conta-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:.6em}
+.conta-actions .pbtn{flex:none;width:100%}
+
+@media (min-width:1024px){
+  .conta-card.idlg{margin-inline:0}
+}

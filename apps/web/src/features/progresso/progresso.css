@@ -1,0 +1,27 @@
+/* Tela de progresso. As classes de base (.card, .week, .cal, .g3, .big, .pill, .stack) são do kit;
+   aqui fica só o que o protótipo punha em estilo solto. */
+
+/* no desktop a marca já está na barra lateral */
+@media (min-width:1024px){.progress-head .amk{display:none}}
+
+/* cartão de um número só: título, número, apoio e pílula, um por linha */
+.progress-stat{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;align-content:start;gap:.3em}
+.progress-num{font-size:2em;margin:.1em 0}
+.progress-num .mut{font-size:.5em}
+.progress-stat .pill{white-space:normal}
+
+/* quebra-cabeças e aberturas lado a lado no celular */
+.progress-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7em;align-items:stretch}
+
+.progress-bar{margin-top:.6em}
+.progress-line .prog{margin-top:.4em}
+.progress-games{display:flex;flex-wrap:wrap;gap:.6em 1.4em;margin-top:.6em}
+.progress-games .progress-num{margin:0}
+.progress-night-pip{margin-top:.9em}
+
+.progress-invite{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7em}
+.progress-invite p{margin:0;flex:1 1 14em}
+
+@media (min-width:1024px){
+  .progress-num{font-size:2.4em}
+}

@@ -1,5 +1,6 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import fp from 'fastify-plugin'
+import { bearerToken, findSessionUser } from '../modules/auth/sessions'
 import { AppError } from './errors'
 
 declare module 'fastify' {
@@ -17,18 +18,19 @@ declare module 'fastify' {
 }
 
 /**
- * Guarda de sessão.
- *
- * STUB do S1: nenhuma sessão existe ainda, então todo pedido é recusado com
- * 401 `invalid_token`. O S6 é dono deste arquivo e entrega a guarda real
- * (SHA-256 do token, sessão não expirada em `app.deps.db`, `app.deps.clock`),
- * mantendo os nomes `requireUser` e `request.user`.
+ * Guarda de sessão (API-03): lê `Authorization: Bearer`, calcula o SHA-256 do
+ * token e procura uma sessão que ainda não venceu, pelo relógio injetado.
+ * Token ausente, malformado, desconhecido ou vencido responde igual: 401
+ * `invalid_token`, sem dizer qual foi o caso.
  */
 export default fp(
   async function authGuard(app: FastifyInstance) {
     app.decorateRequest('user', null)
-    app.decorate('requireUser', async () => {
-      throw new AppError(401, 'invalid_token', 'missing, invalid or expired token')
+    app.decorate('requireUser', async (request: FastifyRequest) => {
+      const token = bearerToken(request)
+      const user = token === null ? null : await findSessionUser(app.deps.db, token, app.deps.clock())
+      if (user === null) throw new AppError(401, 'invalid_token', 'missing, invalid or expired token')
+      request.user = user
     })
   },
   { name: 'pawnly-auth-guard' },

@@ -1,0 +1,142 @@
+{
+  "conta": {
+    "ajustes": "Conta",
+    "campo": {
+      "email": "E-mail",
+      "senha": "Senha",
+      "senhaNova": "Nova senha",
+      "senhaAtual": "Senha atual",
+      "senhaDica": "Pelo menos 8 caracteres"
+    },
+    "ou": "ou",
+    "entrar": {
+      "title": "Entrar",
+      "subtitle": "Seu progresso em qualquer aparelho",
+      "pip": "Que bom ver você por aqui! Entre e o seu progresso vem junto.",
+      "form": "Entrar com e-mail e senha",
+      "submit": "Entrar",
+      "busy": "Entrando",
+      "google": "Entrar com Google",
+      "semConta": "Ainda não tem conta?",
+      "criar": "Criar conta",
+      "expirada": "Sua sessão expirou. Entre de novo para voltar a sincronizar. O que você fez neste aparelho continua guardado."
+    },
+    "criar": {
+      "title": "Criar conta",
+      "subtitle": "Para levar o progresso a outro aparelho",
+      "pip": "Com a conta, a sua sequência e as suas lições vão com você para outro aparelho.",
+      "form": "Criar conta com e-mail e senha",
+      "idade": "Tenho 13 anos ou mais",
+      "idadeDica": "Quem tem menos de 13 anos usa o Pawnly como convidado, sem conta.",
+      "submit": "Criar conta",
+      "busy": "Criando a conta",
+      "google": "Criar conta com Google",
+      "semRecuperacao": "Ainda não há recuperação de senha por e-mail. Guarde a sua senha em um lugar seguro.",
+      "levaProgresso": "O progresso que você já fez como convidado neste aparelho vai junto para a conta.",
+      "temConta": "Já tem conta?",
+      "entrar": "Entrar"
+    },
+    "juntar": {
+      "title": "Juntar o progresso de convidado?",
+      "pip": "Achei progresso feito como convidado neste aparelho. Quer levar para a sua conta?",
+      "texto": "Juntando, as lições e os dias de convidado passam a fazer parte da sua conta. Se este aparelho é dividido com outra pessoa, deixe como está.",
+      "sim": "Juntar à minha conta",
+      "nao": "Agora não",
+      "busy": "Juntando"
+    },
+    "retorno": {
+      "title": "Entrando com Google",
+      "working": "Terminando de entrar",
+      "pip": "Não deu para concluir a entrada com o Google. Vamos tentar de novo?",
+      "voltar": "Voltar para entrar"
+    },
+    "google": {
+      "erro": {
+        "google": "Não deu para entrar com o Google agora. Tente de novo.",
+        "sem_conta": "Não há conta do Pawnly para esse e-mail do Google. Crie a conta primeiro, marcando que tem 13 anos ou mais.",
+        "email_nao_verificado": "O Google não confirmou esse e-mail. Use um e-mail verificado ou entre com e-mail e senha.",
+        "invalid_code": "Esse retorno do Google já foi usado ou passou do tempo. Tente entrar de novo."
+      }
+    },
+    "erro": {
+      "invalid_credentials": "E-mail ou senha incorretos",
+      "signup_failed": "Não foi possível criar a conta com esses dados",
+      "too_many_attempts": {
+        "one": "Muitas tentativas de entrar. Tente de novo em {count} minuto.",
+        "other": "Muitas tentativas de entrar. Tente de novo em {count} minutos."
+      },
+      "network": "Sem conexão com o servidor. Confira a internet e tente de novo.",
+      "rate_limited": "Muitos pedidos em pouco tempo. Espere um minuto e tente de novo.",
+      "generic": "Algo não saiu como esperado. Tente de novo.",
+      "email": "Digite um e-mail válido.",
+      "senhaCurta": "A senha precisa ter pelo menos 8 caracteres.",
+      "senhaLonga": "A senha pode ter até 128 caracteres.",
+      "preencha": "Digite o e-mail e a senha.",
+      "idade": "Para criar a conta, marque que você tem 13 anos ou mais.",
+      "senhaAtual": "A senha atual não confere."
+    },
+    "painel": {
+      "title": "Conta",
+      "convidado": {
+        "subtitle": "Você está como convidado",
+        "pip": "Como convidado, o seu progresso fica guardado só neste aparelho.",
+        "texto": "Com uma conta, o mesmo progresso aparece no site, no app instalado e no celular.",
+        "criar": "Criar conta",
+        "entrar": "Entrar"
+      },
+      "expirada": {
+        "subtitle": "Sessão expirada",
+        "texto": "Sua sessão expirou. O que você fez neste aparelho continua guardado e será enviado quando você entrar de novo.",
+        "entrar": "Entrar de novo"
+      },
+      "email": "E-mail da conta",
+      "desde": "Conta criada em {date}",
+      "acesso": {
+        "senha": "Entra com e-mail e senha",
+        "google": "Entra com Google",
+        "ambos": "Entra com Google ou com e-mail e senha"
+      },
+      "sync": {
+        "title": "Progresso",
+        "synced": "Tudo enviado. O seu progresso está guardado na conta.",
+        "syncing": "Enviando o seu progresso para a conta.",
+        "pending": {
+          "zero": "Sem conexão com o servidor agora. Nada está esperando para enviar.",
+          "one": "{count} registro esperando a conexão para ser enviado.",
+          "other": "{count} registros esperando a conexão para serem enviados."
+        },
+        "ver": "Ver o meu progresso"
+      },
+      "saiu": "Você saiu da conta neste aparelho.",
+      "excluida": "A conta e todo o progresso dela foram excluídos."
+    },
+    "senha": {
+      "title": "Senha",
+      "trocar": "Trocar a senha",
+      "definir": "Definir uma senha",
+      "definirDica": "Sua conta entra pelo Google. Com uma senha, você também entra com e-mail e senha, inclusive no app do celular.",
+      "busy": "Salvando",
+      "ok": "Senha salva. As outras sessões desta conta foram encerradas."
+    },
+    "sair": {
+      "action": "Sair da conta",
+      "busy": "Saindo",
+      "title": "Sair sem enviar?",
+      "pendentes": {
+        "zero": "Há passos de lição feitos neste aparelho que ainda não foram enviados. Se você sair agora, eles serão apagados daqui.",
+        "one": "{count} atividade feita neste aparelho ainda não foi enviada. Se você sair agora, ela será apagada daqui.",
+        "other": "{count} atividades feitas neste aparelho ainda não foram enviadas. Se você sair agora, elas serão apagadas daqui."
+      },
+      "confirmar": "Sair mesmo assim",
+      "ficar": "Continuar na conta"
+    },
+    "excluir": {
+      "action": "Excluir a conta",
+      "title": "Excluir a conta?",
+      "texto": "A conta e todo o progresso guardado nela são apagados na hora, neste e nos outros aparelhos. Não dá para desfazer.",
+      "confirmar": "Excluir a conta e o progresso",
+      "cancelar": "Manter a conta",
+      "busy": "Excluindo"
+    }
+  }
+}
