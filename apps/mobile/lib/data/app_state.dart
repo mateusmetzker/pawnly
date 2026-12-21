@@ -47,8 +47,12 @@ class AppState extends ChangeNotifier {
   SessionStatus status = SessionStatus.loading;
   Session? session;
 
-  /// O último progresso que o servidor devolveu, ou `null` antes do primeiro sync.
-  Snapshot? snapshot;
+  Snapshot? _snapshot;
+
+  /// O último progresso que o servidor devolveu, visto no dia de hoje, ou `null` antes do
+  /// primeiro sync.
+  Snapshot? get snapshot =>
+      _snapshot?.asOf(localDateOf(_clock()), [for (final event in pendingEvents) event.localDate]);
 
   /// A sessão venceu ou foi encerrada: a tela de entrar avisa.
   bool sessionExpired = false;
@@ -85,7 +89,7 @@ class AppState extends ChangeNotifier {
     api.token = value.token;
     _outbox = Outbox(prefs, value.userId);
     final saved = prefs.getString(_snapshotKey(value.userId));
-    snapshot = saved == null ? null : Snapshot.fromJson((jsonDecode(saved) as Map).cast<String, dynamic>());
+    _snapshot = saved == null ? null : Snapshot.fromJson((jsonDecode(saved) as Map).cast<String, dynamic>());
     status = SessionStatus.signedIn;
     sessionExpired = false;
   }
@@ -129,7 +133,7 @@ class AppState extends ChangeNotifier {
         final result = await api.sync(tz: tz, events: batch);
         if (session?.userId != current.userId) return false;
         await outbox.settle(accepted: result.accepted, rejected: result.rejected);
-        snapshot = result.snapshot;
+        _snapshot = result.snapshot;
         await prefs.setString(_snapshotKey(current.userId), jsonEncode(result.snapshot.toJson()));
         final settled = result.accepted.length + result.rejected.length;
         if (batch.isEmpty || settled == 0 || outbox.pendingCount == 0) break;
@@ -179,7 +183,7 @@ class AppState extends ChangeNotifier {
     api.token = null;
     session = null;
     _outbox = null;
-    snapshot = null;
+    _snapshot = null;
     status = SessionStatus.signedOut;
     sessionExpired = true;
     notifyListeners();
@@ -209,7 +213,7 @@ class AppState extends ChangeNotifier {
     api.token = null;
     session = null;
     _outbox = null;
-    snapshot = null;
+    _snapshot = null;
     status = SessionStatus.signedOut;
     notifyListeners();
     return 0;

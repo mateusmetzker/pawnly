@@ -233,6 +233,68 @@ class Snapshot {
 
   Json toJson() => raw;
 
+  /// O snapshot visto no dia [day] do aparelho. O que ficou guardado vale para o dia em que o
+  /// servidor o calculou: sem rede, um dia depois a sequência, "hoje" e a semana precisam andar
+  /// (PRG-03). [pendingDates] são os dias das atividades que ainda esperam na fila.
+  Snapshot asOf(String day, Iterable<String> pendingDates) {
+    if (day.compareTo(today) <= 0) return this;
+    DateTime parse(String date) => DateTime.parse('${date}T00:00:00Z');
+    String format(DateTime date) => date.toIso8601String().substring(0, 10);
+    String add(String date, int days) => format(parse(date).add(Duration(days: days)));
+    String mondayOf(String date) => add(date, 1 - parse(date).weekday);
+
+    final active = {
+      for (final entry in calendar)
+        if (entry.active) entry.date,
+    };
+    var last = active.isEmpty ? null : active.reduce((a, b) => a.compareTo(b) > 0 ? a : b);
+    var streak = last == null ? 0 : streakCurrent;
+    var best = streakBest;
+    for (final date in pendingDates.toSet().toList()..sort()) {
+      if (date.compareTo(day) > 0 || (last != null && date.compareTo(last) <= 0)) continue;
+      streak = last != null && date == add(last, 1) ? streak + 1 : 1;
+      if (streak > best) best = streak;
+      last = date;
+      active.add(date);
+    }
+    // Um dia inteiro sem atividade zera; o dia de hoje ainda não acabou.
+    if (last == null || last.compareTo(add(day, -1)) < 0) streak = 0;
+    final monday = mondayOf(day);
+
+    return Snapshot._(
+      raw: raw,
+      today: day,
+      streakCurrent: streak,
+      streakBest: best,
+      activeToday: active.contains(day),
+      week: [
+        for (var i = 0; i < 7; i++)
+          WeekDay(date: add(monday, i), active: active.contains(add(monday, i)), today: add(monday, i) == day),
+      ],
+      calendar: [
+        for (var i = 34; i >= 0; i--) CalendarDay(date: add(day, -i), active: active.contains(add(day, -i))),
+      ],
+      level: level,
+      lessonsDone: lessonsDone,
+      lessonsTotal: lessonsTotal,
+      nextLesson: nextLesson,
+      lessonLevels: lessonLevels,
+      lessonItems: lessonItems,
+      puzzleRating: puzzleRating,
+      puzzlesSolved: puzzlesSolved,
+      puzzleWeekGain: mondayOf(today) == monday ? puzzleWeekGain : 0,
+      lastPuzzle: lastPuzzle,
+      solvedIds: solvedIds,
+      openingsSeen: openingsSeen,
+      openingsTotal: openingsTotal,
+      openingItems: openingItems,
+      gamesPlayed: gamesPlayed,
+      gamesWon: gamesWon,
+      gamesDrawn: gamesDrawn,
+      gamesLost: gamesLost,
+    );
+  }
+
   /// Conta nova: nada feito ainda (MAS-08).
   bool get isEmpty =>
       streakBest == 0 && lessonsDone == 0 && puzzlesSolved == 0 && openingsSeen == 0 && gamesPlayed == 0;
