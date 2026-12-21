@@ -7,6 +7,8 @@ import { expect, ORIGEM, test } from '../support/fixtures'
 const CITADOS = [
   /^https:\/\/(github\.com\/(official-stockfish|nmrugg|rsms|googlefonts)\/)/,
   /^https:\/\/(database\.lichess\.org|creativecommons\.org|openfontlicense\.org|www\.gnu\.org)/,
+  // fontes e peças do clube, citadas na página de licenças
+  /^https:\/\/(github\.com\/(ateliertriay|erikdkennedy)\/|commons\.wikimedia\.org\/)/,
   // espaços de nomes do XML e do JSON Schema: identificadores, nunca buscados
   /^https?:\/\/(www\.w3\.org|json-schema\.org)\//,
   // endereços que React, React Router e Workbox põem nas mensagens de erro

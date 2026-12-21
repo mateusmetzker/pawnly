@@ -3,6 +3,7 @@
  * classes do Pip: `pb` corpo, `pv` latão, `pf` preenchimento do contorno, `pfs` traço.
  */
 import type { ReactNode } from 'react'
+import { useShowPip } from './Pip'
 import { PIP_BODY, PIP_FACES } from './shapes'
 
 export type CharacterPiece = 'p' | 'n' | 'b' | 'r' | 'q' | 'k'
@@ -82,6 +83,7 @@ const SHAPES: Record<CharacterPiece, ReactNode> = {
 }
 
 export function Character({ piece, className }: { piece: CharacterPiece; className?: string }) {
+  if (!useShowPip()) return null
   return (
     <svg className={className ? `pip ${className}` : 'pip'} viewBox="0 0 120 132" aria-hidden="true" focusable="false">
       {SHAPES[piece]}

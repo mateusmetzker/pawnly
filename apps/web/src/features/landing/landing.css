@@ -262,3 +262,26 @@
 @media (min-width:360px) and (max-width:377.98px){
 .lp .step .phonewrap,.lp .dphone{width:378px;margin-inline:calc(50% - 189px)}
 }
+
+/* o clube na apresentação: topo jogável, aula com voz, lance do dia, colegas e código */
+.lp .chero{display:grid;gap:32px;align-items:center;grid-template-columns:minmax(0,1fr)}
+.lp .cplay{display:grid;gap:12px;width:min(100%,460px);justify-self:center}
+.lp .caula,.lp .csplit{display:grid;gap:32px;align-items:center;grid-template-columns:minmax(0,1fr)}
+.lp .caula .bwrap,.lp .csplit>.bwrap{max-width:440px}
+.lp .caula-fala{display:grid;gap:12px}
+.lp .aula-legenda{font-size:1.35em}
+.lp .celenco{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px 8px;border-bottom:2px solid var(--line)}
+.lp .celenco li{display:grid;justify-items:center;align-content:start;gap:4px;padding-bottom:16px;text-align:center}
+.lp .celenco svg{width:96px;height:106px;overflow:visible}
+.lp .celenco small{color:var(--ink3)}
+.lp .cprovador{margin:0;display:grid;justify-items:center;gap:8px;padding:16px;border:2px solid var(--traco);border-radius:22px;background:var(--latao-w)}
+.lp .cprovador figcaption{font:800 1.4em var(--display)}
+.lp .provador-pip{width:min(60%,220px);height:auto}
+.lp .cabertos{margin:0 0 24px;border-top:2px solid var(--line)}
+.lp .cabertos>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px 0;border-bottom:2px solid var(--line)}
+.lp .cabertos dt{font-weight:800}
+.lp .cabertos dd{margin:0;color:var(--ink2)}
+@media (min-width:900px){
+  .lp .chero{grid-template-columns:minmax(0,1fr) minmax(360px,460px)}
+  .lp .caula,.lp .csplit{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

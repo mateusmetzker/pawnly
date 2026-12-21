@@ -3,14 +3,15 @@ import { PIP_STAGES, pipStage } from '@pawnly/core'
 import { useState } from 'react'
 import { t, tn } from '../../lib/i18n'
 import { useSnapshot, useTrail } from '../../lib/store'
-import { Card, IconSquare, LoadState, PageHeader } from '../../ui'
+import { Card, IconSquare, LoadState, PageHeader, useShowPip } from '../../ui'
 import { Character, type CharacterPiece, STAGE_BEHIND, STAGE_FRONT } from '../../ui/Pip/characters'
 import { characterOf } from './character'
 
 const CAST: CharacterPiece[] = ['p', 'n', 'b', 'r', 'q', 'k']
 
 /** O Pip vestido como numa fase, para o provador. */
-function Dressed({ stage }: { stage: number }) {
+export function Dressed({ stage }: { stage: number }) {
+  if (!useShowPip()) return null
   return (
     <svg className="pip provador-pip" viewBox="0 -24 120 156" aria-hidden="true" focusable="false">
       {STAGE_BEHIND[stage]}

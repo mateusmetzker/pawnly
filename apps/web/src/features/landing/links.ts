@@ -10,6 +10,8 @@ export const APP = {
   play: '/app/jogar',
   progress: '/app/progresso',
   install: '/app/instalar',
+  daily: '/app/lance',
+  album: '/app/caderno',
 } as const
 
 /**

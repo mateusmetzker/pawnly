@@ -2,12 +2,12 @@ import { t } from '../../lib/i18n'
 import { updateSettings, useSettings } from '../../lib/settings'
 import { CtaButton, Icon, PIP_MOODS, Pip, Switch } from '../../ui'
 import { Deck } from './Deck'
-import { LessonDemo, OpeningDemo } from './demos'
+import { LessonDemo } from './demos'
 import { APP, useAppPath } from './links'
-import { MockHome, Note, Phone, Win } from './mock'
+import { Note, Phone } from './mock'
 import { Rich } from './Rich'
 
-/** As primeiras seções da apresentação (o topo e a lição ao vivo) e a do Pip. */
+/** A lição ao vivo, a seção do Pip e o cabeçalho de seção. */
 
 export interface SectionHeadProps {
   id?: string
@@ -25,40 +25,6 @@ export function SectionHead({ id, title, lead }: SectionHeadProps) {
       </h2>
       {lead !== undefined ? <p className="lead">{lead}</p> : null}
     </div>
-  )
-}
-
-export function Hero() {
-  return (
-    <section id="inicio" className="hero">
-      <div className="wrap">
-        <div className="htop">
-          <h1>
-            <Rich text={t('landing.hero.title')} as="em" />
-          </h1>
-          <div className="hside">
-            <p className="lead">{t('landing.hero.lead')}</p>
-            <div className="ctas">
-              <CtaButton arrow to={APP.home}>
-                {t('landing.hero.start')}
-              </CtaButton>
-              <CtaButton variant="ghost" to="#telas">
-                {t('landing.hero.screens')}
-              </CtaButton>
-            </div>
-            <p className="fine">{t('landing.hero.fine')}</p>
-          </div>
-        </div>
-        <div className="stage">
-          <Win deco theme="light" url={t('landing.desktop.windows.opening.url')} side="openings">
-            <OpeningDemo wide seen={[0, 1]} arrow="c4f7" />
-          </Win>
-          <Phone deco className="ph-hero" tabs="home">
-            <MockHome />
-          </Phone>
-        </div>
-      </div>
-    </section>
   )
 }
 

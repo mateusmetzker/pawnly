@@ -3,10 +3,11 @@ import { useRef } from 'react'
 import { t } from '../../lib/i18n'
 import { PageLinks, SiteFooter, SiteNav, useTitle } from './chrome'
 import { Faq, Final, How } from './closing'
+import { AulaSection, CodigoSection, ColegasSection, Hero, LanceSection } from './clube'
 import { Desktop } from './desktop'
 import { usePageEffects } from './effects'
 import { Screens } from './screens'
-import { Hero, LessonSection, Mascot } from './sections'
+import { LessonSection, Mascot } from './sections'
 
 /**
  * A página de apresentação (`/`): a página do protótipo, com as telas de exemplo feitas
@@ -24,11 +25,15 @@ export function Landing() {
         <main>
           <Hero />
           <LessonSection />
+          <AulaSection />
           <Screens />
+          <LanceSection />
           <Desktop />
+          <ColegasSection />
           <Mascot />
           <How />
           <Faq />
+          <CodigoSection />
           <Final />
         </main>
         <SiteFooter sections />

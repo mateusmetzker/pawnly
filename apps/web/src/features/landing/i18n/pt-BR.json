@@ -776,6 +776,63 @@
         "partida": "8 níveis",
         "instalar": "PWA"
       }
+    },
+    "clube": {
+      "hero": {
+        "lead": "Um clube de xadrez no seu bolso: o Pip ensina falando, mostra no tabuleiro e conta o que cada lance arrisca.",
+        "board": "Tabuleiro livre: jogue os dois lados",
+        "white": "Mexa as brancas. Eu aviso se algo ficar solto.",
+        "black": "Agora as pretas: sua vez de responder.",
+        "captured": "Olha em {square}: essa peça pode ser capturada.",
+        "loses": "Cuidado: o outro lado leva uma peça em {square}.",
+        "mate": "Atenção: há um mate em {square}!",
+        "restart": "Recomeçar"
+      },
+      "aula": {
+        "title": "O Pip ensina **falando**.",
+        "lead": "Ele explica, aponta a casa, mostra o lance e passa a vez. Se errar, o tabuleiro mostra o que custaria.",
+        "board": "Tabuleiro da primeira aula",
+        "listen": "Ouvir a aula",
+        "voice": "Voz gerada por IA (Speechify)."
+      },
+      "lance": {
+        "title": "Um mate **por dia**.",
+        "lead": "Todo dia um mate em 1, com um minuto no relógio. Este é o de hoje.",
+        "board": "Tabuleiro do lance de hoje",
+        "white": "Brancas jogam e dão mate. Qual é?",
+        "black": "Pretas jogam e dão mate. Qual é?",
+        "wrong": "Esse não dá mate. Olhe por onde o rei foge.",
+        "solved": "Mate! Amanhã tem outro.",
+        "cta": "Resolver valendo no app"
+      },
+      "colegas": {
+        "title": "Cada peça é um **colega**.",
+        "lead": "Quem abre a lição é o personagem da peça que você vai aprender.",
+        "stagesTitle": "O Pip sobe junto com você",
+        "stagesText": "Cada lição concluída cola uma figurinha no caderno, e o Pip ganha um acessório novo até virar dama.",
+        "cta": "Abrir o caderno do clube"
+      },
+      "codigo": {
+        "title": "Tudo **aberto**.",
+        "lead": "Dá para ler, mudar e hospedar o seu próprio clube.",
+        "code": {
+          "what": "O código e o conteúdo autoral",
+          "license": "Licença MIT"
+        },
+        "content": {
+          "what": "Os quebra-cabeças",
+          "license": "Banco do Lichess, CC0"
+        },
+        "pieces": {
+          "what": "As peças do tabuleiro",
+          "license": "cburnett, BSD de 3 cláusulas"
+        },
+        "engine": {
+          "what": "O computador adversário",
+          "license": "Stockfish, GPL, como componente separado"
+        },
+        "cta": "Ver todas as licenças"
+      }
     }
   }
 }

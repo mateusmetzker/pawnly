@@ -7,11 +7,12 @@ import { enderecoDe, rotasPresentes } from '../support/rotas'
 import { comecarPartida, usarMotorRoteirizado } from './s05-apoio'
 
 // S10: a matriz do design system (design, "Matriz"). Roda nos quatro projetos: tokens e fonte,
-// nenhum texto em ciano sobre fundo claro, nenhum erro no console, e uma captura de cada tela em
+// nenhum texto em latão sobre fundo claro, nenhum erro no console, e uma captura de cada tela em
 // `e2e/test-results/telas/` para a conferência contra o protótipo.
 
 const TELAS = join(dirname(fileURLToPath(import.meta.url)), '..', 'test-results', 'telas')
-const CIANO = 'rgb(59, 166, 241)'
+// o latão é o destaque que não se lê sobre fundo claro: só entra como preenchimento
+const LATAO = 'rgb(233, 178, 60)'
 
 async function assentar(page: Page): Promise<void> {
   await expect(page.locator('#root :is(h1, h2, [role="grid"])').first()).toBeAttached()
@@ -23,16 +24,17 @@ async function assentar(page: Page): Promise<void> {
 /** O que a tela tem fora do design system. Lista vazia é o que se quer. */
 async function foraDoDesign(page: Page, escuro: boolean): Promise<string[]> {
   return page.evaluate(
-    ({ ciano, escuro }) => {
+    ({ latao, escuro }) => {
       const achados: string[] = []
       const raiz = getComputedStyle(document.documentElement)
       const chao = raiz.getPropertyValue('--bg').trim()
-      const chaoEsperado = escuro ? '#0c0a09' : '#fafaf9'
+      const chaoEsperado = escuro ? '#17111c' : '#f7f1e5'
       if (chao !== chaoEsperado) achados.push(`chão ${chao}, esperado ${chaoEsperado}`)
-      if (raiz.getPropertyValue('--cy').trim() !== '#3ba6f1') achados.push('token --cy diferente')
-      if (!document.fonts.check('16px Inter')) achados.push('a fonte Inter não carregou')
-      if (![...document.fonts].some((f) => f.family.includes('Inter') && f.status === 'loaded')) {
-        achados.push('nenhuma face da Inter carregada')
+      if (raiz.getPropertyValue('--cy').trim() !== (escuro ? '#e9b23c' : '#6d3fa0'))
+        achados.push('token --cy diferente')
+      if (!document.fonts.check('16px Figtree')) achados.push('a fonte Figtree não carregou')
+      if (![...document.fonts].some((f) => f.family.includes('Figtree') && f.status === 'loaded')) {
+        achados.push('nenhuma face da Figtree carregada')
       }
 
       const rgba = (cor: string): number[] => (cor.match(/[\d.]+/g) ?? []).map(Number)
@@ -44,7 +46,7 @@ async function foraDoDesign(page: Page, escuro: boolean): Promise<string[]> {
           if (a > 0) camadas.push([r, g, b, a])
           if (a === 1) break
         }
-        let cor = escuro ? [12, 10, 9] : [250, 250, 249]
+        let cor = escuro ? [23, 17, 28] : [247, 241, 229]
         for (const [r = 0, g = 0, b = 0, a = 1] of camadas.reverse()) {
           cor = [r, g, b].map((canal, i) => canal * a + (cor[i] as number) * (1 - a))
         }
@@ -58,24 +60,23 @@ async function foraDoDesign(page: Page, escuro: boolean): Promise<string[]> {
         if (!temTexto || !node.checkVisibility({ checkVisibilityCSS: true })) continue
         const estilo = getComputedStyle(node)
         const nome = `${node.tagName.toLowerCase()}.${node.getAttribute('class') ?? ''} "${node.textContent?.trim().slice(0, 30)}"`
-        if (!estilo.fontFamily.replace(/"/g, '').startsWith('Inter')) {
+        if (!/^(Figtree|Bricolage Grotesque)/.test(estilo.fontFamily.replace(/"/g, ''))) {
           achados.push(`fonte ${estilo.fontFamily} em ${nome}`)
         }
         const cor = node instanceof SVGElement ? estilo.fill : estilo.color
-        if (cor === ciano && claro(fundo(node))) achados.push(`ciano sobre fundo claro em ${nome}`)
+        if (cor === latao && claro(fundo(node))) achados.push(`latão sobre fundo claro em ${nome}`)
       }
 
-      // botões com o raio do design (0,8 em); os de saída de /licencas e /privacidade (`.docout`)
-      // são linhas de duas alturas com o rótulo quebrado
+      // botões em pílula (o raio cobre a meia altura); os de saída de /licencas e /privacidade
+      // (`.docout`) são linhas de duas alturas com o rótulo quebrado
       for (const botao of document.querySelectorAll<HTMLElement>('#root .pbtn:not(.docout .pbtn)')) {
         if (!botao.checkVisibility()) continue
         const raio = Number.parseFloat(getComputedStyle(botao).borderTopLeftRadius)
-        const esperado = 0.8 * Number.parseFloat(getComputedStyle(botao).fontSize)
-        if (Math.abs(raio - esperado) > 0.5) achados.push(`botão fora do raio do design (${raio}px)`)
+        if (raio < botao.offsetHeight / 2 - 0.5) achados.push(`botão fora do raio do design (${raio}px)`)
       }
       return [...new Set(achados)]
     },
-    { ciano: CIANO, escuro },
+    { latao: LATAO, escuro },
   )
 }
 
@@ -90,7 +91,7 @@ async function capturar(page: Page, projeto: string, nome: string): Promise<void
 }
 
 test.describe('S10: matriz do design system', () => {
-  test('UI-01 todas as telas seguem o design system, sem ciano como texto em fundo claro e sem erro no console', async ({
+  test('UI-01 todas as telas seguem o design system, sem latão como texto em fundo claro e sem erro no console', async ({
     page,
     diario,
   }, info) => {

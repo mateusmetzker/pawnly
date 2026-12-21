@@ -53,7 +53,20 @@ describe('página de apresentação', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Aprenda xadrez, um lance de cada vez.')
 
     const ids = [...document.querySelectorAll('main > section[id]')].map((item) => item.id)
-    expect(ids).toEqual(['inicio', 'licao', 'trilha-s', 'desktop', 'mascote', 'como', 'duvidas', 'comecar'])
+    expect(ids).toEqual([
+      'inicio',
+      'licao',
+      'aula',
+      'trilha-s',
+      'lance',
+      'desktop',
+      'colegas',
+      'mascote',
+      'como',
+      'duvidas',
+      'codigo',
+      'comecar',
+    ])
     // o que o protótipo tem em cada trecho: sete telas em abas, oito janelas de desktop, seis expressões
     // do Pip, três estados vazios, a tabela de convidado e conta, sete dúvidas e o rodapé
     const tabs = within(screen.getByRole('tablist', { name: 'Telas do app' })).getAllByRole('tab')
@@ -76,10 +89,8 @@ describe('página de apresentação', () => {
 
   it('UI-01 as telas de exemplo vêm nas molduras do protótipo: celulares e janelas com a barra lateral', async () => {
     const app = await renderApp('/')
-    // o palco do topo: a janela de computador e o celular por cima
-    const stage = section('inicio').querySelector('.stage') as HTMLElement
-    expect(stage.querySelector('.win')).toHaveAttribute('aria-hidden', 'true')
-    expect(stage.querySelector('.iph.ph-hero')).toHaveAttribute('aria-hidden', 'true')
+    // o topo tem um tabuleiro de verdade, que se joga
+    expect(section('inicio').querySelector('[role="grid"]')).not.toBeNull()
     // cada janela de desktop tem a barra lateral com o item da tela marcado
     const desktop = within(screen.getByRole('tablist', { name: 'Telas de desktop' }))
     await app.user.click(desktop.getByRole('tab', { name: 'Lição' }))
@@ -177,7 +188,7 @@ describe('apresentação: demonstrações ao vivo, com as regras do core', () =>
   it('PLY-02 toda posição das demonstrações tem os dois reis', async () => {
     await renderApp('/')
     const boards = [...document.querySelectorAll<HTMLElement>('.lp .bwrap')]
-    expect(boards).toHaveLength(9)
+    expect(boards).toHaveLength(11)
     for (const board of boards) {
       expect(board.querySelectorAll('[data-piece="wk"]'), 'rei branco').toHaveLength(1)
       expect(board.querySelectorAll('[data-piece="bk"]'), 'rei preto').toHaveLength(1)
@@ -445,5 +456,27 @@ describe('apresentação: Pip e movimento', () => {
     expect(first.hasAttribute('data-rvd')).toBe(false)
     act(() => reveal([{ target: first, isIntersecting: true }]))
     expect(first.hasAttribute('data-rvd')).toBe(true)
+  })
+})
+
+describe('apresentação: o clube', () => {
+  it('CLB-11 o tabuleiro do topo joga pelas regras, avisa o que ficou solto e recomeça', async () => {
+    const app = await renderApp('/')
+    const hero = section('inicio')
+    for (const square of ['e2', 'e4', 'd7', 'd5']) await app.user.click(squareIn(hero, square))
+    expect(within(hero).getByText('Olha em d5: essa peça pode ser capturada.')).toBeInTheDocument()
+    await app.user.click(within(hero).getByRole('button', { name: 'Recomeçar' }))
+    expect(pieceIn(hero, 'e2')).toBe('wp')
+  })
+
+  it('CLB-11 a página mostra o lance do dia, os colegas e as licenças sem apontar para um repositório', async () => {
+    await renderApp('/')
+    expect(section('lance').querySelector('[role="grid"]')).not.toBeNull()
+    expect(section('colegas').querySelectorAll('.celenco li')).toHaveLength(6)
+    expect(within(section('codigo')).getByRole('link', { name: 'Ver todas as licenças' })).toHaveAttribute(
+      'href',
+      '/licencas',
+    )
+    expect(section('codigo').querySelector('a[href^="http"]')).toBeNull()
   })
 })
