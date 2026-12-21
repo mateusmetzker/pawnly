@@ -141,6 +141,8 @@ class Snapshot {
     required this.gamesLost,
     this.review = const [],
     this.dailyDone = false,
+    this.roadmapGoals = const [],
+    this.roadmapRating,
   });
 
   /// Lê o corpo inteiro de uma vez: um corpo fora do contrato falha aqui, não no meio de uma tela.
@@ -217,6 +219,8 @@ class Snapshot {
               ),
             ),
       dailyDone: json['daily'] != null && _map(json['daily'])['done'] as bool,
+      roadmapGoals: json['roadmap'] == null ? const [] : _strings(_map(json['roadmap'])['goals']),
+      roadmapRating: json['roadmap'] == null ? null : _map(json['roadmap'])['rating'] as int?,
     );
   }
 
@@ -256,6 +260,10 @@ class Snapshot {
   final int gamesDrawn;
   final List<ReviewItem> review;
   final bool dailyDone;
+
+  /// Metas do roteiro marcadas à mão e o rating declarado.
+  final List<String> roadmapGoals;
+  final int? roadmapRating;
   final int gamesLost;
 
   Json toJson() => raw;
@@ -322,6 +330,8 @@ class Snapshot {
       review: review,
       // O lance do dia é de cada dia: num dia novo ele está por fazer.
       dailyDone: false,
+      roadmapGoals: roadmapGoals,
+      roadmapRating: roadmapRating,
     );
   }
 
@@ -702,4 +712,99 @@ class SyncResult {
   final List<String> accepted;
   final List<String> rejected;
   final Snapshot snapshot;
+}
+
+class RoadmapGoal {
+  const RoadmapGoal({required this.id, required this.text, this.metric, this.target});
+  final String id;
+  final String text;
+  final String? metric;
+  final int? target;
+}
+
+class RoadmapPhase {
+  const RoadmapPhase({
+    required this.id,
+    required this.title,
+    required this.from,
+    required this.to,
+    required this.summary,
+    required this.volume,
+    required this.study,
+    required this.inApp,
+    required this.outside,
+    required this.books,
+    required this.goals,
+  });
+
+  factory RoadmapPhase.fromJson(Json json) => RoadmapPhase(
+    id: json['id'] as String,
+    title: json['title'] as String,
+    from: json['from'] as int,
+    to: json['to'] as int?,
+    summary: json['summary'] as String,
+    volume: json['volume'] as String,
+    study: _strings(json['study']),
+    inApp: _list(json['inApp'], (item) => (action: item['action'] as String, text: item['text'] as String)),
+    outside: _strings(json['outside']),
+    books: _list(json['books'], (item) => (title: item['title'] as String, author: item['author'] as String)),
+    goals: _list(
+      json['goals'],
+      (goal) => RoadmapGoal(
+        id: goal['id'] as String,
+        text: goal['text'] as String,
+        metric: goal['metric'] as String?,
+        target: goal['target'] as int?,
+      ),
+    ),
+  );
+
+  final String id;
+  final String title;
+  final int from;
+  final int? to;
+  final String summary;
+  final String volume;
+  final List<String> study;
+  final List<({String action, String text})> inApp;
+  final List<String> outside;
+  final List<({String title, String author})> books;
+  final List<RoadmapGoal> goals;
+}
+
+/// `Roadmap`: o roteiro do zero a Grande Mestre, igual ao da web (RGM-01).
+class Roadmap {
+  const Roadmap({
+    required this.checkedAt,
+    required this.disclaimer,
+    required this.ratingNote,
+    required this.gmTitle,
+    required this.gmCriteria,
+    required this.gmNote,
+    required this.gmSources,
+    required this.phases,
+  });
+
+  factory Roadmap.fromJson(Json json) {
+    final gm = _map(json['gm']);
+    return Roadmap(
+      checkedAt: json['checkedAt'] as String,
+      disclaimer: json['disclaimer'] as String,
+      ratingNote: json['ratingNote'] as String,
+      gmTitle: gm['title'] as String,
+      gmCriteria: _strings(gm['criteria']),
+      gmNote: gm['note'] as String,
+      gmSources: _list(gm['sources'], (item) => (label: item['label'] as String, url: item['url'] as String)),
+      phases: _list(json['phases'], RoadmapPhase.fromJson),
+    );
+  }
+
+  final String checkedAt;
+  final String disclaimer;
+  final String ratingNote;
+  final String gmTitle;
+  final List<String> gmCriteria;
+  final String gmNote;
+  final List<({String label, String url})> gmSources;
+  final List<RoadmapPhase> phases;
 }

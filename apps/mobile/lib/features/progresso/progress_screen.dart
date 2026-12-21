@@ -9,6 +9,7 @@ import '../../ui/kit.dart';
 import '../../ui/sound.dart';
 import '../../ui/theme.dart';
 import '../inicio/streak_card.dart';
+import '../roadmap/roadmap_screen.dart';
 import '../trilha/lesson_screen.dart';
 
 /// O progresso: sequência, semana, lições, rating de quebra-cabeças e aberturas vistas (PRG-04),
@@ -93,6 +94,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
       if (!snapshot.activeToday && snapshot.streakCurrent > 0)
         const PipSay(T.sleepyPip, key: ValueKey('sleepy-pip'), mood: PipMood.sono),
       StreakCard(snapshot: snapshot, showRecord: true),
+      const RoadmapRow(key: ValueKey('progress-roadmap')),
       GlassCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

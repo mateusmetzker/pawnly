@@ -5,6 +5,7 @@ import 'package:http/testing.dart';
 import 'package:pawnly/api/models.dart';
 
 import 'fixtures.dart';
+import 'repo.dart';
 
 /// Uma api `/v1` em memória, com as respostas no formato do contrato. Guarda o que recebeu,
 /// para o teste conferir o que o app enviou.
@@ -43,6 +44,7 @@ class FakeApi {
   bool sessionRevoked = false;
 
   Json trail = trailJson;
+  Json roadmap = (readRepoJson('packages/content/data/roadmap.json') as Map).cast<String, dynamic>();
   final Map<String, Json> lessons = {
     'o-peao': lessonJson('o-peao', 'O peão'),
     'o-cavalo': lessonJson('o-cavalo', 'O cavalo', icon: 'knight'),
@@ -97,6 +99,7 @@ class FakeApi {
     final body = request.body.isEmpty ? <String, dynamic>{} : (jsonDecode(request.body) as Map).cast<String, dynamic>();
 
     if (route == 'GET /v1/content/trail') return _json(200, trail);
+    if (route == 'GET /v1/content/roadmap') return _json(200, roadmap);
     if (request.method == 'GET' && path.startsWith('/v1/content/lessons/')) {
       final lesson = lessons[path.split('/').last];
       return lesson == null ? _error(404, 'not_found') : _json(200, lesson);

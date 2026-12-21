@@ -16,6 +16,7 @@ import '../clube/daily_screen.dart';
 import '../clube/review_screen.dart';
 import '../partida/game_screen.dart';
 import '../puzzles/puzzle_screen.dart';
+import '../roadmap/roadmap_screen.dart';
 import '../trilha/lesson_screen.dart';
 import 'streak_card.dart';
 
@@ -114,6 +115,8 @@ class _Actions extends StatelessWidget {
           detail: state.dailyDone ? T.dailyDone : T.dailyOpen,
           onTap: () => openScreen(context, const DailyScreen()),
         ),
+        gap,
+        const RoadmapRow(key: ValueKey('home-roadmap')),
         if (state.reviewDue.isNotEmpty) ...[
           gap,
           ActionRow(

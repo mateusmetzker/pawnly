@@ -182,4 +182,22 @@ void main() {
     await api.logout();
     await expectLater(api.me(), _apiError(401, 'invalid_token'));
   });
+
+  test('RGM-01 RGM-06 contrato: o app lê o roteiro da api real e as marcas voltam no snapshot', () async {
+    final (api, _) = await _account();
+    final roadmap = Roadmap.fromJson(await api.roadmapJson());
+    expect(roadmap.phases, hasLength(8));
+    final goal = roadmap.phases.first.goals.last.id;
+    final result = await api.sync(
+      tz: 'UTC',
+      events: [
+        _event(EventKinds.roadmapGoalMarked, {'goalId': goal, 'done': true}),
+        _event(EventKinds.roadmapRatingSet, {'rating': 1500}),
+      ],
+    );
+    expect(result.rejected, isEmpty);
+    expect(result.snapshot.roadmapGoals, [goal]);
+    expect(result.snapshot.roadmapRating, 1500);
+    expect(violations('Snapshot', result.snapshot.raw), isEmpty);
+  });
 }

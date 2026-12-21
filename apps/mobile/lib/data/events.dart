@@ -13,6 +13,8 @@ abstract final class EventKinds {
   static const mistakeMade = 'mistake.made';
   static const reviewSolved = 'review.solved';
   static const dailySolved = 'daily.solved';
+  static const roadmapGoalMarked = 'roadmap.goal_marked';
+  static const roadmapRatingSet = 'roadmap.rating_set';
 }
 
 String _two(int value) => value.toString().padLeft(2, '0');

@@ -31,6 +31,8 @@ void main() {
       EventKinds.mistakeMade,
       EventKinds.reviewSolved,
       EventKinds.dailySolved,
+      EventKinds.roadmapGoalMarked,
+      EventKinds.roadmapRatingSet,
     ], unorderedEquals((schemas['EventKind'] as Map)['enum'] as List));
   });
 
@@ -41,6 +43,7 @@ void main() {
       expect(violations('Lesson', lesson), isEmpty);
     }
     expect(violations('OpeningList', openingsJson), isEmpty);
+    expect(violations('Roadmap', api.roadmap), isEmpty);
     expect(violations('Opening', italianJson), isEmpty);
     expect(violations('Opening', caroKannJson), isEmpty);
     for (final puzzle in api.puzzles) {

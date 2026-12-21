@@ -34,6 +34,8 @@ class ContentRepo {
 
   Future<TrailView> trail() => _load('trail', _api.trailJson, TrailView.fromJson);
 
+  Future<Roadmap> roadmap() => _load('roadmap', _api.roadmapJson, Roadmap.fromJson);
+
   Future<Lesson> lesson(String id) => _load('lesson.$id', () => _api.lessonJson(id), Lesson.fromJson);
 
   Future<List<OpeningSummary>> openings() async => (await _load(

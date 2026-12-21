@@ -139,6 +139,8 @@ class AppState extends ChangeNotifier {
         if (batch.isEmpty || settled == 0 || outbox.pendingCount == 0) break;
       }
       offline = false;
+      // O roteiro fica no aparelho assim que há rede, para abrir sem ela (RGM-08).
+      unawaited(content.roadmap().then<void>((_) {}, onError: (_) {}));
       notifyListeners();
       return true;
     } on ApiException catch (error) {
@@ -192,6 +194,22 @@ class AppState extends ChangeNotifier {
     final today = localDateOf(_clock());
     return (snapshot?.dailyDone ?? false) ||
         pendingEvents.any((event) => event.kind == EventKinds.dailySolved && event.localDate == today);
+  }
+
+  /// As metas marcadas à mão e o rating do roteiro, já com o que espera na fila (RGM-06).
+  ({Set<String> goals, int? rating}) get roadmapMarks {
+    final goals = {...?snapshot?.roadmapGoals};
+    var rating = snapshot?.roadmapRating;
+    for (final event in pendingEvents) {
+      if (event.kind == EventKinds.roadmapGoalMarked) {
+        final id = event.payload['goalId'] as String;
+        event.payload['done'] as bool ? goals.add(id) : goals.remove(id);
+      } else if (event.kind == EventKinds.roadmapRatingSet) {
+        final value = event.payload['rating'] as int;
+        rating = value == 0 ? null : value;
+      }
+    }
+    return (goals: goals, rating: rating);
   }
 
   Map<String, LessonItem> lessonItems(TrailView trail) => lessonItemsWithPending(trail, snapshot, pendingEvents);

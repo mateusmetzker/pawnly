@@ -24,6 +24,7 @@ abstract final class ApiRoutes {
   static const contentLesson = ApiRoute('GET', '/v1/content/lessons/{id}');
   static const contentOpenings = ApiRoute('GET', '/v1/content/openings');
   static const contentOpening = ApiRoute('GET', '/v1/content/openings/{id}');
+  static const contentRoadmap = ApiRoute('GET', '/v1/content/roadmap');
   static const puzzlesNext = ApiRoute('GET', '/v1/puzzles/next');
   static const authSignup = ApiRoute('POST', '/v1/auth/signup');
   static const authLogin = ApiRoute('POST', '/v1/auth/login');
@@ -39,6 +40,7 @@ abstract final class ApiRoutes {
     contentLesson,
     contentOpenings,
     contentOpening,
+    contentRoadmap,
     puzzlesNext,
     authSignup,
     authLogin,
@@ -184,6 +186,7 @@ class ApiClient {
 
   Future<Json> trailJson() => _json(ApiRoutes.contentTrail);
   Future<Json> lessonJson(String id) => _json(ApiRoutes.contentLesson, params: {'id': id});
+  Future<Json> roadmapJson() => _json(ApiRoutes.contentRoadmap);
   Future<Json> openingsJson() => _json(ApiRoutes.contentOpenings);
   Future<Json> openingJson(String id) => _json(ApiRoutes.contentOpening, params: {'id': id});
 

@@ -37,6 +37,37 @@ abstract final class T {
   static const dailyLate = 'O minuto passou, mas o mate continua lá.';
   static const dailyWrong = 'Esse não dá mate. Olhe por onde o rei foge.';
   static String dailySolved(int seconds) => 'Mate! Resolvido em $seconds s.';
+  static const roadmapTitle = 'Caminho até Grande Mestre';
+  static const roadmapOpen = 'Ver o roteiro';
+  static const roadmapWhere = 'Onde você está';
+  static String roadmapPhase(int n, int total, String title) => 'Fase $n de $total · $title';
+  static String roadmapByRating(int rating) => 'Pela faixa do rating $rating que você informou.';
+  static const roadmapByGoals = 'Pela primeira fase com meta aberta. Se você já tem rating, informe.';
+  static const roadmapRating = 'Seu rating FIDE ou de clube';
+  static const roadmapSave = 'Salvar';
+  static const roadmapClear = 'Apagar rating';
+  static const roadmapRatingInvalid = 'Use um número de 100 a 3000.';
+  static String roadmapRange(int from, int? to) =>
+      to == null ? 'Rating $from ou mais' : (from == 0 ? 'Rating até ${to - 1}' : 'Rating de $from a ${to - 1}');
+  static String roadmapCount(int done, int total) => '$done de $total metas';
+  static String roadmapMeasured(int current, int target) => '$current de $target · o Pawnly marca sozinho';
+  static const roadmapGoals = 'Metas';
+  static const roadmapStudy = 'O que estudar';
+  static const roadmapVolume = 'Quanto praticar (estimativa)';
+  static const roadmapInApp = 'No Pawnly';
+  static const roadmapOutOfApp = 'Sem cobertura no app: aqui o trabalho é fora dele.';
+  static const roadmapOutside = 'Fora do Pawnly';
+  static const roadmapBooks = 'Livros';
+  static String roadmapBook(String title, String author) => '$title, de $author';
+  static const roadmapActions = {
+    'licoes': 'Lições',
+    'quebra-cabecas': 'Quebra-cabeças',
+    'aberturas': 'Aberturas',
+    'partida': 'Jogar',
+  };
+  static const roadmapSources = 'Fontes oficiais';
+  static String roadmapChecked(String date) => 'Conferido em $date';
+
   static const reviewTitle = 'Revisão dos erros';
   static const reviewBoard = 'Tabuleiro da revisão';
   static String reviewDue(int count) => count == 1 ? '1 posição para rever' : '$count posições para rever';
