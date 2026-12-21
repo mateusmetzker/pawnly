@@ -9,6 +9,7 @@
     "includes": [
       "**",
       "!prototype",
+      "!prototype-duolingo",
       "!openapi",
       "!apps/mobile",
       "!apps/web/public",
