@@ -1,0 +1,6 @@
+/* Instalar app: só o que o kit não traz. A marca maior do cabeçalho, a lista de passos e os botões à direita no desktop. */
+.install-mark{width:4.4em;height:4.4em}
+.install-steps{display:grid;gap:.6em}
+.install-actions{justify-content:flex-end}
+/* Em tela bem estreita os três nomes não cabem com ícone: fica só o nome. */
+@media (max-width:359px){.install-platform button .i{display:none}}

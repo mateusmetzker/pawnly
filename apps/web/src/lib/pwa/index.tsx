@@ -1,19 +1,27 @@
 /**
  * PWA: instalar, funcionar offline e atualizar sem interromper (PWA-01..05).
  *
- * S1: desligado. Não há service worker e estas funções não fazem nada. O S7 é
- * dono desta pasta, de `pwa.config.ts` e de `src/sw.ts`, e entrega o registro,
- * `detectPlatform`, `useInstallPrompt` e o aviso de versão nova. O que o resto
- * do app já usa, e que o S7 mantém:
+ * O manifesto e o build do service worker estão em `pwa.config.ts`; o service worker, em
+ * `src/sw.ts`. O que o resto do app usa daqui:
  *
- * - `startPwa()`: chamado uma vez no boot (`main.tsx`), antes de o React
- *   montar, para não perder o `beforeinstallprompt`;
- * - `<UpdatePrompt />`: a casca desenha este componente em toda tela do app.
+ * - `startPwa()`: chamado uma vez no boot (`main.tsx`), antes de o React montar, para não perder
+ *   o `beforeinstallprompt`;
+ * - `<UpdatePrompt />`: a casca desenha este componente em toda tela do app;
+ * - `detectPlatform` e `useInstallPrompt`: a tela "Instalar app".
  */
+import { listenForInstallPrompt } from './install'
+import { registerServiceWorker } from './update'
 
-export function startPwa(): void {}
+export { type InstallPrompt, useInstallPrompt } from './install'
+export { detectPlatform, PLATFORMS, type Platform } from './platform'
+export { UpdatePrompt } from './UpdatePrompt'
 
-/** Aviso de versão nova com o botão "Atualizar". S1: nunca há versão esperando. */
-export function UpdatePrompt() {
-  return null
+let started = false
+
+export function startPwa(): void {
+  if (started || typeof window === 'undefined') return
+  started = true
+  listenForInstallPrompt()
+  // Só no build: no modo de desenvolvimento não há `sw.js`, e um service worker guardaria o código antigo.
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) registerServiceWorker()
 }

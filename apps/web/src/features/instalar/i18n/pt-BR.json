@@ -1,0 +1,52 @@
+{
+  "instalar": {
+    "link": "Instalar app",
+    "title": "Instalar o Pawnly",
+    "lead": "Abre rápido, em tela cheia e funciona offline.",
+    "platform": {
+      "label": "Plataforma",
+      "android": "Android",
+      "ios": "iPhone",
+      "desktop": "Computador"
+    },
+    "steps": {
+      "label": "Passo a passo",
+      "android": {
+        "1": "Toque no menu *⋮* do Chrome.",
+        "2": "Escolha *Instalar app*.",
+        "3": "Abra o Pawnly pela tela inicial."
+      },
+      "ios": {
+        "1": "Toque em *Compartilhar* no Safari.",
+        "2": "Escolha *Adicionar à Tela de Início*.",
+        "3": "Abra o Pawnly pela tela inicial."
+      },
+      "desktop": {
+        "1": "Clique no ícone de instalar na barra de endereço.",
+        "2": "Confirme em *Instalar*.",
+        "3": "Abra o Pawnly pelo menu de aplicativos."
+      }
+    },
+    "install": "Instalar",
+    "later": "Agora não",
+    "requested": "Pedido de instalação enviado ao navegador.",
+    "pip": {
+      "home": "Instale e eu fico na sua tela inicial, até sem internet.",
+      "desktop": "Instale e eu fico no seu menu de aplicativos, até sem internet.",
+      "offline": "Sem internet, mas o que você baixou continua funcionando comigo."
+    },
+    "offline": {
+      "title": "Funciona sem internet",
+      "lessons": "Lições já abertas",
+      "puzzles": "Quebra-cabeças baixados",
+      "game": "Partida contra o computador"
+    },
+    "update": {
+      "text": "Tem uma versão nova do Pawnly.",
+      "action": "Atualizar"
+    },
+    "manifest": {
+      "description": "Aprenda xadrez com lições, quebra-cabeças, aberturas e partidas contra o computador."
+    }
+  }
+}
