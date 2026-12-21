@@ -10,7 +10,8 @@ svg.board{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:inhe
 .board .dst{fill:var(--pc-stroke);opacity:.28}
 .board .dstc{fill:none;stroke:var(--pc-stroke);stroke-width:.8;opacity:.3}
 .board .tgt{fill:var(--cy)}
-.board .co{font:500 1.7px var(--font);fill:#57534e;opacity:.8;text-anchor:middle;dominant-baseline:central}
+.board .co{font:500 1.7px var(--font);fill:var(--co-l);text-anchor:middle;dominant-baseline:central}
+.board .co.d{fill:var(--co-d)}
 .board .arw{stroke:var(--cy);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.95}
 .board .pc.drag{filter:drop-shadow(0 .8px .9px rgba(14,14,16,.45))}
 

@@ -49,6 +49,8 @@ class PawnlyTokens {
     required this.pcD,
     required this.pcStroke,
     required this.pcDStroke,
+    required this.coL,
+    required this.coD,
   });
 
   final bool dark;
@@ -93,6 +95,8 @@ class PawnlyTokens {
   final Color pcD;
   final Color pcStroke;
   final Color pcDStroke;
+  final Color coL;
+  final Color coD;
 
   /// `:root` de tokens.css.
   static const PawnlyTokens light = PawnlyTokens(
@@ -138,6 +142,8 @@ class PawnlyTokens {
     pcD: Color(0xFF1C1917),
     pcStroke: Color(0xFF0C0A09),
     pcDStroke: Color(0xFF0C0A09),
+    coL: Color(0xFF57534E),
+    coD: Color(0xFF57534E),
   );
 
   /// `[data-theme=dark]` de tokens.css, por cima de `:root`.
@@ -184,6 +190,8 @@ class PawnlyTokens {
     pcD: Color(0xFF1C1917),
     pcStroke: Color(0xFF0C0A09),
     pcDStroke: Color(0xFFE8E6E5),
+    coL: Color(0xFF1C1917),
+    coD: Color(0xFFE7E5E4),
   );
 
   /// Os tokens pelo nome da variável CSS, para o teste de paridade com tokens.css.
@@ -229,6 +237,8 @@ class PawnlyTokens {
     '--pc-d': pcD,
     '--pc-stroke': pcStroke,
     '--pc-d-stroke': pcDStroke,
+    '--co-l': coL,
+    '--co-d': coD,
   };
 }
 

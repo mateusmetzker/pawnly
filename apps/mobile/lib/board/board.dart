@@ -387,12 +387,14 @@ class _BoardPainter extends CustomPainter {
       fontFamily: kFontFamily,
       fontWeight: FontWeight.w500,
       fontSize: 1.7 * unit,
-      color: const Color(0xFF57534E).withValues(alpha: .8),
+      color: tokens.coL,
       height: 1,
     );
     for (var i = 0; i < 8; i++) {
-      _text(canvas, _files[flipped ? 7 - i : i], Offset((i * 10 + 8.7) * unit, 78.5 * unit), coord);
-      _text(canvas, '${flipped ? i + 1 : 8 - i}', Offset(1.3 * unit, (i * 10 + 1.7) * unit), coord);
+      // A coordenada muda de cor com a casa, para ser lida nas claras e nas escuras.
+      final onDark = coord.copyWith(color: tokens.coD);
+      _text(canvas, _files[flipped ? 7 - i : i], Offset((i * 10 + 8.7) * unit, 78.5 * unit), i.isEven ? onDark : coord);
+      _text(canvas, '${flipped ? i + 1 : 8 - i}', Offset(1.3 * unit, (i * 10 + 1.7) * unit), i.isOdd ? onDark : coord);
     }
     // .sel: a casa escolhida.
     final chosen = selected;

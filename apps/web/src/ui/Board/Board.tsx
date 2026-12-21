@@ -465,12 +465,12 @@ export function Board({
           return <rect key={sq} className="hl" data-hl={sq} x={col * 10} y={row * 10} width="10" height="10" />
         })}
         {INDEXES.map((index) => (
-          <text key={`f${index}`} className="co" x={index * 10 + 8.7} y="78.5">
+          <text key={`f${index}`} className={index % 2 === 0 ? 'co d' : 'co'} x={index * 10 + 8.7} y="78.5">
             {squareAt(index, 7, orientation).charAt(0)}
           </text>
         ))}
         {INDEXES.map((index) => (
-          <text key={`r${index}`} className="co" x="1.3" y={index * 10 + 1.7}>
+          <text key={`r${index}`} className={index % 2 === 1 ? 'co d' : 'co'} x="1.3" y={index * 10 + 1.7}>
             {squareAt(0, index, orientation).charAt(1)}
           </text>
         ))}
