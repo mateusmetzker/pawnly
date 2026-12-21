@@ -23,7 +23,7 @@ export const STORAGE_KEYS = {
 } as const
 
 /** A cor da barra do navegador em cada tema: o chão dos tokens. */
-const THEME_COLOR = { light: '#ebebed', dark: '#0e0e10' } as const
+const THEME_COLOR = { light: '#fafaf9', dark: '#0c0a09' } as const
 
 const DARK_QUERY = '(prefers-color-scheme: dark)'
 

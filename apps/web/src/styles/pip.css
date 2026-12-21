@@ -1,11 +1,12 @@
-/* Pip, o mascote (MAS-01..MAS-13). Corpo em Ink (claro no tema escuro), detalhes em Volt só como
-   preenchimento. A respiração e a piscada só existem com prefers-reduced-motion: no-preference. */
+/* Pip, o mascote (MAS-01..MAS-13). Adesivo de traço: corpo na cor do cartão, contorno em tinta e detalhes
+   em pedra. A respiração e a piscada só existem com prefers-reduced-motion: no-preference. */
 /* pip:start */
-.pb{fill:var(--pip-body)}.pf{fill:var(--pip-face)}.pv{fill:#b6ff3b}
-.pvs{stroke:var(--pip-body);stroke-width:2.4;stroke-linejoin:round}
+.pb{fill:var(--pip-body);stroke:var(--pip-face);stroke-width:2.4;stroke-linejoin:round}.pf{fill:var(--pip-face)}.pv{fill:var(--brd2)}
+.pvs{stroke:var(--pip-face);stroke-width:2.4;stroke-linejoin:round}
 .pfs{fill:none;stroke:var(--pip-face);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.pzs{fill:none;stroke:var(--pip-body);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.pzs{fill:none;stroke:var(--pip-face);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .pip-sh{fill:var(--pip-shadow)}
+.pip-e .pb{stroke:none}
 @media (prefers-reduced-motion:no-preference){
 .pip-b{transform-box:fill-box;transform-origin:50% 100%;animation:pip-breathe 4.6s ease-in-out infinite}
 .pip-e{transform-box:fill-box;transform-origin:center;animation:pip-blink 5.2s infinite}
@@ -13,8 +14,8 @@
 @keyframes pip-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
 }
 /* pip:end */
-.pip{--pip-body:var(--ink);--pip-face:var(--bg);--pip-shadow:var(--line);display:block;overflow:visible}
-.card.n .pip,.sfoot .pip,.on-night .pip{--pip-body:var(--on-night);--pip-face:var(--night);--pip-shadow:rgba(255,255,255,.08)}
+.pip{--pip-body:var(--surf);--pip-face:var(--ink);--pip-shadow:transparent;display:block;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+
 .mas{display:block;flex:none;width:3.3em;height:3.63em}
 .mas svg{width:100%;height:100%}
 .mas.lg{width:96px;height:106px}
@@ -24,14 +25,14 @@
 /* balão com a frase do Pip: a frase é sempre texto na página (MAS-10) */
 .pipb{display:flex;align-items:center;gap:.75em}
 .pipb[hidden]{display:none}
-.say{position:relative;flex:1;margin:0;background:var(--surf2);border:1px solid var(--surf-brd);border-radius:1.3em;padding:.6em .9em;font-size:.92em;line-height:1.35;color:var(--ink);-webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);box-shadow:inset 0 1px 0 var(--hi),0 1em 1.8em -1.2em rgba(14,14,16,.4)}
-.say::before{content:"";position:absolute;left:-.36em;top:50%;width:.7em;height:.7em;background:inherit;border-left:1px solid var(--tc,var(--surf-brd));border-bottom:1px solid var(--tc,var(--surf-brd));transform:translateY(-50%) rotate(45deg);border-bottom-left-radius:.2em;clip-path:polygon(0 0,0 100%,100% 100%)}
-.say.up::before{left:50%;top:-.36em;border:0;border-top:1px solid var(--tc,var(--surf-brd));border-left:1px solid var(--tc,var(--surf-brd));transform:translateX(-50%) rotate(45deg);border-top-left-radius:.2em;border-bottom-left-radius:0;clip-path:polygon(0 0,100% 0,0 100%)}
-.say.ok{--tc:transparent;background:var(--volt);color:var(--volt-ink);border-color:transparent;box-shadow:0 1em 1.8em -1.2em rgba(14,14,16,.4)}
-.say.nt{--tc:var(--night-brd);background:rgba(255,255,255,.08);color:var(--on-night);border-color:var(--night-brd);box-shadow:none}
+.say{position:relative;flex:1;margin:0;background:var(--surf);border-radius:10px;padding:.6em .9em;font-size:.92em;line-height:1.35;color:var(--ink);box-shadow:var(--ring)}
+.say::before{content:"";position:absolute;left:-.36em;top:50%;width:.7em;height:.7em;background:inherit;transform:translateY(-50%) rotate(45deg);box-shadow:var(--ring);clip-path:polygon(-20% -20%,-20% 120%,120% 120%)}
+.say.up::before{left:50%;top:-.36em;transform:translateX(-50%) rotate(45deg);clip-path:polygon(-20% -20%,120% -20%,-20% 120%)}
+.say.ok{background:var(--wash);color:var(--ink);box-shadow:none}
+.say.nt{background:var(--tint);color:var(--ink);box-shadow:none}
 /* sem o desenho ("Mostrar o Pip" desligado, MAS-13) o balão não aponta para ninguém */
 .say.solo::before{content:none}
-@media (hover:none){.say{-webkit-backdrop-filter:none;backdrop-filter:none}}
+.say.ok::before,.say.nt::before{box-shadow:none}
 .card.pipb{padding:.8em 1em}
 
 /* estado vazio: o Pip, uma frase e um botão (MAS-08) */

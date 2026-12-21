@@ -276,7 +276,7 @@ export function Spark({ label }: { label: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="200" cy="8" r="4.5" fill="var(--volt)" stroke="var(--ink)" strokeWidth="1.5" />
+      <circle cx="200" cy="8" r="4.5" fill="var(--cy)" stroke="var(--ink)" strokeWidth="1.5" />
     </svg>
   )
 }

@@ -126,7 +126,7 @@ function RatingChart({ recents }: { recents: readonly Recent[] }) {
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx={last.x} cy={last.y} r="4.5" fill="var(--volt)" stroke="var(--ink)" strokeWidth="1.5" />
+        <circle cx={last.x} cy={last.y} r="4.5" fill="var(--cy)" stroke="var(--ink)" strokeWidth="1.5" />
       </svg>
     </Card>
   )

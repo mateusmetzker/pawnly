@@ -31,12 +31,12 @@
       "use": "Os quebra-cabeças táticos.",
       "text": "Os quebra-cabeças vêm do banco aberto do Lichess, dedicado ao domínio público pela licença Creative Commons CC0 1.0. Cada quebra-cabeça guarda a fonte e a licença de onde veio."
     },
-    "outfit": {
-      "title": "Outfit",
+    "inter": {
+      "title": "Inter e Inter Tight",
       "license": "SIL Open Font License 1.1",
-      "use": "A fonte de toda a interface.",
-      "text": "A fonte Outfit é distribuída sob a SIL Open Font License 1.1 e é servida pelo próprio Pawnly, sem pedido a outro site.",
-      "copyright": "Copyright 2021 The Outfit Project Authors"
+      "use": "As fontes da interface: Inter no texto, Inter Tight nos títulos.",
+      "text": "As fontes Inter e Inter Tight são distribuídas sob a SIL Open Font License 1.1 e servidas pelo próprio Pawnly, sem pedido a outro site.",
+      "copyright": "Copyright 2020 The Inter Project Authors · Copyright 2022 The Inter Tight Project Authors"
     },
     "libraries": {
       "title": "Bibliotecas que vêm no app",

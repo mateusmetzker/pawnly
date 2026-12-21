@@ -27,12 +27,12 @@ async function foraDoDesign(page: Page, escuro: boolean): Promise<string[]> {
       const achados: string[] = []
       const raiz = getComputedStyle(document.documentElement)
       const chao = raiz.getPropertyValue('--bg').trim()
-      const chaoEsperado = escuro ? '#0e0e10' : '#ebebed'
+      const chaoEsperado = escuro ? '#0c0a09' : '#fafaf9'
       if (chao !== chaoEsperado) achados.push(`chão ${chao}, esperado ${chaoEsperado}`)
       if (raiz.getPropertyValue('--volt').trim() !== '#b6ff3b') achados.push('token --volt diferente')
-      if (!document.fonts.check('16px Outfit')) achados.push('a fonte Outfit não carregou')
-      if (![...document.fonts].some((f) => f.family.includes('Outfit') && f.status === 'loaded')) {
-        achados.push('nenhuma face da Outfit carregada')
+      if (!document.fonts.check('16px Inter')) achados.push('a fonte Inter não carregou')
+      if (![...document.fonts].some((f) => f.family.includes('Inter') && f.status === 'loaded')) {
+        achados.push('nenhuma face da Inter carregada')
       }
 
       const rgba = (cor: string): number[] => (cor.match(/[\d.]+/g) ?? []).map(Number)
@@ -58,7 +58,7 @@ async function foraDoDesign(page: Page, escuro: boolean): Promise<string[]> {
         if (!temTexto || !node.checkVisibility({ checkVisibilityCSS: true })) continue
         const estilo = getComputedStyle(node)
         const nome = `${node.tagName.toLowerCase()}.${node.getAttribute('class') ?? ''} "${node.textContent?.trim().slice(0, 30)}"`
-        if (!estilo.fontFamily.replace(/"/g, '').startsWith('Outfit')) {
+        if (!estilo.fontFamily.replace(/"/g, '').startsWith('Inter')) {
           achados.push(`fonte ${estilo.fontFamily} em ${nome}`)
         }
         const cor = node instanceof SVGElement ? estilo.fill : estilo.color

@@ -94,4 +94,4 @@ O Pawnly coleta só e-mail, o hash da senha, o progresso e os ajustes, e não fa
 
 O código e o conteúdo autoral (lições, explicações, peças, ícones e o Pip) são MIT: veja `LICENSE`.
 
-O motor Stockfish é GPL-3.0 e entra como componente separado; os quebra-cabeças vêm do banco do Lichess (CC0); a fonte Outfit é OFL 1.1. A lista completa, com o caminho até o código-fonte de cada um, está em `THIRD_PARTY.md` e na página `/licencas`.
+O motor Stockfish é GPL-3.0 e entra como componente separado; os quebra-cabeças vêm do banco do Lichess (CC0); as fontes Inter e Inter Tight são OFL 1.1. A lista completa, com o caminho até o código-fonte de cada um, está em `THIRD_PARTY.md` e na página `/licencas`.

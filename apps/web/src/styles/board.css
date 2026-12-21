@@ -1,17 +1,17 @@
 /* Pawnly - tabuleiro. Desenho do protótipo (viewBox 80x80); por cima fica uma grade de 64 casas
    focáveis, que é quem recebe toque, arrasto e teclado. */
-.bwrap{position:relative;width:100%;margin-inline:auto;border-radius:1.1em;max-width:min(37em,max(17.5em,calc(100svh - 9em)))}
-svg.board{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:inherit;box-shadow:0 0 0 1px var(--line),0 18px 30px -22px rgba(14,14,16,.6)}
+.bwrap{position:relative;width:100%;margin-inline:auto;border-radius:6px;max-width:min(37em,max(17.5em,calc(100svh - 9em)))}
+svg.board{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:inherit;box-shadow:0 0 0 1px var(--brd2)}
 .sqL{fill:var(--sq-l)}
 .sqD{fill:var(--sq-d)}
-.board .hl{fill:var(--volt);opacity:.7}
-.board .sel{fill:none;stroke:var(--volt);stroke-width:1.2}
+.board .hl{fill:var(--cy);opacity:.35}
+.board .sel{fill:none;stroke:var(--cy);stroke-width:1.2}
 .board .sel2{fill:none;stroke:rgba(14,14,16,.4);stroke-width:.3}
 .board .dst{fill:var(--pc-stroke);opacity:.28}
 .board .dstc{fill:none;stroke:var(--pc-stroke);stroke-width:.8;opacity:.3}
-.board .tgt{fill:var(--volt);opacity:.95;stroke:rgba(14,14,16,.35);stroke-width:.3}
-.board .co{font:600 1.7px var(--font);fill:var(--ink3);opacity:.8;text-anchor:middle;dominant-baseline:central}
-.board .arw{stroke:var(--volt);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.95;filter:drop-shadow(0 0 .5px rgba(14,14,16,.6))}
+.board .tgt{fill:var(--cy)}
+.board .co{font:500 1.7px var(--font);fill:#57534e;opacity:.8;text-anchor:middle;dominant-baseline:central}
+.board .arw{stroke:var(--cy);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.95}
 .board .pc.drag{filter:drop-shadow(0 .8px .9px rgba(14,14,16,.45))}
 
 /* peças: desenho próprio (MIT). A cor vem de --pf (miolo) e --ps (traço). */
@@ -29,16 +29,16 @@ svg.board{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:inhe
 .bgrid.on .bsq{cursor:pointer}
 .bgrid.on .bsq.mv{cursor:grab}
 .bgrid.dragging .bsq{cursor:grabbing}
-.bsq:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:.3em;box-shadow:inset 0 0 0 4px var(--volt)}
+.bsq:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:.3em;box-shadow:inset 0 0 0 4px var(--cy)}
 
 /* escolha da promoção */
-.promo{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:.6em;border-radius:inherit;background:var(--surf);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.promo-box{display:grid;gap:.6em;justify-items:center;max-width:100%;padding:.9em;border-radius:1.6em;background:var(--chip);border:1px solid var(--line);box-shadow:var(--sh-card);color:var(--ink);text-align:center}
-.promo-box b{font-size:.95em;font-weight:600}
+.promo{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:.6em;border-radius:inherit;background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.promo-box{display:grid;gap:.6em;justify-items:center;max-width:100%;padding:.9em;border-radius:10px;background:var(--surf);box-shadow:var(--ring),var(--shadow);color:var(--ink);text-align:center}
+.promo-box b{font-size:.95em;font-weight:500}
 .promo-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.4em}
-.promo-pc{width:3.6em;height:3.6em;min-width:var(--tap);min-height:var(--tap);padding:0;border-radius:1.1em;border:1px solid var(--line);background:var(--surf2);cursor:pointer;display:grid;place-items:center;transition:background-color .2s ease}
+.promo-pc{width:3.6em;height:3.6em;min-width:var(--tap);min-height:var(--tap);padding:0;border-radius:10px;border:0;background:var(--soft);cursor:pointer;display:grid;place-items:center;transition:background-color .2s ease}
 .promo-pc svg{width:82%;height:82%;display:block}
-.promo-pc:hover{background:var(--volt)}
+.promo-pc:hover{background:var(--wash)}
 
 /* celular: o tabuleiro vai de borda a borda (DA-13); --page-pad é o recuo lateral da casca */
 @media (max-width:599px){

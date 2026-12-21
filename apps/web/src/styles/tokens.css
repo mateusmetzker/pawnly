@@ -1,45 +1,50 @@
-/* Pawnly - tokens do design system (estilo Minimal Planner). Mesmos nomes e valores do protótipo aprovado.
-   Chão cinza-claro, vidro fosco, pílulas pretas e Volt só como preenchimento.
+/* Pawnly - tokens do design system, os mesmos nomes e valores do protótipo (prototype/styles.css).
+   Pedra quente, hairlines e um único ciano, que só entra como preenchimento de ação e progresso.
    Tema: segue prefers-color-scheme e aceita data-theme="light|dark" na raiz (ou em qualquer bloco). */
 :root{
-  --bg:#ebebed;--bg2:#e1e1e4;--surf:rgba(255,255,255,.62);--surf2:rgba(255,255,255,.85);--chip:#fbfbfc;--solid:#f6f6f8;
-  --surf-brd:rgba(255,255,255,.95);--hi:rgba(255,255,255,.8);--ink:#0e0e10;--ink2:#45464c;--ink3:#64656c;--line:rgba(14,14,16,.1);
-  --night:#0c0c0d;--night2:#18181a;--night-brd:rgba(255,255,255,.09);--on-night:#f4f4f5;--on-night2:#a9aab1;
-  --volt:#b6ff3b;--volt-ink:#0e0e10;--app-bg:#e8e8ea;
-  --ik0:#0e0e10;--ikf0:#b6ff3b;--ik:#0e0e10;--ik-fg:#b6ff3b;--mk-bg:#0e0e10;--mk-rim:transparent;
-  --halo:rgba(182,255,59,.34);--halo2:rgba(182,255,59,.1);--halo3:rgba(182,255,59,.2);--nav-up:rgba(255,255,255,.85);
-  --sq-l:#f6f6f8;--sq-d:#b3b4bc;--pc-l:#fcfcfd;--pc-d:#18181a;--pc-stroke:#0e0e10;--pc-d-stroke:rgba(255,255,255,.72);
-  --shadow:0 30px 60px -30px rgba(14,14,16,.35);--sh-card:0 24px 48px -32px rgba(14,14,16,.28);--ease:cubic-bezier(.23,1,.32,1);
-  --font:"Outfit",ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --bg:#fafaf9;--bg2:#f5f5f4;--surf:#fff;--surf2:#fff;--chip:#fff;--solid:#fff;
+  --surf-brd:#e8e6e5;--brd2:#d6d3d1;--ash:#a8a29e;--hi:transparent;--ink:#0c0a09;--ink2:#78716c;--ink3:#78716c;--line:#e8e6e5;
+  --night:#fff;--night2:#fff;--night-brd:#e8e6e5;--on-night:#0c0a09;--on-night2:#78716c;--tint:#f5f5f4;
+  --cy:#3ba6f1;--cye:#3398e1;--wash:#c1e1f7;--on-cy:#0c0a09;--soot:#1c1917;--on-soot:#fff;--app-bg:#fafaf9;
+  --soft:#f0efee;--soft2:#e8e6e5;--ring:0 0 0 1px rgba(12,10,9,.07),0 1px 1px rgba(12,10,9,.04),0 2px 4px rgba(12,10,9,.04);
+  --ik0:#1c1917;--ikf0:#fff;--ik:#1c1917;--ik-fg:#fff;--mk-ink:#0c0a09;--nav-up:#fff;
+  --sq-l:#fff;--sq-d:#d6d3d1;--pc-l:#fff;--pc-d:#1c1917;--pc-stroke:#0c0a09;--pc-d-stroke:#0c0a09;
+  --shadow:0 12px 45px rgba(17,12,46,.12);--sh-card:0 4px 16px rgba(0,0,0,.05);
+  --ease:cubic-bezier(.23,1,.32,1);--out:cubic-bezier(.22,1,.36,1);
+  --font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Inter Tight","Inter",ui-sans-serif,system-ui,sans-serif;
   --tap:44px;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme=light]){
-    --bg:#0e0e10;--bg2:#141416;--surf:rgba(255,255,255,.05);--surf2:rgba(255,255,255,.08);--chip:#1d1d20;--solid:#1a1a1d;
-    --surf-brd:rgba(255,255,255,.09);--hi:rgba(255,255,255,.07);--ink:#f3f3f4;--ink2:#c0c1c7;--ink3:#93949b;--line:rgba(255,255,255,.1);
-    --night:#18181b;--night2:#222226;--app-bg:#131315;
-    --ik0:#b6ff3b;--ikf0:#0e0e10;--ik:#b6ff3b;--ik-fg:#0e0e10;--mk-bg:#1c1c1f;--mk-rim:#2a2b30;
-    --halo:rgba(182,255,59,.17);--halo2:rgba(182,255,59,.05);--halo3:rgba(182,255,59,.1);--nav-up:rgba(24,24,27,.78);
-    --sq-l:#56575f;--sq-d:#2b2b30;--pc-d:#0e0e10;--pc-d-stroke:rgba(255,255,255,.6);
-    --shadow:0 30px 60px -30px rgba(0,0,0,.9);--sh-card:0 24px 48px -32px rgba(0,0,0,.8);color-scheme:dark;
+  --bg:#0c0a09;--bg2:#1c1917;--surf:#1c1917;--surf2:#1c1917;--chip:#1c1917;--solid:#1c1917;
+  --surf-brd:#292524;--brd2:#44403c;--ash:#78716c;--hi:transparent;--ink:#fafaf9;--ink2:#a8a29e;--ink3:#a8a29e;--line:#292524;
+  --night:#1c1917;--night2:#1c1917;--night-brd:#292524;--on-night:#fafaf9;--on-night2:#a8a29e;--tint:#292524;
+  --cy:#3ba6f1;--cye:#3398e1;--wash:#163b57;--on-cy:#0c0a09;--soot:#fafaf9;--on-soot:#0c0a09;--app-bg:#0c0a09;
+  --soft:#292524;--soft2:#3a3532;--ring:0 0 0 1px rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.4);
+  --ik0:#fafaf9;--ikf0:#0c0a09;--ik:#fafaf9;--ik-fg:#0c0a09;--mk-ink:#fafaf9;--nav-up:#1c1917;
+  --sq-l:#a8a29e;--sq-d:#57534e;--pc-l:#fff;--pc-d:#1c1917;--pc-stroke:#0c0a09;--pc-d-stroke:#e8e6e5;
+  --shadow:0 12px 45px rgba(0,0,0,.6);--sh-card:0 4px 16px rgba(0,0,0,.3);color-scheme:dark;
   }
 }
 [data-theme=dark]{
-  --bg:#0e0e10;--bg2:#141416;--surf:rgba(255,255,255,.05);--surf2:rgba(255,255,255,.08);--chip:#1d1d20;--solid:#1a1a1d;
-  --surf-brd:rgba(255,255,255,.09);--hi:rgba(255,255,255,.07);--ink:#f3f3f4;--ink2:#c0c1c7;--ink3:#93949b;--line:rgba(255,255,255,.1);
-  --night:#18181b;--night2:#222226;--app-bg:#131315;
-  --ik0:#b6ff3b;--ikf0:#0e0e10;--ik:#b6ff3b;--ik-fg:#0e0e10;--mk-bg:#1c1c1f;--mk-rim:#2a2b30;
-  --halo:rgba(182,255,59,.17);--halo2:rgba(182,255,59,.05);--halo3:rgba(182,255,59,.1);--nav-up:rgba(24,24,27,.78);
-  --sq-l:#56575f;--sq-d:#2b2b30;--pc-d:#0e0e10;--pc-d-stroke:rgba(255,255,255,.6);
-  --shadow:0 30px 60px -30px rgba(0,0,0,.9);--sh-card:0 24px 48px -32px rgba(0,0,0,.8);color-scheme:dark;
+  --bg:#0c0a09;--bg2:#1c1917;--surf:#1c1917;--surf2:#1c1917;--chip:#1c1917;--solid:#1c1917;
+  --surf-brd:#292524;--brd2:#44403c;--ash:#78716c;--hi:transparent;--ink:#fafaf9;--ink2:#a8a29e;--ink3:#a8a29e;--line:#292524;
+  --night:#1c1917;--night2:#1c1917;--night-brd:#292524;--on-night:#fafaf9;--on-night2:#a8a29e;--tint:#292524;
+  --cy:#3ba6f1;--cye:#3398e1;--wash:#163b57;--on-cy:#0c0a09;--soot:#fafaf9;--on-soot:#0c0a09;--app-bg:#0c0a09;
+  --soft:#292524;--soft2:#3a3532;--ring:0 0 0 1px rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.4);
+  --ik0:#fafaf9;--ikf0:#0c0a09;--ik:#fafaf9;--ik-fg:#0c0a09;--mk-ink:#fafaf9;--nav-up:#1c1917;
+  --sq-l:#a8a29e;--sq-d:#57534e;--pc-l:#fff;--pc-d:#1c1917;--pc-stroke:#0c0a09;--pc-d-stroke:#e8e6e5;
+  --shadow:0 12px 45px rgba(0,0,0,.6);--sh-card:0 4px 16px rgba(0,0,0,.3);color-scheme:dark;
 }
 [data-theme=light]{
-  --bg:#ebebed;--bg2:#e1e1e4;--surf:rgba(255,255,255,.62);--surf2:rgba(255,255,255,.85);--chip:#fbfbfc;--solid:#f6f6f8;
-  --surf-brd:rgba(255,255,255,.95);--hi:rgba(255,255,255,.8);--ink:#0e0e10;--ink2:#45464c;--ink3:#64656c;--line:rgba(14,14,16,.1);
-  --night:#0c0c0d;--night2:#18181a;--app-bg:#e8e8ea;
-  --ik0:#0e0e10;--ikf0:#b6ff3b;--ik:#0e0e10;--ik-fg:#b6ff3b;--mk-bg:#0e0e10;--mk-rim:transparent;
-  --halo:rgba(182,255,59,.34);--halo2:rgba(182,255,59,.1);--halo3:rgba(182,255,59,.2);--nav-up:rgba(255,255,255,.85);
-  --sq-l:#f6f6f8;--sq-d:#b3b4bc;--pc-d:#18181a;--pc-d-stroke:rgba(255,255,255,.72);
-  --shadow:0 30px 60px -30px rgba(14,14,16,.35);--sh-card:0 24px 48px -32px rgba(14,14,16,.28);color-scheme:light;
+  --bg:#fafaf9;--bg2:#f5f5f4;--surf:#fff;--surf2:#fff;--chip:#fff;--solid:#fff;
+  --surf-brd:#e8e6e5;--brd2:#d6d3d1;--ash:#a8a29e;--hi:transparent;--ink:#0c0a09;--ink2:#78716c;--ink3:#78716c;--line:#e8e6e5;
+  --night:#fff;--night2:#fff;--night-brd:#e8e6e5;--on-night:#0c0a09;--on-night2:#78716c;--tint:#f5f5f4;
+  --cy:#3ba6f1;--cye:#3398e1;--wash:#c1e1f7;--on-cy:#0c0a09;--soot:#1c1917;--on-soot:#fff;--app-bg:#fafaf9;
+  --soft:#f0efee;--soft2:#e8e6e5;--ring:0 0 0 1px rgba(12,10,9,.07),0 1px 1px rgba(12,10,9,.04),0 2px 4px rgba(12,10,9,.04);
+  --ik0:#1c1917;--ikf0:#fff;--ik:#1c1917;--ik-fg:#fff;--mk-ink:#0c0a09;--nav-up:#fff;
+  --sq-l:#fff;--sq-d:#d6d3d1;--pc-l:#fff;--pc-d:#1c1917;--pc-stroke:#0c0a09;--pc-d-stroke:#0c0a09;
+  --shadow:0 12px 45px rgba(17,12,46,.12);--sh-card:0 4px 16px rgba(0,0,0,.05);color-scheme:light;
 }

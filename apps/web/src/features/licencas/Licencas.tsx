@@ -105,15 +105,16 @@ export function Licencas() {
       </ComponentCard>
 
       <ComponentCard
-        id="outfit"
+        id="inter"
         links={[
-          { label: 'licencas.source', href: EXTERNAL_LINKS.outfitSource, icon: 'code' },
+          { label: 'licencas.source', href: EXTERNAL_LINKS.interSource, icon: 'code' },
+          { label: 'licencas.source', href: EXTERNAL_LINKS.interTightSource, icon: 'code' },
           { label: 'licencas.text', href: EXTERNAL_LINKS.ofl, icon: 'scale' },
         ]}
       >
-        <p className="docuse">{t('licencas.outfit.use')}</p>
-        <p>{t('licencas.outfit.text')}</p>
-        <p className="docmeta">{t('licencas.outfit.copyright')}</p>
+        <p className="docuse">{t('licencas.inter.use')}</p>
+        <p>{t('licencas.inter.text')}</p>
+        <p className="docmeta">{t('licencas.inter.copyright')}</p>
       </ComponentCard>
 
       <section className="card" id="bibliotecas">

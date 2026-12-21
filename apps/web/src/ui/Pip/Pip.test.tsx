@@ -7,7 +7,7 @@ import { expect, it, vi } from 'vitest'
 import { parseCss, readStyle } from '../testing/css'
 import { PIP_MOODS, Pip, PipCelebration, PipEmpty, PipSay, PipVisibilityContext } from './index'
 
-const VOLT = /#b6ff3b|var\(--volt\)/i
+const CYAN = /#3ba6f1|var\(--cy\)/i
 
 function drawing(container: HTMLElement): SVGSVGElement | null {
   return container.querySelector('svg.pip')
@@ -70,26 +70,25 @@ it('MAS-01 o Pip é um peão em SVG: cabeça redonda, colarinho, corpo e base, i
   }
 })
 
-it('MAS-01 o corpo do Pip é Ink (claro no tema escuro) e o Volt entra só como preenchimento', () => {
+it('MAS-01 o Pip é um adesivo de traço em pedra: contorno em tinta, sem ciano', () => {
   const sheet = parseCss(readStyle('pip.css'), 'pip.css')
   const value = (selector: string, property: string) =>
     sheet.rules.find((rule) => rule.selector === selector && rule.context.length === 0)?.decls[property]
 
-  // O corpo segue o token de tinta, que o tema escuro troca por um tom claro.
+  // Corpo e traço seguem os tokens de superfície e de tinta, que o tema escuro troca.
   expect(value('.pb', 'fill')).toBe('var(--pip-body)')
-  expect(value('.pip', '--pip-body')).toBe('var(--ink)')
-  // Volt: só em `fill`. Nenhum traço, cor de texto ou fundo do Pip é Volt.
-  expect(value('.pv', 'fill')).toBe('#b6ff3b')
+  expect(value('.pb', 'stroke')).toBe('var(--pip-face)')
+  expect(value('.pip', '--pip-body')).toBe('var(--surf)')
+  expect(value('.pip', '--pip-face')).toBe('var(--ink)')
+  expect(value('.pv', 'fill')).toBe('var(--brd2)')
   for (const rule of sheet.rules) {
     for (const [property, declared] of Object.entries(rule.decls)) {
-      if (VOLT.test(declared) && rule.selector !== '.say.ok') {
-        expect(property, `${rule.selector} { ${property}: ${declared} }`).toBe('fill')
-      }
+      expect(declared, `${rule.selector} { ${property} }`).not.toMatch(CYAN)
     }
   }
-  // O balão do acerto é fundo Volt com texto Ink, nunca texto Volt.
-  expect(value('.say.ok', 'background')).toBe('var(--volt)')
-  expect(value('.say.ok', 'color')).toBe('var(--volt-ink)')
+  // O balão do acerto é o fundo azul claro com texto em tinta.
+  expect(value('.say.ok', 'background')).toBe('var(--wash)')
+  expect(value('.say.ok', 'color')).toBe('var(--ink)')
 
   // No desenho, nenhuma cor vem escrita no elemento: tudo passa pelas classes acima.
   for (const mood of PIP_MOODS) {

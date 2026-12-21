@@ -2,7 +2,7 @@ import { expect, test } from '../support/fixtures'
 
 // S1: tema claro e escuro (UI-02) e o Pip (MAS-10, MAS-11, MAS-13) no navegador de verdade.
 
-const CHAO = { light: '#ebebed', dark: '#0e0e10' } as const
+const CHAO = { light: '#fafaf9', dark: '#0c0a09' } as const
 const FRASE_DOS_AJUSTES = 'Oi, eu sou o Pip! Com ou sem o meu desenho, as dicas chegam do mesmo jeito.'
 const FRASE_DO_INICIO = 'Que bom ver você por aqui! A primeira lição leva uns 3 minutos.'
 

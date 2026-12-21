@@ -27,14 +27,8 @@ function declared(selector: string, property: string): string | undefined {
   return value
 }
 
-function isVolt(value: string | undefined): boolean {
-  return value !== undefined && /^(#b6ff3b|var\(--volt\))$/i.test(value.trim())
-}
-
-function isDark(value: string | undefined): boolean {
-  return (
-    value !== undefined && /^(#0e0e10|#0c0c0d|var\(--volt-ink\)|var\(--night\)|var\(--night2\))/i.test(value.trim())
-  )
+function isCyan(value: string | undefined): boolean {
+  return value !== undefined && /^(#3ba6f1|var\(--cy\))$/i.test(value.trim())
 }
 
 it('UI-07 toda animação dos estilos mora dentro de prefers-reduced-motion: no-preference', () => {
@@ -144,25 +138,23 @@ it('UI-04 as casas do tabuleiro seguem a largura da tela: de borda a borda no ce
   expect(360 / 8).toBeGreaterThanOrEqual(44)
 })
 
-it('UI-01 os tokens são os do design system: chão #ebebed, Ink, Volt e a fonte Outfit', () => {
-  expect(tokens['--bg']).toBe('#ebebed')
-  expect(tokens['--ink']).toBe('#0e0e10')
-  expect(tokens['--volt']).toBe('#b6ff3b')
-  expect(tokens['--surf']).toBe('rgba(255,255,255,.62)')
-  expect(tokens['--font']).toMatch(/^"Outfit"/)
+it('UI-01 os tokens são os do design system: chão de pedra, tinta, um só ciano, Inter e Inter Tight', () => {
+  expect(tokens['--bg']).toBe('#fafaf9')
+  expect(tokens['--ink']).toBe('#0c0a09')
+  expect(tokens['--cy']).toBe('#3ba6f1')
+  expect(tokens['--surf']).toBe('#fff')
+  expect(tokens['--font']).toMatch(/^"Inter"/)
+  expect(tokens['--display']).toMatch(/^"Inter Tight"/)
   expect(declared('body', 'background')).toBe('var(--bg)')
-  expect(declared('.glass', 'backdrop-filter')).toContain('blur(22px)')
-  for (const pill of ['.btn', '.pbtn', '.tag', '.pill', '.fld']) {
-    expect(declared(pill, 'border-radius'), pill).toBe('999px')
-  }
+  expect(declared('.glass', 'box-shadow')).toBe('var(--ring)')
 })
 
-it('UI-01 a fonte Outfit vem de arquivos da própria origem, nos quatro pesos', () => {
+it('UI-01 as fontes vêm de arquivos da própria origem', () => {
   const fonts = readStyle('fonts.css')
   const urls = [...fonts.matchAll(/url\(([^)]+)\)/g)].map((match) => match[1] ?? '')
   expect(urls).toHaveLength(4)
   for (const url of urls) {
-    expect(url).toMatch(/^\.\/fonts\/outfit-(400|500|600|700)\.ttf$/)
+    expect(url).toMatch(/^\.\/fonts\/inter(-tight)?-(400|500|600)\.ttf$/)
     expect(existsSync(join(STYLES_DIR, url)), url).toBe(true)
   }
   for (const name of styleFileNames()) {
@@ -170,26 +162,24 @@ it('UI-01 a fonte Outfit vem de arquivos da própria origem, nos quatro pesos', 
   }
 })
 
-it('UI-01 Volt nunca é cor de texto sobre fundo claro: só aparece como cor em cima de fundo escuro', () => {
-  const asText = styles.rules.filter((rule) => isVolt(rule.decls.color))
-  expect(asText.length).toBeGreaterThan(0)
-  for (const rule of asText) {
-    const ownBackground = rule.decls.background ?? rule.decls['background-color']
-    const parent = rule.selector.includes(' ') ? rule.selector.slice(0, rule.selector.lastIndexOf(' ')) : null
-    const parentBackground = parent === null ? undefined : declared(parent, 'background')
-    expect(isDark(ownBackground) || isDark(parentBackground), `${rule.file}: ${rule.selector}`).toBe(true)
-  }
+it('UI-01 o ciano é preenchimento: nunca é cor de texto corrido, e o texto em cima dele é escuro', () => {
+  const asText = styles.rules.filter((rule) => isCyan(rule.decls.color))
+  // Como cor de `color`, só o ícone da barra offline, que fica sobre o fundo invertido.
+  expect(asText.map((rule) => rule.selector)).toEqual(['.offl svg'])
+  const filled = styles.rules.filter((rule) => isCyan(rule.decls.background) && rule.decls.color !== undefined)
+  expect(filled.length).toBeGreaterThan(0)
+  for (const rule of filled) expect(rule.decls.color, `${rule.file}: ${rule.selector}`).toBe('var(--on-cy)')
+  expect(tokens['--on-cy']).toBe('#0c0a09')
 })
 
-it('UI-01 o ícone Volt do quadrado Ink sempre vem com o fundo Ink, nos dois temas', () => {
-  // --ik-fg é Volt no claro (sobre --ik Ink) e Ink no escuro (sobre --ik Volt): o par nunca se separa.
+it('UI-01 o ícone do quadrado invertido sempre vem com o fundo dele, nos dois temas', () => {
   const blocks = parseCss(readStyle('tokens.css'), 'tokens.css').rules.filter((rule) => '--ik-fg' in rule.decls)
   expect(blocks.length).toBeGreaterThanOrEqual(4)
   for (const block of blocks) {
     const pair = [block.decls['--ik'], block.decls['--ik-fg']]
     expect([
-      ['#0e0e10', '#b6ff3b'],
-      ['#b6ff3b', '#0e0e10'],
+      ['#1c1917', '#fff'],
+      ['#fafaf9', '#0c0a09'],
     ]).toContainEqual(pair)
   }
   const users = styles.rules.filter((rule) => rule.decls.color === 'var(--ik-fg)')
@@ -205,8 +195,8 @@ it('UI-02 os tokens têm tema claro e escuro: seguem o sistema e obedecem a data
   const dark = sheet.rules.find((rule) => rule.selector === '[data-theme=dark]')
   const light = sheet.rules.find((rule) => rule.selector === '[data-theme=light]')
   expect(system?.context).toEqual(['@media(prefers-color-scheme:dark)'])
-  expect(dark?.decls['--bg']).toBe('#0e0e10')
-  expect(dark?.decls['--ink']).toBe('#f3f3f4')
+  expect(dark?.decls['--bg']).toBe('#0c0a09')
+  expect(dark?.decls['--ink']).toBe('#fafaf9')
   expect(dark?.decls['color-scheme']).toBe('dark')
   expect(light?.decls['--bg']).toBe(tokens['--bg'])
   expect(light?.decls['color-scheme']).toBe('light')

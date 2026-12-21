@@ -10,7 +10,7 @@ Quando existe um arquivo em `docs/third-party/` com o detalhe de uma peça (vers
 | --- | --- | --- | --- | --- |
 | Stockfish (pacote npm `stockfish` 19.0.2, Stockfish.js, build lite single-thread em WASM) | O computador contra quem a pessoa joga | GPL-3.0 | https://github.com/official-stockfish/Stockfish (motor) e https://github.com/nmrugg/stockfish.js (compilação em WASM) | Copiado no build para `apps/web/public/engine/` (fora do git) e servido em `/engine/`, junto com o texto da licença (`Copying.txt`). Detalhe em `docs/third-party/stockfish.md` |
 | Banco de quebra-cabeças do Lichess | Os quebra-cabeças táticos | CC0 1.0 | https://database.lichess.org/#puzzles | `packages/content/data/puzzles/`; cada item guarda `source`, `sourceUrl` e `license`. Detalhe em `docs/third-party/lichess.md` |
-| Outfit | A fonte da interface | SIL Open Font License 1.1 | https://github.com/Outfitio/Outfit-Fonts | `apps/web/src/styles/fonts/` (app) e `prototype/fonts/` (protótipo) |
+| Inter e Inter Tight | As fontes da interface | SIL Open Font License 1.1 | https://github.com/rsms/inter e https://github.com/googlefonts/inter-tight | `apps/web/src/styles/fonts/` (web) e `apps/mobile/assets/fonts/` (app) |
 
 O Stockfish é um componente separado: o Pawnly não muda o motor e só fala com ele pelo protocolo UCI, atrás de uma interface. Os binários distribuídos do motor seguem a GPL-3.0; o resto do código segue MIT.
 

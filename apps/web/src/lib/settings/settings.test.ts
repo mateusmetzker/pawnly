@@ -59,9 +59,9 @@ describe('ajustes do aparelho', () => {
     document.head.append(meta)
     try {
       updateSettings({ theme: 'dark' })
-      expect(meta.content).toBe('#0e0e10')
+      expect(meta.content).toBe('#0c0a09')
       updateSettings({ theme: 'light' })
-      expect(meta.content).toBe('#ebebed')
+      expect(meta.content).toBe('#fafaf9')
     } finally {
       meta.remove()
     }

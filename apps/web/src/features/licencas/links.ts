@@ -9,7 +9,8 @@ export const EXTERNAL_LINKS = {
   gpl: 'https://www.gnu.org/licenses/gpl-3.0.html',
   lichessPuzzles: 'https://database.lichess.org/#puzzles',
   cc0: 'https://creativecommons.org/publicdomain/zero/1.0/',
-  outfitSource: 'https://github.com/Outfitio/Outfit-Fonts',
+  interSource: 'https://github.com/rsms/inter',
+  interTightSource: 'https://github.com/googlefonts/inter-tight',
   ofl: 'https://openfontlicense.org',
 } as const
 

@@ -5,7 +5,7 @@ import { expect, ORIGEM, test } from '../support/fixtures'
 
 /** Os endereços de fora que o build pode citar: links de /licencas e textos de bibliotecas. */
 const CITADOS = [
-  /^https:\/\/(github\.com\/(official-stockfish|nmrugg|Outfitio)\/)/,
+  /^https:\/\/(github\.com\/(official-stockfish|nmrugg|rsms|googlefonts)\/)/,
   /^https:\/\/(database\.lichess\.org|creativecommons\.org|openfontlicense\.org|www\.gnu\.org)/,
   // espaços de nomes do XML e do JSON Schema: identificadores, nunca buscados
   /^https?:\/\/(www\.w3\.org|json-schema\.org)\//,
