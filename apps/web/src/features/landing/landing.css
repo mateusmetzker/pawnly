@@ -285,3 +285,6 @@
   .lp .chero{grid-template-columns:minmax(0,1fr) minmax(360px,460px)}
   .lp .caula,.lp .csplit{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* no topo o texto ocupa uma coluna só, ao lado do tabuleiro */
+.lp .chero .htop{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;margin:0}
+.lp .chero h1{max-width:13ch}

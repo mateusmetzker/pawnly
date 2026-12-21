@@ -46,7 +46,7 @@ h1,h2,h3{letter-spacing:-.015em}
 
 /* sequência: a fileira de casas; a oitava é a promoção */
 .week{grid-template-columns:repeat(8,1fr);gap:0;border:2px solid var(--traco);border-radius:10px;overflow:hidden}
-.week span{gap:0;aspect-ratio:1;align-content:center;background:var(--sq-l);color:#241a2b;font-weight:800}
+.week span{gap:0;min-height:3.4em;align-content:center;background:var(--sq-l);color:#241a2b;font-weight:800}
 .week span:nth-child(even){background:var(--sq-d)}
 .week i{width:1.7em;height:1.7em;border:0;border-radius:6px;color:#241a2b}
 .week i.on{background:var(--latao);border:0}
@@ -117,3 +117,5 @@ svg.board{border-radius:4px;box-shadow:0 0 0 2px #2b1408,0 0 0 4px #e9b23c}
 .home-main .abtn:not(.p),.home-more .abtn{border:0;border-bottom:2px solid var(--line);border-radius:0;background:none}
 .home-main .abtn:not(.p):hover,.home-more .abtn:hover{background:var(--latao-w)}
 .home-main,.home-more{gap:.3em}
+/* no celular o foco vem antes da sequência; no desktop as áreas da grade mandam */
+@media (max-width:1023px){.home-main{order:-1}}
