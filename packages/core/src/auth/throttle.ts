@@ -3,9 +3,9 @@
  * bloqueiam a chave (e-mail mais IP) por 15 minutos.
  *
  * A regra é pura: o relógio entra por parâmetro, em milissegundos. A api
- * guarda um `Throttle` por chave, chama `loginGate` antes de conferir a senha
- * e `registerFailure` a cada senha errada. Login certo volta para
- * `emptyThrottle()`.
+ * guarda um `Throttle` por chave e, numa transação só, chama `loginGate` e
+ * `registerFailure` antes de conferir a senha: a tentativa conta como falha até
+ * a senha se provar certa. Login certo volta para `emptyThrottle()`.
  */
 export interface Throttle {
   /** Instantes (ms) das falhas recentes. */

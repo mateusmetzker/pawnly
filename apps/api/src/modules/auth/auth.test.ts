@@ -267,6 +267,18 @@ describe('bloqueio depois de muitas falhas', () => {
     expect((await login(app, account.email, account.password, IP)).statusCode).toBe(200)
   })
 
+  it('AUTH-07 tentativas ao mesmo tempo não furam o bloqueio: só onze senhas são conferidas', async () => {
+    const account = await signup(app)
+
+    const wrong = Array.from({ length: 18 }, () => login(app, account.email, 'senha-errada-1'))
+    const responses = await Promise.all([...wrong, login(app, account.email, account.password)])
+
+    const statuses = responses.map((response) => response.statusCode)
+    expect(statuses.filter((status) => status === 401)).toHaveLength(11)
+    expect(statuses.filter((status) => status === 429)).toHaveLength(8)
+    expect(statuses.at(-1)).toBe(429)
+  })
+
   it('AUTH-07 depois da 11ª falha em 15 minutos, nem a senha certa entra: 429 com o tempo que falta', async () => {
     const account = await signup(app)
 

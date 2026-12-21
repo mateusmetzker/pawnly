@@ -1,5 +1,5 @@
 import cookie from '@fastify/cookie'
-import { loginGate, ROUTES, type SessionUser } from '@pawnly/core'
+import { ROUTES, type SessionUser } from '@pawnly/core'
 import type { FastifyInstance } from 'fastify'
 import { isUniqueViolation } from '../../db'
 import { AppError } from '../../plugins/errors'
@@ -9,7 +9,7 @@ import { type OidcProvider, openidProvider } from './oidc'
 import { hashPassword, verifyPassword } from './passwords'
 import { noContent } from './reply'
 import { bearerToken, createSession, deleteExpiredSessions, endSession } from './sessions'
-import { clearThrottle, deleteIdleThrottles, readThrottle, recordFailure, throttleKey } from './throttle'
+import { clearThrottle, deleteIdleThrottles, takeAttempt, throttleKey } from './throttle'
 import { normalizeEmail } from './users'
 
 /**
@@ -61,7 +61,7 @@ export default async function authRoutes(app: FastifyInstance): Promise<void> {
     const key = throttleKey(email, request.ip)
     const now = clock()
 
-    const gate = loginGate(await readThrottle(db, key), now.getTime())
+    const gate = await takeAttempt(db, key, now)
     if (!gate.allowed) {
       throw new AppError(429, 'too_many_attempts', 'too many failed sign-in attempts', {
         retryAfterSec: gate.retryAfterSec,
@@ -76,7 +76,6 @@ export default async function authRoutes(app: FastifyInstance): Promise<void> {
     // Conta que não existe e senha errada seguem o mesmo caminho e respondem igual (AUTH-03).
     const matches = await verifyPassword(user?.password_hash ?? null, request.body.password)
     if (!user || !matches) {
-      await recordFailure(db, key, now)
       throw new AppError(401, 'invalid_credentials', 'wrong e-mail or password')
     }
     await clearThrottle(db, key)

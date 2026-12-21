@@ -139,6 +139,19 @@ test.describe('S6: contas pela api, no Postgres', () => {
     expect((await entrar(request, conta.email, conta.senha)).status()).toBe(429)
   })
 
+  test('AUTH-07 trinta tentativas ao mesmo tempo não furam o bloqueio: só onze senhas são conferidas', async ({
+    request,
+  }) => {
+    const conta = await novaConta(request)
+    const respostas = await Promise.all(
+      Array.from({ length: 30 }, () => entrar(request, conta.email, 'senha-errada-1')),
+    )
+    const status = respostas.map((resposta) => resposta.status())
+
+    expect(status.filter((codigo) => codigo === 401)).toHaveLength(11)
+    expect(status.filter((codigo) => codigo === 429)).toHaveLength(19)
+  })
+
   test('AUTH-06 excluir a conta apaga tudo na hora: o token cai e a senha não entra mais', async ({ request }) => {
     const conta = await novaConta(request)
     expect((await sync(request, conta.token, [licaoConcluida(primeira)])).status()).toBe(200)
