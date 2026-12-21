@@ -1,0 +1,153 @@
+#!/usr/bin/env bash
+# App Flutter (apps/mobile) no Docker: testes e APK de debug, sem SDK instalado na máquina.
+#
+#   scripts/mobile.sh test             # pub get, analyze, testes Dart e o teste de contrato contra a api real
+#   scripts/mobile.sh apk              # APK de debug em apps/mobile/build/app/outputs/flutter-apk/app-debug.apk
+#   scripts/mobile.sh flutter <args>   # qualquer comando do flutter dentro do container (ex.: flutter pub get)
+#
+# O container roda como o usuário do host, com o repositório montado e os caches (pub, Gradle,
+# SDK do Flutter, SDK do Android) em volumes nomeados `pawnly-flutter-*`, criados na primeira vez.
+# O teste de contrato sobe `db` e `api` num projeto próprio do Compose, sem publicar porta, e
+# derruba tudo no fim. No fim, qualquer arquivo de apps/mobile que não seja do usuário do host
+# volta para ele.
+#
+# Variáveis:
+#   MOBILE_API_BASE   base da api embutida no APK (padrão: a stack no ar pelo Tailscale)
+#   MOBILE_ABIS       ABIs do APK (padrão: android-arm64,android-x64)
+#   MOBILE_CPUS       limite de CPU do container (padrão: 4)
+#   MOBILE_CONTRACT   0 pula o teste de contrato e avisa (padrão: 1)
+#   MOBILE_FLUTTER_IMAGE  imagem do Flutter (padrão: ghcr.io/cirruslabs/flutter:3.44.0)
+#
+# Precisa do Docker: de dentro do sandbox dos agentes o socket é negado, rode fora dele.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+cd "$ROOT"
+
+IMAGE="${MOBILE_FLUTTER_IMAGE:-ghcr.io/cirruslabs/flutter:3.44.0}"
+CPUS="${MOBILE_CPUS:-4}"
+API_BASE="${MOBILE_API_BASE:-http://192.0.2.10:8480}"
+ABIS="${MOBILE_ABIS:-android-arm64,android-x64}"
+CONTRACT="${MOBILE_CONTRACT:-1}"
+HOST_UID="$(id -u)"
+HOST_GID="$(id -g)"
+HASH="$(printf '%s' "$ROOT" | sha1sum | cut -c1-10)"
+export COMPOSE_PROJECT_NAME="pawnly-mobile-$HASH"
+COMPOSE=(docker compose --project-directory "$ROOT" -f "$ROOT/compose.yaml")
+VOL_HOME=pawnly-flutter-home
+VOL_SDK=pawnly-flutter-sdk
+VOL_ANDROID=pawnly-flutter-android-sdk
+MOUNTS=(-v "$VOL_HOME":/home/ubuntu -v "$VOL_SDK":/sdks/flutter -v "$VOL_ANDROID":/opt/android-sdk-linux -v "$ROOT":/work)
+STACK_UP=0
+
+usage() {
+  sed -n '2,6p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
+  exit 2
+}
+
+# Os volumes nascem com o conteúdo da imagem, que é do root. O Flutter recusa um SDK de outro
+# dono ("dubious ownership"), então a posse passa para o usuário do host, uma vez só.
+ensure_volumes() {
+  local volume
+  for volume in "$VOL_HOME" "$VOL_SDK" "$VOL_ANDROID"; do
+    docker volume inspect "$volume" >/dev/null 2>&1 || docker volume create "$volume" >/dev/null
+  done
+  docker run --rm --name "pawnly-mobile-$HASH-volumes" --user 0:0 "${MOUNTS[@]:0:6}" "$IMAGE" bash -c "
+    set -e
+    for dir in /home/ubuntu /sdks/flutter /sdks/flutter/bin/flutter /opt/android-sdk-linux; do
+      if [ \"\$(stat -c %u:%g \"\$dir\")\" != '$HOST_UID:$HOST_GID' ]; then
+        echo 'mobile: ajustando a posse dos volumes do Flutter (só na primeira vez)' >&2
+        chown -R '$HOST_UID:$HOST_GID' /home/ubuntu /sdks/flutter /opt/android-sdk-linux
+        break
+      fi
+    done"
+}
+
+# Roda um comando em apps/mobile, dentro do container, como o usuário do host.
+# uso: in_flutter <sufixo do nome> <opções extras do docker run...> -- <comando bash>
+in_flutter() {
+  local name="$1"
+  shift
+  local extra=()
+  while [ "$1" != "--" ]; do
+    extra+=("$1")
+    shift
+  done
+  shift
+  docker run --rm --name "pawnly-mobile-$HASH-$name" \
+    --user "$HOST_UID:$HOST_GID" --cpus="$CPUS" \
+    -e HOME=/home/ubuntu -e CI=true -e FLUTTER_SUPPRESS_ANALYTICS=true \
+    "${MOUNTS[@]}" "${extra[@]}" -w /work/apps/mobile "$IMAGE" bash -c "$*"
+}
+
+# Devolve ao usuário do host o que tiver ficado com outro dono em apps/mobile.
+restore_owner() {
+  if [ -n "$(find "$ROOT/apps/mobile" ! -user "$HOST_UID" -print -quit 2>/dev/null)" ]; then
+    docker run --rm --user 0:0 -v "$ROOT":/work "$IMAGE" chown -R "$HOST_UID:$HOST_GID" /work/apps/mobile || true
+  fi
+}
+
+cleanup() {
+  if [ "$STACK_UP" = 1 ]; then
+    "${COMPOSE[@]}" down -v --remove-orphans >/dev/null 2>&1 || true
+  fi
+  restore_owner
+}
+trap cleanup EXIT
+
+# Uma execução por vez no mesmo worktree: o projeto do Compose e a pasta de build são os mesmos.
+lock() {
+  exec 9>"${TMPDIR:-/tmp}/$COMPOSE_PROJECT_NAME.lock"
+  if ! flock -n 9; then
+    echo "mobile: outra execução está em andamento neste repositório; esperando." >&2
+    flock 9
+  fi
+}
+
+run_tests() {
+  in_flutter test -- "flutter pub get && flutter analyze && flutter test --reporter expanded --exclude-tags contract"
+}
+
+# MOB-02: o ApiClient contra a api real. Sobe db e api, roda só os testes com a etiqueta
+# `contract` na mesma rede e derruba a stack.
+run_contract() {
+  # O teste cria contas em sequência: o limite de taxa de auth sobe para não barrar.
+  export RATE_LIMIT_AUTH="${RATE_LIMIT_AUTH:-1000}" RATE_LIMIT_PUBLIC="${RATE_LIMIT_PUBLIC:-1000}" RATE_LIMIT_ACCOUNT="${RATE_LIMIT_ACCOUNT:-1000}"
+  STACK_UP=1
+  "${COMPOSE[@]}" build api
+  if ! "${COMPOSE[@]}" up -d --wait --wait-timeout "${MOBILE_WAIT_TIMEOUT:-300}" db api; then
+    echo "mobile: db e api não ficaram saudáveis. Últimas linhas:" >&2
+    "${COMPOSE[@]}" logs --tail 60 db api >&2 || true
+    return 3
+  fi
+  in_flutter contract --network "${COMPOSE_PROJECT_NAME}_default" -e PAWNLY_API_BASE=http://api:3000 -- \
+    "flutter test --reporter expanded --tags contract"
+}
+
+case "${1:-}" in
+  test)
+    lock
+    ensure_volumes
+    run_tests
+    if [ "$CONTRACT" = 1 ]; then
+      run_contract
+    else
+      echo "mobile: teste de contrato NÃO rodou (MOBILE_CONTRACT=0)." >&2
+    fi
+    ;;
+  apk)
+    lock
+    ensure_volumes
+    in_flutter apk -- "flutter pub get && flutter build apk --debug --dart-define=API_BASE='$API_BASE' --target-platform '$ABIS'"
+    APK="$ROOT/apps/mobile/build/app/outputs/flutter-apk/app-debug.apk"
+    test -f "$APK"
+    echo "mobile: APK de debug em $APK ($(du -h "$APK" | cut -f1)), api em $API_BASE"
+    ;;
+  flutter)
+    shift
+    lock
+    ensure_volumes
+    in_flutter cmd -- "flutter $(printf '%q ' "$@")"
+    ;;
+  *) usage ;;
+esac

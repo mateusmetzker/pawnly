@@ -1,0 +1,5 @@
+# `contract`: testes do ApiClient contra a api real (MOB-02). Precisam de PAWNLY_API_BASE e
+# rodam por `scripts/mobile.sh test`, que sobe db e api no Docker. Sem a api no ar, rode
+# `flutter test --exclude-tags contract`.
+tags:
+  contract:

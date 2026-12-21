@@ -1,0 +1,42 @@
+name: pawnly
+description: "Pawnly: aprenda xadrez, um lance de cada vez."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Regras de xadrez (BSD-2). Não usar dartchess: é GPL-3.0 (design, T-12).
+  chess: 0.8.1
+  flutter_svg: 2.6.0
+  http: 1.7.0
+  shared_preferences: 2.5.6
+  # Motor (GPL-3.0), só Android e iOS. Fica atrás de lib/engine/; ver third_party/README.md.
+  stockfish: 1.8.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+dependency_overrides:
+  # O stockfish 1.8.1 publicado usa jcenter(), que o Gradle 9 removeu.
+  stockfish:
+    path: third_party/stockfish
+
+flutter:
+  uses-material-design: false
+  fonts:
+    - family: Outfit
+      fonts:
+        - asset: assets/fonts/outfit-400.ttf
+          weight: 400
+        - asset: assets/fonts/outfit-500.ttf
+          weight: 500
+        - asset: assets/fonts/outfit-600.ttf
+          weight: 600
+        - asset: assets/fonts/outfit-700.ttf
+          weight: 700
