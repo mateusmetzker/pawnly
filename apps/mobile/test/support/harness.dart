@@ -26,11 +26,11 @@ class Harness {
   final FakeEngine engine;
 }
 
-/// Carrega a Inter e a Inter Tight do app, para o texto dos testes ter as medidas da fonte de verdade.
+/// Carrega a Figtree e a Bricolage do app, para o texto dos testes ter as medidas da fonte de verdade.
 Future<void> loadAppFont() async {
   const families = {
-    'Inter': ['inter-400', 'inter-500', 'inter-600'],
-    'Inter Tight': ['inter-tight-500'],
+    'Figtree': ['figtree-500', 'figtree-700', 'figtree-800'],
+    'Bricolage Grotesque': ['bricolage-grotesque-600', 'bricolage-grotesque-800'],
   };
   for (final MapEntry(key: family, value: files) in families.entries) {
     final loader = FontLoader(family);

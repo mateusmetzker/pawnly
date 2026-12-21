@@ -11,6 +11,23 @@ import '../theme/tokens.dart';
 import '../ui/theme.dart';
 import 'controlador.dart';
 
+/// Para onde o Pip anda para mostrar uma casa (CLB-05): uma vizinha livre; sem vaga, fica onde está.
+String? pertoDe(String? alvo, Map<String, String> pieces, String orientation, Iterable<String> acesas) {
+  if (alvo == null) return null;
+  var col = alvo.codeUnitAt(0) - 97;
+  var row = 8 - int.parse(alvo.substring(1));
+  final flipped = orientation == 'black';
+  if (flipped) (col, row) = (7 - col, 7 - row);
+  for (final (dc, dr) in const [(-1, 0), (1, 0), (-1, 1), (1, 1), (0, 1), (-2, 0), (2, 0)]) {
+    var c = col + dc, r = row + dr;
+    if (c < 0 || c > 7 || r < 0 || r > 7) continue;
+    if (flipped) (c, r) = (7 - c, 7 - r);
+    final casa = '${String.fromCharCode(97 + c)}${8 - r}';
+    if (!pieces.containsKey(casa) && !acesas.contains(casa)) return casa;
+  }
+  return null;
+}
+
 class PalcoDaAula extends StatelessWidget {
   const PalcoDaAula({super.key, required this.aula, required this.pieces, required this.orientation});
 
@@ -43,7 +60,7 @@ class PalcoDaAula extends StatelessWidget {
                 final peca = mover == null ? null : pieces[mover.substring(0, 2)];
                 final casa = size / 8;
                 final pipLargura = casa * 1.5;
-                final onde = _canto(aula.pip, size);
+                final onde = _canto(pertoDe(aula.aponta, pieces, orientation, desenho.casas) ?? aula.pip, size);
                 final pip = Offset(onde.dx + casa / 2 - pipLargura / 2, onde.dy + casa * .95 - pipLargura * 124 / 120);
                 return Stack(
                   clipBehavior: Clip.none,
@@ -78,7 +95,7 @@ class PalcoDaAula extends StatelessWidget {
                       left: pip.dx,
                       top: pip.dy,
                       child: SvgPicture.string(
-                        _pipSvg(pip, size),
+                        _pipSvg(pip, size, tk),
                         width: pipLargura,
                         height: pipLargura * 132 / 120,
                         clipBehavior: Clip.none,
@@ -94,7 +111,11 @@ class PalcoDaAula extends StatelessWidget {
     );
   }
 
-  String _pipSvg(Offset pip, double size) {
+  String _pipSvg(Offset pip, double size, PawnlyTokens tk) {
+    String hex(Color color) => '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
+    final ink = hex(tk.pipLine);
+    final body = hex(tk.pipFill);
+    final gold = hex(tk.pipCol);
     final escala = size / 8 * 1.5 / 120;
     var ombro = 76.0;
     var angulo = aula.humor == 'aceno' ? -50.0 : 0.0;
@@ -113,8 +134,8 @@ class PalcoDaAula extends StatelessWidget {
       'pensando' => ('', 'translate(0 -4) rotate(-10 70 21)'),
       _ => ('', ''),
     };
-    const traco = 'fill="#fff" stroke="#1c1917" stroke-width="3.4" stroke-linejoin="round"';
-    const linha = 'fill="none" stroke="#1c1917" stroke-width="3.6" stroke-linecap="round"';
+    final traco = 'fill="$body" stroke="$ink" stroke-width="3.6" stroke-linejoin="round"';
+    final linha = 'fill="none" stroke="$ink" stroke-width="3.6" stroke-linecap="round"';
     final braco = aponta == null && aula.humor != 'aceno'
         ? ''
         : '<g transform="translate($ombro 80) rotate($angulo)"><path $linha d="M0 0Q18-8 34 0"/>'
@@ -124,10 +145,10 @@ class PalcoDaAula extends StatelessWidget {
         '<path $traco d="M46 60h28c0 18 8 32 18 48H28c10-16 18-30 18-48z"/>'
         '<rect $traco x="21" y="106" width="78" height="18" rx="9"/><circle $traco cx="60" cy="35" r="24"/>'
         '<path $linha transform="$sobE" d="M45 22q5-4 11-1"/><path $linha transform="$sobD" d="M64 21q6-3 11 1"/>'
-        '<circle fill="#1c1917" cx="51" cy="31" r="3.8"/><circle fill="#1c1917" cx="69" cy="31" r="3.8"/>'
-        '<ellipse fill="#1c1917" cx="60" cy="45" rx="${festa ? 7.8 : 6.5 - boca * 1.6}" ry="${festa ? 7 : 1.4 + boca * 6}"/>'
-        '<rect fill="#d6d3d1" stroke="#1c1917" stroke-width="3.4" x="33" y="57" width="54" height="11" rx="5.5"/>'
-        '${festa ? '<path fill="#d6d3d1" stroke="#1c1917" stroke-width="3.4" stroke-linejoin="round" d="M43 15L46 0l7 8 7-10 7 10 7-8 3 15z"/>' : ''}'
+        '<circle fill="$ink" cx="51" cy="31" r="3.8"/><circle fill="$ink" cx="69" cy="31" r="3.8"/>'
+        '<ellipse fill="$ink" cx="60" cy="45" rx="${festa ? 7.8 : 6.5 - boca * 1.6}" ry="${festa ? 7 : 1.4 + boca * 6}"/>'
+        '<rect fill="$gold" stroke="$ink" stroke-width="3.6" x="33" y="57" width="54" height="11" rx="5.5"/>'
+        '${festa ? '<path fill="$gold" stroke="$ink" stroke-width="3.6" stroke-linejoin="round" d="M43 15L46 0l7 8 7-10 7 10 7-8 3 15z"/>' : ''}'
         '$braco</svg>';
   }
 }
@@ -146,7 +167,7 @@ class _MarcasPainter extends CustomPainter {
       final proibida = nome == desenho.proibido;
       canvas.drawRect(
         Rect.fromCenter(center: meio(nome), width: casa, height: casa),
-        Paint()..color = (proibida ? const Color(0xFF0C0A09) : tokens.cy).withValues(alpha: proibida ? .18 : .38),
+        Paint()..color = (proibida ? const Color(0xFFB23A2E) : tokens.latao).withValues(alpha: proibida ? .4 : .55),
       );
     }
     final traco = Paint()
@@ -186,7 +207,7 @@ class _MarcasPainter extends CustomPainter {
       final y = c.dy < casa ? c.dy + casa * .7 : c.dy - casa * .7;
       canvas.drawRRect(
         RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(c.dx, y), width: casa * .8, height: casa * .5), const Radius.circular(4)),
-        Paint()..color = const Color(0xFF1C1917),
+        Paint()..color = const Color(0xFF241A2B),
       );
       final texto = TextPainter(
         text: TextSpan(

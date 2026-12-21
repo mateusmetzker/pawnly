@@ -51,7 +51,7 @@ void main() {
       }
     });
 
-    test('MOB-03 o tema $name do Material usa o chão, a tinta e a Inter dos tokens', () {
+    test('MOB-03 o tema $name do Material usa o chão, a tinta e a Figtree dos tokens', () {
       final theme = materialThemeFor(tokens);
       expect(theme.scaffoldBackgroundColor, tokens.appBg);
       expect(theme.textTheme.bodyMedium!.fontFamily, kFontFamily);
@@ -59,8 +59,8 @@ void main() {
     });
   }
 
-  test('MOB-03 fonte: a Inter e a Inter Tight do app são os mesmos arquivos da web', () {
-    for (final name in const ['inter-400', 'inter-500', 'inter-600', 'inter-tight-500']) {
+  test('MOB-03 fonte: a Figtree e a Bricolage do app são os mesmos arquivos da web', () {
+    for (final name in const ['figtree-500', 'figtree-700', 'figtree-800', 'bricolage-grotesque-600', 'bricolage-grotesque-800']) {
       final web = repoFile('apps/web/src/styles/fonts/$name.ttf').readAsBytesSync();
       final app = repoFile('apps/mobile/assets/fonts/$name.ttf').readAsBytesSync();
       expect(app, web, reason: name);
@@ -83,11 +83,11 @@ void main() {
     expect(radius('components.css', '.abtn'), px(PawnlyRadii.action));
     expect(radius('components.css', '.fb'), px(PawnlyRadii.feedback));
     expect(radius('components.css', '.fld'), px(PawnlyRadii.field));
-    expect(radius('components.css', '.pbtn'), '.${(PawnlyRadii.button * 10).toInt()}em');
+    expect(radius('components.css', '.pbtn'), px(PawnlyRadii.button));
     expect(radius('board.css', '.bwrap'), px(PawnlyRadii.board));
     expect(radius('pip.css', '.say'), px(PawnlyRadii.balloon));
     expect(kTap, double.parse(root()['--tap']!.replaceAll('px', '')));
-    expect(root()['--ease'], 'cubic-bezier(.23,1,.32,1)');
-    expect([kEase.a, kEase.b, kEase.c, kEase.d], [.23, 1, .32, 1]);
+    expect(root()['--ease'], 'cubic-bezier(.2,0,0,1)');
+    expect([kEase.a, kEase.b, kEase.c, kEase.d], [.2, 0, 0, 1]);
   });
 }

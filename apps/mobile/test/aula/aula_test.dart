@@ -12,7 +12,7 @@ class _SemVoz implements AulaMeios {
   Future<(Tocador, List<Marca>)?> carregar(String voz) async => null;
 
   @override
-  Future<void Function()?> falarNoAparelho(String texto, void Function() fim) async => null;
+  Future<void Function()?> falarNoAparelho(String texto, void Function() fim, {double ritmo = 1}) async => null;
 }
 
 final _passo = AulaPasso.fromJson({

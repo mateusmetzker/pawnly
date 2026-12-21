@@ -33,7 +33,7 @@ class Fala {
 }
 
 class AulaPasso {
-  const AulaPasso({required this.explica, required this.vez, required this.dica, required this.acerto});
+  const AulaPasso({required this.explica, required this.vez, required this.dica, required this.acerto, this.porque});
 
   static AulaPasso? fromJson(Object? value) {
     if (value == null) return null;
@@ -43,6 +43,7 @@ class AulaPasso {
       vez: Fala.fromJson(json['vez']),
       dica: Fala.fromJson(json['dica']),
       acerto: Fala.fromJson(json['acerto']),
+      porque: json['porque'] == null ? null : Fala.fromJson(json['porque']),
     );
   }
 
@@ -50,6 +51,9 @@ class AulaPasso {
   final Fala vez;
   final Fala dica;
   final Fala acerto;
+
+  /// A resposta do Pip a "por quê?".
+  final Fala? porque;
 
   List<Fala> get abertura => [...explica, vez];
 }

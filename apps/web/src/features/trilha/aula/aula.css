@@ -1,18 +1,18 @@
 /* Aula animada: o palco por cima do tabuleiro e a legenda. */
 .aula-palco{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
-.aula-casa{fill:var(--cy);opacity:.38}
-.aula-casa.nao{fill:var(--ink);opacity:.18}
-.aula-seta,.aula-nao{fill:none;stroke:var(--cye);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
-.aula-nao{stroke:#0c0a09;stroke-width:1.3}
-.aula-nome rect{fill:#1c1917}
-.aula-nome text{fill:#fff;font:500 3px var(--font);text-anchor:middle;dominant-baseline:central}
+.aula-casa{fill:var(--mark);opacity:.55}
+.aula-casa.nao{fill:#b23a2e;opacity:.4}
+.aula-seta,.aula-nao{fill:none;stroke:#6d3fa0;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.aula-nao{stroke:#8e2a20;stroke-width:1.3}
+.aula-nome rect{fill:#241a2b}
+.aula-nome text{fill:#fdf0d4;font:500 3px var(--font);text-anchor:middle;dominant-baseline:central}
 .aula-fantasma{opacity:.55}
-.aula-pip .t{fill:#fff;stroke:#1c1917;stroke-width:3.4;stroke-linejoin:round}
-.aula-pip .col,.aula-pip .coroa{fill:#d6d3d1}
+.aula-pip .t{fill:var(--pip-fill);stroke:var(--pip-line);stroke-width:3.6;stroke-linejoin:round}
+.aula-pip .col,.aula-pip .coroa{fill:var(--pip-col)}
 .aula-pip .coroa{display:none}
-.aula-pip .l{fill:none;stroke:#1c1917;stroke-width:3.6;stroke-linecap:round}
-.aula-pip .ink{fill:#1c1917}
-.aula-pip .sombra{fill:#0c0a09;opacity:.14}
+.aula-pip .l{fill:none;stroke:var(--pip-line);stroke-width:3.6;stroke-linecap:round}
+.aula-pip .ink{fill:var(--pip-line)}
+.aula-pip .sombra{fill:#2b1408;opacity:.14}
 .aula-pip .boca,.aula-pip .olhos,.aula-pip .sob,.aula-pip .cabeca,.aula-pip .corpo{transform-box:fill-box;transform-origin:center}
 .aula-pip .corpo{transform-origin:50% 100%}
 .aula-pip .braco{opacity:0}

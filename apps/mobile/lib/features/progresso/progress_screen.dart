@@ -6,6 +6,7 @@ import '../../l10n/texts.dart';
 import '../../pip/pip.dart';
 import '../../rules/levels.dart';
 import '../../ui/kit.dart';
+import '../../ui/sound.dart';
 import '../../ui/theme.dart';
 import '../inicio/streak_card.dart';
 import '../trilha/lesson_screen.dart';
@@ -55,6 +56,14 @@ class _ProgressScreenState extends State<ProgressScreen> {
         if (state.offline) const OfflineNotice(),
         if (snapshot == null) LoadError(text: T.noSnapshot, onRetry: state.sync) else ..._progress(context, snapshot),
         _account(context),
+        SwitchRow(
+          label: T.soundsLabel,
+          value: pieceSounds,
+          onChanged: (value) {
+            setState(() => pieceSounds = value);
+            AppScope.read(context).prefs.setBool('pawnly.sons', value);
+          },
+        ),
       ],
     );
   }

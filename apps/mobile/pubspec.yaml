@@ -34,16 +34,24 @@ flutter:
   # Falas das aulas, geradas fora do git; sem elas o app usa a voz do aparelho.
   assets:
     - assets/voz/
+    - assets/sounds/
+    - assets/daily-puzzles.json
   fonts:
-    - family: Inter
+    - family: Figtree
       fonts:
-        - asset: assets/fonts/inter-400.ttf
+        - asset: assets/fonts/figtree-500.ttf
           weight: 400
-        - asset: assets/fonts/inter-500.ttf
+        - asset: assets/fonts/figtree-500.ttf
           weight: 500
-        - asset: assets/fonts/inter-600.ttf
+        - asset: assets/fonts/figtree-700.ttf
           weight: 600
-    - family: Inter Tight
+        - asset: assets/fonts/figtree-700.ttf
+          weight: 700
+        - asset: assets/fonts/figtree-800.ttf
+          weight: 800
+    - family: Bricolage Grotesque
       fonts:
-        - asset: assets/fonts/inter-tight-500.ttf
+        - asset: assets/fonts/bricolage-grotesque-600.ttf
           weight: 500
+        - asset: assets/fonts/bricolage-grotesque-800.ttf
+          weight: 800

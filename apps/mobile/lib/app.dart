@@ -10,6 +10,8 @@ import 'features/progresso/progress_screen.dart';
 import 'features/treinar/train_screen.dart';
 import 'features/trilha/trail_screen.dart';
 import 'l10n/texts.dart';
+import 'pip/pip.dart';
+import 'rules/stages.dart';
 import 'theme/tokens.dart';
 import 'ui/kit.dart';
 import 'ui/theme.dart';
@@ -108,7 +110,11 @@ class _PawnlyAppState extends State<PawnlyApp> with WidgetsBindingObserver {
       theme: materialThemeFor(PawnlyTokens.light),
       darkTheme: materialThemeFor(PawnlyTokens.darkTheme),
       themeMode: ThemeMode.system,
-      builder: (context, child) => PawnlyScope(child: child!),
+      builder: (context, child) => PawnlyScope(
+        child: Builder(
+          builder: (context) => PipStage(stage: pipStageOf(AppScope.of(context).snapshot?.lessonsDone ?? 0), child: child!),
+        ),
+      ),
       home: const RootScreen(),
     ),
   );

@@ -154,7 +154,7 @@ it('UI-01 as fontes vêm de arquivos da própria origem', () => {
   const urls = [...fonts.matchAll(/url\(([^)]+)\)/g)].map((match) => match[1] ?? '')
   expect(urls).toHaveLength(5)
   for (const url of urls) {
-    expect(url).toMatch(/^\.\/fonts\/(bricolage-grotesque|figtree)-(500|600|700|800)\.woff2$/)
+    expect(url).toMatch(/^\.\/fonts\/(bricolage-grotesque|figtree)-(500|600|700|800)\.ttf$/)
     expect(existsSync(join(STYLES_DIR, url)), url).toBe(true)
   }
   for (const name of styleFileNames()) {

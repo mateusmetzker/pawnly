@@ -7,15 +7,11 @@ import '../l10n/texts.dart';
 import '../theme/tokens.dart';
 import '../ui/kit.dart';
 import '../ui/theme.dart';
+import '../ui/sound.dart';
 import 'piece_shapes.dart';
 
 const String _files = 'abcdefgh';
 
-String _paint(String attribute, Color color) {
-  final hex = (color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0');
-  final opacity = color.a >= 1 ? '' : ' $attribute-opacity="${color.a.toStringAsFixed(3)}"';
-  return '$attribute="#$hex"$opacity';
-}
 
 /// O SVG de uma peça (`wp`, `bk`...), com o mesmo desenho da web.
 String pieceSvg(String code) =>
@@ -91,6 +87,10 @@ class _ChessBoardState extends State<ChessBoard> {
   @override
   void didUpdateWidget(ChessBoard oldWidget) {
     super.didUpdateWidget(oldWidget);
+    // A peça que chega faz barulho; com uma peça a menos, o som é o da captura.
+    if (!_samePieces(oldWidget.pieces, widget.pieces) && widget.lastMove != null) {
+      clack(capture: widget.pieces.length < oldWidget.pieces.length);
+    }
     // Posição nova ou tabuleiro parado: a escolha anterior não vale mais.
     if (!_samePieces(oldWidget.pieces, widget.pieces) || widget.movable != oldWidget.movable) {
       _selected = null;
@@ -207,6 +207,8 @@ class _ChessBoardState extends State<ChessBoard> {
                         child: piece,
                       );
                     }
+                    // A peça escolhida levanta da mesa.
+                    if (entry.key == selected) piece = Transform.translate(offset: Offset(0, -cell * .14), child: piece);
                     return Positioned(
                       key: ValueKey('piece-${entry.key}-${entry.value}'),
                       left: col * cell,
@@ -415,12 +417,12 @@ class _BoardPainter extends CustomPainter {
           center,
           4.3 * unit,
           Paint()
-            ..color = tokens.pcStroke.withValues(alpha: .3)
+            ..color = const Color(0xFF6D3FA0).withValues(alpha: .3)
             ..style = PaintingStyle.stroke
             ..strokeWidth = .8 * unit,
         );
       } else {
-        canvas.drawCircle(center, 1.5 * unit, Paint()..color = tokens.pcStroke.withValues(alpha: .28));
+        canvas.drawCircle(center, 1.5 * unit, Paint()..color = const Color(0xFF6D3FA0).withValues(alpha: .28));
       }
     }
     // .tgt: a casa que a dica aponta.
@@ -490,18 +492,29 @@ class BoardFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tk = context.tk;
     return LayoutBuilder(
       builder: (context, box) {
-        // Em tela larga (tablet), o tabuleiro para de crescer e ganha os cantos arredondados.
+        // A mesa de madeira em volta das casas; em tela larga, o tabuleiro para de crescer.
         final limit = math.min(box.maxWidth, context.em * 37);
         final bleed = limit >= box.maxWidth;
-        final radius = BorderRadius.circular(bleed ? 0 : PawnlyRadii.board);
         return Center(
           child: Container(
             width: limit,
-            foregroundDecoration: BoxDecoration(borderRadius: radius, border: Border.all(color: tk.brd2)),
-            child: ClipRRect(borderRadius: radius, child: child),
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(bleed ? 0 : PawnlyRadii.board),
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF8A5A34), Color(0xFF5D381F)],
+              ),
+              boxShadow: const [BoxShadow(color: Color(0x662B1408), blurRadius: 14, offset: Offset(0, 8))],
+            ),
+            child: DecoratedBox(
+              position: DecorationPosition.foreground,
+              decoration: BoxDecoration(border: Border.all(color: const Color(0xFFE9B23C), width: 2)),
+              child: child,
+            ),
           ),
         );
       },

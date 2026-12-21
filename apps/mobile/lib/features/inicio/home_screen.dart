@@ -7,7 +7,13 @@ import '../../pip/pip.dart';
 import '../../rules/levels.dart';
 import '../../ui/kit.dart';
 import '../../ui/theme.dart';
+import '../../board/board.dart';
+import '../../rules/position.dart';
+import '../../theme/tokens.dart';
 import '../aberturas/openings_screen.dart';
+import '../clube/album_screen.dart';
+import '../clube/daily_screen.dart';
+import '../clube/review_screen.dart';
 import '../partida/game_screen.dart';
 import '../puzzles/puzzle_screen.dart';
 import '../trilha/lesson_screen.dart';
@@ -81,15 +87,15 @@ class _Actions extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (next != null && nextItem != null)
-          ActionRow(
+          _Focus(
             key: const ValueKey('home-lesson'),
-            primary: true,
+            lessonId: next.id,
+            step: nextItem.step,
             icon: next.icon,
             title: nextItem.step > 0 ? T.continueLesson(nextIndex + 1) : T.startLesson(nextIndex + 1),
             detail: nextItem.step > 0
                 ? T.lessonDetailInProgress(next.title, nextItem.step + 1, next.steps, next.minutes)
                 : T.lessonDetail(next.title, next.minutes),
-            onTap: () => openScreen(context, LessonScreen(lessonId: next.id)),
           )
         else
           ActionRow(
@@ -100,6 +106,24 @@ class _Actions extends StatelessWidget {
             detail: T.trailAllDoneDetail,
             onTap: () => goToTab(context, AppTab.trilha),
           ),
+        gap,
+        ActionRow(
+          key: const ValueKey('home-daily'),
+          icon: 'clock',
+          title: T.dailyTitle,
+          detail: state.dailyDone ? T.dailyDone : T.dailyOpen,
+          onTap: () => openScreen(context, const DailyScreen()),
+        ),
+        if (state.reviewDue.isNotEmpty) ...[
+          gap,
+          ActionRow(
+            key: const ValueKey('home-review'),
+            icon: 'sync',
+            title: T.reviewTitle,
+            detail: T.reviewDue(state.reviewDue.length),
+            onTap: () => openScreen(context, const ReviewScreen()),
+          ),
+        ],
         gap,
         ActionRow(
           key: const ValueKey('home-puzzle'),
@@ -127,6 +151,17 @@ class _Actions extends StatelessWidget {
           onTap: () => openScreen(context, const GameScreen()),
         ),
         gap,
+        ActionRow(
+          key: const ValueKey('home-album'),
+          icon: 'book',
+          title: T.albumTitle,
+          detail: T.albumCount(
+            lessons.where((lesson) => items[lesson.id]?.done ?? false).length,
+            lessons.length,
+          ),
+          onTap: () => openScreen(context, const AlbumScreen()),
+        ),
+        gap,
         GlassCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -145,6 +180,74 @@ class _Actions extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// O foco do Início (CLB-03): o tabuleiro da lição e uma ação.
+class _Focus extends StatelessWidget {
+  const _Focus({super.key, required this.lessonId, required this.step, required this.icon, required this.title, required this.detail});
+
+  final String lessonId;
+  final int step;
+  final String icon;
+  final String title;
+  final String detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final state = AppScope.of(context);
+    final tk = context.tk;
+    final em = context.em;
+    void open() => openScreen(context, LessonScreen(lessonId: lessonId));
+    return Tappable(
+      onTap: open,
+      child: Container(
+        padding: EdgeInsets.all(em),
+        decoration: BoxDecoration(
+          color: tk.surf,
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: tk.traco, width: 2),
+          boxShadow: stickerShadow(tk, 4),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                PIcon(icon, size: em * 1.4, color: tk.ink),
+                SizedBox(width: em * .5),
+                Expanded(
+                  child: Text(title, style: ts(context, size: 1.4, weight: FontWeight.w800, height: 1.15).copyWith(fontFamily: kDisplayFamily)),
+                ),
+              ],
+            ),
+            Text(detail, style: ts(context, size: .85, color: tk.ink3, weight: FontWeight.w600)),
+            SizedBox(height: em * .6),
+            FutureBuilder<Lesson>(
+              future: state.content.lesson(lessonId),
+              builder: (context, snapshot) {
+                final lesson = snapshot.data;
+                if (lesson == null || lesson.steps.isEmpty) return const SizedBox.shrink();
+                final position = Position.tryFen(lesson.steps[step < lesson.steps.length ? step : 0].fen);
+                if (position == null) return const SizedBox.shrink();
+                return Center(
+                  child: SizedBox(
+                    width: em * 17,
+                    child: IgnorePointer(
+                      child: ExcludeSemantics(
+                        child: BoardFrame(child: ChessBoard(pieces: position.pieces, orientation: position.turn)),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+            SizedBox(height: em * .8),
+            IgnorePointer(child: ExcludeSemantics(child: PButton(T.playLesson, onPressed: open))),
+          ],
+        ),
+      ),
     );
   }
 }

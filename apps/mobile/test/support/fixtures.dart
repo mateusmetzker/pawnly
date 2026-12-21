@@ -239,5 +239,7 @@ Json snapshotJson({
       },
     },
     'games': {'played': wins + draws + losses, 'wins': wins, 'draws': draws, 'losses': losses},
+    'review': <Object>[],
+    'daily': {'done': false},
   };
 }

@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../theme/tokens.dart';
 import '../ui/kit.dart';
 import '../ui/theme.dart';
+import 'characters.dart';
 import 'pip_shapes.dart';
 
 export 'pip_shapes.dart' show PipMood;
@@ -17,8 +18,14 @@ String _paint(String attribute, Color color) {
 }
 
 /// O SVG de uma camada do Pip. As classes do sprite viram atributos, com as cores do tema:
-/// adesivo de traço, com o corpo na cor do cartão, contorno em tinta e detalhes em pedra.
-String pipSvg(Iterable<PipShape> shapes, {required Color body, required Color face, required Color shadow}) {
+/// adesivo de traço, com o corpo de ameixa, contorno em ébano e detalhes de latão.
+String pipSvg(
+  Iterable<PipShape> shapes, {
+  required Color body,
+  required Color face,
+  required Color shadow,
+  required Color detail,
+}) {
   final buffer = StringBuffer(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${kPipWidth.toInt()} ${kPipHeight.toInt()}">',
   );
@@ -28,20 +35,20 @@ String pipSvg(Iterable<PipShape> shapes, {required Color body, required Color fa
     if (classes.contains('pb')) {
       style.add(_paint('fill', body));
       // O brilho do olho (`.pip-e .pb`) não leva contorno.
-      if (shape.layer != PipLayer.eyes) style.add('${_paint('stroke', face)} stroke-width="2.4" stroke-linejoin="round"');
+      if (shape.layer != PipLayer.eyes) style.add('${_paint('stroke', face)} stroke-width="3.6" stroke-linejoin="round"');
     }
     if (classes.contains('pf')) style.add(_paint('fill', face));
-    if (classes.contains('pv')) style.add('fill="#d6d3d1"');
+    if (classes.contains('pv')) style.add(_paint('fill', detail));
     if (classes.contains('pip-sh')) style.add(_paint('fill', shadow));
     if (classes.contains('pvs')) {
       style.add('${_paint('stroke', face)} stroke-linejoin="round"');
-      if (!shape.attrs.containsKey('stroke-width')) style.add('stroke-width="2.4"');
+      if (!shape.attrs.containsKey('stroke-width')) style.add('stroke-width="3.6"');
     }
     if (classes.contains('pfs')) {
-      style.add('fill="none" ${_paint('stroke', face)} stroke-width="3" stroke-linecap="round" stroke-linejoin="round"');
+      style.add('fill="none" ${_paint('stroke', face)} stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"');
     }
     if (classes.contains('pzs')) {
-      style.add('fill="none" ${_paint('stroke', face)} stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"');
+      style.add('fill="none" ${_paint('stroke', face)} stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"');
     }
     final attrs = [for (final entry in shape.attrs.entries) '${entry.key}="${entry.value}"'].join(' ');
     buffer.write('<${shape.tag} $attrs ${style.join(' ')}/>');
@@ -62,6 +69,18 @@ Offset pipEyesCenter(PipMood mood) {
     bottom = math.max(bottom, cy + r);
   }
   return left.isFinite ? Offset((left + right) / 2, (top + bottom) / 2) : const Offset(60, 33);
+}
+
+/// A fase do Pip (CLB-07), de 0 (peão) a 5 (dama). A raiz do app alimenta com as lições concluídas.
+class PipStage extends InheritedWidget {
+  const PipStage({super.key, required this.stage, required super.child});
+
+  final int stage;
+
+  static int of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<PipStage>()?.stage ?? 0;
+
+  @override
+  bool updateShouldNotify(PipStage oldWidget) => oldWidget.stage != stage;
 }
 
 enum PipSize {
@@ -135,15 +154,23 @@ class _PipState extends State<Pip> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final tk = context.tk;
-    final body = tk.surf;
-    final face = tk.ink;
+    final body = tk.pipFill;
+    final face = tk.pipLine;
+    final stage = PipStage.of(context);
+    Widget? worn(String svg) => svg.isEmpty
+        ? null
+        : SvgPicture.string(stageSvg(svg, tk), width: context.em * widget.size.em, clipBehavior: Clip.none);
+    // A coroa da vitória e a touca do sono já ocupam a cabeça.
+    final busy = stage > 2 && (widget.mood == PipMood.vitoria || widget.mood == PipMood.sono);
+    final behind = worn(kStageBehind[stage]);
+    final front = busy ? null : worn(kStageFront[stage]);
     const shadow = Color(0x00000000);
     final width = context.em * widget.size.em;
     final height = width * kPipHeight / kPipWidth;
     final scale = width / kPipWidth;
     final shapes = pipShapesOf(widget.mood);
     Widget layer(PipLayer which) => SvgPicture.string(
-      pipSvg(shapes.where((shape) => shape.layer == which), body: body, face: face, shadow: shadow),
+      pipSvg(shapes.where((shape) => shape.layer == which), body: body, face: face, shadow: shadow, detail: tk.pipCol),
       width: width,
       height: height,
     );
@@ -168,7 +195,9 @@ class _PipState extends State<Pip> with SingleTickerProviderStateMixin {
                     ..scaleByDouble(1 + .012 * motion.breath, 1 + .022 * motion.breath, 1, 1),
                   origin: Offset(60 * scale, 124 * scale),
                   child: Stack(
+                    clipBehavior: Clip.none,
                     children: [
+                      ?behind,
                       layer(PipLayer.body),
                       if (hasEyes)
                         Transform(
@@ -177,6 +206,7 @@ class _PipState extends State<Pip> with SingleTickerProviderStateMixin {
                           origin: eyesCenter,
                           child: layer(PipLayer.eyes),
                         ),
+                      ?front,
                     ],
                   ),
                 );

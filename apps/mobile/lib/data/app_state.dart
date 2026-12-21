@@ -174,6 +174,26 @@ class AppState extends ChangeNotifier {
   bool isPending(String eventId) => pendingEvents.any((event) => event.id == eventId);
 
   /// O estado de cada lição, já com o que espera na fila do aparelho.
+  /// As posições cujo prazo venceu, sem as que já foram revistas e esperam o sync.
+  List<ReviewItem> get reviewDue {
+    final today = localDateOf(_clock());
+    final solved = {
+      for (final event in pendingEvents)
+        if (event.kind == EventKinds.reviewSolved) event.payload['key'] as String,
+    };
+    return [
+      for (final item in snapshot?.review ?? const <ReviewItem>[])
+        if (item.due.compareTo(today) <= 0 && !solved.contains(item.key)) item,
+    ];
+  }
+
+  /// O lance do dia de hoje já foi resolvido, no servidor ou ainda na fila.
+  bool get dailyDone {
+    final today = localDateOf(_clock());
+    return (snapshot?.dailyDone ?? false) ||
+        pendingEvents.any((event) => event.kind == EventKinds.dailySolved && event.localDate == today);
+  }
+
   Map<String, LessonItem> lessonItems(TrailView trail) => lessonItemsWithPending(trail, snapshot, pendingEvents);
 
   /// Sessão vencida ou encerrada (401): apaga só o token. A fila e o snapshot ficam no

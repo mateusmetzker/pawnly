@@ -19,7 +19,55 @@ abstract final class T {
   static const cancel = 'Cancelar';
   static const aulaPausar = 'Pausar';
   static const aulaContinuar = 'Continuar';
-  static const aulaRepetir = 'Repetir';
+  static const aulaRepetir = 'Mostra de novo';
+  static const aulaPorque = 'Por quê?';
+  static const aulaVelocidade = 'Velocidade da voz';
+  static String aulaRitmo(double ritmo) => ritmo < 1 ? 'Devagar' : (ritmo > 1 ? 'Rápido' : 'Normal');
+  static const previousStep = 'Passo anterior';
+  static const soundsLabel = 'Som das peças';
+  static const playLesson = 'Jogar esta lição';
+  static const backHome = 'Voltar ao início';
+  static const dailyTitle = 'Lance do dia';
+  static const dailyOpen = 'Mate em 1 · 1 minuto';
+  static const dailyDone = 'Resolvido hoje';
+  static const dailyWhite = 'Brancas jogam e dão mate';
+  static const dailyBlack = 'Pretas jogam e dão mate';
+  static const dailyBoard = 'Tabuleiro do lance do dia';
+  static const dailyGo = 'Um lance só e acaba. Valendo!';
+  static const dailyLate = 'O minuto passou, mas o mate continua lá.';
+  static const dailyWrong = 'Esse não dá mate. Olhe por onde o rei foge.';
+  static String dailySolved(int seconds) => 'Mate! Resolvido em $seconds s.';
+  static const reviewTitle = 'Revisão dos erros';
+  static const reviewBoard = 'Tabuleiro da revisão';
+  static String reviewDue(int count) => count == 1 ? '1 posição para rever' : '$count posições para rever';
+  static String reviewLeft(int count) => count == 1 ? 'Falta 1 posição' : 'Faltam $count posições';
+  static const reviewAsk = 'Você já errou aqui. Qual é o lance?';
+  static const reviewArrow = 'Quase! A seta mostra o caminho.';
+  static const reviewClean = 'De primeira! Essa volta mais tarde.';
+  static const reviewAgain = 'Agora foi. Daqui a dois dias a gente revê.';
+  static const reviewEmpty = 'Nada para rever hoje. Volte depois!';
+  static const reviewNext = 'Seguir';
+  static const albumTitle = 'Caderno do clube';
+  static String albumCount(int done, int total) => '$done de $total figurinhas';
+  static String stickerGot(String title) => 'Figurinha colada: $title';
+  static String stickerMissing(String title) => 'Falta a figurinha: $title';
+  static const stagesTitle = 'O Pip evolui';
+  static const stageHave = 'Já liberado';
+  static String stageNeed(int count) => count == 1 ? 'Falta 1 lição' : 'Faltam $count lições';
+  static const stageNames = ['Peão', 'Cachecol', 'Óculos', 'Chapéu', 'Capa', 'Dama'];
+  static const castTitle = 'Os colegas';
+  static const cast = [
+    ('p', 'Pip, o peão', 'Ando reto, capturo de lado.'),
+    ('n', 'Nina, o cavalo', 'Pulo por cima de todo mundo.'),
+    ('b', 'Bento, o bispo', 'Só ando na minha cor.'),
+    ('r', 'Tuca, a torre', 'Reto e sem curva.'),
+    ('q', 'Dora, a dama', 'Vou para qualquer lado.'),
+    ('k', 'Otto, o rei', 'Um passo por vez, com cuidado.'),
+  ];
+  static const _pieceNames = {'p': 'o peão', 'n': 'o cavalo', 'b': 'o bispo', 'r': 'a torre', 'q': 'a dama', 'k': 'o rei'};
+  static String costCaptured(String piece, String square) => 'Se jogar isso, perde ${_pieceNames[piece]} em $square.';
+  static String costMate(String square) => 'Cuidado: depois desse lance vem mate em $square.';
+  static String costLoses(String piece, String square) => 'Esse lance deixa o adversário levar ${_pieceNames[piece]} em $square.';
   static const aulaPular = 'Pular';
   static const aulaMudo = 'Mudo';
   static const aulaComSom = 'Com som';

@@ -42,7 +42,7 @@ describe('arquivos de código aberto', () => {
     expect(row('Bricolage Grotesque e Figtree')).toContain('`apps/web/src/styles/fonts/`')
     expect(
       readdirSync(join(ROOT, 'apps/web/src/styles/fonts')).every((name) =>
-        /^(bricolage-grotesque|figtree)-\d+\.woff2$|^OFL\.txt$/.test(name),
+        /^(bricolage-grotesque|figtree)-\d+\.ttf$|^OFL\.txt$/.test(name),
       ),
     ).toBe(true)
     // cada peça que um slice documenta em docs/third-party aparece no índice

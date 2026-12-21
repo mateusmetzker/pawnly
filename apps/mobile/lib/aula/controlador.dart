@@ -50,6 +50,15 @@ class ControladorDaAula extends ChangeNotifier {
   Timer? _relogio;
   Timer? _espera;
   Tocador? _audio;
+
+  /// A velocidade da voz e da legenda: 1 é a normal.
+  double ritmo = 1;
+
+  void velocidade(double novo) {
+    ritmo = novo;
+    _audio?.velocidade = novo;
+    notifyListeners();
+  }
   void Function()? _calarAparelho;
   List<(int, Cena)> _cenas = const [];
   int _feitas = 0;
@@ -137,11 +146,12 @@ class ControladorDaAula extends ChangeNotifier {
     if (arquivo != null) {
       final (tocador, marcas) = arquivo;
       _audio = tocador..aoTerminar = () => _acabar(vez);
+      tocador.velocidade = ritmo;
       comecar(palavrasDaFala(atual.texto, marcas), ModoDeVoz.audio);
       unawaited(tocador.play());
       return;
     }
-    final calar = await meios.falarNoAparelho(atual.texto, () => _acabar(vez));
+    final calar = await meios.falarNoAparelho(atual.texto, () => _acabar(vez), ritmo: ritmo);
     if (vez != _vez) return calar?.call();
     _calarAparelho = calar;
     comecar(palavrasDaFala(atual.texto), calar == null ? ModoDeVoz.legenda : ModoDeVoz.aparelho);
@@ -149,7 +159,7 @@ class ControladorDaAula extends ChangeNotifier {
 
   void _andar() {
     if (pausado) return;
-    _ms = _audio?.posicao ?? _ms + _tique.inMilliseconds;
+    _ms = _audio?.posicao ?? _ms + (_tique.inMilliseconds * ritmo).round();
     _cenasAte(_ms);
     ditas = palavras.where((p) => p.de <= _ms).length;
     boca = bocaEm(_ms, palavras);

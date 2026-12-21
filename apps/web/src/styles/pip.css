@@ -25,7 +25,7 @@
 /* balão com a frase do Pip: a frase é sempre texto na página (MAS-10) */
 .pipb{display:flex;align-items:center;gap:.75em}
 .pipb[hidden]{display:none}
-.say{position:relative;flex:1;margin:0;background:var(--surf);border-radius:10px;padding:.6em .9em;font-size:.92em;line-height:1.35;color:var(--ink);box-shadow:var(--ring)}
+.say{position:relative;flex:1;margin:0;background:var(--surf);border-radius:18px;padding:.6em .9em;font-size:.92em;line-height:1.35;color:var(--ink);box-shadow:var(--ring)}
 .say::before{content:"";position:absolute;left:-.36em;top:50%;width:.7em;height:.7em;background:inherit;transform:translateY(-50%) rotate(45deg);box-shadow:var(--ring);clip-path:polygon(-20% -20%,-20% 120%,120% 120%)}
 .say.up::before{left:50%;top:-.36em;transform:translateX(-50%) rotate(45deg);clip-path:polygon(-20% -20%,120% -20%,-20% 120%)}
 .say.ok{background:var(--wash);color:var(--ink);box-shadow:none}

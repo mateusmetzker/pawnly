@@ -46,7 +46,7 @@ void main() {
 
   test('MAS-12 o desenho do Pip é SVG embutido: sem imagem externa e sem pedido de rede', () {
     for (final mood in PipMood.values) {
-      final svg = pipSvg(pipShapesOf(mood), body: Colors.black, face: Colors.white, shadow: Colors.grey);
+      final svg = pipSvg(pipShapesOf(mood), body: Colors.black, face: Colors.white, shadow: Colors.grey, detail: Colors.amber);
       expect(svg, isNot(contains('<image')));
       expect(svg, isNot(contains('href')));
       expect(svg.replaceAll('http://www.w3.org/2000/svg', ''), isNot(contains('http')));

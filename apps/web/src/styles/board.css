@@ -1,6 +1,6 @@
 /* Pawnly - tabuleiro. Desenho do protótipo (viewBox 80x80); por cima fica uma grade de 64 casas
    focáveis, que é quem recebe toque, arrasto e teclado. */
-.bwrap{position:relative;width:100%;margin-inline:auto;border-radius:6px;max-width:min(37em,max(17.5em,calc(100svh - 9em)))}
+.bwrap{position:relative;width:100%;margin-inline:auto;border-radius:20px;max-width:min(37em,max(17.5em,calc(100svh - 9em)))}
 svg.board{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:inherit;box-shadow:0 0 0 1px var(--brd2)}
 .sqL{fill:var(--sq-l)}
 .sqD{fill:var(--sq-d)}

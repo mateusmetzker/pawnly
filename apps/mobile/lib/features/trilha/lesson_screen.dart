@@ -11,6 +11,7 @@ import '../../aula/roteiro.dart';
 import '../../app.dart';
 import '../../board/board.dart';
 import '../../data/events.dart';
+import '../../rules/consequence.dart';
 import '../../l10n/texts.dart';
 import '../../pip/pip.dart';
 import '../../rules/lesson_rule.dart';
@@ -67,6 +68,54 @@ class _LessonRunState extends State<_LessonRun> {
   ({String text, bool ok})? _feedback;
   Timer? _timer;
 
+  /// Os passos em que já houve erro nesta visita: a revisão guarda o primeiro (CLB-09).
+  final _missed = <int>{};
+
+  /// O lance errado sendo mostrado no tabuleiro, com a resposta do adversário (CLB-06).
+  ({Position position, String lastMove, String said})? _preview;
+  final _previewTimers = <Timer>[];
+
+  void _stopPreview() {
+    for (final timer in _previewTimers) {
+      timer.cancel();
+    }
+    _previewTimers.clear();
+    _preview = null;
+  }
+
+  void _showCost(Position position, String uci) {
+    final cost = costOf(position, uci);
+    if (cost == null) return;
+    final reply = cost.reply.move;
+    final said = switch (cost.kind) {
+      CostKind.mate => T.costMate(reply.to),
+      CostKind.captured => T.costCaptured(reply.captured!, reply.to),
+      CostKind.loses => T.costLoses(reply.captured!, reply.to),
+    };
+    _stopPreview();
+    _preview = (position: cost.after, lastMove: cost.playedUci, said: said);
+    _previewTimers
+      ..add(
+        Timer(const Duration(milliseconds: 700), () {
+          if (mounted) setState(() => _preview = (position: cost.reply.position, lastMove: reply.uci, said: said));
+        }),
+      )
+      ..add(
+        Timer(const Duration(milliseconds: 2200), () {
+          if (mounted) setState(() => _preview = null);
+        }),
+      );
+  }
+
+  void _previous() => setState(() {
+    _stopPreview();
+    _index -= 1;
+    _target = null;
+    _feedback = null;
+    _typed.clear();
+    _abrirPasso();
+  });
+
   /// Os níveis da trilha já fechados ao abrir a lição, para comemorar o que fechar agora (MAS-06).
   late final Set<String> _levelsDoneBefore;
   String? _completedEventId;
@@ -107,20 +156,36 @@ class _LessonRunState extends State<_LessonRun> {
   void dispose() {
     _aula.dispose();
     _timer?.cancel();
+    _stopPreview();
     _typed.dispose();
     super.dispose();
   }
 
   void _attempt(String uci) {
-    if (_phase != _Phase.playing) return;
+    if (_phase != _Phase.playing || _preview != null) return;
     final position = Position.tryFen(_step.fen);
     if (position == null) return;
     final played = position.play(uci);
     // LES-04: lance diferente do esperado, legal ou não, devolve a peça e mostra a dica.
     if (played == null || checkStepMove(_step.expected, played.move.uci) == StepVerdict.other) {
       _comentar(_step.aula?.dica);
-      setState(() => _feedback = (text: _step.aula?.dica.texto ?? _step.hint, ok: false));
+      setState(() {
+        _missed.add(_index);
+        _feedback = (text: _step.aula?.dica.texto ?? _step.hint, ok: false);
+        _showCost(position, uci);
+      });
       return;
+    }
+    if (_missed.remove(_index)) {
+      unawaited(
+        AppScope.read(context).record(EventKinds.mistakeMade, {
+          'source': 'lesson',
+          'refId': lesson.id,
+          'step': _index,
+          'fen': _step.fen,
+          'expected': _step.expected,
+        }),
+      );
     }
     _comentar(_step.aula?.acerto);
     _typed.clear();
@@ -182,6 +247,7 @@ class _LessonRunState extends State<_LessonRun> {
   });
 
   void _redo() => setState(() {
+    _stopPreview();
     _target = null;
     _feedback = null;
     _typed.clear();
@@ -190,7 +256,8 @@ class _LessonRunState extends State<_LessonRun> {
   @override
   Widget build(BuildContext context) {
     if (_phase == _Phase.done) return _done(context);
-    final position = _played ?? Position.tryFen(_step.fen);
+    final preview = _preview;
+    final position = preview?.position ?? _played ?? Position.tryFen(_step.fen);
     if (position == null) return PawnlyPage(children: [LoadError(onRetry: () => Navigator.of(context).pop())]);
     final total = lesson.steps.length;
     final playing = _phase == _Phase.playing;
@@ -214,15 +281,15 @@ class _LessonRunState extends State<_LessonRun> {
             key: ValueKey('lesson-board-$_index'),
             pieces: position.pieces,
             orientation: Position.tryFen(_step.fen)?.turn ?? 'white',
-            movable: playing ? (position.whiteToMove ? 'w' : 'b') : null,
-            dests: playing ? position.legalDests() : const {},
-            lastMove: _lastMove,
+            movable: playing && preview == null ? (position.whiteToMove ? 'w' : 'b') : null,
+            dests: playing && preview == null ? position.legalDests() : const {},
+            lastMove: preview?.lastMove ?? _lastMove,
             target: _target,
             isPromotion: position.isPromotion,
             onMove: _attempt,
             label: T.lessonBoard(lesson.title, _index + 1),
               ),
-              if (_step.aula != null && playing)
+              if (_step.aula != null && playing && preview == null)
                 Positioned.fill(
                   child: PalcoDaAula(
                     aula: _aula,
@@ -235,6 +302,7 @@ class _LessonRunState extends State<_LessonRun> {
         ),
         GlassCard(child: Text(_step.instruction, style: ts(context))),
         if (_step.aula case final aula?) Narracao(aula: _aula, passo: aula),
+        if (preview != null) FeedbackBar(preview.said, icon: 'bolt'),
         if (feedback != null)
           PipSay(
             feedback.text,
@@ -261,6 +329,7 @@ class _LessonRunState extends State<_LessonRun> {
         ButtonRow(
           children: [
             PButton(T.hint, icon: 'bulb', ghost: true, onPressed: playing ? _hint : null),
+            PButton(T.previousStep, ghost: true, compact: true, onPressed: playing && _index > 0 ? _previous : null),
             PButton(T.redo, icon: 'undo', ghost: true, onPressed: playing ? _redo : null),
           ],
         ),

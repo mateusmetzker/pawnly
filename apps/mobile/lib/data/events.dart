@@ -10,6 +10,9 @@ abstract final class EventKinds {
   static const openingTrainingStarted = 'opening.training_started';
   static const openingLineCompleted = 'opening.line_completed';
   static const gameFinished = 'game.finished';
+  static const mistakeMade = 'mistake.made';
+  static const reviewSolved = 'review.solved';
+  static const dailySolved = 'daily.solved';
 }
 
 String _two(int value) => value.toString().padLeft(2, '0');

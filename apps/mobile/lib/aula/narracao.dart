@@ -57,6 +57,17 @@ class Narracao extends StatelessWidget {
                 PButton(T.aulaRepetir, ghost: true, compact: true, onPressed: () => aula.dizer(passo.abertura)),
               ],
             ),
+            if (passo.porque case final porque?) ...[
+              SizedBox(height: context.em * .5),
+              PButton(T.aulaPorque, ghost: true, compact: true, onPressed: () => aula.dizer([porque])),
+            ],
+            SizedBox(height: context.em * .5),
+            Segmented<double>(
+              label: T.aulaVelocidade,
+              options: [for (final ritmo in const [.75, 1.0, 1.25]) (ritmo, T.aulaRitmo(ritmo))],
+              value: aula.ritmo,
+              onChanged: aula.velocidade,
+            ),
             SizedBox(height: context.em * .5),
             ButtonRow(
               children: [

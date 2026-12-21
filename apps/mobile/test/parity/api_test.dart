@@ -28,6 +28,9 @@ void main() {
       EventKinds.openingTrainingStarted,
       EventKinds.openingLineCompleted,
       EventKinds.gameFinished,
+      EventKinds.mistakeMade,
+      EventKinds.reviewSolved,
+      EventKinds.dailySolved,
     ], unorderedEquals((schemas['EventKind'] as Map)['enum'] as List));
   });
 

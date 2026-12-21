@@ -180,6 +180,16 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   Future<void> _recordSolved(Puzzle puzzle) async {
     _doneHere.add(puzzle.id);
     final state = AppScope.read(context);
+    // Resolvido com erro ou dica: a posição volta na revisão (CLB-09).
+    if (_misses > 0 || _hintUsed) {
+      await state.record(EventKinds.mistakeMade, {
+        'source': 'puzzle',
+        'refId': puzzle.id,
+        'step': 0,
+        'fen': puzzle.fen,
+        'expected': [puzzle.solution.first],
+      });
+    }
     final event = await state.record(EventKinds.puzzleSolved, {
       'puzzleId': puzzle.id,
       'puzzleRating': puzzle.rating,

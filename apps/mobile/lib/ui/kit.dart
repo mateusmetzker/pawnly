@@ -166,9 +166,10 @@ class _TappableState extends State<Tappable> {
         onTapDown: (_) => _set(true),
         onTapUp: (_) => _set(false),
         onTapCancel: () => _set(false),
-        child: AnimatedScale(
-          scale: _down && !still ? .97 : 1,
-          duration: const Duration(milliseconds: 160),
+        // Apertar encosta o botão na sombra.
+        child: AnimatedSlide(
+          offset: _down && !still ? const Offset(.008, .05) : Offset.zero,
+          duration: const Duration(milliseconds: 120),
           curve: kEase,
           child: Opacity(opacity: widget.onTap == null ? .5 : 1, child: widget.child),
         ),
@@ -177,7 +178,7 @@ class _TappableState extends State<Tappable> {
   }
 }
 
-/// Botão (`.pbtn`): ciano por padrão, neutro com [ghost]. [arrow] põe a seta no fim.
+/// Botão (`.pbtn`): pílula com contorno e sombra de adesivo; claro com [ghost]. [arrow] põe a seta no fim.
 class PButton extends StatelessWidget {
   const PButton(
     this.label, {
@@ -210,9 +211,10 @@ class PButton extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: kTap),
         padding: EdgeInsets.symmetric(horizontal: side),
         decoration: BoxDecoration(
-          color: ghost ? tk.soft : tk.cy,
-          borderRadius: BorderRadius.circular(em * PawnlyRadii.button),
-          border: ghost ? null : Border.all(color: tk.cye),
+          color: ghost ? tk.surf : tk.cy,
+          borderRadius: BorderRadius.circular(PawnlyRadii.button),
+          border: Border.all(color: tk.traco, width: 2),
+          boxShadow: onPressed == null ? null : stickerShadow(tk),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -224,7 +226,7 @@ class PButton extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: ts(context, weight: FontWeight.w500, color: foreground),
+                style: ts(context, weight: FontWeight.w800, color: foreground),
               ),
             ),
             if (arrow) ...[SizedBox(width: em * .5), PIcon('arrow', size: em, color: foreground)],
@@ -332,7 +334,7 @@ class AppHeader extends StatelessWidget {
                   title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: ts(context, size: 1.4, weight: FontWeight.w500, height: 1.15, spacing: -.02).copyWith(fontFamily: kDisplayFamily),
+                  style: ts(context, size: 1.4, weight: FontWeight.w800, height: 1.15, spacing: -.015).copyWith(fontFamily: kDisplayFamily),
                 ),
               ),
               if (subtitle != null)
@@ -543,11 +545,14 @@ class ActionRow extends StatelessWidget {
       child: Container(
         constraints: const BoxConstraints(minHeight: kTap),
         padding: EdgeInsets.symmetric(horizontal: em * .7, vertical: em * .6),
-        decoration: BoxDecoration(
-          color: tk.surf,
-          borderRadius: BorderRadius.circular(PawnlyRadii.action),
-          boxShadow: ringShadow(tk),
-        ),
+        decoration: primary
+            ? BoxDecoration(
+                color: tk.lataoW,
+                borderRadius: BorderRadius.circular(PawnlyRadii.action),
+                border: Border.all(color: tk.traco, width: 2),
+                boxShadow: stickerShadow(tk, 4),
+              )
+            : BoxDecoration(border: Border(bottom: BorderSide(color: tk.line, width: 2))),
         child: Row(
           children: [
             IcoSquare(icon, tone: primary ? IcoTone.ink : IcoTone.soft),
@@ -1193,13 +1198,15 @@ class TabsBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = context.tk;
     final em = context.em;
-    final radius = BorderRadius.circular(PawnlyRadii.pill);
+    final radius = BorderRadius.circular(em * .5);
+    const ebony = Color(0xFF241A2B);
+    const muted = Color(0xFFD5C9D8);
     return Semantics(
       label: T.tabsLabel,
       container: true,
       child: Container(
-        padding: EdgeInsets.all(em * .3),
-        decoration: BoxDecoration(color: tk.surf, borderRadius: radius, boxShadow: ringShadow(tk)),
+        padding: EdgeInsets.fromLTRB(em * .5, em * .4, em * .5, em * .4 + MediaQuery.paddingOf(context).bottom),
+        color: ebony,
         child: Row(
           children: [
             for (final tab in AppTab.values)
@@ -1211,11 +1218,11 @@ class TabsBar extends StatelessWidget {
                   child: Container(
                     constraints: const BoxConstraints(minHeight: kTap),
                     padding: EdgeInsets.symmetric(vertical: em * .25),
-                    decoration: BoxDecoration(color: tab == current ? tk.soot : null, borderRadius: radius),
+                    decoration: BoxDecoration(color: tab == current ? tk.latao : null, borderRadius: radius),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        PIcon(tab.icon, size: em * .72 * 1.95, color: tab == current ? tk.onSoot : tk.ink2),
+                        PIcon(tab.icon, size: em * .72 * 1.95, color: tab == current ? ebony : muted),
                         SizedBox(height: em * .72 * .12),
                         Text(
                           tab.label,
@@ -1223,8 +1230,8 @@ class TabsBar extends StatelessWidget {
                           style: ts(
                             context,
                             size: .72,
-                            weight: FontWeight.w500,
-                            color: tab == current ? tk.onSoot : tk.ink2,
+                            weight: FontWeight.w700,
+                            color: tab == current ? ebony : muted,
                             height: 1.2,
                           ),
                         ),
@@ -1291,15 +1298,10 @@ class PawnlyPage extends StatelessWidget {
           ),
           if (hasTabs)
             Positioned(
-              left: em,
-              right: em,
-              bottom: safe.bottom + em,
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: em * 30),
-                  child: TabsBar(current: tab!, onSelect: onSelectTab ?? (_) {}),
-                ),
-              ),
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: TabsBar(current: tab!, onSelect: onSelectTab ?? (_) {}),
             ),
         ],
       ),

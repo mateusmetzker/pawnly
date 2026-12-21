@@ -102,6 +102,15 @@ class PuzzleLast {
   final int delta;
 }
 
+/// Uma posição em revisão (CLB-09).
+class ReviewItem {
+  const ReviewItem({required this.key, required this.fen, required this.expected, required this.due});
+  final String key;
+  final String fen;
+  final List<String> expected;
+  final String due;
+}
+
 /// `Snapshot`: o progresso pronto para a tela, calculado pelo servidor a cada sync.
 class Snapshot {
   const Snapshot._({
@@ -130,6 +139,8 @@ class Snapshot {
     required this.gamesWon,
     required this.gamesDrawn,
     required this.gamesLost,
+    this.review = const [],
+    this.dailyDone = false,
   });
 
   /// Lê o corpo inteiro de uma vez: um corpo fora do contrato falha aqui, não no meio de uma tela.
@@ -194,6 +205,18 @@ class Snapshot {
       gamesWon: games['wins'] as int,
       gamesDrawn: games['draws'] as int,
       gamesLost: games['losses'] as int,
+      review: json['review'] == null
+          ? const []
+          : _list(
+              json['review'],
+              (item) => ReviewItem(
+                key: item['key'] as String,
+                fen: item['fen'] as String,
+                expected: _strings(item['expected']),
+                due: item['due'] as String,
+              ),
+            ),
+      dailyDone: json['daily'] != null && _map(json['daily'])['done'] as bool,
     );
   }
 
@@ -231,6 +254,8 @@ class Snapshot {
   final int gamesPlayed;
   final int gamesWon;
   final int gamesDrawn;
+  final List<ReviewItem> review;
+  final bool dailyDone;
   final int gamesLost;
 
   Json toJson() => raw;
@@ -294,6 +319,9 @@ class Snapshot {
       gamesWon: gamesWon,
       gamesDrawn: gamesDrawn,
       gamesLost: gamesLost,
+      review: review,
+      // O lance do dia é de cada dia: num dia novo ele está por fazer.
+      dailyDone: false,
     );
   }
 
