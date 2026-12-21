@@ -786,7 +786,15 @@
         "captured": "Olha em {square}: essa peça pode ser capturada.",
         "loses": "Cuidado: o outro lado leva uma peça em {square}.",
         "mate": "Atenção: há um mate em {square}!",
-        "restart": "Recomeçar"
+        "restart": "Recomeçar",
+        "over": {
+          "mate_white": "Xeque-mate! As brancas venceram.",
+          "mate_black": "Xeque-mate! As pretas venceram.",
+          "stalemate": "Afogamento: sem lance e sem xeque. Empate.",
+          "insufficient_material": "Sem peças para dar mate. Empate.",
+          "threefold": "A posição se repetiu três vezes. Empate.",
+          "fifty_moves": "Cinquenta lances sem captura nem peão. Empate."
+        }
       },
       "aula": {
         "title": "O Pip ensina **falando.**",

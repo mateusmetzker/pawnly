@@ -218,6 +218,10 @@ class _ChessBoardState extends State<ChessBoard> {
                       child: IgnorePointer(child: ExcludeSemantics(child: piece)),
                     );
                   }(),
+                // As coordenadas por cima das peças: uma peça não pode esconder a letra da coluna.
+                Positioned.fill(
+                  child: IgnorePointer(child: CustomPaint(painter: _CoordsPainter(tokens: tk, flipped: _flipped))),
+                ),
                 for (var row = 0; row < 8; row++)
                   for (var col = 0; col < 8; col++)
                     () {
@@ -370,20 +374,6 @@ class _BoardPainter extends CustomPainter {
       final (col, row) = cellOf(square);
       canvas.drawRect(Rect.fromLTWH(col * 10 * unit, row * 10 * unit, 10 * unit, 10 * unit), highlight);
     }
-    // .co: coordenadas no canto das casas.
-    final coord = TextStyle(
-      fontFamily: kFontFamily,
-      fontWeight: FontWeight.w500,
-      fontSize: 1.7 * unit,
-      color: tokens.coL,
-      height: 1,
-    );
-    for (var i = 0; i < 8; i++) {
-      // A coordenada muda de cor com a casa, para ser lida nas claras e nas escuras.
-      final onDark = coord.copyWith(color: tokens.coD);
-      _text(canvas, _files[flipped ? 7 - i : i], Offset((i * 10 + 8.7) * unit, 78.5 * unit), i.isEven ? onDark : coord);
-      _text(canvas, '${flipped ? i + 1 : 8 - i}', Offset(1.3 * unit, (i * 10 + 1.7) * unit), i.isOdd ? onDark : coord);
-    }
     // .sel: a casa escolhida.
     final chosen = selected;
     if (chosen != null) {
@@ -482,6 +472,40 @@ class _BoardPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_BoardPainter oldDelegate) => true;
+}
+
+class _CoordsPainter extends CustomPainter {
+  _CoordsPainter({required this.tokens, required this.flipped});
+
+  final PawnlyTokens tokens;
+  final bool flipped;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final unit = size.width / 80;
+    // .co: coordenadas no canto das casas.
+    final coord = TextStyle(
+      fontFamily: kFontFamily,
+      fontWeight: FontWeight.w500,
+      fontSize: 1.7 * unit,
+      color: tokens.coL,
+      height: 1,
+    );
+    for (var i = 0; i < 8; i++) {
+      // A coordenada muda de cor com a casa, para ser lida nas claras e nas escuras.
+      final onDark = coord.copyWith(color: tokens.coD);
+      _text(canvas, _files[flipped ? 7 - i : i], Offset((i * 10 + 8.7) * unit, 78.5 * unit), i.isEven ? onDark : coord);
+      _text(canvas, '${flipped ? i + 1 : 8 - i}', Offset(1.3 * unit, (i * 10 + 1.7) * unit), i.isOdd ? onDark : coord);
+    }
+  }
+
+  void _text(Canvas canvas, String text, Offset center, TextStyle style) {
+    final painter = TextPainter(text: TextSpan(text: text, style: style), textDirection: TextDirection.ltr)..layout();
+    painter.paint(canvas, center - Offset(painter.width / 2, painter.height / 2));
+  }
+
+  @override
+  bool shouldRepaint(_CoordsPainter old) => old.flipped != flipped || old.tokens != tokens;
 }
 
 /// O tabuleiro com a moldura da tela: de borda a borda no celular, com a sombra fina em volta.

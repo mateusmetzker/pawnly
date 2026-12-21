@@ -119,3 +119,7 @@ svg.board{border-radius:4px;box-shadow:0 0 0 2px #2b1408,0 0 0 4px #e9b23c}
 .home-main,.home-more{gap:.3em}
 /* no celular o foco vem antes da sequência; no desktop as áreas da grade mandam */
 @media (max-width:1023px){.home-main{order:-1}}
+/* coordenadas por cima das peças, com um halo da cor da casa; o rei em mate fica em vermelho */
+.board .co,.au-board .co{pointer-events:none;paint-order:stroke;stroke:var(--sq-l);stroke-width:.55;stroke-linejoin:round}
+.board .co.d,.au-board .co.d{stroke:var(--sq-d)}
+.board .mate{fill:#b23a2e;opacity:.75}

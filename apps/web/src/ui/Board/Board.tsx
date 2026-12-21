@@ -43,6 +43,8 @@ export interface BoardProps {
   dests?: Dests
   /** Último lance: pinta as duas casas e, com movimento permitido, a peça desliza até o destino. */
   lastMove?: MoveRef | null
+  /** A casa do rei que levou mate. */
+  mated?: Square | null
   /** Casas a pintar de Volt (a casa de origem de uma dica, por exemplo). */
   highlights?: readonly Square[]
   /** Seta Volt de uma casa a outra (dica do motor). */
@@ -126,6 +128,7 @@ export function Board({
   dests,
   lastMove,
   highlights,
+  mated,
   arrow,
   target,
   label,
@@ -479,20 +482,20 @@ export function Board({
             )
           }),
         )}
+        {mated && isSquare(mated) ? (
+          <rect
+            className="mate"
+            data-mate={mated}
+            x={placeOf(mated, orientation).col * 10}
+            y={placeOf(mated, orientation).row * 10}
+            width="10"
+            height="10"
+          />
+        ) : null}
         {[...painted].filter(isSquare).map((sq) => {
           const { col, row } = placeOf(sq, orientation)
           return <rect key={sq} className="hl" data-hl={sq} x={col * 10} y={row * 10} width="10" height="10" />
         })}
-        {INDEXES.map((index) => (
-          <text key={`f${index}`} className={index % 2 === 0 ? 'co d' : 'co'} x={index * 10 + 8.7} y="78.5">
-            {squareAt(index, 7, orientation).charAt(0)}
-          </text>
-        ))}
-        {INDEXES.map((index) => (
-          <text key={`r${index}`} className={index % 2 === 1 ? 'co d' : 'co'} x="1.3" y={index * 10 + 1.7}>
-            {squareAt(0, index, orientation).charAt(1)}
-          </text>
-        ))}
         {selectedAt !== null ? (
           <>
             <rect className="sel" x={selectedAt.x - 4.4} y={selectedAt.y - 4.4} width="8.8" height="8.8" rx="1.5" />
@@ -510,6 +513,17 @@ export function Board({
             })
           : null}
         {pieces.map(drawPiece)}
+        {/* As coordenadas por cima das peças: uma peça não pode esconder a letra da coluna. */}
+        {INDEXES.map((index) => (
+          <text key={`f${index}`} className={index % 2 === 0 ? 'co d' : 'co'} x={index * 10 + 8.7} y="78.5">
+            {squareAt(index, 7, orientation).charAt(0)}
+          </text>
+        ))}
+        {INDEXES.map((index) => (
+          <text key={`r${index}`} className={index % 2 === 1 ? 'co d' : 'co'} x="1.3" y={index * 10 + 1.7}>
+            {squareAt(0, index, orientation).charAt(1)}
+          </text>
+        ))}
         {targetAt !== null ? <circle className="tgt" cx={targetAt.x} cy={targetAt.y} r="2.2" /> : null}
         {drawArrow()}
       </svg>

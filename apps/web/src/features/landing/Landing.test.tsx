@@ -1,12 +1,14 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { act, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { allTexts, hasText } from '../../lib/i18n'
 import { renderApp } from '../../test/harness'
 import { mockMatchMedia } from '../../test/setup'
 import { NO_PREFERENCE, parseCss } from '../../ui/testing/css'
+import { FreeBoard } from './clube'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 
@@ -478,5 +480,43 @@ describe('apresentação: o clube', () => {
       '/licencas',
     )
     expect(section('codigo').querySelector('a[href^="http"]')).toBeNull()
+  })
+})
+
+describe('apresentação: o tabuleiro livre termina a partida', () => {
+  const move = async (from: string, to: string) => {
+    const user = userEvent.setup()
+    for (const square of [from, to]) {
+      await user.click(document.querySelector(`[role="grid"] [data-sq="${square}"]`) as HTMLElement)
+    }
+  }
+
+  it('CLB-11 no xeque-mate o Pip anuncia o vencedor, marca o rei, trava o tabuleiro e oferece recomeçar', async () => {
+    render(<FreeBoard start="rnb2bkr/pp2R1pp/n7/2pp4/3P1Q2/1KN5/PP4PP/5BN1 w - - 0 1" />)
+    await move('f4', 'f7')
+
+    expect(screen.getAllByText('Xeque-mate! As brancas venceram.').length).toBeGreaterThan(0)
+    expect(document.querySelector('[data-mate]')).toHaveAttribute('data-mate', 'g8')
+    expect(screen.queryByText('Agora as pretas: sua vez de responder.')).toBeNull()
+    await move('a7', 'a6')
+    expect(document.querySelector('[data-p="a7"]')).not.toBeNull()
+
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Recomeçar' }))
+    expect(document.querySelector('[data-mate]')).toBeNull()
+    expect(document.querySelector('[data-p="f4"]')).toHaveAttribute('data-piece', 'wq')
+  })
+
+  it('CLB-11 o afogamento encerra em empate, sem marcar rei', async () => {
+    render(<FreeBoard start="7k/8/5K2/8/8/8/8/6Q1 w - - 0 1" />)
+    await move('g1', 'g6')
+    expect(screen.getAllByText('Afogamento: sem lance e sem xeque. Empate.').length).toBeGreaterThan(0)
+    expect(document.querySelector('[data-mate]')).toBeNull()
+  })
+
+  it('UI-05 as coordenadas são desenhadas depois das peças, para nenhuma peça as esconder', () => {
+    render(<FreeBoard />)
+    const drawn = [...(document.querySelector('svg.board') as SVGElement).querySelectorAll('.pc, .co')]
+    const lastPiece = drawn.findLastIndex((node) => node.classList.contains('pc'))
+    expect(drawn.findIndex((node) => node.classList.contains('co'))).toBeGreaterThan(lastPiece)
   })
 })

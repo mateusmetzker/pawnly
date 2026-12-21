@@ -2,8 +2,10 @@ import {
   consequenceOf,
   dailyPuzzle,
   legalDests,
+  outcome,
   PIP_STAGES,
   type Position,
+  piecesOf,
   positionFromFen,
   START_FEN,
   startPosition,
@@ -28,13 +30,16 @@ import { SectionHead } from './sections'
 const uciOf = (move: MoveAttempt) => `${move.from}${move.to}${move.promotion ?? ''}`
 const CAST: CharacterPiece[] = ['p', 'n', 'b', 'r', 'q', 'k']
 
-/** O topo: o Pip e um tabuleiro de verdade, em que a pessoa joga os dois lados e ouve o que arriscou. */
-export function Hero() {
-  const [game, setGame] = useState<{ pos: Position; last: string | null; risk: string | null }>(() => ({
-    pos: startPosition(),
-    last: null,
-    risk: null,
-  }))
+/**
+ * Um tabuleiro livre, em que a pessoa joga os dois lados e o Pip diz o que ficou solto. O fim da
+ * partida é o do core (mate, afogamento e empates): o tabuleiro trava e oferece recomeçar.
+ */
+export function FreeBoard({ start = START_FEN }: { start?: string }) {
+  const fresh = (): { pos: Position; last: string | null; risk: string | null } => {
+    const opened = positionFromFen(start)
+    return { pos: opened.ok ? opened.pos : startPosition(), last: null, risk: null }
+  }
+  const [game, setGame] = useState(fresh)
 
   const play = (move: MoveAttempt) => {
     const uci = uciOf(move)
@@ -49,7 +54,43 @@ export function Hero() {
     })
   }
   const turn = turnOf(game.pos)
+  const end = outcome(game.pos)
+  const result = !end.over
+    ? null
+    : t(`landing.clube.hero.over.${end.reason === 'checkmate' ? `mate_${end.winner}` : end.reason}`)
+  // No mate, o rei que levou fica marcado.
+  const mated =
+    end.over && end.reason === 'checkmate'
+      ? piecesOf(game.pos).find((piece) => piece.type === 'k' && piece.color === turn)?.square
+      : undefined
 
+  return (
+    <div className="cplay">
+      <PipSay mood={result ? 'vitoria' : game.risk ? 'pensando' : 'feliz'} tone={result ? 'ok' : 'plain'}>
+        {result ?? game.risk ?? t(turn === 'white' ? 'landing.clube.hero.white' : 'landing.clube.hero.black')}
+      </PipSay>
+      <Board
+        inset
+        fen={game.pos.fen}
+        movable={!end.over}
+        dests={legalDests(game.pos)}
+        lastMove={game.last}
+        mated={mated ?? null}
+        label={t('landing.clube.hero.board')}
+        announcement={result ?? ''}
+        onMoveAttempt={play}
+      />
+      {game.pos.fen !== start ? (
+        <Button variant={end.over ? undefined : 'ghost'} icon="undo" onClick={() => setGame(fresh())}>
+          {t('landing.clube.hero.restart')}
+        </Button>
+      ) : null}
+    </div>
+  )
+}
+
+/** O topo: o Pip e um tabuleiro de verdade. */
+export function Hero() {
   return (
     <section id="inicio" className="hero">
       <div className="wrap chero">
@@ -70,29 +111,7 @@ export function Hero() {
             <p className="fine">{t('landing.hero.fine')}</p>
           </div>
         </div>
-        <div className="cplay">
-          <PipSay mood={game.risk ? 'pensando' : 'feliz'}>
-            {game.risk ?? t(turn === 'white' ? 'landing.clube.hero.white' : 'landing.clube.hero.black')}
-          </PipSay>
-          <Board
-            inset
-            fen={game.pos.fen}
-            movable
-            dests={legalDests(game.pos)}
-            lastMove={game.last}
-            label={t('landing.clube.hero.board')}
-            onMoveAttempt={play}
-          />
-          {game.pos.fen !== START_FEN ? (
-            <Button
-              variant="ghost"
-              icon="undo"
-              onClick={() => setGame({ pos: startPosition(), last: null, risk: null })}
-            >
-              {t('landing.clube.hero.restart')}
-            </Button>
-          ) : null}
-        </div>
+        <FreeBoard />
       </div>
     </section>
   )
