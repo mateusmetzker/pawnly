@@ -9,49 +9,413 @@
       "instruction": "Afaste o rei preto. No final de Lucena, seu rei sai da frente do peão. Primeiro, dê xeque pela coluna d.",
       "expected": ["c1d1"],
       "hint": "A torre de c1 vai para a coluna do rei preto.",
-      "success": "O rei preto se afasta mais uma coluna."
+      "success": "O rei preto se afasta mais uma coluna.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Afaste o rei preto. No final de Lucena, seu rei sai da frente do peão.",
+            "voz": "4c3899dfb343",
+            "cenas": [
+              {
+                "em": "Afaste",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "rei",
+                "casas": ["d8"],
+                "aponta": "d8"
+              },
+              {
+                "em": "rei s",
+                "casas": ["b8"],
+                "aponta": "b8"
+              },
+              {
+                "em": "peão",
+                "casas": ["b7"],
+                "aponta": "b7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Primeiro, dê xeque pela coluna d.",
+          "voz": "ba61b1edd096",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "A torre de c1 vai para a coluna do rei preto.",
+          "voz": "e3ef44e9645a",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["c1", "d1"],
+              "seta": "c1d1",
+              "aponta": "d1"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "O rei preto se afasta mais uma coluna.",
+          "voz": "759d59b6b2e5",
+          "cenas": [
+            {
+              "em": "O",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2",
       "instruction": "Prepare a ponte. Leve a torre à quarta fila. Ela vai servir de escudo contra os xeques.",
       "expected": ["d1d4"],
       "hint": "A torre sobe pela coluna d até a quarta fila.",
-      "success": "A ponte está pronta para ser usada."
+      "success": "A ponte está pronta para ser usada.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Prepare a ponte. Leve a torre à quarta fila.",
+            "voz": "07e967714838",
+            "cenas": [
+              {
+                "em": "Prepare",
+                "pip": "b3"
+              },
+              {
+                "em": "torre",
+                "casas": ["d1"],
+                "aponta": "d1"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Ela vai servir de escudo contra os xeques.",
+          "voz": "105020d63446",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "A torre sobe pela coluna d até a quarta fila.",
+          "voz": "cc65b040c1f2",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["d1", "d4"],
+              "seta": "d1d4",
+              "aponta": "d4"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "A ponte está pronta para ser usada.",
+          "voz": "c603ab8d0726",
+          "cenas": [
+            {
+              "em": "A",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "1K6/1P2k3/8/8/3R4/8/8/r7 w - - 4 3",
       "instruction": "Saia da casa de promoção. Agora o rei pode sair da frente do peão. Vá para c7.",
       "expected": ["b8c7"],
       "hint": "O rei anda na diagonal, ao lado do peão.",
-      "success": "O rei saiu. Virão xeques por trás."
+      "success": "O rei saiu. Virão xeques por trás.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Saia da casa de promoção. Agora o rei pode sair da frente do peão.",
+            "voz": "a32b735fd6e5",
+            "cenas": [
+              {
+                "em": "Saia",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["b8"],
+                "aponta": "b8"
+              },
+              {
+                "em": "peão",
+                "casas": ["b7"],
+                "aponta": "c7",
+                "mover": "b8c7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Vá para c7.",
+          "voz": "3b1ddc2add80",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "O rei anda na diagonal, ao lado do peão.",
+          "voz": "36d234fa7cfc",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["b8", "c7"],
+              "seta": "b8c7",
+              "aponta": "c7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "O rei saiu. Virão xeques por trás.",
+          "voz": "39314961d14a",
+          "cenas": [
+            {
+              "em": "O",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/1PK1k3/8/8/3R4/8/8/2r5 w - - 6 4",
       "instruction": "Fuja do xeque. Desça com o rei na direção da torre preta, sem largar o peão.",
       "expected": ["c7b6"],
       "hint": "A casa b6 mantém o peão protegido.",
-      "success": "Bem jogado. O rei vem descendo."
+      "success": "Bem jogado. O rei vem descendo.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Fuja do xeque.",
+            "voz": "ad8db859b2d1",
+            "cenas": [
+              {
+                "em": "Fuja",
+                "pip": "b3"
+              },
+              {
+                "em": "xeque",
+                "casas": ["e7"],
+                "aponta": "e7",
+                "humor": "pensando"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Desça com o rei na direção da torre preta, sem largar o peão.",
+          "voz": "6da89f830849",
+          "cenas": [
+            {
+              "em": "rei",
+              "casas": ["c7"],
+              "aponta": "c7"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A casa b6 mantém o peão protegido.",
+          "voz": "080651f8af37",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["c7", "b6"],
+              "seta": "c7b6",
+              "aponta": "b6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Bem jogado. O rei vem descendo.",
+          "voz": "636e7913a2b8",
+          "cenas": [
+            {
+              "em": "Bem",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/1P2k3/1K6/8/3R4/8/8/1r6 w - - 8 5",
       "instruction": "Continue a descida. Há outro xeque. Volte à coluna c, ainda perto do peão.",
       "expected": ["b6c6"],
       "hint": "O rei vai para c6.",
-      "success": "Os xeques estão acabando."
+      "success": "Os xeques estão acabando.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Continue a descida. Há outro xeque.",
+            "voz": "40a96b052bc1",
+            "cenas": [
+              {
+                "em": "Continue",
+                "pip": "b3"
+              },
+              {
+                "em": "xeque",
+                "casas": ["e7"],
+                "aponta": "e7",
+                "humor": "pensando"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Volte à coluna c, ainda perto do peão.",
+          "voz": "1cb078563bb1",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "O rei vai para c6.",
+          "voz": "70aafe375038",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["b6", "c6"],
+              "seta": "b6c6",
+              "aponta": "c6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Os xeques estão acabando.",
+          "voz": "37494cd9e665",
+          "cenas": [
+            {
+              "em": "Os",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/1P2k3/2K5/8/3R4/8/8/2r5 w - - 10 6",
       "instruction": "Aproxime-se da torre. Leve o rei à quinta fila, encostado na sua torre.",
       "expected": ["c6b5"],
       "hint": "A casa b5 deixa o rei pronto para apoiar a ponte.",
-      "success": "Posição ideal. Só falta a ponte."
+      "success": "Posição ideal. Só falta a ponte.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Aproxime-se da torre.",
+            "voz": "41e780231e34",
+            "cenas": [
+              {
+                "em": "Aproxime",
+                "pip": "b3"
+              },
+              {
+                "em": "torre",
+                "casas": ["d4"],
+                "aponta": "d4"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve o rei à quinta fila, encostado na sua torre.",
+          "voz": "29899316a6ff",
+          "cenas": [
+            {
+              "em": "rei",
+              "casas": ["c6"],
+              "aponta": "c6"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A casa b5 deixa o rei pronto para apoiar a ponte.",
+          "voz": "f910ea630c1e",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["c6", "b5"],
+              "seta": "c6b5",
+              "aponta": "b5"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Posição ideal. Só falta a ponte.",
+          "voz": "1c281c5ef4a1",
+          "cenas": [
+            {
+              "em": "Posição",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 12 7",
       "instruction": "Faça a ponte. Coloque a torre entre o xeque e o seu rei. O peão não pode mais ser parado.",
       "expected": ["d4b4"],
       "hint": "A torre anda pela quarta fila até a coluna b.",
-      "success": "Ponte de Lucena completa! O peão vai virar dama."
+      "success": "Ponte de Lucena completa! O peão vai virar dama.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Faça a ponte. Coloque a torre entre o xeque e o seu rei.",
+            "voz": "f4da5573e0de",
+            "cenas": [
+              {
+                "em": "Faça",
+                "pip": "g3"
+              },
+              {
+                "em": "torre",
+                "casas": ["d4"],
+                "aponta": "d4"
+              },
+              {
+                "em": "xeque",
+                "casas": ["e7"],
+                "aponta": "e7",
+                "humor": "pensando"
+              },
+              {
+                "em": "rei",
+                "casas": ["b5"],
+                "aponta": "b5"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "O peão não pode mais ser parado.",
+          "voz": "98ec4d160770",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "A torre anda pela quarta fila até a coluna b.",
+          "voz": "cfbe9978f690",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["d4", "b4"],
+              "seta": "d4b4",
+              "aponta": "b4"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Ponte de Lucena completa! O peão vai virar dama.",
+          "voz": "a67fd1944a4c",
+          "cenas": [
+            {
+              "em": "Ponte",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

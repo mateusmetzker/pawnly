@@ -9,35 +9,367 @@
       "instruction": "Ataque descoberto. Uma peça sai do caminho e abre a linha de outra que estava atrás. Seu bispo esconde o ataque da dama de d1 contra a dama preta. Tire o bispo com xeque, em b5.",
       "expected": ["d3b5"],
       "hint": "O bispo precisa sair da coluna d fazendo uma ameaça forte. Um xeque em b5 resolve.",
-      "success": "Descoberto! As Pretas saem do xeque e sua dama captura a dama em d4."
+      "success": "Descoberto! As Pretas saem do xeque e sua dama captura a dama em d4.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Ataque descoberto. Uma peça sai do caminho e abre a linha de outra que estava atrás. Seu bispo esconde o ataque da dama de d1 contra a dama preta.",
+            "voz": "875c6a9b34de",
+            "cenas": [
+              {
+                "em": "Ataque",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "bispo",
+                "casas": ["d3"],
+                "aponta": "d3"
+              },
+              {
+                "em": "dama",
+                "casas": ["d1"],
+                "aponta": "d1"
+              },
+              {
+                "em": "d1",
+                "casas": ["d1"],
+                "aponta": "d1",
+                "nome": "d1"
+              },
+              {
+                "em": "dama p",
+                "casas": ["d4"],
+                "aponta": "d4"
+              },
+              {
+                "em": "preta",
+                "mover": "d3b5",
+                "aponta": "b5"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Tire o bispo com xeque, em b5.",
+          "voz": "cc4d668f2c09",
+          "cenas": [
+            {
+              "em": "bispo",
+              "casas": ["d3"],
+              "aponta": "d3"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O bispo precisa sair da coluna d fazendo uma ameaça forte. Um xeque em b5 resolve.",
+          "voz": "69fb75478c69",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["d3", "b5"],
+              "seta": "d3b5",
+              "aponta": "b5"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Descoberto! As Pretas saem do xeque e sua dama captura a dama em d4.",
+          "voz": "6c5f0da3f4f8",
+          "cenas": [
+            {
+              "em": "Descoberto",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/pr3p1p/6p1/4P3/4N3/8/PP3PBP/6K1 w - - 0 1",
       "instruction": "Xeque na frente, captura atrás. O melhor descoberto vem com xeque: o adversário cuida do rei e não salva a outra peça. Seu cavalo esconde o bispo, que mira a torre de b7. Dê xeque com o cavalo.",
       "expected": ["e4f6"],
       "hint": "O cavalo sai de e4 e abre a diagonal do bispo. Escolha o salto que dá xeque no rei em g8.",
-      "success": "Isso! O rei foge do cavalo e o bispo captura a torre."
+      "success": "Isso! O rei foge do cavalo e o bispo captura a torre.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Xeque na frente, captura atrás. O melhor descoberto vem com xeque: o adversário cuida do rei e não salva a outra peça. Seu cavalo esconde o bispo, que mira a torre de b7.",
+            "voz": "945ca29ab569",
+            "cenas": [
+              {
+                "em": "Xeque",
+                "casas": ["g8"],
+                "aponta": "g8",
+                "humor": "pensando",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "cavalo",
+                "casas": ["e4"],
+                "aponta": "e4"
+              },
+              {
+                "em": "bispo",
+                "casas": ["g2"],
+                "aponta": "g2"
+              },
+              {
+                "em": "b7",
+                "casas": ["b7"],
+                "aponta": "b7",
+                "nome": "b7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Dê xeque com o cavalo.",
+          "voz": "f65863e8fcf8",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["e4"],
+              "aponta": "e4"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O cavalo sai de e4 e abre a diagonal do bispo. Escolha o salto que dá xeque no rei em g8.",
+          "voz": "5202eb7f6d79",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["e4", "f6"],
+              "seta": "e4f6",
+              "aponta": "f6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! O rei foge do cavalo e o bispo captura a torre.",
+          "voz": "de2d8b1b084b",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "r3k3/pp3ppp/8/8/4B3/8/PPP2PPP/4R1K1 w - - 0 1",
       "instruction": "Xeque descoberto. Agora a peça escondida ataca o rei. Enquanto a torre dá xeque, o bispo fica livre para capturar o que quiser. Capture o peão de b7 e mire a torre do canto.",
       "expected": ["e4b7"],
       "hint": "O bispo sai da coluna e, e a torre dá xeque sozinha. Aproveite e capture em b7.",
-      "success": "Xeque da torre e ataque do bispo: a torre de a8 não escapa."
+      "success": "Xeque da torre e ataque do bispo: a torre de a8 não escapa.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Xeque descoberto. Agora a peça escondida ataca o rei. Enquanto a torre dá xeque, o bispo fica livre para capturar o que quiser.",
+            "voz": "43617fdf91aa",
+            "cenas": [
+              {
+                "em": "Xeque",
+                "casas": ["e8"],
+                "aponta": "e8",
+                "humor": "pensando",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "torre",
+                "casas": ["e1"],
+                "aponta": "e1"
+              },
+              {
+                "em": "bispo",
+                "casas": ["e4"],
+                "aponta": "e4"
+              },
+              {
+                "em": "quiser",
+                "mover": "e4b7",
+                "aponta": "b7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture o peão de b7 e mire a torre do canto.",
+          "voz": "9d287fbce406",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "O bispo sai da coluna e, e a torre dá xeque sozinha. Aproveite e capture em b7.",
+          "voz": "f7d0b1605411",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["e4", "b7"],
+              "seta": "e4b7",
+              "aponta": "b7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque da torre e ataque do bispo: a torre de a8 não escapa.",
+          "voz": "e8bb58533795",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4k3/pp3ppp/8/2q1N3/8/3P3B/PPP2PPP/4R1K1 w - - 0 1",
       "instruction": "Xeque descoberto que ganha a dama. O cavalo pode ir a qualquer casa, porque as Pretas precisam responder ao xeque da torre. Leve o cavalo a d7, de onde ele ataca a dama de c5.",
       "expected": ["e5d7"],
       "hint": "A torre dá xeque assim que o cavalo sai. Escolha o salto que ataca a dama: d7, com o apoio do bispo.",
-      "success": "Lindo! O rei cuida do xeque e o cavalo captura a dama."
+      "success": "Lindo! O rei cuida do xeque e o cavalo captura a dama.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Xeque descoberto que ganha a dama. O cavalo pode ir a qualquer casa, porque as Pretas precisam responder ao xeque da torre.",
+            "voz": "8574508370e1",
+            "cenas": [
+              {
+                "em": "Xeque",
+                "casas": ["e8"],
+                "aponta": "e8",
+                "humor": "pensando",
+                "pip": "b3"
+              },
+              {
+                "em": "cavalo",
+                "casas": ["e5"],
+                "aponta": "e5"
+              },
+              {
+                "em": "torre",
+                "casas": ["e1"],
+                "aponta": "d7",
+                "mover": "e5d7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve o cavalo a d7, de onde ele ataca a dama de c5.",
+          "voz": "42b9bd951622",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["e5"],
+              "aponta": "e5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A torre dá xeque assim que o cavalo sai. Escolha o salto que ataca a dama: d7, com o apoio do bispo.",
+          "voz": "438abd55b2f1",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["e5", "d7"],
+              "seta": "e5d7",
+              "aponta": "d7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Lindo! O rei cuida do xeque e o cavalo captura a dama.",
+          "voz": "c05f918a5321",
+          "cenas": [
+            {
+              "em": "Lindo",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 0 5",
       "instruction": "Uma armadilha de abertura. Nesta posição da Defesa Petrov, a dama branca está atrás do cavalo, na coluna do rei preto. Tire o cavalo com xeque descoberto e ataque a dama de d8.",
       "expected": ["e5c6"],
       "hint": "A dama dá xeque quando o cavalo sai. De qual casa o cavalo ataca a dama preta? Olhe c6.",
-      "success": "Caiu na armadilha! As Pretas tapam o xeque e o cavalo captura a dama."
+      "success": "Caiu na armadilha! As Pretas tapam o xeque e o cavalo captura a dama.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Uma armadilha de abertura. Nesta posição da Defesa Petrov, a dama branca está atrás do cavalo, na coluna do rei preto.",
+            "voz": "362aafe548ff",
+            "cenas": [
+              {
+                "em": "Uma",
+                "pip": "b3"
+              },
+              {
+                "em": "dama",
+                "casas": ["e2"],
+                "aponta": "e2"
+              },
+              {
+                "em": "cavalo",
+                "casas": ["e5", "b1"],
+                "aponta": "e5"
+              },
+              {
+                "em": "rei",
+                "casas": ["e8"],
+                "aponta": "e8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Tire o cavalo com xeque descoberto e ataque a dama de d8.",
+          "voz": "5162b0f7e3fc",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["e5"],
+              "aponta": "e5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A dama dá xeque quando o cavalo sai. De qual casa o cavalo ataca a dama preta? Olhe c6.",
+          "voz": "a77a8ee70253",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["e5", "c6"],
+              "seta": "e5c6",
+              "aponta": "c6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Caiu na armadilha! As Pretas tapam o xeque e o cavalo captura a dama.",
+          "voz": "5f0e32e52c41",
+          "cenas": [
+            {
+              "em": "Caiu",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

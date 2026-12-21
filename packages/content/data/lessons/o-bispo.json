@@ -9,35 +9,335 @@
       "instruction": "O bispo anda na diagonal. Quantas casas quiser, sempre em diagonal. Leve o bispo de c1 para g5.",
       "expected": ["c1g5"],
       "hint": "Siga a diagonal a partir de c1: d2, e3, f4 e, por fim, g5.",
-      "success": "Isso! O bispo desliza pela diagonal."
+      "success": "Isso! O bispo desliza pela diagonal.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "O bispo anda na diagonal. Quantas casas quiser, sempre em diagonal.",
+            "voz": "becf2e6286b3",
+            "cenas": [
+              {
+                "em": "O",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "bispo",
+                "casas": ["c1"],
+                "aponta": "c1"
+              },
+              {
+                "em": "diagonal",
+                "seta": "c1g5",
+                "casas": ["g5"],
+                "aponta": "g5"
+              },
+              {
+                "em": "diagonal.",
+                "seta": "c1g5",
+                "casas": ["g5"],
+                "aponta": "g5",
+                "mover": "c1g5"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve o bispo de c1 para g5.",
+          "voz": "ef05d449e71b",
+          "cenas": [
+            {
+              "em": "bispo",
+              "casas": ["c1"],
+              "aponta": "c1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Siga a diagonal a partir de c1: d2, e3, f4 e, por fim, g5.",
+          "voz": "323ae18f28cd",
+          "cenas": [
+            {
+              "em": "Siga",
+              "casas": ["c1", "g5"],
+              "seta": "c1g5",
+              "aponta": "g5"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! O bispo desliza pela diagonal.",
+          "voz": "79bf964ab15d",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/6k1/8/8/5p2/8/8/2B1K3 w - - 0 1",
       "instruction": "O bispo captura na diagonal. Ele toma a peça adversária que estiver na diagonal dele e fica na casa dela. Capture o peão preto em f4.",
       "expected": ["c1f4"],
       "hint": "O peão está na diagonal do bispo: de c1, passe por d2 e e3 até f4.",
-      "success": "Capturou! O bispo alcança longe pela diagonal."
+      "success": "Capturou! O bispo alcança longe pela diagonal.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "O bispo captura na diagonal. Ele toma a peça adversária que estiver na diagonal dele e fica na casa dela.",
+            "voz": "237515dbf884",
+            "cenas": [
+              {
+                "em": "O",
+                "pip": "b3"
+              },
+              {
+                "em": "bispo",
+                "casas": ["c1"],
+                "aponta": "c1"
+              },
+              {
+                "em": "diagonal",
+                "seta": "c1f4",
+                "casas": ["f4"],
+                "aponta": "f4"
+              },
+              {
+                "em": "diagonal ",
+                "seta": "c1f4",
+                "casas": ["f4"],
+                "aponta": "f4"
+              },
+              {
+                "em": "dela",
+                "mover": "c1f4",
+                "aponta": "f4"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture o peão preto em f4.",
+          "voz": "ed3d7a1dfc3f",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "O peão está na diagonal do bispo: de c1, passe por d2 e e3 até f4.",
+          "voz": "0aa8772379dd",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["c1", "f4"],
+              "seta": "c1f4",
+              "aponta": "f4"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Capturou! O bispo alcança longe pela diagonal.",
+          "voz": "455050597095",
+          "cenas": [
+            {
+              "em": "Capturou",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/6k1/8/1p6/8/8/6PP/2B1KB2 w - - 0 1",
       "instruction": "Um bispo para cada cor. O bispo que nasce em casa clara nunca pisa nas escuras, e o outro é o contrário. O peão preto em b5 está em casa clara: capture com o bispo de f1.",
       "expected": ["f1b5"],
       "hint": "Só o bispo das casas claras chega em b5. Ele sai de f1.",
-      "success": "Isso! Cada bispo cuida das casas de uma cor."
+      "success": "Isso! Cada bispo cuida das casas de uma cor.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Um bispo para cada cor. O bispo que nasce em casa clara nunca pisa nas escuras, e o outro é o contrário.",
+            "voz": "ae328e13d44d",
+            "cenas": [
+              {
+                "em": "Um",
+                "pip": "b3"
+              },
+              {
+                "em": "bispo",
+                "casas": ["c1", "f1"],
+                "aponta": "c1"
+              },
+              {
+                "em": "contrário",
+                "mover": "f1b5",
+                "aponta": "b5"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "O peão preto em b5 está em casa clara: capture com o bispo de f1.",
+          "voz": "85a1b6fd53ba",
+          "cenas": [
+            {
+              "em": "bispo",
+              "casas": ["f1"],
+              "aponta": "f1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Só o bispo das casas claras chega em b5. Ele sai de f1.",
+          "voz": "3b1f91840195",
+          "cenas": [
+            {
+              "em": "Só",
+              "casas": ["f1", "b5"],
+              "seta": "f1b5",
+              "aponta": "b5"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! Cada bispo cuida das casas de uma cor.",
+          "voz": "db8286dbea64",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/6k1/8/8/8/8/1P1P4/2B1K3 w - - 0 1",
       "instruction": "O bispo não salta. Preso atrás dos próprios peões, ele não tem lance. Avance o peão de d2 e abra a diagonal para o bispo sair.",
       "expected": ["d2d3", "d2d4"],
       "hint": "Quem anda agora é o peão de d2. Assim a diagonal do bispo fica livre.",
-      "success": "Diagonal aberta! Agora o bispo tem por onde sair."
+      "success": "Diagonal aberta! Agora o bispo tem por onde sair.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "O bispo não salta. Preso atrás dos próprios peões, ele não tem lance.",
+            "voz": "b4cbe10586c0",
+            "cenas": [
+              {
+                "em": "O",
+                "pip": "b3"
+              },
+              {
+                "em": "bispo",
+                "casas": ["c1"],
+                "aponta": "c1"
+              },
+              {
+                "em": "peões",
+                "casas": ["b2", "d2"],
+                "aponta": "b2"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Avance o peão de d2 e abra a diagonal para o bispo sair.",
+          "voz": "de18e16e532a",
+          "cenas": [
+            {
+              "em": "peão",
+              "casas": ["d2"],
+              "aponta": "d2"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Quem anda agora é o peão de d2. Assim a diagonal do bispo fica livre.",
+          "voz": "1dd2f26d3b74",
+          "cenas": [
+            {
+              "em": "Quem",
+              "casas": ["d2", "d3"],
+              "seta": "d2d3",
+              "aponta": "d3"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Diagonal aberta! Agora o bispo tem por onde sair.",
+          "voz": "b6c81bff0dc0",
+          "cenas": [
+            {
+              "em": "Diagonal",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "r5k1/5ppp/8/8/8/5B2/5PPP/6K1 w - - 0 1",
       "instruction": "De ponta a ponta. A diagonal longa atravessa o tabuleiro inteiro, e o bispo chega ao outro canto num lance só. Capture a torre em a8.",
       "expected": ["f3a8"],
       "hint": "A torre está no fim da diagonal do bispo: de f3 até a8.",
-      "success": "Que alcance! De longe, o bispo capturou a torre."
+      "success": "Que alcance! De longe, o bispo capturou a torre.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "De ponta a ponta. A diagonal longa atravessa o tabuleiro inteiro, e o bispo chega ao outro canto num lance só.",
+            "voz": "1cad1ce92d53",
+            "cenas": [
+              {
+                "em": "De",
+                "pip": "b3"
+              },
+              {
+                "em": "diagonal",
+                "seta": "f3a8",
+                "casas": ["a8"],
+                "aponta": "a8"
+              },
+              {
+                "em": "bispo",
+                "casas": ["f3"],
+                "aponta": "f3"
+              },
+              {
+                "em": "só",
+                "mover": "f3a8",
+                "aponta": "a8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture a torre em a8.",
+          "voz": "290ec429a3ef",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "A torre está no fim da diagonal do bispo: de f3 até a8.",
+          "voz": "816adf7c7e4f",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["f3", "a8"],
+              "seta": "f3a8",
+              "aponta": "a8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Que alcance! De longe, o bispo capturou a torre.",
+          "voz": "bdf3a23a8cfe",
+          "cenas": [
+            {
+              "em": "Que",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

@@ -9,42 +9,434 @@
       "instruction": "A torre faz uma cerca. Sozinha a torre não dá mate, mas ela corta o tabuleiro. Na fila 4, ela impede o rei preto de descer. Leve a torre a a4.",
       "expected": ["a1a4"],
       "hint": "O rei preto está na fila 5. A torre fecha a fila logo abaixo dele, a fila 4.",
-      "success": "Boa! O rei preto ficou preso da fila 5 para cima."
+      "success": "Boa! O rei preto ficou preso da fila 5 para cima.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "A torre faz uma cerca. Sozinha a torre não dá mate, mas ela corta o tabuleiro. Na fila 4, ela impede o rei preto de descer.",
+            "voz": "76606e73cc71",
+            "cenas": [
+              {
+                "em": "A",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "torre",
+                "casas": ["a1"],
+                "aponta": "a1"
+              },
+              {
+                "em": "rei",
+                "casas": ["e5"],
+                "aponta": "e5"
+              },
+              {
+                "em": "descer",
+                "mover": "a1a4",
+                "aponta": "a4"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve a torre a a4.",
+          "voz": "2f1fd25449f9",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["a1"],
+              "aponta": "a1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O rei preto está na fila 5. A torre fecha a fila logo abaixo dele, a fila 4.",
+          "voz": "81b7cdd920ed",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["a1", "a4"],
+              "seta": "a1a4",
+              "aponta": "a4"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Boa! O rei preto ficou preso da fila 5 para cima.",
+          "voz": "92db731775d4",
+          "cenas": [
+            {
+              "em": "Boa",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/8/8/4k3/R7/4K3/8/8 w - - 0 1",
       "instruction": "Xeque na oposição. Quando os reis ficam frente a frente, o seu rei tira as casas da frente. Um xeque de lado, com a torre, obriga o rei preto a recuar uma fila. Dê xeque em a5.",
       "expected": ["a4a5"],
       "hint": "Os reis estão frente a frente na coluna e. A torre sobe uma casa e dá xeque pela fila 5.",
-      "success": "Isso! O rei recuou e a cerca subiu para a fila 5."
+      "success": "Isso! O rei recuou e a cerca subiu para a fila 5.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Xeque na oposição. Quando os reis ficam frente a frente, o seu rei tira as casas da frente. Um xeque de lado, com a torre, obriga o rei preto a recuar uma fila.",
+            "voz": "c40482ba4884",
+            "cenas": [
+              {
+                "em": "Xeque",
+                "casas": ["e5"],
+                "aponta": "e5",
+                "humor": "pensando",
+                "pip": "b3"
+              },
+              {
+                "em": "rei ",
+                "casas": ["e3"],
+                "aponta": "e3"
+              },
+              {
+                "em": "torre",
+                "casas": ["a4"],
+                "aponta": "a4"
+              },
+              {
+                "em": "rei p",
+                "casas": ["e5"],
+                "aponta": "e5"
+              },
+              {
+                "em": "fila",
+                "mover": "a4a5",
+                "aponta": "a5"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Dê xeque em a5.",
+          "voz": "552fa69ad8b0",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "Os reis estão frente a frente na coluna e. A torre sobe uma casa e dá xeque pela fila 5.",
+          "voz": "3ba8f779bc28",
+          "cenas": [
+            {
+              "em": "Os",
+              "casas": ["a4", "a5"],
+              "seta": "a4a5",
+              "aponta": "a5"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! O rei recuou e a cerca subiu para a fila 5.",
+          "voz": "8e60a9f2b0f9",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/8/3k4/R7/8/4K3/8/8 w - - 2 2",
       "instruction": "Traga o rei. A torre segura a cerca, mas quem empurra é o rei. Ele precisa subir para ficar de novo frente a frente com o rei preto. Avance o rei para a fila 4.",
       "expected": ["e3e4", "e3d4"],
       "hint": "A torre fica onde está. O rei sobe uma fila: e4 ou d4.",
-      "success": "Boa! Rei e torre trabalham juntos: um cerca, o outro empurra."
+      "success": "Boa! Rei e torre trabalham juntos: um cerca, o outro empurra.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Traga o rei. A torre segura a cerca, mas quem empurra é o rei. Ele precisa subir para ficar de novo frente a frente com o rei preto.",
+            "voz": "e21c839d084f",
+            "cenas": [
+              {
+                "em": "Traga",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["e3"],
+                "aponta": "e3"
+              },
+              {
+                "em": "torre",
+                "casas": ["a5"],
+                "aponta": "a5"
+              },
+              {
+                "em": "rei ",
+                "casas": ["d6"],
+                "aponta": "d6"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Avance o rei para a fila 4.",
+          "voz": "a883c2d814e3",
+          "cenas": [
+            {
+              "em": "rei",
+              "casas": ["e3"],
+              "aponta": "e3"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A torre fica onde está. O rei sobe uma fila: e4 ou d4.",
+          "voz": "b03782dfce4c",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["e3", "e4"],
+              "seta": "e3e4",
+              "aponta": "e4"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Boa! Rei e torre trabalham juntos: um cerca, o outro empurra.",
+          "voz": "1168f5d96e2a",
+          "cenas": [
+            {
+              "em": "Boa",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/R7/5K2/8/8/8/8/8 w - - 0 1",
       "instruction": "O lance de espera. Você quer os reis frente a frente com as Pretas na vez, mas agora quem joga é você. Passe a vez: mexa a torre na sétima fila, sem soltar a cerca. Jogue Tb7.",
       "expected": ["a7b7", "a7c7", "a7d7", "a7e7"],
       "hint": "Mantenha a torre na sétima fila e longe do rei. Uma casa para o lado, em b7, já serve.",
-      "success": "Lance de espera! Agora as Pretas são obrigadas a jogar, e todo lance ajuda você."
+      "success": "Lance de espera! Agora as Pretas são obrigadas a jogar, e todo lance ajuda você.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "O lance de espera. Você quer os reis frente a frente com as Pretas na vez, mas agora quem joga é você. Passe a vez: mexa a torre na sétima fila, sem soltar a cerca.",
+            "voz": "dc599ad9002e",
+            "cenas": [
+              {
+                "em": "O",
+                "pip": "b3"
+              },
+              {
+                "em": "torre",
+                "casas": ["a7"],
+                "aponta": "a7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Jogue Tb7.",
+          "voz": "2e10ff03c010",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "Mantenha a torre na sétima fila e longe do rei. Uma casa para o lado, em b7, já serve.",
+          "voz": "2af8a82267ee",
+          "cenas": [
+            {
+              "em": "Mantenha",
+              "casas": ["a7", "b7"],
+              "seta": "a7b7",
+              "aponta": "b7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Lance de espera! Agora as Pretas são obrigadas a jogar, e todo lance ajuda você.",
+          "voz": "7d61af361e19",
+          "cenas": [
+            {
+              "em": "Lance",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "7k/1R6/5K2/8/8/8/8/8 w - - 2 2",
       "instruction": "Rei no canto: cuidado. O rei preto foi para h8. Se a torre chegar perto demais, em g7, ele fica sem lance e é empate por afogamento. Leve o rei a g6: as Pretas terão só um lance, de volta para g8.",
       "expected": ["f6g6"],
       "hint": "O rei branco vai para a coluna g, na sexta fila, e deixa a casa g8 livre para o rei preto.",
-      "success": "Certo! O rei preto tem um único lance, e ele entra direto no mate."
+      "success": "Certo! O rei preto tem um único lance, e ele entra direto no mate.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Rei no canto: cuidado. O rei preto foi para h8. Se a torre chegar perto demais, em g7, ele fica sem lance e é empate por afogamento.",
+            "voz": "5f0898f0d43f",
+            "cenas": [
+              {
+                "em": "Rei",
+                "casas": ["f6"],
+                "aponta": "f6",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["h8"],
+                "aponta": "h8"
+              },
+              {
+                "em": "h8",
+                "casas": ["h8"],
+                "aponta": "h8",
+                "nome": "h8"
+              },
+              {
+                "em": "torre",
+                "casas": ["b7"],
+                "aponta": "b7"
+              },
+              {
+                "em": "g7",
+                "casas": ["g7"],
+                "aponta": "g7",
+                "nome": "g7"
+              },
+              {
+                "em": "afogamento",
+                "mover": "f6g6",
+                "aponta": "g6"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve o rei a g6: as Pretas terão só um lance, de volta para g8.",
+          "voz": "377a85d65f49",
+          "cenas": [
+            {
+              "em": "rei",
+              "casas": ["f6"],
+              "aponta": "f6"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O rei branco vai para a coluna g, na sexta fila, e deixa a casa g8 livre para o rei preto.",
+          "voz": "bc8aef56af93",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["f6", "g6"],
+              "seta": "f6g6",
+              "aponta": "g6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Certo! O rei preto tem um único lance, e ele entra direto no mate.",
+          "voz": "57b4befc7d8a",
+          "cenas": [
+            {
+              "em": "Certo",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/1R6/6K1/8/8/8/8/8 w - - 4 3",
       "instruction": "Mate na última fila. Os reis estão frente a frente: o seu rei vigia f7, g7 e h7. Falta só o xeque na oitava fila. Leve a torre a b8 e dê o mate.",
       "expected": ["b7b8"],
       "hint": "A torre sobe uma casa, de b7 para b8, e dá xeque pela última fila.",
-      "success": "Xeque-mate! Cerca, oposição, espera e mate: essa é a receita da torre."
+      "success": "Xeque-mate! Cerca, oposição, espera e mate: essa é a receita da torre.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Mate na última fila. Os reis estão frente a frente: o seu rei vigia f7, g7 e h7. Falta só o xeque na oitava fila.",
+            "voz": "a8d20ad43d46",
+            "cenas": [
+              {
+                "em": "Mate",
+                "pip": "b3"
+              },
+              {
+                "em": "rei ",
+                "casas": ["g6"],
+                "aponta": "g6"
+              },
+              {
+                "em": "f7",
+                "casas": ["f7"],
+                "aponta": "f7",
+                "nome": "f7"
+              },
+              {
+                "em": "g7",
+                "casas": ["g7"],
+                "aponta": "g7",
+                "nome": "g7"
+              },
+              {
+                "em": "h7",
+                "casas": ["h7"],
+                "aponta": "h7",
+                "nome": "h7"
+              },
+              {
+                "em": "xeque",
+                "casas": ["g8"],
+                "aponta": "g8",
+                "humor": "pensando"
+              },
+              {
+                "em": "fila.",
+                "mover": "b7b8",
+                "aponta": "b8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve a torre a b8 e dê o mate.",
+          "voz": "e0441e4d73db",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["b7"],
+              "aponta": "b7"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A torre sobe uma casa, de b7 para b8, e dá xeque pela última fila.",
+          "voz": "86ed5d88ffd4",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["b7", "b8"],
+              "seta": "b7b8",
+              "aponta": "b8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque-mate! Cerca, oposição, espera e mate: essa é a receita da torre.",
+          "voz": "7ad805cbba83",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

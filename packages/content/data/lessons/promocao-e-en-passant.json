@@ -9,42 +9,401 @@
       "instruction": "Promoção é prêmio. O peão que atravessa o tabuleiro vira dama, torre, bispo ou cavalo, à sua escolha. Avance o peão de b7 para b8 e escolha a dama.",
       "expected": ["b7b8q"],
       "hint": "Um passo à frente, de b7 para b8, e depois toque em Dama.",
-      "success": "Dama nova! Um peão que chega ao fim vale uma partida."
+      "success": "Dama nova! Um peão que chega ao fim vale uma partida.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Promoção é prêmio. O peão que atravessa o tabuleiro vira dama, torre, bispo ou cavalo, à sua escolha.",
+            "voz": "95801ec2cb21",
+            "cenas": [
+              {
+                "em": "Promoção",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "peão",
+                "casas": ["b7"],
+                "aponta": "b7"
+              },
+              {
+                "em": "escolha",
+                "mover": "b7b8",
+                "aponta": "b8",
+                "vira": "b8Q"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Avance o peão de b7 para b8 e escolha a dama.",
+          "voz": "4c21bf7d8df5",
+          "cenas": [
+            {
+              "em": "peão",
+              "casas": ["b7"],
+              "aponta": "b7"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Um passo à frente, de b7 para b8, e depois toque em Dama.",
+          "voz": "af67709b3850",
+          "cenas": [
+            {
+              "em": "Um",
+              "casas": ["b7", "b8"],
+              "seta": "b7b8",
+              "aponta": "b8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Dama nova! Um peão que chega ao fim vale uma partida.",
+          "voz": "52f6e3c569c3",
+          "cenas": [
+            {
+              "em": "Dama",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "3r4/4P3/8/8/8/8/6k1/4K3 w - - 0 1",
       "instruction": "Promoção com captura. O peão também captura na diagonal ao chegar à última fileira, e promove do mesmo jeito. Capture a torre preta em d8 e escolha a dama.",
       "expected": ["e7d8q"],
       "hint": "De e7, o peão captura na diagonal em d8. Depois toque em Dama.",
-      "success": "Dois ganhos num lance: a torre saiu e a dama entrou."
+      "success": "Dois ganhos num lance: a torre saiu e a dama entrou.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Promoção com captura. O peão também captura na diagonal ao chegar à última fileira, e promove do mesmo jeito.",
+            "voz": "c479913d8117",
+            "cenas": [
+              {
+                "em": "Promoção",
+                "pip": "b3"
+              },
+              {
+                "em": "peão",
+                "casas": ["e7"],
+                "aponta": "e7"
+              },
+              {
+                "em": "diagonal",
+                "seta": "e7d8",
+                "casas": ["d8"],
+                "aponta": "d8"
+              },
+              {
+                "em": "fileira",
+                "fileira": "8"
+              },
+              {
+                "em": "jeito",
+                "mover": "e7d8",
+                "aponta": "d8",
+                "vira": "d8Q"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture a torre preta em d8 e escolha a dama.",
+          "voz": "553c370b6a4f",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "De e7, o peão captura na diagonal em d8. Depois toque em Dama.",
+          "voz": "4b49a25ec946",
+          "cenas": [
+            {
+              "em": "De",
+              "casas": ["e7", "d8"],
+              "seta": "e7d8",
+              "aponta": "d8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Dois ganhos num lance: a torre saiu e a dama entrou.",
+          "voz": "b22504b1fb34",
+          "cenas": [
+            {
+              "em": "Dois",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/4P1pp/8/8/8/8/8/4K3 w - - 0 1",
       "instruction": "Promoção que dá mate. A dama nova já entra jogando. Em e8 ela cobre a fileira e a diagonal ao mesmo tempo. Avance o peão e escolha a dama.",
       "expected": ["e7e8q"],
       "hint": "A torre não bastaria aqui: sobraria a casa f7. Escolha a dama.",
-      "success": "Xeque-mate! A dama já nasceu vencendo."
+      "success": "Xeque-mate! A dama já nasceu vencendo.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Promoção que dá mate. A dama nova já entra jogando. Em e8 ela cobre a fileira e a diagonal ao mesmo tempo.",
+            "voz": "98bcc6fa7729",
+            "cenas": [
+              {
+                "em": "Promoção",
+                "pip": "b3"
+              },
+              {
+                "em": "e8",
+                "casas": ["e8"],
+                "aponta": "e8",
+                "nome": "e8"
+              },
+              {
+                "em": "diagonal",
+                "seta": "e7e8",
+                "casas": ["e8"],
+                "aponta": "e8"
+              },
+              {
+                "em": "tempo",
+                "mover": "e7e8",
+                "aponta": "e8",
+                "vira": "e8Q"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Avance o peão e escolha a dama.",
+          "voz": "36c78ccf3656",
+          "cenas": [
+            {
+              "em": "peão",
+              "casas": ["e7"],
+              "aponta": "e7"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A torre não bastaria aqui: sobraria a casa f7. Escolha a dama.",
+          "voz": "53b29b48f9d4",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["e7", "e8"],
+              "seta": "e7e8",
+              "aponta": "e8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque-mate! A dama já nasceu vencendo.",
+          "voz": "d852819319c3",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/3q1P1k/8/8/8/8/6PP/6K1 w - - 0 1",
       "instruction": "Nem sempre a dama. Às vezes o cavalo vale mais: ele nasce dando xeque e atacando a dama preta ao mesmo tempo. Avance o peão a f8 e escolha o cavalo.",
       "expected": ["f7f8n"],
       "hint": "Em f8, só o cavalo ataca o rei e a dama juntos. Toque em Cavalo.",
-      "success": "Garfo de recém-nascido! Xeque no rei e a dama preta cai."
+      "success": "Garfo de recém-nascido! Xeque no rei e a dama preta cai.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Nem sempre a dama. Às vezes o cavalo vale mais: ele nasce dando xeque e atacando a dama preta ao mesmo tempo.",
+            "voz": "dac72db334f3",
+            "cenas": [
+              {
+                "em": "Nem",
+                "pip": "b3"
+              },
+              {
+                "em": "xeque",
+                "casas": ["h7"],
+                "aponta": "h7",
+                "humor": "pensando"
+              },
+              {
+                "em": "dama ",
+                "casas": ["d7"],
+                "aponta": "d7"
+              },
+              {
+                "em": "tempo",
+                "mover": "f7f8",
+                "aponta": "f8",
+                "vira": "f8N"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Avance o peão a f8 e escolha o cavalo.",
+          "voz": "5e15eea0ff8b",
+          "cenas": [
+            {
+              "em": "peão",
+              "casas": ["f7"],
+              "aponta": "f7"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Em f8, só o cavalo ataca o rei e a dama juntos. Toque em Cavalo.",
+          "voz": "5549c4e7583a",
+          "cenas": [
+            {
+              "em": "Em",
+              "casas": ["f7", "f8"],
+              "seta": "f7f8",
+              "aponta": "f8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Garfo de recém-nascido! Xeque no rei e a dama preta cai.",
+          "voz": "c07d0e89864c",
+          "cenas": [
+            {
+              "em": "Garfo",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2",
       "instruction": "A captura en passant. O peão preto acabou de andar duas casas e parou ao lado do seu. Você pode capturá-lo como se ele tivesse andado só uma: leve o peão de e5 para d6.",
       "expected": ["e5d6"],
       "hint": "O seu peão vai na diagonal para d6, a casa por onde o peão preto passou.",
-      "success": "En passant! O peão preto saiu do tabuleiro mesmo sem estar em d6."
+      "success": "En passant! O peão preto saiu do tabuleiro mesmo sem estar em d6.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "A captura en passant. O peão preto acabou de andar duas casas e parou ao lado do seu.",
+            "voz": "6633bf75f959",
+            "cenas": [
+              {
+                "em": "A",
+                "pip": "b3"
+              },
+              {
+                "em": "peão",
+                "casas": ["d5"],
+                "aponta": "d5"
+              },
+              {
+                "em": "seu",
+                "mover": "e5d6",
+                "aponta": "d6"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Você pode capturá-lo como se ele tivesse andado só uma: leve o peão de e5 para d6.",
+          "voz": "b63f25980dec",
+          "cenas": [
+            {
+              "em": "peão",
+              "casas": ["e5"],
+              "aponta": "e5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O seu peão vai na diagonal para d6, a casa por onde o peão preto passou.",
+          "voz": "b25701b337ae",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["e5", "d6"],
+              "seta": "e5d6",
+              "aponta": "d6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "En passant! O peão preto saiu do tabuleiro mesmo sem estar em d6.",
+          "voz": "95234515e6f2",
+          "cenas": [
+            {
+              "em": "En",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4k3/8/8/4Pp2/8/8/8/4K3 w - f6 0 2",
       "instruction": "Vale só na resposta. O direito ao en passant dura um lance: se você jogar outra coisa, ele acaba. O peão preto pulou para f5 agora: capture de passagem em f6.",
       "expected": ["e5f6"],
       "hint": "O seu peão vai de e5 para f6, na diagonal, atrás do peão preto.",
-      "success": "Isso! En passant se captura na hora, logo depois do salto duplo."
+      "success": "Isso! En passant se captura na hora, logo depois do salto duplo.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Vale só na resposta. O direito ao en passant dura um lance: se você jogar outra coisa, ele acaba.",
+            "voz": "da4a7d1816fb",
+            "cenas": [
+              {
+                "em": "Vale",
+                "pip": "b3"
+              },
+              {
+                "em": "acaba",
+                "mover": "e5f6",
+                "aponta": "f6"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "O peão preto pulou para f5 agora: capture de passagem em f6.",
+          "voz": "22ca3dd07b07",
+          "cenas": [
+            {
+              "em": "peão",
+              "casas": ["e5"],
+              "aponta": "e5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O seu peão vai de e5 para f6, na diagonal, atrás do peão preto.",
+          "voz": "b3c09e22ede9",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["e5", "f6"],
+              "seta": "e5f6",
+              "aponta": "f6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! En passant se captura na hora, logo depois do salto duplo.",
+          "voz": "949272d73109",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

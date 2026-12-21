@@ -9,35 +9,362 @@
       "instruction": "A um salto de cavalo. Para cercar o rei sem dar xeque, ponha a dama a um salto de cavalo dele. Ela fecha uma fila e uma coluna de uma vez. Leve a dama a g4.",
       "expected": ["g1g4"],
       "hint": "O rei está em e5. Conte como um cavalo: duas casas para o lado e uma para baixo dão g4.",
-      "success": "Boa! A dama fez uma cerca: o rei preto não passa da fila 4 nem da coluna g."
+      "success": "Boa! A dama fez uma cerca: o rei preto não passa da fila 4 nem da coluna g.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "A um salto de cavalo. Para cercar o rei sem dar xeque, ponha a dama a um salto de cavalo dele. Ela fecha uma fila e uma coluna de uma vez.",
+            "voz": "7c9a35a6866b",
+            "cenas": [
+              {
+                "em": "A",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "rei",
+                "casas": ["b2"],
+                "aponta": "b2"
+              },
+              {
+                "em": "xeque",
+                "casas": ["e5"],
+                "aponta": "e5",
+                "humor": "pensando"
+              },
+              {
+                "em": "dama",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "vez",
+                "mover": "g1g4",
+                "aponta": "g4"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve a dama a g4.",
+          "voz": "aa249ad81adb",
+          "cenas": [
+            {
+              "em": "dama",
+              "casas": ["g1"],
+              "aponta": "g1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O rei está em e5. Conte como um cavalo: duas casas para o lado e uma para baixo dão g4.",
+          "voz": "964c2fad264c",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["g1", "g4"],
+              "seta": "g1g4",
+              "aponta": "g4"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Boa! A dama fez uma cerca: o rei preto não passa da fila 4 nem da coluna g.",
+          "voz": "ef2d7c8b4e20",
+          "cenas": [
+            {
+              "em": "Boa",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/8/8/3k4/6Q1/8/1K6/8 w - - 2 2",
       "instruction": "Siga o rei como uma sombra. O rei andou, e a cerca precisa andar junto. Mantenha a dama a um salto de cavalo dele e a caixa fica menor a cada lance. Leve a dama a f4.",
       "expected": ["g4f4"],
       "hint": "O rei foi para d5. O salto de cavalo a partir dele, do seu lado, cai em f4.",
-      "success": "Isso! A cada passo do rei, a dama aperta a cerca um pouco mais."
+      "success": "Isso! A cada passo do rei, a dama aperta a cerca um pouco mais.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Siga o rei como uma sombra. O rei andou, e a cerca precisa andar junto. Mantenha a dama a um salto de cavalo dele e a caixa fica menor a cada lance.",
+            "voz": "cf47deb4a2af",
+            "cenas": [
+              {
+                "em": "Siga",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["b2"],
+                "aponta": "b2"
+              },
+              {
+                "em": "dama",
+                "casas": ["g4"],
+                "aponta": "g4"
+              },
+              {
+                "em": "lance",
+                "mover": "g4f4",
+                "aponta": "f4"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve a dama a f4.",
+          "voz": "29219405f422",
+          "cenas": [
+            {
+              "em": "dama",
+              "casas": ["g4"],
+              "aponta": "g4"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O rei foi para d5. O salto de cavalo a partir dele, do seu lado, cai em f4.",
+          "voz": "ea63c31880a0",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["g4", "f4"],
+              "seta": "g4f4",
+              "aponta": "f4"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! A cada passo do rei, a dama aperta a cerca um pouco mais.",
+          "voz": "5dde6f679e3b",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "7k/4Q3/8/5K2/8/8/8/8 w - - 0 1",
       "instruction": "Rei na borda: a dama para. A dama já prendeu o rei no canto. Se ela chegar mais perto, em f7, o rei fica sem lance e é empate por afogamento. Agora quem trabalha é o seu rei: leve-o a g6.",
       "expected": ["f5g6", "f5f6"],
       "hint": "Deixe a dama onde está. O rei sobe para a sexta fila, pertinho do canto: g6 ou f6.",
-      "success": "Perfeito! O rei preto ainda tem um lance, e o seu rei já apoia o mate."
+      "success": "Perfeito! O rei preto ainda tem um lance, e o seu rei já apoia o mate.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Rei na borda: a dama para. A dama já prendeu o rei no canto. Se ela chegar mais perto, em f7, o rei fica sem lance e é empate por afogamento.",
+            "voz": "9bb3e8c889ce",
+            "cenas": [
+              {
+                "em": "Rei",
+                "casas": ["f5"],
+                "aponta": "f5",
+                "pip": "b3"
+              },
+              {
+                "em": "dama",
+                "casas": ["e7"],
+                "aponta": "e7"
+              },
+              {
+                "em": "f7",
+                "casas": ["f7"],
+                "aponta": "f7",
+                "nome": "f7"
+              },
+              {
+                "em": "afogamento",
+                "mover": "f5g6",
+                "aponta": "g6"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Agora quem trabalha é o seu rei: leve-o a g6.",
+          "voz": "baaa4cbabacd",
+          "cenas": [
+            {
+              "em": "rei",
+              "casas": ["f5"],
+              "aponta": "f5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Deixe a dama onde está. O rei sobe para a sexta fila, pertinho do canto: g6 ou f6.",
+          "voz": "41588195728a",
+          "cenas": [
+            {
+              "em": "Deixe",
+              "casas": ["f5", "g6"],
+              "seta": "f5g6",
+              "aponta": "g6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Perfeito! O rei preto ainda tem um lance, e o seu rei já apoia o mate.",
+          "voz": "ac600c653fa7",
+          "cenas": [
+            {
+              "em": "Perfeito",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/4Q3/6K1/8/8/8/8/8 w - - 2 2",
       "instruction": "Mate com o apoio do rei. O rei preto só tinha esse lance. Agora a dama dá mate de dois jeitos: na última fila, ou em g7, colada ao rei preto e protegida pelo seu rei. Escolha um e dê o mate.",
       "expected": ["e7e8", "e7d8", "e7g7"],
       "hint": "A dama sobe para a oitava fila, em e8, ou entra em g7, onde o seu rei a protege.",
-      "success": "Xeque-mate! Dama e rei juntos resolvem: cercar, aproximar e finalizar."
+      "success": "Xeque-mate! Dama e rei juntos resolvem: cercar, aproximar e finalizar.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Mate com o apoio do rei. O rei preto só tinha esse lance. Agora a dama dá mate de dois jeitos: na última fila, ou em g7, colada ao rei preto e protegida pelo seu rei.",
+            "voz": "9ab93905a8ea",
+            "cenas": [
+              {
+                "em": "Mate",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["g6"],
+                "aponta": "g6"
+              },
+              {
+                "em": "rei ",
+                "casas": ["g8"],
+                "aponta": "g8"
+              },
+              {
+                "em": "dama",
+                "casas": ["e7"],
+                "aponta": "e7"
+              },
+              {
+                "em": "g7",
+                "casas": ["g7"],
+                "aponta": "g7",
+                "nome": "g7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Escolha um e dê o mate.",
+          "voz": "af85d7f8924e",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "A dama sobe para a oitava fila, em e8, ou entra em g7, onde o seu rei a protege.",
+          "voz": "9a4276dfb7e4",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["e7", "e8"],
+              "seta": "e7e8",
+              "aponta": "e8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque-mate! Dama e rei juntos resolvem: cercar, aproximar e finalizar.",
+          "voz": "439e0fbbbeca",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "k7/8/1K6/8/8/6Q1/8/8 w - - 0 1",
       "instruction": "Mate ou afogamento? O rei preto está no canto e o seu rei já vigia a7 e b7. Falta o xeque na última fila. Cuidado com Dc7: o rei ficaria sem lance e sem xeque, e seria empate. Dê o mate.",
       "expected": ["g3g8"],
       "hint": "Procure um xeque na oitava fila. A dama chega lá pela coluna g.",
-      "success": "Mate! Antes de cada lance, veja se o rei adversário ainda tem um lance ou está em xeque."
+      "success": "Mate! Antes de cada lance, veja se o rei adversário ainda tem um lance ou está em xeque.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Mate ou afogamento? O rei preto está no canto e o seu rei já vigia a7 e b7. Falta o xeque na última fila. Cuidado com Dc7: o rei ficaria sem lance e sem xeque, e seria empate.",
+            "voz": "45e3e5d96bfa",
+            "cenas": [
+              {
+                "em": "Mate",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["a8"],
+                "aponta": "a8"
+              },
+              {
+                "em": "rei j",
+                "casas": ["b6"],
+                "aponta": "b6"
+              },
+              {
+                "em": "a7",
+                "casas": ["a7"],
+                "aponta": "a7",
+                "nome": "a7"
+              },
+              {
+                "em": "b7",
+                "casas": ["b7"],
+                "aponta": "b7",
+                "nome": "b7"
+              },
+              {
+                "em": "xeque",
+                "casas": ["a8"],
+                "aponta": "a8",
+                "humor": "pensando"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Dê o mate.",
+          "voz": "63f8486089a2",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "Procure um xeque na oitava fila. A dama chega lá pela coluna g.",
+          "voz": "cfe0cf067c70",
+          "cenas": [
+            {
+              "em": "Procure",
+              "casas": ["g3", "g8"],
+              "seta": "g3g8",
+              "aponta": "g8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Mate! Antes de cada lance, veja se o rei adversário ainda tem um lance ou está em xeque.",
+          "voz": "22f25316ce55",
+          "cenas": [
+            {
+              "em": "Mate",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

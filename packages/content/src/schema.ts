@@ -3,6 +3,11 @@
  * arquivo é a porta do pacote para quem escreve ou importa conteúdo.
  */
 export {
+  AULA_LIMITS,
+  type AulaPasso,
+  AulaPassoSchema,
+  type Cena,
+  type Fala,
   LESSON_LIMITS,
   type Lesson,
   LessonSchema,

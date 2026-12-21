@@ -1,6 +1,248 @@
 {
   "components": {
     "schemas": {
+      "AulaCena": {
+        "additionalProperties": false,
+        "properties": {
+          "aponta": {
+            "pattern": "^[a-h][1-8]$",
+            "type": "string"
+          },
+          "casas": {
+            "items": {
+              "pattern": "^[a-h][1-8]$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "type": "array"
+          },
+          "coluna": {
+            "pattern": "^[a-h]$",
+            "type": "string"
+          },
+          "em": {
+            "maxLength": 40,
+            "minLength": 1,
+            "type": "string"
+          },
+          "fileira": {
+            "pattern": "^[1-8]$",
+            "type": "string"
+          },
+          "humor": {
+            "enum": [
+              "aceno",
+              "festa",
+              "pensando",
+              "nao"
+            ],
+            "type": "string"
+          },
+          "mover": {
+            "$ref": "#/components/schemas/Uci"
+          },
+          "nome": {
+            "pattern": "^[a-h][1-8]$",
+            "type": "string"
+          },
+          "pip": {
+            "pattern": "^[a-h][1-8]$",
+            "type": "string"
+          },
+          "proibido": {
+            "pattern": "^[a-h][1-8]$",
+            "type": "string"
+          },
+          "seta": {
+            "$ref": "#/components/schemas/Uci"
+          },
+          "vira": {
+            "pattern": "^[a-h][1-8][QRBN]$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "em"
+        ],
+        "type": "object"
+      },
+      "AulaCenaInput": {
+        "additionalProperties": false,
+        "properties": {
+          "aponta": {
+            "pattern": "^[a-h][1-8]$",
+            "type": "string"
+          },
+          "casas": {
+            "items": {
+              "pattern": "^[a-h][1-8]$",
+              "type": "string"
+            },
+            "maxItems": 16,
+            "type": "array"
+          },
+          "coluna": {
+            "pattern": "^[a-h]$",
+            "type": "string"
+          },
+          "em": {
+            "maxLength": 40,
+            "minLength": 1,
+            "type": "string"
+          },
+          "fileira": {
+            "pattern": "^[1-8]$",
+            "type": "string"
+          },
+          "humor": {
+            "enum": [
+              "aceno",
+              "festa",
+              "pensando",
+              "nao"
+            ],
+            "type": "string"
+          },
+          "mover": {
+            "$ref": "#/components/schemas/UciInput"
+          },
+          "nome": {
+            "pattern": "^[a-h][1-8]$",
+            "type": "string"
+          },
+          "pip": {
+            "pattern": "^[a-h][1-8]$",
+            "type": "string"
+          },
+          "proibido": {
+            "pattern": "^[a-h][1-8]$",
+            "type": "string"
+          },
+          "seta": {
+            "$ref": "#/components/schemas/UciInput"
+          },
+          "vira": {
+            "pattern": "^[a-h][1-8][QRBN]$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "em"
+        ],
+        "type": "object"
+      },
+      "AulaFala": {
+        "additionalProperties": false,
+        "properties": {
+          "cenas": {
+            "items": {
+              "$ref": "#/components/schemas/AulaCena"
+            },
+            "maxItems": 12,
+            "type": "array"
+          },
+          "texto": {
+            "maxLength": 260,
+            "minLength": 1,
+            "type": "string"
+          },
+          "voz": {
+            "pattern": "^[0-9a-f]{12}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "texto",
+          "voz",
+          "cenas"
+        ],
+        "type": "object"
+      },
+      "AulaFalaInput": {
+        "additionalProperties": false,
+        "properties": {
+          "cenas": {
+            "items": {
+              "$ref": "#/components/schemas/AulaCenaInput"
+            },
+            "maxItems": 12,
+            "type": "array"
+          },
+          "texto": {
+            "maxLength": 260,
+            "minLength": 1,
+            "type": "string"
+          },
+          "voz": {
+            "pattern": "^[0-9a-f]{12}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "texto",
+          "voz",
+          "cenas"
+        ],
+        "type": "object"
+      },
+      "AulaPasso": {
+        "additionalProperties": false,
+        "properties": {
+          "acerto": {
+            "$ref": "#/components/schemas/AulaFala"
+          },
+          "dica": {
+            "$ref": "#/components/schemas/AulaFala"
+          },
+          "explica": {
+            "items": {
+              "$ref": "#/components/schemas/AulaFala"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "type": "array"
+          },
+          "vez": {
+            "$ref": "#/components/schemas/AulaFala"
+          }
+        },
+        "required": [
+          "explica",
+          "vez",
+          "dica",
+          "acerto"
+        ],
+        "type": "object"
+      },
+      "AulaPassoInput": {
+        "additionalProperties": false,
+        "properties": {
+          "acerto": {
+            "$ref": "#/components/schemas/AulaFalaInput"
+          },
+          "dica": {
+            "$ref": "#/components/schemas/AulaFalaInput"
+          },
+          "explica": {
+            "items": {
+              "$ref": "#/components/schemas/AulaFalaInput"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "type": "array"
+          },
+          "vez": {
+            "$ref": "#/components/schemas/AulaFalaInput"
+          }
+        },
+        "required": [
+          "explica",
+          "vez",
+          "dica",
+          "acerto"
+        ],
+        "type": "object"
+      },
       "Color": {
         "enum": [
           "white",
@@ -602,6 +844,9 @@
       "LessonStep": {
         "additionalProperties": false,
         "properties": {
+          "aula": {
+            "$ref": "#/components/schemas/AulaPasso"
+          },
           "expected": {
             "items": {
               "$ref": "#/components/schemas/Uci"
@@ -643,6 +888,9 @@
       "LessonStepInput": {
         "additionalProperties": false,
         "properties": {
+          "aula": {
+            "$ref": "#/components/schemas/AulaPassoInput"
+          },
           "expected": {
             "items": {
               "$ref": "#/components/schemas/UciInput"

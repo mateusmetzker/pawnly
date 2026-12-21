@@ -28,6 +28,63 @@ export const TrailSchema = z
   .meta({ id: 'Trail' })
 export type Trail = z.infer<typeof TrailSchema>
 
+/** O roteiro da aula animada (AUL-01): o que o Pip fala e o que acontece no tabuleiro em cada fala. */
+export const AULA_LIMITS = { texto: 260 } as const
+
+const SquareSchema = z.string().regex(/^[a-h][1-8]$/)
+
+export const CenaSchema = z
+  .strictObject({
+    /** A cena começa quando a voz chega a este trecho do texto. */
+    em: z.string().min(1).max(40),
+    casas: z.array(SquareSchema).max(16).optional(),
+    coluna: z
+      .string()
+      .regex(/^[a-h]$/)
+      .optional(),
+    fileira: z
+      .string()
+      .regex(/^[1-8]$/)
+      .optional(),
+    /** Seta de uma casa a outra. */
+    seta: UciSchema.optional(),
+    proibido: SquareSchema.optional(),
+    /** Demonstração: uma sombra da peça faz o lance; a posição não muda. */
+    mover: UciSchema.optional(),
+    /** A casa mais a letra da peça em que o peão vira, como `e8Q`. */
+    vira: z
+      .string()
+      .regex(/^[a-h][1-8][QRBN]$/)
+      .optional(),
+    /** Mostra o nome da casa. */
+    nome: SquareSchema.optional(),
+    pip: SquareSchema.optional(),
+    aponta: SquareSchema.optional(),
+    humor: z.enum(['aceno', 'festa', 'pensando', 'nao']).optional(),
+  })
+  .meta({ id: 'AulaCena' })
+export type Cena = z.infer<typeof CenaSchema>
+
+export const FalaSchema = z
+  .strictObject({
+    texto: z.string().min(1).max(AULA_LIMITS.texto),
+    /** Nome do áudio gerado desta fala: muda quando o texto ou a voz mudam. */
+    voz: z.string().regex(/^[0-9a-f]{12}$/),
+    cenas: z.array(CenaSchema).max(12),
+  })
+  .meta({ id: 'AulaFala' })
+export type Fala = z.infer<typeof FalaSchema>
+
+export const AulaPassoSchema = z
+  .strictObject({
+    explica: z.array(FalaSchema).min(1).max(4),
+    vez: FalaSchema,
+    dica: FalaSchema,
+    acerto: FalaSchema,
+  })
+  .meta({ id: 'AulaPasso' })
+export type AulaPasso = z.infer<typeof AulaPassoSchema>
+
 export const LessonStepSchema = z
   .strictObject({
     /** Posição do passo, FEN completo e legal. */
@@ -39,6 +96,8 @@ export const LessonStepSchema = z
     hint: z.string().min(1).max(LESSON_LIMITS.hint),
     /** Frase do Pip no acerto (MAS-03). */
     success: z.string().min(1).max(LESSON_LIMITS.success),
+    /** A aula animada do passo (AUL-01). */
+    aula: AulaPassoSchema.optional(),
   })
   .meta({ id: 'LessonStep' })
 export type LessonStep = z.infer<typeof LessonStepSchema>

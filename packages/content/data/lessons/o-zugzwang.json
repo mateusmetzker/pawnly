@@ -9,28 +9,265 @@
       "instruction": "Passe a vez. Zugzwang é quando qualquer lance piora a posição. Leve o rei a c5 e deixe as Pretas obrigadas a jogar.",
       "expected": ["b5c5"],
       "hint": "Seu rei deve atacar o peão preto sem largar o seu.",
-      "success": "Zugzwang! O rei preto tem que abandonar o peão."
+      "success": "Zugzwang! O rei preto tem que abandonar o peão.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Passe a vez. Zugzwang é quando qualquer lance piora a posição.",
+            "voz": "c4d3213dbc28",
+            "cenas": [
+              {
+                "em": "Passe",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "posição",
+                "mover": "b5c5",
+                "aponta": "c5"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve o rei a c5 e deixe as Pretas obrigadas a jogar.",
+          "voz": "9f8d896b6865",
+          "cenas": [
+            {
+              "em": "rei",
+              "casas": ["b5"],
+              "aponta": "b5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Seu rei deve atacar o peão preto sem largar o seu.",
+          "voz": "3a94784ae061",
+          "cenas": [
+            {
+              "em": "Seu",
+              "casas": ["b5", "c5"],
+              "seta": "b5c5",
+              "aponta": "c5"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Zugzwang! O rei preto tem que abandonar o peão.",
+          "voz": "75def29e1d8b",
+          "cenas": [
+            {
+              "em": "Zugzwang",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/8/8/2Kp4/3P1k2/8/8/8 w - - 2 2",
       "instruction": "Colha o peão. O rei preto se afastou e o peão de d5 ficou sem defesa. Capture com o rei.",
       "expected": ["c5d5"],
       "hint": "O peão preto está ao lado do seu rei.",
-      "success": "Peão ganho, e com ele o final."
+      "success": "Peão ganho, e com ele o final.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Colha o peão. O rei preto se afastou e o peão de d5 ficou sem defesa.",
+            "voz": "808512bf9d74",
+            "cenas": [
+              {
+                "em": "Colha",
+                "pip": "b3"
+              },
+              {
+                "em": "peão",
+                "casas": ["d4"],
+                "aponta": "d4"
+              },
+              {
+                "em": "rei",
+                "casas": ["f4"],
+                "aponta": "f4"
+              },
+              {
+                "em": "d5",
+                "casas": ["d5"],
+                "aponta": "d5",
+                "nome": "d5"
+              },
+              {
+                "em": "defesa",
+                "mover": "c5d5",
+                "aponta": "d5"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture com o rei.",
+          "voz": "faf74700d451",
+          "cenas": [
+            {
+              "em": "rei",
+              "casas": ["c5"],
+              "aponta": "c5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O peão preto está ao lado do seu rei.",
+          "voz": "d0c6f5fb8de6",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["c5", "d5"],
+              "seta": "c5d5",
+              "aponta": "d5"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Peão ganho, e com ele o final.",
+          "voz": "0179d0bd6f99",
+          "cenas": [
+            {
+              "em": "Peão",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "kbK5/pp6/1P6/8/8/8/8/R7 w - - 0 1",
       "instruction": "O lance de Morphy. As Pretas quase não têm lances. Ponha a torre em a6: qualquer resposta delas perde.",
       "expected": ["a1a6"],
       "hint": "Não dê xeque ainda. Ofereça a torre ao peão de b7.",
-      "success": "Brilhante! Agora qualquer lance preto leva mate."
+      "success": "Brilhante! Agora qualquer lance preto leva mate.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "O lance de Morphy. As Pretas quase não têm lances.",
+            "voz": "3f08e78aae59",
+            "cenas": [
+              {
+                "em": "O",
+                "pip": "b3"
+              },
+              {
+                "em": "lances",
+                "mover": "a1a6",
+                "aponta": "a6"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Ponha a torre em a6: qualquer resposta delas perde.",
+          "voz": "e0a085a851ef",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["a1"],
+              "aponta": "a1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Não dê xeque ainda. Ofereça a torre ao peão de b7.",
+          "voz": "ff7c2b5ad19e",
+          "cenas": [
+            {
+              "em": "Não",
+              "casas": ["a1", "a6"],
+              "seta": "a1a6",
+              "aponta": "a6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Brilhante! Agora qualquer lance preto leva mate.",
+          "voz": "a397d745d846",
+          "cenas": [
+            {
+              "em": "Brilhante",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "kbK5/p7/pP6/8/8/8/8/8 w - - 0 2",
       "instruction": "Mate de peão. O peão preto capturou a torre e saiu de b7. Avance o seu peão.",
       "expected": ["b6b7"],
       "hint": "O peão de b6 anda uma casa com xeque.",
-      "success": "Xeque-mate com um simples peão!"
+      "success": "Xeque-mate com um simples peão!",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Mate de peão. O peão preto capturou a torre e saiu de b7.",
+            "voz": "1fb6b0cfbb9d",
+            "cenas": [
+              {
+                "em": "Mate",
+                "pip": "b3"
+              },
+              {
+                "em": "peão",
+                "casas": ["b6"],
+                "aponta": "b6"
+              },
+              {
+                "em": "peão ",
+                "casas": ["a7", "a6"],
+                "aponta": "a7"
+              },
+              {
+                "em": "b7",
+                "casas": ["b7"],
+                "aponta": "b7",
+                "nome": "b7",
+                "mover": "b6b7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Avance o seu peão.",
+          "voz": "6bb0e5689bf2",
+          "cenas": [
+            {
+              "em": "peão",
+              "casas": ["b6"],
+              "aponta": "b6"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O peão de b6 anda uma casa com xeque.",
+          "voz": "79b49da951fa",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["b6", "b7"],
+              "seta": "b6b7",
+              "aponta": "b7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque-mate com um simples peão!",
+          "voz": "fbd7e1637156",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

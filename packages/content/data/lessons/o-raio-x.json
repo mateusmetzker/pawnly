@@ -9,28 +9,255 @@
       "instruction": "Força através da peça. A torre atrás da dama apoia a casa e8, como um raio X. Entre com a dama na última fila.",
       "expected": ["e2e8"],
       "hint": "A dama vai à frente e a torre garante a recaptura.",
-      "success": "A torre preta é obrigada a capturar."
+      "success": "A torre preta é obrigada a capturar.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Força através da peça. A torre atrás da dama apoia a casa e8, como um raio X.",
+            "voz": "0e04d8118ed1",
+            "cenas": [
+              {
+                "em": "Força",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "torre",
+                "casas": ["e1"],
+                "aponta": "e1"
+              },
+              {
+                "em": "dama",
+                "casas": ["e2"],
+                "aponta": "e2"
+              },
+              {
+                "em": "e8",
+                "casas": ["e8"],
+                "aponta": "e8",
+                "nome": "e8"
+              },
+              {
+                "em": "X",
+                "mover": "e2e8",
+                "aponta": "e8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Entre com a dama na última fila.",
+          "voz": "da7c9939e13d",
+          "cenas": [
+            {
+              "em": "dama",
+              "casas": ["e2"],
+              "aponta": "e2"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A dama vai à frente e a torre garante a recaptura.",
+          "voz": "83d9b47e78f5",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["e2", "e8"],
+              "seta": "e2e8",
+              "aponta": "e8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "A torre preta é obrigada a capturar.",
+          "voz": "22e21181808b",
+          "cenas": [
+            {
+              "em": "A",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4r1k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 2",
       "instruction": "Recapture com mate. A dama saiu da frente e a torre agora alcança e8. Termine a partida.",
       "expected": ["e1e8"],
       "hint": "Capture em e8 com a torre.",
-      "success": "Xeque-mate! A torre já mirava e8 o tempo todo."
+      "success": "Xeque-mate! A torre já mirava e8 o tempo todo.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Recapture com mate. A dama saiu da frente e a torre agora alcança e8.",
+            "voz": "de99f298b44c",
+            "cenas": [
+              {
+                "em": "Recapture",
+                "pip": "b3"
+              },
+              {
+                "em": "torre",
+                "casas": ["e1"],
+                "aponta": "e1"
+              },
+              {
+                "em": "e8",
+                "casas": ["e8"],
+                "aponta": "e8",
+                "nome": "e8",
+                "mover": "e1e8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Termine a partida.",
+          "voz": "98e42d63ae45",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "Capture em e8 com a torre.",
+          "voz": "b2dd61d8f6e8",
+          "cenas": [
+            {
+              "em": "Capture",
+              "casas": ["e1", "e8"],
+              "seta": "e1e8",
+              "aponta": "e8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque-mate! A torre já mirava e8 o tempo todo.",
+          "voz": "2d7abe564acd",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "r5k1/5ppp/8/8/8/8/3R1PPP/3R2K1 w - - 0 1",
       "instruction": "Torres em fila. Duas torres na mesma coluna se apoiam uma através da outra. Entre em d8 com a torre da frente.",
       "expected": ["d2d8"],
       "hint": "A torre de d2 vai à última fila; a de d1 dá o apoio.",
-      "success": "A torre preta precisa capturar em d8."
+      "success": "A torre preta precisa capturar em d8.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Torres em fila. Duas torres na mesma coluna se apoiam uma através da outra.",
+            "voz": "94c496633480",
+            "cenas": [
+              {
+                "em": "Torres",
+                "casas": ["d2", "d1"],
+                "aponta": "d2",
+                "pip": "b3"
+              },
+              {
+                "em": "outra",
+                "mover": "d2d8",
+                "aponta": "d8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Entre em d8 com a torre da frente.",
+          "voz": "97c6a838e46a",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["d2"],
+              "aponta": "d2"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A torre de d2 vai à última fila; a de d1 dá o apoio.",
+          "voz": "1f9e1e3ef1a3",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["d2", "d8"],
+              "seta": "d2d8",
+              "aponta": "d8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "A torre preta precisa capturar em d8.",
+          "voz": "d3f0ef6b7d2d",
+          "cenas": [
+            {
+              "em": "A",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 2",
       "instruction": "A segunda torre chega. Capture em d8 e veja o rei sem saída.",
       "expected": ["d1d8"],
       "hint": "Use a torre que ficou na coluna d.",
-      "success": "Xeque-mate na última fila!"
+      "success": "Xeque-mate na última fila!",
+      "aula": {
+        "explica": [
+          {
+            "texto": "A segunda torre chega.",
+            "voz": "53cfa0b7694c",
+            "cenas": [
+              {
+                "em": "A",
+                "pip": "b3"
+              },
+              {
+                "em": "torre",
+                "casas": ["d1"],
+                "aponta": "d1"
+              },
+              {
+                "em": "chega",
+                "mover": "d1d8",
+                "aponta": "d8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture em d8 e veja o rei sem saída.",
+          "voz": "0b5b25bbd5e1",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "Use a torre que ficou na coluna d.",
+          "voz": "6b30571ceed7",
+          "cenas": [
+            {
+              "em": "Use",
+              "casas": ["d1", "d8"],
+              "seta": "d1d8",
+              "aponta": "d8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque-mate na última fila!",
+          "voz": "ba01b602e385",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

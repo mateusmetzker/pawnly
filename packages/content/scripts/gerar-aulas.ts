@@ -1,0 +1,34 @@
+/**
+ * Escreve o roteiro da aula animada em cada passo das lições: `node --import tsx
+ * packages/content/scripts/gerar-aulas.ts`. A lição 1 tem roteiro feito à mão (aprovado pelo
+ * usuário no protótipo) e só tem as chaves de voz recalculadas.
+ */
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import type { AulaPasso, Fala, Lesson } from '@pawnly/core'
+import { DATA_DIR } from '../src/load'
+import { roteiroDoPasso } from './roteiro'
+import { chaveDaFala } from './voz'
+
+const FEITAS_A_MAO = ['o-peao']
+const rechaveada = (fala: Fala): Fala => ({ ...fala, voz: chaveDaFala(fala.texto) })
+
+const pasta = join(DATA_DIR, 'lessons')
+for (const nome of readdirSync(pasta).filter((n) => n.endsWith('.json'))) {
+  const arquivo = join(pasta, nome)
+  const licao = JSON.parse(readFileSync(arquivo, 'utf8')) as Lesson
+  licao.steps = licao.steps.map((passo, i) => {
+    const pronta = passo.aula
+    const aula: AulaPasso =
+      FEITAS_A_MAO.includes(licao.id) && pronta
+        ? {
+            explica: pronta.explica.map(rechaveada),
+            vez: rechaveada(pronta.vez),
+            dica: rechaveada(pronta.dica),
+            acerto: rechaveada(pronta.acerto),
+          }
+        : roteiroDoPasso(passo, i === 0)
+    return { ...passo, aula }
+  })
+  writeFileSync(arquivo, `${JSON.stringify(licao, null, 2)}\n`)
+}

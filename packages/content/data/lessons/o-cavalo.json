@@ -9,42 +9,391 @@
       "instruction": "Salte em L. O cavalo anda duas casas numa direção e uma para o lado, formando um L. Leve o cavalo de g1 para f3 e ataque o peão preto.",
       "expected": ["g1f3"],
       "hint": "Quase lá, pense em dois passos para frente e um para o lado.",
-      "success": "Muito bem, o cavalo ataca o peão em e5!"
+      "success": "Muito bem, o cavalo ataca o peão em e5!",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Salte em L. O cavalo anda duas casas numa direção e uma para o lado, formando um L.",
+            "voz": "e7f2500ddef7",
+            "cenas": [
+              {
+                "em": "Salte",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "cavalo",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "L.",
+                "mover": "g1f3",
+                "aponta": "f3"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve o cavalo de g1 para f3 e ataque o peão preto.",
+          "voz": "709fbf39bd1f",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["g1"],
+              "aponta": "g1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Quase lá, pense em dois passos para frente e um para o lado.",
+          "voz": "2cbf0964f3f7",
+          "cenas": [
+            {
+              "em": "Quase",
+              "casas": ["g1", "f3"],
+              "seta": "g1f3",
+              "aponta": "f3"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Muito bem, o cavalo ataca o peão em e5!",
+          "voz": "2e951e2620c0",
+          "cenas": [
+            {
+              "em": "Muito",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4k3/8/8/4p3/8/5N2/8/4K3 w - - 0 1",
       "instruction": "Capture em L. O cavalo captura do mesmo jeito que anda. O peão preto em e5 está na ponta de um L: capture com o cavalo de f3.",
       "expected": ["f3e5"],
       "hint": "De f3, o L que chega em e5 é dois passos para frente e um para o lado.",
-      "success": "Capturou! O cavalo toma a peça da casa onde pousa."
+      "success": "Capturou! O cavalo toma a peça da casa onde pousa.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Capture em L. O cavalo captura do mesmo jeito que anda.",
+            "voz": "5668b26ef207",
+            "cenas": [
+              {
+                "em": "Capture",
+                "pip": "b3"
+              },
+              {
+                "em": "cavalo",
+                "casas": ["f3"],
+                "aponta": "f3"
+              },
+              {
+                "em": "anda",
+                "mover": "f3e5",
+                "aponta": "e5"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "O peão preto em e5 está na ponta de um L: capture com o cavalo de f3.",
+          "voz": "4f500d5059d3",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["f3"],
+              "aponta": "f3"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "De f3, o L que chega em e5 é dois passos para frente e um para o lado.",
+          "voz": "d1947714bae3",
+          "cenas": [
+            {
+              "em": "De",
+              "casas": ["f3", "e5"],
+              "seta": "f3e5",
+              "aponta": "e5"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Capturou! O cavalo toma a peça da casa onde pousa.",
+          "voz": "bd8e83580353",
+          "cenas": [
+            {
+              "em": "Capturou",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4k3/8/8/8/8/8/5PPP/6NK w - - 0 1",
       "instruction": "O cavalo pula por cima. É a única peça que salta sobre as outras. Mesmo com os peões na frente, o cavalo de g1 sai de casa: pule para f3.",
       "expected": ["g1f3"],
       "hint": "Os peões não atrapalham o salto. De g1, vá duas casas para frente e uma para a esquerda.",
-      "success": "Saltou! Nenhuma outra peça passa por cima das companheiras."
+      "success": "Saltou! Nenhuma outra peça passa por cima das companheiras.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "O cavalo pula por cima. É a única peça que salta sobre as outras.",
+            "voz": "ae341f61859e",
+            "cenas": [
+              {
+                "em": "O",
+                "pip": "b3"
+              },
+              {
+                "em": "cavalo",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "outras",
+                "mover": "g1f3",
+                "aponta": "f3"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Mesmo com os peões na frente, o cavalo de g1 sai de casa: pule para f3.",
+          "voz": "0a2734e82458",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["g1"],
+              "aponta": "g1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Os peões não atrapalham o salto. De g1, vá duas casas para frente e uma para a esquerda.",
+          "voz": "e423cfb1cb6d",
+          "cenas": [
+            {
+              "em": "Os",
+              "casas": ["g1", "f3"],
+              "seta": "g1f3",
+              "aponta": "f3"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Saltou! Nenhuma outra peça passa por cima das companheiras.",
+          "voz": "1e5128c878c2",
+          "cenas": [
+            {
+              "em": "Saltou",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4k3/8/8/8/8/8/8/N3K3 w - - 0 1",
       "instruction": "Na borda, poucas casas. No canto o cavalo só tem dois saltos; no centro ele tem oito. Traga o cavalo de a1 para b3, mais perto do centro.",
       "expected": ["a1b3"],
       "hint": "Do canto só há duas casas. A pedida é b3: dois passos para frente e um para o lado.",
-      "success": "Isso! No centro o cavalo alcança muito mais casas."
+      "success": "Isso! No centro o cavalo alcança muito mais casas.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Na borda, poucas casas. No canto o cavalo só tem dois saltos; no centro ele tem oito.",
+            "voz": "cc5a86783238",
+            "cenas": [
+              {
+                "em": "Na",
+                "pip": "g3"
+              },
+              {
+                "em": "cavalo",
+                "casas": ["a1"],
+                "aponta": "a1"
+              },
+              {
+                "em": "oito",
+                "mover": "a1b3",
+                "aponta": "b3"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Traga o cavalo de a1 para b3, mais perto do centro.",
+          "voz": "1d163f5c327a",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["a1"],
+              "aponta": "a1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Do canto só há duas casas. A pedida é b3: dois passos para frente e um para o lado.",
+          "voz": "f271b1e92b7b",
+          "cenas": [
+            {
+              "em": "Do",
+              "casas": ["a1", "b3"],
+              "seta": "a1b3",
+              "aponta": "b3"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! No centro o cavalo alcança muito mais casas.",
+          "voz": "20d018fc0e4c",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "r3k3/8/8/3N4/8/8/5PPP/6K1 w - - 0 1",
       "instruction": "O garfo. O cavalo ataca duas peças de uma vez, e só dá para salvar uma. Leve o cavalo a c7: xeque no rei e ataque à torre.",
       "expected": ["d5c7"],
       "hint": "Procure a casa de onde o cavalo ataca o rei em e8 e a torre em a8 ao mesmo tempo.",
-      "success": "Garfo! O rei precisa sair do xeque e a torre fica para o cavalo."
+      "success": "Garfo! O rei precisa sair do xeque e a torre fica para o cavalo.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "O garfo. O cavalo ataca duas peças de uma vez, e só dá para salvar uma.",
+            "voz": "4a800aec4ec6",
+            "cenas": [
+              {
+                "em": "O",
+                "pip": "b3"
+              },
+              {
+                "em": "cavalo",
+                "casas": ["d5"],
+                "aponta": "d5"
+              },
+              {
+                "em": "uma.",
+                "mover": "d5c7",
+                "aponta": "c7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve o cavalo a c7: xeque no rei e ataque à torre.",
+          "voz": "f990fe7d96b1",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["d5"],
+              "aponta": "d5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Procure a casa de onde o cavalo ataca o rei em e8 e a torre em a8 ao mesmo tempo.",
+          "voz": "77bd3e2a7e69",
+          "cenas": [
+            {
+              "em": "Procure",
+              "casas": ["d5", "c7"],
+              "seta": "d5c7",
+              "aponta": "c7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Garfo! O rei precisa sair do xeque e a torre fica para o cavalo.",
+          "voz": "719b6a2599fa",
+          "cenas": [
+            {
+              "em": "Garfo",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "r7/2Nk4/8/8/8/8/5PPP/6K1 w - - 0 1",
       "instruction": "Colha o prêmio. O rei preto saiu do xeque e a torre ficou para trás, sem defesa. Capture a torre em a8 com o cavalo.",
       "expected": ["c7a8"],
       "hint": "O cavalo de c7 alcança a8 com um salto em L.",
-      "success": "Torre capturada! O garfo rendeu material."
+      "success": "Torre capturada! O garfo rendeu material.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Colha o prêmio. O rei preto saiu do xeque e a torre ficou para trás, sem defesa.",
+            "voz": "1e4c6d71c221",
+            "cenas": [
+              {
+                "em": "Colha",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["d7"],
+                "aponta": "d7"
+              },
+              {
+                "em": "xeque",
+                "casas": ["d7"],
+                "aponta": "d7",
+                "humor": "pensando"
+              },
+              {
+                "em": "defesa",
+                "mover": "c7a8",
+                "aponta": "a8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture a torre em a8 com o cavalo.",
+          "voz": "651a881e46f1",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["c7"],
+              "aponta": "c7"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O cavalo de c7 alcança a8 com um salto em L.",
+          "voz": "39c1fe1f1370",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["c7", "a8"],
+              "seta": "c7a8",
+              "aponta": "a8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Torre capturada! O garfo rendeu material.",
+          "voz": "6ba3baf87e26",
+          "cenas": [
+            {
+              "em": "Torre",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

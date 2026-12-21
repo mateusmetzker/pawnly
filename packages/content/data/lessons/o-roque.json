@@ -9,42 +9,413 @@
       "instruction": "O roque guarda o rei. É o único lance em que duas peças andam: o rei pula duas casas e a torre passa para o outro lado dele. Toque no rei e depois na casa g1.",
       "expected": ["e1g1"],
       "hint": "No roque quem você move é o rei: de e1 para g1. A torre vai sozinha.",
-      "success": "Roque feito! O rei ficou atrás dos peões e a torre entrou no jogo."
+      "success": "Roque feito! O rei ficou atrás dos peões e a torre entrou no jogo.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "O roque guarda o rei. É o único lance em que duas peças andam: o rei pula duas casas e a torre passa para o outro lado dele.",
+            "voz": "91a67f456f18",
+            "cenas": [
+              {
+                "em": "O",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "rei",
+                "casas": ["e1"],
+                "aponta": "e1"
+              },
+              {
+                "em": "torre",
+                "casas": ["h1"],
+                "aponta": "h1"
+              },
+              {
+                "em": "dele",
+                "mover": "e1g1",
+                "aponta": "g1"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Toque no rei e depois na casa g1.",
+          "voz": "201a76a33802",
+          "cenas": [
+            {
+              "em": "rei",
+              "casas": ["e1"],
+              "aponta": "e1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "No roque quem você move é o rei: de e1 para g1. A torre vai sozinha.",
+          "voz": "dfcc4ce636bf",
+          "cenas": [
+            {
+              "em": "No",
+              "casas": ["e1", "g1"],
+              "seta": "e1g1",
+              "aponta": "g1"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Roque feito! O rei ficou atrás dos peões e a torre entrou no jogo.",
+          "voz": "ce65370ee5f6",
+          "cenas": [
+            {
+              "em": "Roque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1",
       "instruction": "Roque grande. Para o lado da dama o caminho da torre é mais comprido, mas a regra é igual: o rei anda duas casas. Toque no rei e depois na casa c1.",
       "expected": ["e1c1"],
       "hint": "O rei anda duas casas para a esquerda: de e1 para c1.",
-      "success": "Roque grande! A torre já sai no centro do tabuleiro."
+      "success": "Roque grande! A torre já sai no centro do tabuleiro.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Roque grande. Para o lado da dama o caminho da torre é mais comprido, mas a regra é igual: o rei anda duas casas.",
+            "voz": "4651ac16cbb3",
+            "cenas": [
+              {
+                "em": "Roque",
+                "pip": "b3"
+              },
+              {
+                "em": "torre",
+                "casas": ["a1"],
+                "aponta": "a1"
+              },
+              {
+                "em": "rei",
+                "casas": ["e1"],
+                "aponta": "e1"
+              },
+              {
+                "em": "casas",
+                "mover": "e1c1",
+                "aponta": "c1"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Toque no rei e depois na casa c1.",
+          "voz": "968312ad52d2",
+          "cenas": [
+            {
+              "em": "rei",
+              "casas": ["e1"],
+              "aponta": "e1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O rei anda duas casas para a esquerda: de e1 para c1.",
+          "voz": "b659f8b7d7d8",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["e1", "c1"],
+              "seta": "e1c1",
+              "aponta": "c1"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Roque grande! A torre já sai no centro do tabuleiro.",
+          "voz": "2d0161f299d8",
+          "cenas": [
+            {
+              "em": "Roque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4k3/8/8/8/4P3/5N2/3P1PPP/4KB1R w K - 0 1",
       "instruction": "Caminho livre. Só dá para rocar se não houver peça entre o rei e a torre, e se nenhum dos dois tiver andado antes. Tire o bispo do caminho: leve-o de f1 para e2.",
       "expected": ["f1e2"],
       "hint": "O bispo está entre o rei e a torre. Um passo na diagonal e ele chega a e2.",
-      "success": "Caminho aberto! Agora nada separa o rei da torre."
+      "success": "Caminho aberto! Agora nada separa o rei da torre.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Caminho livre. Só dá para rocar se não houver peça entre o rei e a torre, e se nenhum dos dois tiver andado antes.",
+            "voz": "56965dbf3e1c",
+            "cenas": [
+              {
+                "em": "Caminho",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["e1"],
+                "aponta": "e1"
+              },
+              {
+                "em": "torre",
+                "casas": ["h1"],
+                "aponta": "h1"
+              },
+              {
+                "em": "antes",
+                "mover": "f1e2",
+                "aponta": "e2"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Tire o bispo do caminho: leve-o de f1 para e2.",
+          "voz": "ef6826333556",
+          "cenas": [
+            {
+              "em": "bispo",
+              "casas": ["f1"],
+              "aponta": "f1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O bispo está entre o rei e a torre. Um passo na diagonal e ele chega a e2.",
+          "voz": "50bc6f3e6ae8",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["f1", "e2"],
+              "seta": "f1e2",
+              "aponta": "e2"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Caminho aberto! Agora nada separa o rei da torre.",
+          "voz": "9263b45b685b",
+          "cenas": [
+            {
+              "em": "Caminho",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/4k3/8/8/4P3/5N2/3PBPPP/4K2R w K - 1 2",
       "instruction": "Agora, roque. As casas f1 e g1 estão vazias, e nem o rei nem a torre andaram ainda. Faça o roque pequeno.",
       "expected": ["e1g1"],
       "hint": "Toque no rei e depois em g1, duas casas para a direita.",
-      "success": "Rei guardado! Rocar cedo é um dos melhores hábitos do xadrez."
+      "success": "Rei guardado! Rocar cedo é um dos melhores hábitos do xadrez.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Agora, roque. As casas f1 e g1 estão vazias, e nem o rei nem a torre andaram ainda.",
+            "voz": "6050206d0c83",
+            "cenas": [
+              {
+                "em": "Agora",
+                "pip": "b3"
+              },
+              {
+                "em": "f1",
+                "casas": ["f1"],
+                "aponta": "f1",
+                "nome": "f1"
+              },
+              {
+                "em": "g1",
+                "casas": ["g1"],
+                "aponta": "g1",
+                "nome": "g1"
+              },
+              {
+                "em": "rei",
+                "casas": ["e1"],
+                "aponta": "e1"
+              },
+              {
+                "em": "torre",
+                "casas": ["h1"],
+                "aponta": "h1"
+              },
+              {
+                "em": "ainda",
+                "mover": "e1g1",
+                "aponta": "g1"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Faça o roque pequeno.",
+          "voz": "ae886bd2b762",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "Toque no rei e depois em g1, duas casas para a direita.",
+          "voz": "8c6e505f03cd",
+          "cenas": [
+            {
+              "em": "Toque",
+              "casas": ["e1", "g1"],
+              "seta": "e1g1",
+              "aponta": "g1"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Rei guardado! Rocar cedo é um dos melhores hábitos do xadrez.",
+          "voz": "b397d35f3a4f",
+          "cenas": [
+            {
+              "em": "Rei",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4k3/8/b7/8/8/1P6/2P2PPP/4K2R w K - 0 1",
       "instruction": "Casa atacada não vale. O rei não pode passar por casa atacada, nem rocar estando em xeque. O bispo preto vigia f1. Feche a diagonal dele: avance o peão de c2 para c4.",
       "expected": ["c2c4"],
       "hint": "O peão em c4 entra na diagonal do bispo e fecha a visão dele até f1.",
-      "success": "Diagonal fechada! A casa f1 voltou a ser segura para o rei."
+      "success": "Diagonal fechada! A casa f1 voltou a ser segura para o rei.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Casa atacada não vale. O rei não pode passar por casa atacada, nem rocar estando em xeque. O bispo preto vigia f1.",
+            "voz": "6b7239d18bb0",
+            "cenas": [
+              {
+                "em": "Casa",
+                "pip": "g3"
+              },
+              {
+                "em": "rei",
+                "casas": ["e1"],
+                "aponta": "e1"
+              },
+              {
+                "em": "xeque",
+                "casas": ["e8"],
+                "aponta": "e8",
+                "humor": "pensando"
+              },
+              {
+                "em": "bispo",
+                "casas": ["a6"],
+                "aponta": "a6"
+              },
+              {
+                "em": "f1",
+                "casas": ["f1"],
+                "aponta": "c4",
+                "nome": "f1",
+                "mover": "c2c4"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Feche a diagonal dele: avance o peão de c2 para c4.",
+          "voz": "9b716509cb9b",
+          "cenas": [
+            {
+              "em": "peão",
+              "casas": ["c2"],
+              "aponta": "c2"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O peão em c4 entra na diagonal do bispo e fecha a visão dele até f1.",
+          "voz": "ee7577ee3681",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["c2", "c4"],
+              "seta": "c2c4",
+              "aponta": "c4"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Diagonal fechada! A casa f1 voltou a ser segura para o rei.",
+          "voz": "7df9bad49210",
+          "cenas": [
+            {
+              "em": "Diagonal",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/3k4/b7/8/2P5/1P6/5PPP/4K2R w K - 1 2",
       "instruction": "Roque liberado. Com a diagonal fechada, o rei já não passa por casa atacada. Faça o roque pequeno.",
       "expected": ["e1g1"],
       "hint": "Toque no rei e depois em g1.",
-      "success": "Feito! Antes de rocar, confira se o caminho do rei está seguro."
+      "success": "Feito! Antes de rocar, confira se o caminho do rei está seguro.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Roque liberado. Com a diagonal fechada, o rei já não passa por casa atacada.",
+            "voz": "d9f6838880e3",
+            "cenas": [
+              {
+                "em": "Roque",
+                "pip": "g3"
+              },
+              {
+                "em": "rei",
+                "casas": ["e1"],
+                "aponta": "e1"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Faça o roque pequeno.",
+          "voz": "ae886bd2b762",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "Toque no rei e depois em g1.",
+          "voz": "704e5b1a5369",
+          "cenas": [
+            {
+              "em": "Toque",
+              "casas": ["e1", "g1"],
+              "seta": "e1g1",
+              "aponta": "g1"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Feito! Antes de rocar, confira se o caminho do rei está seguro.",
+          "voz": "06ed7033f1f9",
+          "cenas": [
+            {
+              "em": "Feito",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

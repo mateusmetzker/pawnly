@@ -9,35 +9,331 @@
       "instruction": "Atraia o rei. Às vezes vale entregar uma peça para puxar o rei a uma casa ruim. Dê xeque com a torre em h8: o rei terá que capturar.",
       "expected": ["h1h8"],
       "hint": "A torre sobe pela coluna h até a última fila.",
-      "success": "Isca lançada! O rei preto precisa capturar em h8."
+      "success": "Isca lançada! O rei preto precisa capturar em h8.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Atraia o rei. Às vezes vale entregar uma peça para puxar o rei a uma casa ruim.",
+            "voz": "2d5fc5264656",
+            "cenas": [
+              {
+                "em": "Atraia",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "ruim",
+                "mover": "h1h8",
+                "aponta": "h8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Dê xeque com a torre em h8: o rei terá que capturar.",
+          "voz": "b046a054ec62",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["h1"],
+              "aponta": "h1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A torre sobe pela coluna h até a última fila.",
+          "voz": "0c9673ddfdca",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["h1", "h8"],
+              "seta": "h1h8",
+              "aponta": "h8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isca lançada! O rei preto precisa capturar em h8.",
+          "voz": "19d040c4ad91",
+          "cenas": [
+            {
+              "em": "Isca",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "7k/5pp1/3q4/6N1/8/8/5PP1/6K1 w - - 0 2",
       "instruction": "Agora o garfo. O rei capturou a torre e parou em h8. Salte com o cavalo e ataque o rei e a dama ao mesmo tempo.",
       "expected": ["g5f7"],
       "hint": "O cavalo de g5 pode capturar um peão com xeque.",
-      "success": "Garfo! A dama não tem como escapar."
+      "success": "Garfo! A dama não tem como escapar.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Agora o garfo. O rei capturou a torre e parou em h8.",
+            "voz": "d217bb773635",
+            "cenas": [
+              {
+                "em": "Agora",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "h8",
+                "casas": ["h8"],
+                "aponta": "h8",
+                "nome": "h8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Salte com o cavalo e ataque o rei e a dama ao mesmo tempo.",
+          "voz": "8c049d7cd024",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["g5"],
+              "aponta": "g5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O cavalo de g5 pode capturar um peão com xeque.",
+          "voz": "49cb38fc4faa",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["g5", "f7"],
+              "seta": "g5f7",
+              "aponta": "f7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Garfo! A dama não tem como escapar.",
+          "voz": "b14a6f65249c",
+          "cenas": [
+            {
+              "em": "Garfo",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/5Np1/3q4/8/8/8/5PP1/6K1 w - - 2 3",
       "instruction": "Recolha o prêmio. O rei saiu do xeque e a dama ficou para trás. Capture a dama com o cavalo.",
       "expected": ["f7d6"],
       "hint": "A dama está em d6, a um salto do cavalo.",
-      "success": "Uma torre por uma dama e um peão. Grande troca!"
+      "success": "Uma torre por uma dama e um peão. Grande troca!",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Recolha o prêmio. O rei saiu do xeque e a dama ficou para trás.",
+            "voz": "a8051da793ae",
+            "cenas": [
+              {
+                "em": "Recolha",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "xeque",
+                "casas": ["g8"],
+                "aponta": "g8",
+                "humor": "pensando"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture a dama com o cavalo.",
+          "voz": "05ca8f3c61ad",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["f7"],
+              "aponta": "f7"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A dama está em d6, a um salto do cavalo.",
+          "voz": "dd4726a35254",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["f7", "d6"],
+              "seta": "f7d6",
+              "aponta": "d6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Uma torre por uma dama e um peão. Grande troca!",
+          "voz": "cad7f3f9d854",
+          "cenas": [
+            {
+              "em": "Uma",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "5r1k/4Nppp/8/7Q/8/3R4/5PPP/6K1 w - - 0 1",
       "instruction": "Atraia e dê mate. O cavalo em e7 tira as casas do rei. Entregue a dama em h7 para abrir o caminho da torre.",
       "expected": ["h5h7"],
       "hint": "Capture o peão de h7 com a dama, com xeque.",
-      "success": "Que entrega! O rei vem para a coluna h."
+      "success": "Que entrega! O rei vem para a coluna h.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Atraia e dê mate. O cavalo em e7 tira as casas do rei.",
+            "voz": "1928934e18c9",
+            "cenas": [
+              {
+                "em": "Atraia",
+                "pip": "b3"
+              },
+              {
+                "em": "cavalo",
+                "casas": ["e7"],
+                "aponta": "e7"
+              },
+              {
+                "em": "e7",
+                "casas": ["e7"],
+                "aponta": "e7",
+                "nome": "e7"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "h7",
+                "mover": "h5h7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Entregue a dama em h7 para abrir o caminho da torre.",
+          "voz": "81b26fd99b08",
+          "cenas": [
+            {
+              "em": "dama",
+              "casas": ["h5"],
+              "aponta": "h5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Capture o peão de h7 com a dama, com xeque.",
+          "voz": "e983a27e6cb9",
+          "cenas": [
+            {
+              "em": "Capture",
+              "casas": ["h5", "h7"],
+              "seta": "h5h7",
+              "aponta": "h7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Que entrega! O rei vem para a coluna h.",
+          "voz": "507e0dd94501",
+          "cenas": [
+            {
+              "em": "Que",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "5r2/4Nppk/8/8/8/3R4/5PPP/6K1 w - - 0 2",
       "instruction": "O golpe final. O rei está em h7, sem casas de fuga. Leve a torre para a coluna h.",
       "expected": ["d3h3"],
       "hint": "A torre anda pela terceira fila até h3.",
-      "success": "Xeque-mate! A dama valeu cada ponto."
+      "success": "Xeque-mate! A dama valeu cada ponto.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "O golpe final. O rei está em h7, sem casas de fuga.",
+            "voz": "8d48c3335c1d",
+            "cenas": [
+              {
+                "em": "O",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "h7",
+                "casas": ["h7"],
+                "aponta": "h7",
+                "nome": "h7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve a torre para a coluna h.",
+          "voz": "7dbb2fa6ff8c",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["d3"],
+              "aponta": "d3"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A torre anda pela terceira fila até h3.",
+          "voz": "bf50cda6b73f",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["d3", "h3"],
+              "seta": "d3h3",
+              "aponta": "h3"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque-mate! A dama valeu cada ponto.",
+          "voz": "e305fcedc747",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

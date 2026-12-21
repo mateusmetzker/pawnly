@@ -9,35 +9,317 @@
       "instruction": "A torre anda em linha reta. Quantas casas quiser, pela coluna ou pela fileira. Leve a torre de a1 até a8, no fim da coluna.",
       "expected": ["a1a8"],
       "hint": "Suba com a torre pela coluna a até a última casa, a8.",
-      "success": "Isso! A torre atravessa o tabuleiro num lance só."
+      "success": "Isso! A torre atravessa o tabuleiro num lance só.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "A torre anda em linha reta. Quantas casas quiser, pela coluna ou pela fileira.",
+            "voz": "83566e9b8cae",
+            "cenas": [
+              {
+                "em": "A",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "torre",
+                "casas": ["a1"],
+                "aponta": "a1"
+              },
+              {
+                "em": "fileira",
+                "mover": "a1a8",
+                "aponta": "a8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve a torre de a1 até a8, no fim da coluna.",
+          "voz": "e2d0912c2104",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["a1"],
+              "aponta": "a1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Suba com a torre pela coluna a até a última casa, a8.",
+          "voz": "79520c10a07c",
+          "cenas": [
+            {
+              "em": "Suba",
+              "casas": ["a1", "a8"],
+              "seta": "a1a8",
+              "aponta": "a8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! A torre atravessa o tabuleiro num lance só.",
+          "voz": "b706e4fb3de3",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/6k1/8/8/R7/8/8/4K3 w - - 0 1",
       "instruction": "Agora de lado. Pela fileira a torre também vai longe. Leve a torre de a4 até h4, do outro lado do tabuleiro.",
       "expected": ["a4h4"],
       "hint": "A torre anda para o lado quantas casas quiser: de a4 até h4.",
-      "success": "Boa! Coluna ou fileira, a torre vai longe."
+      "success": "Boa! Coluna ou fileira, a torre vai longe.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Agora de lado. Pela fileira a torre também vai longe.",
+            "voz": "f9e031210ff3",
+            "cenas": [
+              {
+                "em": "Agora",
+                "pip": "b3"
+              },
+              {
+                "em": "torre",
+                "casas": ["a4"],
+                "aponta": "a4"
+              },
+              {
+                "em": "longe",
+                "mover": "a4h4",
+                "aponta": "h4"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve a torre de a4 até h4, do outro lado do tabuleiro.",
+          "voz": "b37cbcd6de9a",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["a4"],
+              "aponta": "a4"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A torre anda para o lado quantas casas quiser: de a4 até h4.",
+          "voz": "566d3da9edd1",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["a4", "h4"],
+              "seta": "a4h4",
+              "aponta": "h4"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Boa! Coluna ou fileira, a torre vai longe.",
+          "voz": "e3adde9c98a3",
+          "cenas": [
+            {
+              "em": "Boa",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/6k1/8/8/R6p/8/8/4K3 w - - 0 1",
       "instruction": "A torre captura no caminho. Ela toma a primeira peça adversária que encontra na linha e fica na casa dela. Capture o peão preto em h4.",
       "expected": ["a4h4"],
       "hint": "O peão está na mesma fileira da torre. Vá de a4 até h4.",
-      "success": "Capturou! A torre para na casa da peça que toma."
+      "success": "Capturou! A torre para na casa da peça que toma.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "A torre captura no caminho. Ela toma a primeira peça adversária que encontra na linha e fica na casa dela.",
+            "voz": "f02c5103c407",
+            "cenas": [
+              {
+                "em": "A",
+                "pip": "b3"
+              },
+              {
+                "em": "torre",
+                "casas": ["a4"],
+                "aponta": "a4"
+              },
+              {
+                "em": "dela",
+                "mover": "a4h4",
+                "aponta": "h4"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture o peão preto em h4.",
+          "voz": "955b5bc7a729",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "O peão está na mesma fileira da torre. Vá de a4 até h4.",
+          "voz": "ab0aa480ca02",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["a4", "h4"],
+              "seta": "a4h4",
+              "aponta": "h4"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Capturou! A torre para na casa da peça que toma.",
+          "voz": "f6d599fca965",
+          "cenas": [
+            {
+              "em": "Capturou",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/6k1/8/8/8/P7/8/R3K3 w - - 0 1",
       "instruction": "A torre não salta. Só o cavalo pula por cima das outras peças. O peão em a3 fecha a coluna, então a saída é pela fileira: leve a torre de a1 para d1.",
       "expected": ["a1d1"],
       "hint": "Para cima o caminho está fechado. Ande de lado, de a1 para d1.",
-      "success": "Isso! Com a coluna fechada, a torre sai pela fileira."
+      "success": "Isso! Com a coluna fechada, a torre sai pela fileira.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "A torre não salta. Só o cavalo pula por cima das outras peças.",
+            "voz": "7b51b317ff28",
+            "cenas": [
+              {
+                "em": "A",
+                "pip": "b3"
+              },
+              {
+                "em": "torre",
+                "casas": ["a1"],
+                "aponta": "a1"
+              },
+              {
+                "em": "peças",
+                "mover": "a1d1",
+                "aponta": "d1"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "O peão em a3 fecha a coluna, então a saída é pela fileira: leve a torre de a1 para d1.",
+          "voz": "10c3c067b0a4",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["a1"],
+              "aponta": "a1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Para cima o caminho está fechado. Ande de lado, de a1 para d1.",
+          "voz": "77151228a98e",
+          "cenas": [
+            {
+              "em": "Para",
+              "casas": ["a1", "d1"],
+              "seta": "a1d1",
+              "aponta": "d1"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! Com a coluna fechada, a torre sai pela fileira.",
+          "voz": "74e035a301e0",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/p4pp1/7p/8/8/8/5PPP/3R2K1 w - - 0 1",
       "instruction": "Torre na sétima. A sétima fileira é o lugar preferido da torre: dali ela ataca os peões que ainda não andaram. Leve a torre de d1 para d7.",
       "expected": ["d1d7"],
       "hint": "Suba pela coluna d até a fileira dos peões pretos e pare em d7.",
-      "success": "Ótimo! Na sétima fileira a torre ataca dois peões de uma vez."
+      "success": "Ótimo! Na sétima fileira a torre ataca dois peões de uma vez.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Torre na sétima. A sétima fileira é o lugar preferido da torre: dali ela ataca os peões que ainda não andaram.",
+            "voz": "a6276f794046",
+            "cenas": [
+              {
+                "em": "Torre",
+                "casas": ["d1"],
+                "aponta": "d1",
+                "pip": "b3"
+              },
+              {
+                "em": "peões",
+                "casas": ["f2", "g2", "h2"],
+                "aponta": "f2"
+              },
+              {
+                "em": "andaram",
+                "mover": "d1d7",
+                "aponta": "d7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve a torre de d1 para d7.",
+          "voz": "7a08e9257a54",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["d1"],
+              "aponta": "d1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Suba pela coluna d até a fileira dos peões pretos e pare em d7.",
+          "voz": "fb8b83e3b6b6",
+          "cenas": [
+            {
+              "em": "Suba",
+              "casas": ["d1", "d7"],
+              "seta": "d1d7",
+              "aponta": "d7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Ótimo! Na sétima fileira a torre ataca dois peões de uma vez.",
+          "voz": "b9100a296fe3",
+          "cenas": [
+            {
+              "em": "Ótimo",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

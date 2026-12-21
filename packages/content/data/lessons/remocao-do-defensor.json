@@ -9,35 +9,389 @@
       "instruction": "Tire o defensor de cena. O bispo de e5 só tem a defesa do cavalo de c6. Se o cavalo sumir, o bispo fica solto diante da sua torre. Capture o cavalo com o bispo.",
       "expected": ["b5c6"],
       "hint": "Quem defende o bispo preto? O cavalo de c6. Seu bispo de b5 pode capturá-lo.",
-      "success": "Boa! Sem o cavalo, o bispo de e5 ficou sem defesa."
+      "success": "Boa! Sem o cavalo, o bispo de e5 ficou sem defesa.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Tire o defensor de cena. O bispo de e5 só tem a defesa do cavalo de c6. Se o cavalo sumir, o bispo fica solto diante da sua torre.",
+            "voz": "5509d6cb9d87",
+            "cenas": [
+              {
+                "em": "Tire",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "bispo",
+                "casas": ["b5"],
+                "aponta": "b5"
+              },
+              {
+                "em": "e5",
+                "casas": ["e5"],
+                "aponta": "e5",
+                "nome": "e5"
+              },
+              {
+                "em": "c6",
+                "casas": ["c6"],
+                "aponta": "c6",
+                "nome": "c6"
+              },
+              {
+                "em": "torre",
+                "casas": ["e1"],
+                "aponta": "c6",
+                "mover": "b5c6"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture o cavalo com o bispo.",
+          "voz": "10b5bdfca38f",
+          "cenas": [
+            {
+              "em": "bispo",
+              "casas": ["b5"],
+              "aponta": "b5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Quem defende o bispo preto? O cavalo de c6. Seu bispo de b5 pode capturá-lo.",
+          "voz": "d4a0b65887a6",
+          "cenas": [
+            {
+              "em": "Quem",
+              "casas": ["b5", "c6"],
+              "seta": "b5c6",
+              "aponta": "c6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Boa! Sem o cavalo, o bispo de e5 ficou sem defesa.",
+          "voz": "c931697fd41e",
+          "cenas": [
+            {
+              "em": "Boa",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/pp3ppp/2n5/8/1P1b4/8/P4PPP/3R2K1 w - - 0 1",
       "instruction": "Espante o defensor. Remover não é só capturar. O bispo de d4 depende do cavalo de c6. Ataque o cavalo com o peão: se ele sair, a torre captura o bispo.",
       "expected": ["b4b5"],
       "hint": "O peão de b4 avança uma casa e ataca o cavalo. Ele não tem casa de onde continue defendendo d4.",
-      "success": "Isso! As Pretas não conseguem salvar o cavalo e o bispo ao mesmo tempo."
+      "success": "Isso! As Pretas não conseguem salvar o cavalo e o bispo ao mesmo tempo.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Espante o defensor. Remover não é só capturar. O bispo de d4 depende do cavalo de c6.",
+            "voz": "54855da8da28",
+            "cenas": [
+              {
+                "em": "Espante",
+                "pip": "g3"
+              },
+              {
+                "em": "d4",
+                "casas": ["d4"],
+                "aponta": "d4",
+                "nome": "d4"
+              },
+              {
+                "em": "c6",
+                "casas": ["c6"],
+                "aponta": "c6",
+                "nome": "c6"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Ataque o cavalo com o peão: se ele sair, a torre captura o bispo.",
+          "voz": "a7f0b59cd510",
+          "cenas": [
+            {
+              "em": "peão",
+              "casas": ["b4"],
+              "aponta": "b4"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O peão de b4 avança uma casa e ataca o cavalo. Ele não tem casa de onde continue defendendo d4.",
+          "voz": "c4c770be1641",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["b4", "b5"],
+              "seta": "b4b5",
+              "aponta": "b5"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! As Pretas não conseguem salvar o cavalo e o bispo ao mesmo tempo.",
+          "voz": "a79e9c54e4ec",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "3q1rk1/ppp2ppp/3p1n2/6B1/8/3Q4/PPB2PPP/6K1 w - - 0 1",
       "instruction": "O defensor de uma casa. O cavalo de f6 é o único defensor de h7. Sem ele, a dama entra em h7 com o apoio do bispo de c2 e é mate. Capture o cavalo.",
       "expected": ["g5f6"],
       "hint": "Dama e bispo miram h7, mas o cavalo defende essa casa. O bispo de g5 pode capturá-lo.",
-      "success": "Defensor removido! Agora h7 está aberta para a sua dama."
+      "success": "Defensor removido! Agora h7 está aberta para a sua dama.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "O defensor de uma casa. O cavalo de f6 é o único defensor de h7. Sem ele, a dama entra em h7 com o apoio do bispo de c2 e é mate.",
+            "voz": "28ad9291b583",
+            "cenas": [
+              {
+                "em": "O",
+                "pip": "b3"
+              },
+              {
+                "em": "f6",
+                "casas": ["f6"],
+                "aponta": "f6",
+                "nome": "f6"
+              },
+              {
+                "em": "h7",
+                "casas": ["h7"],
+                "aponta": "h7",
+                "nome": "h7"
+              },
+              {
+                "em": "dama",
+                "casas": ["d3"],
+                "aponta": "d3"
+              },
+              {
+                "em": "h7 ",
+                "casas": ["h7"],
+                "aponta": "h7",
+                "nome": "h7"
+              },
+              {
+                "em": "bispo",
+                "casas": ["g5", "c2"],
+                "aponta": "g5"
+              },
+              {
+                "em": "c2",
+                "casas": ["c2"],
+                "aponta": "c2",
+                "nome": "c2"
+              },
+              {
+                "em": "mate",
+                "mover": "g5f6",
+                "aponta": "f6"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture o cavalo.",
+          "voz": "838df995869c",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "Dama e bispo miram h7, mas o cavalo defende essa casa. O bispo de g5 pode capturá-lo.",
+          "voz": "e9695f067da2",
+          "cenas": [
+            {
+              "em": "Dama",
+              "casas": ["g5", "f6"],
+              "seta": "g5f6",
+              "aponta": "f6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Defensor removido! Agora h7 está aberta para a sua dama.",
+          "voz": "a97984cbfb44",
+          "cenas": [
+            {
+              "em": "Defensor",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/ppp2ppp/5n2/3q4/4N3/8/PPP2PPP/3Q2K1 w - - 0 1",
       "instruction": "Capture o defensor com xeque. As damas se atacam, e a dama preta tem a defesa do cavalo de f6. Capture esse cavalo com xeque: as Pretas precisam cuidar do rei e a dama fica sem proteção.",
       "expected": ["e4f6"],
       "hint": "Seu cavalo de e4 captura o cavalo em f6 e dá xeque. Depois disso, a dama de d5 fica solta.",
-      "success": "Isso! Com xeque não sobra tempo: a sua dama captura a dama preta."
+      "success": "Isso! Com xeque não sobra tempo: a sua dama captura a dama preta.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Capture o defensor com xeque. As damas se atacam, e a dama preta tem a defesa do cavalo de f6.",
+            "voz": "e6bafd26d3c7",
+            "cenas": [
+              {
+                "em": "Capture",
+                "pip": "b3"
+              },
+              {
+                "em": "xeque",
+                "casas": ["g8"],
+                "aponta": "g8",
+                "humor": "pensando"
+              },
+              {
+                "em": "dama ",
+                "casas": ["d5"],
+                "aponta": "d5"
+              },
+              {
+                "em": "cavalo",
+                "casas": ["e4"],
+                "aponta": "e4"
+              },
+              {
+                "em": "f6",
+                "casas": ["f6"],
+                "aponta": "f6",
+                "nome": "f6",
+                "mover": "e4f6"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture esse cavalo com xeque: as Pretas precisam cuidar do rei e a dama fica sem proteção.",
+          "voz": "c6878c247a88",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["e4"],
+              "aponta": "e4"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Seu cavalo de e4 captura o cavalo em f6 e dá xeque. Depois disso, a dama de d5 fica solta.",
+          "voz": "bbdca8f74c7b",
+          "cenas": [
+            {
+              "em": "Seu",
+              "casas": ["e4", "f6"],
+              "seta": "e4f6",
+              "aponta": "f6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! Com xeque não sobra tempo: a sua dama captura a dama preta.",
+          "voz": "5d10caf6348b",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4nrk1/pp3ppp/8/6Q1/8/8/PB3PPP/4R1K1 w - - 0 1",
       "instruction": "Vale entregar mais pelo defensor. A dama quer capturar em g7 com o apoio do bispo, e seria mate. Só o cavalo de e8 defende essa casa. Capture o cavalo com a torre, mesmo perdendo a torre.",
       "expected": ["e1e8"],
       "hint": "O guarda de g7 é o cavalo de e8. Sua torre de e1 chega até ele pela coluna e.",
-      "success": "Sem o cavalo, ninguém mais defende g7: o mate vem em seguida."
+      "success": "Sem o cavalo, ninguém mais defende g7: o mate vem em seguida.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Vale entregar mais pelo defensor. A dama quer capturar em g7 com o apoio do bispo, e seria mate. Só o cavalo de e8 defende essa casa.",
+            "voz": "cde6bc16a1a2",
+            "cenas": [
+              {
+                "em": "Vale",
+                "pip": "b3"
+              },
+              {
+                "em": "dama",
+                "casas": ["g5"],
+                "aponta": "g5"
+              },
+              {
+                "em": "g7",
+                "casas": ["g7"],
+                "aponta": "g7",
+                "nome": "g7"
+              },
+              {
+                "em": "bispo",
+                "casas": ["b2"],
+                "aponta": "b2"
+              },
+              {
+                "em": "e8",
+                "casas": ["e8"],
+                "aponta": "e8",
+                "nome": "e8"
+              },
+              {
+                "em": "casa",
+                "mover": "e1e8",
+                "aponta": "e8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture o cavalo com a torre, mesmo perdendo a torre.",
+          "voz": "407715d28371",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["e1"],
+              "aponta": "e1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O guarda de g7 é o cavalo de e8. Sua torre de e1 chega até ele pela coluna e.",
+          "voz": "58b60d2277ef",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["e1", "e8"],
+              "seta": "e1e8",
+              "aponta": "e8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Sem o cavalo, ninguém mais defende g7: o mate vem em seguida.",
+          "voz": "91c023c16e06",
+          "cenas": [
+            {
+              "em": "Sem",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

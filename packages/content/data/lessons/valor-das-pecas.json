@@ -9,42 +9,398 @@
       "instruction": "Cada peça tem um valor. O peão vale 1 ponto e o cavalo vale 3. Sua torre pode capturar um dos dois: escolha o que vale mais e capture o cavalo de d7.",
       "expected": ["d4d7"],
       "hint": "Compare: peão vale 1, cavalo vale 3. A torre alcança os dois, e o cavalo está na mesma coluna dela, a coluna d.",
-      "success": "Boa! Três pontos valem mais que um: na dúvida, capture a peça mais valiosa."
+      "success": "Boa! Três pontos valem mais que um: na dúvida, capture a peça mais valiosa.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Cada peça tem um valor. O peão vale 1 ponto e o cavalo vale 3.",
+            "voz": "30a6d65ecb40",
+            "cenas": [
+              {
+                "em": "Cada",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "3",
+                "mover": "d4d7",
+                "aponta": "d7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Sua torre pode capturar um dos dois: escolha o que vale mais e capture o cavalo de d7.",
+          "voz": "24b5ecad259b",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["d4"],
+              "aponta": "d4"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Compare: peão vale 1, cavalo vale 3. A torre alcança os dois, e o cavalo está na mesma coluna dela, a coluna d.",
+          "voz": "f1c32fb45470",
+          "cenas": [
+            {
+              "em": "Compare",
+              "casas": ["d4", "d7"],
+              "seta": "d4d7",
+              "aponta": "d7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Boa! Três pontos valem mais que um: na dúvida, capture a peça mais valiosa.",
+          "voz": "47f829c12386",
+          "cenas": [
+            {
+              "em": "Boa",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "r7/p3k2n/8/8/4B3/8/5PPP/4K3 w - - 0 1",
       "instruction": "A torre vale 5. Bispo e cavalo valem 3 cada um. Seu bispo ataca a torre de a8 e o cavalo de h7, e nenhum dos dois tem defesa. Capture a peça que vale mais.",
       "expected": ["e4a8"],
       "hint": "A torre vale 5 e o cavalo vale 3. Siga a diagonal longa do bispo até o canto a8.",
-      "success": "Isso! Cinco pontos no bolso: a torre vale mais que bispo ou cavalo."
+      "success": "Isso! Cinco pontos no bolso: a torre vale mais que bispo ou cavalo.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "A torre vale 5. Bispo e cavalo valem 3 cada um. Seu bispo ataca a torre de a8 e o cavalo de h7, e nenhum dos dois tem defesa.",
+            "voz": "8bc13c38ddde",
+            "cenas": [
+              {
+                "em": "A",
+                "pip": "b3"
+              },
+              {
+                "em": "Bispo",
+                "casas": ["e4"],
+                "aponta": "e4"
+              },
+              {
+                "em": "a8",
+                "casas": ["a8"],
+                "aponta": "a8",
+                "nome": "a8"
+              },
+              {
+                "em": "h7",
+                "casas": ["h7"],
+                "aponta": "h7",
+                "nome": "h7"
+              },
+              {
+                "em": "defesa",
+                "mover": "e4a8",
+                "aponta": "a8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture a peça que vale mais.",
+          "voz": "278f6d2f86b5",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "A torre vale 5 e o cavalo vale 3. Siga a diagonal longa do bispo até o canto a8.",
+          "voz": "048c125469de",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["e4", "a8"],
+              "seta": "e4a8",
+              "aponta": "a8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! Cinco pontos no bolso: a torre vale mais que bispo ou cavalo.",
+          "voz": "e9922355df67",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "3rk3/8/8/8/n7/8/8/3Q2K1 w - - 0 1",
       "instruction": "A dama vale 9. Ela é a peça mais forte, então não vale trocá-la por menos. A torre de d8 tem a defesa do rei: capturá-la custaria a dama. Capture o cavalo de a4, que está solto.",
       "expected": ["d1a4"],
       "hint": "Dama por torre é trocar 9 por 5. Procure a peça sem defesa: o cavalo, na casa a4.",
-      "success": "Perfeito! Você ganhou 3 pontos de graça e ainda deu xeque."
+      "success": "Perfeito! Você ganhou 3 pontos de graça e ainda deu xeque.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "A dama vale 9. Ela é a peça mais forte, então não vale trocá-la por menos. A torre de d8 tem a defesa do rei: capturá-la custaria a dama.",
+            "voz": "f27ba8c00dab",
+            "cenas": [
+              {
+                "em": "A",
+                "pip": "b3"
+              },
+              {
+                "em": "dama",
+                "casas": ["d1"],
+                "aponta": "d1"
+              },
+              {
+                "em": "d8",
+                "casas": ["d8"],
+                "aponta": "d8",
+                "nome": "d8"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "dama.",
+                "mover": "d1a4",
+                "aponta": "a4"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture o cavalo de a4, que está solto.",
+          "voz": "6feb84f9500f",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "Dama por torre é trocar 9 por 5. Procure a peça sem defesa: o cavalo, na casa a4.",
+          "voz": "056e90db4483",
+          "cenas": [
+            {
+              "em": "Dama",
+              "casas": ["d1", "a4"],
+              "seta": "d1a4",
+              "aponta": "a4"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Perfeito! Você ganhou 3 pontos de graça e ainda deu xeque.",
+          "voz": "a4a27e395132",
+          "cenas": [
+            {
+              "em": "Perfeito",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/5ppp/8/8/8/2b5/1P3PPP/6K1 w - - 0 1",
       "instruction": "Troca igual. As Pretas acabaram de capturar seu cavalo com o bispo. Cavalo e bispo valem 3: recapture o bispo em c3 com o peão e a troca fica 3 por 3.",
       "expected": ["b2c3"],
       "hint": "O bispo preto parou em c3. Seu peão de b2 captura na diagonal.",
-      "success": "Boa! Três por três: ninguém saiu ganhando, é uma troca igual."
+      "success": "Boa! Três por três: ninguém saiu ganhando, é uma troca igual.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Troca igual. As Pretas acabaram de capturar seu cavalo com o bispo.",
+            "voz": "73df8535c93f",
+            "cenas": [
+              {
+                "em": "Troca",
+                "pip": "b3"
+              },
+              {
+                "em": "bispo",
+                "mover": "b2c3",
+                "aponta": "c3"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Cavalo e bispo valem 3: recapture o bispo em c3 com o peão e a troca fica 3 por 3.",
+          "voz": "c77a94182fba",
+          "cenas": [
+            {
+              "em": "peão",
+              "casas": ["b2"],
+              "aponta": "b2"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O bispo preto parou em c3. Seu peão de b2 captura na diagonal.",
+          "voz": "cf2912225ad8",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["b2", "c3"],
+              "seta": "b2c3",
+              "aponta": "c3"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Boa! Três por três: ninguém saiu ganhando, é uma troca igual.",
+          "voz": "4cb1f2dc8f33",
+          "cenas": [
+            {
+              "em": "Boa",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/6pp/5r2/3N4/8/8/5PPP/6K1 w - - 0 1",
       "instruction": "Ganhe a qualidade. Trocar uma peça de 3 por uma torre de 5 chama-se ganhar a qualidade. A torre de f6 tem a defesa do peão, mas vale a pena: capture a torre com o cavalo.",
       "expected": ["d5f6"],
       "hint": "Você entrega 3 e recebe 5. O cavalo de d5 alcança a torre em f6 com um salto em L.",
-      "success": "Ótimo negócio! Cavalo por torre: você ganhou a qualidade."
+      "success": "Ótimo negócio! Cavalo por torre: você ganhou a qualidade.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Ganhe a qualidade. Trocar uma peça de 3 por uma torre de 5 chama-se ganhar a qualidade.",
+            "voz": "e8f2150d5d17",
+            "cenas": [
+              {
+                "em": "Ganhe",
+                "pip": "b3"
+              },
+              {
+                "em": "qualidade.",
+                "mover": "d5f6",
+                "aponta": "f6"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "A torre de f6 tem a defesa do peão, mas vale a pena: capture a torre com o cavalo.",
+          "voz": "e8f359193032",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["d5"],
+              "aponta": "d5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Você entrega 3 e recebe 5. O cavalo de d5 alcança a torre em f6 com um salto em L.",
+          "voz": "03508814769f",
+          "cenas": [
+            {
+              "em": "Você",
+              "casas": ["d5", "f6"],
+              "seta": "d5f6",
+              "aponta": "f6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Ótimo negócio! Cavalo por torre: você ganhou a qualidade.",
+          "voz": "446cb8d48b8c",
+          "cenas": [
+            {
+              "em": "Ótimo",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/8/4p3/3n4/4P3/8/8/3Q2K1 w - - 0 1",
       "instruction": "Capture com a peça mais barata. O cavalo de d5 tem a defesa do peão de e6. Se a dama capturar, as Pretas recapturam e você troca 9 por 3. Capture com o peão, que vale só 1.",
       "expected": ["e4d5"],
       "hint": "Dois atacantes miram d5: a dama e o peão de e4. Comece pelo que vale menos.",
-      "success": "Isso! Peão por cavalo, e a dama ainda recaptura em d5 depois."
+      "success": "Isso! Peão por cavalo, e a dama ainda recaptura em d5 depois.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Capture com a peça mais barata. O cavalo de d5 tem a defesa do peão de e6. Se a dama capturar, as Pretas recapturam e você troca 9 por 3.",
+            "voz": "cef48add0a9a",
+            "cenas": [
+              {
+                "em": "Capture",
+                "pip": "b3"
+              },
+              {
+                "em": "d5",
+                "casas": ["d5"],
+                "aponta": "d5",
+                "nome": "d5"
+              },
+              {
+                "em": "peão",
+                "casas": ["e4"],
+                "aponta": "e4"
+              },
+              {
+                "em": "e6",
+                "casas": ["e6"],
+                "aponta": "e6",
+                "nome": "e6"
+              },
+              {
+                "em": "dama",
+                "casas": ["d1"],
+                "aponta": "d1"
+              },
+              {
+                "em": "3",
+                "mover": "e4d5",
+                "aponta": "d5"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture com o peão, que vale só 1.",
+          "voz": "ae5a24ca36f2",
+          "cenas": [
+            {
+              "em": "peão",
+              "casas": ["e4"],
+              "aponta": "e4"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Dois atacantes miram d5: a dama e o peão de e4. Comece pelo que vale menos.",
+          "voz": "03f1928b4384",
+          "cenas": [
+            {
+              "em": "Dois",
+              "casas": ["e4", "d5"],
+              "seta": "e4d5",
+              "aponta": "d5"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! Peão por cavalo, e a dama ainda recaptura em d5 depois.",
+          "voz": "3bc5095b1dc8",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

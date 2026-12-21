@@ -9,42 +9,446 @@
       "instruction": "O rei preso pelos próprios peões. O rei preto não tem janela: os peões de f7, g7 e h7 fecham a saída. Um xeque na última fila é mate. Leve a torre até a8.",
       "expected": ["a1a8"],
       "hint": "A torre sobe a coluna a inteira. Na oitava fila ninguém pode bloquear nem capturar.",
-      "success": "Mate do corredor! O rei ficou trancado atrás dos próprios peões."
+      "success": "Mate do corredor! O rei ficou trancado atrás dos próprios peões.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "O rei preso pelos próprios peões. O rei preto não tem janela: os peões de f7, g7 e h7 fecham a saída. Um xeque na última fila é mate.",
+            "voz": "37d29fc3d72c",
+            "cenas": [
+              {
+                "em": "O",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "peões",
+                "casas": ["f2", "g2", "h2"],
+                "aponta": "f2"
+              },
+              {
+                "em": "rei pret",
+                "casas": ["g8"],
+                "aponta": "g8"
+              },
+              {
+                "em": "f7",
+                "casas": ["f7"],
+                "aponta": "f7",
+                "nome": "f7"
+              },
+              {
+                "em": "g7",
+                "casas": ["g7"],
+                "aponta": "g7",
+                "nome": "g7"
+              },
+              {
+                "em": "h7",
+                "casas": ["h7"],
+                "aponta": "h7",
+                "nome": "h7"
+              },
+              {
+                "em": "xeque",
+                "casas": ["g8"],
+                "aponta": "g8",
+                "humor": "pensando"
+              },
+              {
+                "em": "mate",
+                "mover": "a1a8",
+                "aponta": "a8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve a torre até a8.",
+          "voz": "019e62317213",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["a1"],
+              "aponta": "a1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A torre sobe a coluna a inteira. Na oitava fila ninguém pode bloquear nem capturar.",
+          "voz": "1271c885077b",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["a1", "a8"],
+              "seta": "a1a8",
+              "aponta": "a8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Mate do corredor! O rei ficou trancado atrás dos próprios peões.",
+          "voz": "6f27c6c7b75f",
+          "cenas": [
+            {
+              "em": "Mate",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/5pp1/8/8/8/3B4/5PPP/4R1K1 w - - 0 1",
       "instruction": "Uma peça também tranca o corredor. Aqui o rei teria a casa h7 para fugir, mas o seu bispo vigia essa casa. O corredor continua fechado: dê o xeque na última fila.",
       "expected": ["e1e8"],
       "hint": "O bispo de d3 cobre h7. Falta só a torre entrar na oitava fila, por e8.",
-      "success": "Mate! Quando toda casa de fuga está vigiada, o corredor está fechado."
+      "success": "Mate! Quando toda casa de fuga está vigiada, o corredor está fechado.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Uma peça também tranca o corredor. Aqui o rei teria a casa h7 para fugir, mas o seu bispo vigia essa casa.",
+            "voz": "6c23dfdf7469",
+            "cenas": [
+              {
+                "em": "Uma",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "h7",
+                "casas": ["h7"],
+                "aponta": "h7",
+                "nome": "h7"
+              },
+              {
+                "em": "bispo",
+                "casas": ["d3"],
+                "aponta": "d3"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "O corredor continua fechado: dê o xeque na última fila.",
+          "voz": "8c9aa19e8909",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "O bispo de d3 cobre h7. Falta só a torre entrar na oitava fila, por e8.",
+          "voz": "17300f5204cb",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["e1", "e8"],
+              "seta": "e1e8",
+              "aponta": "e8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Mate! Quando toda casa de fuga está vigiada, o corredor está fechado.",
+          "voz": "119a26c2d2d0",
+          "cenas": [
+            {
+              "em": "Mate",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "r2r2k1/5ppp/8/8/8/8/3R1PPP/3R2K1 w - - 0 1",
       "instruction": "Duas torres contra um defensor. A torre preta de d8 guarda a última fila, mas você tem duas torres na coluna d. Capture em d8 com xeque: quando as Pretas recapturarem, vem a segunda torre.",
       "expected": ["d2d8"],
       "hint": "Comece pela torre da frente, a de d2. Ela captura em d8 e dá xeque.",
-      "success": "Isso! As Pretas recapturam, mas a segunda torre ainda está na coluna."
+      "success": "Isso! As Pretas recapturam, mas a segunda torre ainda está na coluna.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Duas torres contra um defensor. A torre preta de d8 guarda a última fila, mas você tem duas torres na coluna d.",
+            "voz": "2d4420cbce9a",
+            "cenas": [
+              {
+                "em": "Duas",
+                "pip": "b3"
+              },
+              {
+                "em": "torres",
+                "casas": ["d2", "d1"],
+                "aponta": "d2"
+              },
+              {
+                "em": "torre ",
+                "casas": ["a8", "d8"],
+                "aponta": "a8"
+              },
+              {
+                "em": "d8",
+                "casas": ["d8"],
+                "aponta": "d8",
+                "nome": "d8"
+              },
+              {
+                "em": "coluna",
+                "coluna": "d"
+              },
+              {
+                "em": "d.",
+                "mover": "d2d8",
+                "aponta": "d8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture em d8 com xeque: quando as Pretas recapturarem, vem a segunda torre.",
+          "voz": "9bb560cef222",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["d2"],
+              "aponta": "d2"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Comece pela torre da frente, a de d2. Ela captura em d8 e dá xeque.",
+          "voz": "55f364b43677",
+          "cenas": [
+            {
+              "em": "Comece",
+              "casas": ["d2", "d8"],
+              "seta": "d2d8",
+              "aponta": "d8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! As Pretas recapturam, mas a segunda torre ainda está na coluna.",
+          "voz": "caee0acaaaf0",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 2",
       "instruction": "Feche o corredor. As Pretas recapturaram com a outra torre, e agora ela é a única defesa da última fila. Capture a torre de d8 e dê o mate.",
       "expected": ["d1d8"],
       "hint": "Sua torre de d1 sobe a coluna inteira e captura em d8.",
-      "success": "Mate do corredor! Você tinha uma torre a mais na coluna."
+      "success": "Mate do corredor! Você tinha uma torre a mais na coluna.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Feche o corredor. As Pretas recapturaram com a outra torre, e agora ela é a única defesa da última fila.",
+            "voz": "66e31c6a28af",
+            "cenas": [
+              {
+                "em": "Feche",
+                "pip": "b3"
+              },
+              {
+                "em": "torre",
+                "casas": ["d1"],
+                "aponta": "d1"
+              },
+              {
+                "em": "fila",
+                "mover": "d1d8",
+                "aponta": "d8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture a torre de d8 e dê o mate.",
+          "voz": "2b19fae580ca",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["d1"],
+              "aponta": "d1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Sua torre de d1 sobe a coluna inteira e captura em d8.",
+          "voz": "aacc4c2e8ad9",
+          "cenas": [
+            {
+              "em": "Sua",
+              "casas": ["d1", "d8"],
+              "seta": "d1d8",
+              "aponta": "d8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Mate do corredor! Você tinha uma torre a mais na coluna.",
+          "voz": "f48b6db18a38",
+          "cenas": [
+            {
+              "em": "Mate",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "2r3k1/5ppp/8/4Q3/8/8/q4PPP/4R1K1 w - - 0 1",
       "instruction": "Sacrifício no corredor. A torre preta de c8 defende a casa e8, mas só ela. Entregue a dama em e8 com xeque: a torre é obrigada a capturar e a sua torre recaptura com mate.",
       "expected": ["e5e8"],
       "hint": "Dama e torre estão na coluna e. A dama vai na frente, até e8, e a torre vem atrás.",
-      "success": "Que lance! A dama se entrega para a torre dar o mate em seguida."
+      "success": "Que lance! A dama se entrega para a torre dar o mate em seguida.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Sacrifício no corredor. A torre preta de c8 defende a casa e8, mas só ela.",
+            "voz": "c306dd1e965b",
+            "cenas": [
+              {
+                "em": "Sacrifício",
+                "pip": "b3"
+              },
+              {
+                "em": "torre",
+                "casas": ["c8"],
+                "aponta": "c8"
+              },
+              {
+                "em": "c8",
+                "casas": ["c8"],
+                "aponta": "c8",
+                "nome": "c8"
+              },
+              {
+                "em": "e8",
+                "casas": ["e8"],
+                "aponta": "e8",
+                "nome": "e8"
+              },
+              {
+                "em": "ela",
+                "mover": "e5e8",
+                "aponta": "e8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Entregue a dama em e8 com xeque: a torre é obrigada a capturar e a sua torre recaptura com mate.",
+          "voz": "8510e92a7f5f",
+          "cenas": [
+            {
+              "em": "dama",
+              "casas": ["e5"],
+              "aponta": "e5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Dama e torre estão na coluna e. A dama vai na frente, até e8, e a torre vem atrás.",
+          "voz": "4374a25816ca",
+          "cenas": [
+            {
+              "em": "Dama",
+              "casas": ["e5", "e8"],
+              "seta": "e5e8",
+              "aponta": "e8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Que lance! A dama se entrega para a torre dar o mate em seguida.",
+          "voz": "5cb5038a3de1",
+          "cenas": [
+            {
+              "em": "Que",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4r1k1/5ppp/8/8/8/8/q4PPP/4R1K1 w - - 0 2",
       "instruction": "Mate depois do sacrifício. A torre preta capturou a dama e ficou sozinha na última fila. Capture a torre de e8 e dê o mate do corredor.",
       "expected": ["e1e8"],
       "hint": "A torre de e1 captura em e8. A dama preta está longe e não consegue ajudar.",
-      "success": "Mate! Uma dama por um rei: no xadrez, o mate vale mais que tudo."
+      "success": "Mate! Uma dama por um rei: no xadrez, o mate vale mais que tudo.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Mate depois do sacrifício. A torre preta capturou a dama e ficou sozinha na última fila.",
+            "voz": "f2cb5e9d804c",
+            "cenas": [
+              {
+                "em": "Mate",
+                "pip": "b3"
+              },
+              {
+                "em": "torre",
+                "casas": ["e8"],
+                "aponta": "e8"
+              },
+              {
+                "em": "fila",
+                "mover": "e1e8",
+                "aponta": "e8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture a torre de e8 e dê o mate do corredor.",
+          "voz": "80ef101e93be",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["e1"],
+              "aponta": "e1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A torre de e1 captura em e8. A dama preta está longe e não consegue ajudar.",
+          "voz": "df9808b70434",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["e1", "e8"],
+              "seta": "e1e8",
+              "aponta": "e8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Mate! Uma dama por um rei: no xadrez, o mate vale mais que tudo.",
+          "voz": "df4c92a27243",
+          "cenas": [
+            {
+              "em": "Mate",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

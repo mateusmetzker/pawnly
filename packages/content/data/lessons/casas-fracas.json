@@ -9,28 +9,277 @@
       "instruction": "Ocupe o posto avançado. Casa fraca é a que nenhum peão adversário defende. Instale o cavalo em d5.",
       "expected": ["c3d5"],
       "hint": "Olhe a casa à frente do peão atrasado das Pretas.",
-      "success": "Um cavalo assim vale muito, e nenhum peão o expulsa."
+      "success": "Um cavalo assim vale muito, e nenhum peão o expulsa.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Ocupe o posto avançado. Casa fraca é a que nenhum peão adversário defende.",
+            "voz": "ec49c245ed7e",
+            "cenas": [
+              {
+                "em": "Ocupe",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "peão",
+                "casas": ["e4", "a2", "b2", "c2", "f2", "g2", "h2"],
+                "aponta": "e4"
+              },
+              {
+                "em": "defende",
+                "mover": "c3d5",
+                "aponta": "d5"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Instale o cavalo em d5.",
+          "voz": "6831de1a0048",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["c3"],
+              "aponta": "c3"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Olhe a casa à frente do peão atrasado das Pretas.",
+          "voz": "7872c2604e68",
+          "cenas": [
+            {
+              "em": "Olhe",
+              "casas": ["c3", "d5"],
+              "seta": "c3d5",
+              "aponta": "d5"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Um cavalo assim vale muito, e nenhum peão o expulsa.",
+          "voz": "e2d7bf0fa6ff",
+          "cenas": [
+            {
+              "em": "Um",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "5rk1/pp1r1p1p/4p1p1/3pP3/4N3/8/PPP2PPP/4R1K1 w - - 0 1",
       "instruction": "Buracos perto do rei. Com o peão em g6, as casas f6 e h6 ficaram fracas. Entre com o cavalo.",
       "expected": ["e4f6"],
       "hint": "Procure o salto que dá xeque e ataca a torre de d7.",
-      "success": "Garfo saído de uma casa fraca!"
+      "success": "Garfo saído de uma casa fraca!",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Buracos perto do rei. Com o peão em g6, as casas f6 e h6 ficaram fracas.",
+            "voz": "4b17cec59a65",
+            "cenas": [
+              {
+                "em": "Buracos",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "peão",
+                "casas": ["e5", "a2", "b2", "c2", "f2", "g2", "h2"],
+                "aponta": "e5"
+              },
+              {
+                "em": "g6",
+                "casas": ["g6"],
+                "aponta": "g6",
+                "nome": "g6"
+              },
+              {
+                "em": "f6",
+                "casas": ["f6"],
+                "aponta": "f6",
+                "nome": "f6"
+              },
+              {
+                "em": "h6",
+                "casas": ["h6"],
+                "aponta": "h6",
+                "nome": "h6"
+              },
+              {
+                "em": "fracas",
+                "mover": "e4f6",
+                "aponta": "f6"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Entre com o cavalo.",
+          "voz": "edc2195abec3",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["e4"],
+              "aponta": "e4"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Procure o salto que dá xeque e ataca a torre de d7.",
+          "voz": "b42f39b6fa98",
+          "cenas": [
+            {
+              "em": "Procure",
+              "casas": ["e4", "f6"],
+              "seta": "e4f6",
+              "aponta": "f6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Garfo saído de uma casa fraca!",
+          "voz": "98316657241d",
+          "cenas": [
+            {
+              "em": "Garfo",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "5rk1/pp3p1p/5Bp1/8/7Q/8/PPP2PPP/6K1 w - - 0 1",
       "instruction": "Casas escuras. O bispo já está em f6 e as casas escuras do rei não têm defensor. Aproxime a dama.",
       "expected": ["h4h6"],
       "hint": "Leve a dama a h6 e ameace entrar em g7.",
-      "success": "Não há como defender g7!"
+      "success": "Não há como defender g7!",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Casas escuras. O bispo já está em f6 e as casas escuras do rei não têm defensor.",
+            "voz": "e202896f6d59",
+            "cenas": [
+              {
+                "em": "Casas",
+                "pip": "b3"
+              },
+              {
+                "em": "bispo",
+                "casas": ["f6"],
+                "aponta": "f6"
+              },
+              {
+                "em": "f6",
+                "casas": ["f6"],
+                "aponta": "f6",
+                "nome": "f6"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Aproxime a dama.",
+          "voz": "4ce5fd2b81bb",
+          "cenas": [
+            {
+              "em": "dama",
+              "casas": ["h4"],
+              "aponta": "h4"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Leve a dama a h6 e ameace entrar em g7.",
+          "voz": "ec22b60ec16e",
+          "cenas": [
+            {
+              "em": "Leve",
+              "casas": ["h4", "h6"],
+              "seta": "h4h6",
+              "aponta": "h6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Não há como defender g7!",
+          "voz": "708a1bf5dd9a",
+          "cenas": [
+            {
+              "em": "Não",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "2r3k1/pp3p1p/5BpQ/8/8/8/PPP2PPP/6K1 w - - 2 2",
       "instruction": "Entre na casa fraca. As Pretas não conseguiram cobrir g7. Dê o mate.",
       "expected": ["h6g7"],
       "hint": "A dama vai à casa apoiada pelo bispo.",
-      "success": "Xeque-mate na casa fraca!"
+      "success": "Xeque-mate na casa fraca!",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Entre na casa fraca. As Pretas não conseguiram cobrir g7.",
+            "voz": "0882106b3092",
+            "cenas": [
+              {
+                "em": "Entre",
+                "pip": "b3"
+              },
+              {
+                "em": "g7",
+                "casas": ["g7"],
+                "aponta": "g7",
+                "nome": "g7",
+                "mover": "h6g7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Dê o mate.",
+          "voz": "63f8486089a2",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "A dama vai à casa apoiada pelo bispo.",
+          "voz": "6d3f10dc5fed",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["h6", "g7"],
+              "seta": "h6g7",
+              "aponta": "g7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque-mate na casa fraca!",
+          "voz": "143af3a21d5c",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

@@ -9,35 +9,317 @@
       "instruction": "A ruptura. Três peões contra três podem abrir passagem. Avance o peão do meio e ofereça a troca.",
       "expected": ["b5b6"],
       "hint": "Comece pelo peão de b5.",
-      "success": "As Pretas precisam capturar."
+      "success": "As Pretas precisam capturar.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "A ruptura. Três peões contra três podem abrir passagem.",
+            "voz": "4392d32e7df7",
+            "cenas": [
+              {
+                "em": "A",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "peões",
+                "casas": ["a5", "b5", "c5"],
+                "aponta": "a5"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Avance o peão do meio e ofereça a troca.",
+          "voz": "92a3c116e61a",
+          "cenas": [
+            {
+              "em": "peão",
+              "casas": ["b5"],
+              "aponta": "b5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Comece pelo peão de b5.",
+          "voz": "213db7b83123",
+          "cenas": [
+            {
+              "em": "Comece",
+              "casas": ["b5", "b6"],
+              "seta": "b5b6",
+              "aponta": "b6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "As Pretas precisam capturar.",
+          "voz": "a956d05658f1",
+          "cenas": [
+            {
+              "em": "As",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "7k/1pp5/1p6/P1P5/8/8/8/7K w - - 0 2",
       "instruction": "Ofereça outro. Um peão preto capturou em b6. Avance o peão de c5 para desviar o de b7.",
       "expected": ["c5c6"],
       "hint": "O peão de c5 anda uma casa.",
-      "success": "Mais uma isca. A coluna a vai se abrir."
+      "success": "Mais uma isca. A coluna a vai se abrir.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Ofereça outro. Um peão preto capturou em b6.",
+            "voz": "a88a016b6614",
+            "cenas": [
+              {
+                "em": "Ofereça",
+                "pip": "b3"
+              },
+              {
+                "em": "peão",
+                "casas": ["b7", "c7", "b6"],
+                "aponta": "b7"
+              },
+              {
+                "em": "b6",
+                "casas": ["b6"],
+                "aponta": "b6",
+                "nome": "b6"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Avance o peão de c5 para desviar o de b7.",
+          "voz": "e7292fa0ac58",
+          "cenas": [
+            {
+              "em": "peão",
+              "casas": ["c5"],
+              "aponta": "c5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O peão de c5 anda uma casa.",
+          "voz": "f4bec9786782",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["c5", "c6"],
+              "seta": "c5c6",
+              "aponta": "c6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Mais uma isca. A coluna a vai se abrir.",
+          "voz": "9974b9517645",
+          "cenas": [
+            {
+              "em": "Mais",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "7k/2p5/1pp5/P7/8/8/8/7K w - - 0 3",
       "instruction": "Nasce o peão passado. Nenhum peão preto pode mais parar o da coluna a. Avance.",
       "expected": ["a5a6"],
       "hint": "O peão de a5 segue em frente.",
-      "success": "Peão passado! Nada de peão preto à frente dele."
+      "success": "Peão passado! Nada de peão preto à frente dele.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Nasce o peão passado. Nenhum peão preto pode mais parar o da coluna a.",
+            "voz": "d420ae6cca98",
+            "cenas": [
+              {
+                "em": "Nasce",
+                "pip": "b3"
+              },
+              {
+                "em": "peão",
+                "casas": ["a5"],
+                "aponta": "a5"
+              },
+              {
+                "em": "peão pr",
+                "casas": ["c7", "b6", "c6"],
+                "aponta": "c7"
+              },
+              {
+                "em": "coluna",
+                "coluna": "a"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Avance.",
+          "voz": "5daa6f766aaa",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "O peão de a5 segue em frente.",
+          "voz": "e3c923141cdf",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["a5", "a6"],
+              "seta": "a5a6",
+              "aponta": "a6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Peão passado! Nada de peão preto à frente dele.",
+          "voz": "c4cd914bd138",
+          "cenas": [
+            {
+              "em": "Peão",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/2p3k1/Ppp5/8/8/8/8/7K w - - 1 4",
       "instruction": "Não pare. O rei preto está longe demais. Leve o peão até a sétima fila.",
       "expected": ["a6a7"],
       "hint": "Uma casa de cada vez: o peão está em a6.",
-      "success": "Falta um passo para a coroação."
+      "success": "Falta um passo para a coroação.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Não pare. O rei preto está longe demais.",
+            "voz": "235f62688e9d",
+            "cenas": [
+              {
+                "em": "Não",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["g7"],
+                "aponta": "g7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve o peão até a sétima fila.",
+          "voz": "af7560407ccc",
+          "cenas": [
+            {
+              "em": "peão",
+              "casas": ["a6"],
+              "aponta": "a6"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Uma casa de cada vez: o peão está em a6.",
+          "voz": "b2f6d6c48ff6",
+          "cenas": [
+            {
+              "em": "Uma",
+              "casas": ["a6", "a7"],
+              "seta": "a6a7",
+              "aponta": "a7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Falta um passo para a coroação.",
+          "voz": "c421b1e34c44",
+          "cenas": [
+            {
+              "em": "Falta",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "8/P1p5/1pp2k2/8/8/8/8/7K w - - 1 5",
       "instruction": "Coroe o peão. A casa a8 está livre. Transforme o peão em dama.",
       "expected": ["a7a8q"],
       "hint": "Avance para a8 e escolha a dama.",
-      "success": "Dama nova! A ruptura venceu a partida."
+      "success": "Dama nova! A ruptura venceu a partida.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Coroe o peão. A casa a8 está livre.",
+            "voz": "bd84ca6e737a",
+            "cenas": [
+              {
+                "em": "Coroe",
+                "pip": "b3"
+              },
+              {
+                "em": "peão",
+                "casas": ["a7"],
+                "aponta": "a7"
+              },
+              {
+                "em": "a8",
+                "casas": ["a8"],
+                "aponta": "a8",
+                "nome": "a8"
+              },
+              {
+                "em": "livre",
+                "mover": "a7a8",
+                "aponta": "a8",
+                "vira": "a8Q"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Transforme o peão em dama.",
+          "voz": "01e77387ada5",
+          "cenas": [
+            {
+              "em": "peão",
+              "casas": ["a7"],
+              "aponta": "a7"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Avance para a8 e escolha a dama.",
+          "voz": "39bd6b85883e",
+          "cenas": [
+            {
+              "em": "Avance",
+              "casas": ["a7", "a8"],
+              "seta": "a7a8",
+              "aponta": "a8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Dama nova! A ruptura venceu a partida.",
+          "voz": "ba63e5214da5",
+          "cenas": [
+            {
+              "em": "Dama",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

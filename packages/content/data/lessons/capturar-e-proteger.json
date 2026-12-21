@@ -9,42 +9,404 @@
       "instruction": "Peça solta é presente. Antes de cada lance, veja se alguma peça adversária ficou sem defesa. O cavalo preto em d4 não tem quem o proteja: capture com a torre.",
       "expected": ["d1d4"],
       "hint": "O cavalo está na coluna da torre. Suba de d1 até d4.",
-      "success": "Isso! Peça sem defesa a gente captura."
+      "success": "Isso! Peça sem defesa a gente captura.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Peça solta é presente. Antes de cada lance, veja se alguma peça adversária ficou sem defesa.",
+            "voz": "2638f6a32ca6",
+            "cenas": [
+              {
+                "em": "Peça",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "defesa",
+                "mover": "d1d4",
+                "aponta": "d4"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "O cavalo preto em d4 não tem quem o proteja: capture com a torre.",
+          "voz": "f45e7473c4a3",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["d1"],
+              "aponta": "d1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O cavalo está na coluna da torre. Suba de d1 até d4.",
+          "voz": "571f78ba2ec8",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["d1", "d4"],
+              "seta": "d1d4",
+              "aponta": "d4"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! Peça sem defesa a gente captura.",
+          "voz": "84199b0f4526",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/5ppp/4p3/3n4/8/8/b4PPP/R2R2K1 w - - 0 1",
       "instruction": "Conte os defensores. O cavalo em d5 está defendido pelo peão: capturá-lo com a torre seria trocar 5 pontos por 3. O bispo em a2 está solto: capture-o.",
       "expected": ["a1a2"],
       "hint": "A peça sem defesa é o bispo. A torre de a1 está logo abaixo dele.",
-      "success": "Boa escolha! Você capturou a peça que ninguém defendia."
+      "success": "Boa escolha! Você capturou a peça que ninguém defendia.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Conte os defensores. O cavalo em d5 está defendido pelo peão: capturá-lo com a torre seria trocar 5 pontos por 3.",
+            "voz": "547b12f6528e",
+            "cenas": [
+              {
+                "em": "Conte",
+                "pip": "b3"
+              },
+              {
+                "em": "d5",
+                "casas": ["d5"],
+                "aponta": "d5",
+                "nome": "d5"
+              },
+              {
+                "em": "peão",
+                "casas": ["f2", "g2", "h2"],
+                "aponta": "f2"
+              },
+              {
+                "em": "torre",
+                "casas": ["a1", "d1"],
+                "aponta": "a1"
+              },
+              {
+                "em": "3",
+                "mover": "a1a2",
+                "aponta": "a2"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "O bispo em a2 está solto: capture-o.",
+          "voz": "0bc106b36b83",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "A peça sem defesa é o bispo. A torre de a1 está logo abaixo dele.",
+          "voz": "86704fa0466f",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["a1", "a2"],
+              "seta": "a1a2",
+              "aponta": "a2"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Boa escolha! Você capturou a peça que ninguém defendia.",
+          "voz": "20b272a4995a",
+          "cenas": [
+            {
+              "em": "Boa",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/5pp1/7p/8/3b4/8/5PPP/R5K1 w - - 0 1",
       "instruction": "Saia da linha de ataque. O bispo preto em d4 mira a sua torre pela diagonal. Tire a torre do perigo e aproveite para atacar o bispo: leve-a para d1.",
       "expected": ["a1d1", "a1a4"],
       "hint": "A torre precisa sair da diagonal do bispo. Em d1 ela fica segura e ainda ataca.",
-      "success": "Isso! A torre saiu do ataque e agora quem está atacado é o bispo."
+      "success": "Isso! A torre saiu do ataque e agora quem está atacado é o bispo.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Saia da linha de ataque. O bispo preto em d4 mira a sua torre pela diagonal.",
+            "voz": "eeef78944687",
+            "cenas": [
+              {
+                "em": "Saia",
+                "pip": "b3"
+              },
+              {
+                "em": "bispo",
+                "casas": ["d4"],
+                "aponta": "d4"
+              },
+              {
+                "em": "d4",
+                "casas": ["d4"],
+                "aponta": "d4",
+                "nome": "d4"
+              },
+              {
+                "em": "torre",
+                "casas": ["a1"],
+                "aponta": "a1"
+              },
+              {
+                "em": "diagonal",
+                "seta": "a1d1",
+                "casas": ["d1"],
+                "aponta": "d1",
+                "mover": "a1d1"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Tire a torre do perigo e aproveite para atacar o bispo: leve-a para d1.",
+          "voz": "78f156004ae1",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["a1"],
+              "aponta": "a1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A torre precisa sair da diagonal do bispo. Em d1 ela fica segura e ainda ataca.",
+          "voz": "3563ade1917d",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["a1", "d1"],
+              "seta": "a1d1",
+              "aponta": "d1"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! A torre saiu do ataque e agora quem está atacado é o bispo.",
+          "voz": "8bf4b5d7ffd0",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "3r2k1/5pp1/7p/8/3N4/8/4PPPP/6K1 w - - 0 1",
       "instruction": "Defenda com um peão. Quando a peça atacada está bem colocada, você pode protegê-la em vez de fugir. A torre preta ataca o cavalo em d4: avance o peão de e2 para e3.",
       "expected": ["e2e3"],
       "hint": "O peão defende na diagonal. Em e3 ele protege a casa d4.",
-      "success": "Defendido! Se a torre capturar o cavalo, o peão captura a torre."
+      "success": "Defendido! Se a torre capturar o cavalo, o peão captura a torre.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Defenda com um peão. Quando a peça atacada está bem colocada, você pode protegê-la em vez de fugir.",
+            "voz": "5f039e4110b3",
+            "cenas": [
+              {
+                "em": "Defenda",
+                "pip": "b3"
+              },
+              {
+                "em": "peão",
+                "casas": ["e2", "f2", "g2", "h2"],
+                "aponta": "e2"
+              },
+              {
+                "em": "fugir",
+                "mover": "e2e3",
+                "aponta": "e3"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "A torre preta ataca o cavalo em d4: avance o peão de e2 para e3.",
+          "voz": "339203f7a7f4",
+          "cenas": [
+            {
+              "em": "peão",
+              "casas": ["e2"],
+              "aponta": "e2"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O peão defende na diagonal. Em e3 ele protege a casa d4.",
+          "voz": "15541ba408e1",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["e2", "e3"],
+              "seta": "e2e3",
+              "aponta": "e3"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Defendido! Se a torre capturar o cavalo, o peão captura a torre.",
+          "voz": "d1ef89e420db",
+          "cenas": [
+            {
+              "em": "Defendido",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/5ppp/5b2/8/3r4/4B3/5PPP/3R2K1 w - - 0 1",
       "instruction": "Dois contra um. A torre preta em d4 tem um defensor, o bispo, e você tem dois atacantes. Comece pela peça de menor valor: capture com o bispo.",
       "expected": ["e3d4"],
       "hint": "Se o bispo capturar primeiro, a sua torre fica guardada para o fim da troca.",
-      "success": "Isso! Mais atacantes que defensores, e a peça mais barata na frente."
+      "success": "Isso! Mais atacantes que defensores, e a peça mais barata na frente.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Dois contra um. A torre preta em d4 tem um defensor, o bispo, e você tem dois atacantes.",
+            "voz": "9f5719e3b622",
+            "cenas": [
+              {
+                "em": "Dois",
+                "pip": "b3"
+              },
+              {
+                "em": "torre",
+                "casas": ["d4"],
+                "aponta": "d4"
+              },
+              {
+                "em": "d4",
+                "casas": ["d4"],
+                "aponta": "d4",
+                "nome": "d4"
+              },
+              {
+                "em": "bispo",
+                "casas": ["e3"],
+                "aponta": "e3"
+              },
+              {
+                "em": "atacantes",
+                "mover": "e3d4",
+                "aponta": "d4"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Comece pela peça de menor valor: capture com o bispo.",
+          "voz": "08fc99df882d",
+          "cenas": [
+            {
+              "em": "bispo",
+              "casas": ["e3"],
+              "aponta": "e3"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Se o bispo capturar primeiro, a sua torre fica guardada para o fim da troca.",
+          "voz": "d412f4acfe9b",
+          "cenas": [
+            {
+              "em": "Se",
+              "casas": ["e3", "d4"],
+              "seta": "e3d4",
+              "aponta": "d4"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Isso! Mais atacantes que defensores, e a peça mais barata na frente.",
+          "voz": "aef455116447",
+          "cenas": [
+            {
+              "em": "Isso",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/5ppp/8/8/3b4/8/5PPP/3R2K1 w - - 0 1",
       "instruction": "Feche a conta. O bispo preto recapturou, mas agora ele é que ficou sem defesa. Capture o bispo com a torre.",
       "expected": ["d1d4"],
       "hint": "O bispo está na coluna da torre. Suba de d1 até d4.",
-      "success": "Conta fechada! Você terminou a troca com uma torre a mais."
+      "success": "Conta fechada! Você terminou a troca com uma torre a mais.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Feche a conta. O bispo preto recapturou, mas agora ele é que ficou sem defesa.",
+            "voz": "640229161495",
+            "cenas": [
+              {
+                "em": "Feche",
+                "pip": "b3"
+              },
+              {
+                "em": "bispo",
+                "casas": ["d4"],
+                "aponta": "d4"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture o bispo com a torre.",
+          "voz": "a781c672f525",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["d1"],
+              "aponta": "d1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O bispo está na coluna da torre. Suba de d1 até d4.",
+          "voz": "36baf1794f81",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["d1", "d4"],
+              "seta": "d1d4",
+              "aponta": "d4"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Conta fechada! Você terminou a troca com uma torre a mais.",
+          "voz": "240eac288d89",
+          "cenas": [
+            {
+              "em": "Conta",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

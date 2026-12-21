@@ -9,49 +9,566 @@
       "instruction": "Dois xeques de uma vez. No xeque duplo, a peça que sai dá xeque e a que estava atrás também. O peão de g7 vigia a casa f6, mas não vai poder capturar: a torre também dá xeque. Salte com o cavalo para f6.",
       "expected": ["e4f6"],
       "hint": "O cavalo sai da coluna e, onde está a torre, e precisa dar xeque também. Olhe a casa f6.",
-      "success": "Xeque duplo! Capturar o cavalo não resolve o xeque da torre: só o rei pode andar."
+      "success": "Xeque duplo! Capturar o cavalo não resolve o xeque da torre: só o rei pode andar.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Dois xeques de uma vez. No xeque duplo, a peça que sai dá xeque e a que estava atrás também. O peão de g7 vigia a casa f6, mas não vai poder capturar: a torre também dá xeque.",
+            "voz": "a055102c7f9a",
+            "cenas": [
+              {
+                "em": "Dois",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "xeque ",
+                "casas": ["e8"],
+                "aponta": "e8",
+                "humor": "pensando"
+              },
+              {
+                "em": "peão",
+                "casas": ["a2", "b2", "c2", "f2", "g2", "h2"],
+                "aponta": "a2"
+              },
+              {
+                "em": "g7",
+                "casas": ["g7"],
+                "aponta": "g7",
+                "nome": "g7"
+              },
+              {
+                "em": "f6",
+                "casas": ["f6"],
+                "aponta": "f6",
+                "nome": "f6"
+              },
+              {
+                "em": "torre",
+                "casas": ["e1"],
+                "aponta": "e1"
+              },
+              {
+                "em": "xeque.",
+                "mover": "e4f6",
+                "aponta": "f6"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Salte com o cavalo para f6.",
+          "voz": "7acb4ce8a38e",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["e4"],
+              "aponta": "e4"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O cavalo sai da coluna e, onde está a torre, e precisa dar xeque também. Olhe a casa f6.",
+          "voz": "957028b5b5fd",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["e4", "f6"],
+              "seta": "e4f6",
+              "aponta": "f6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque duplo! Capturar o cavalo não resolve o xeque da torre: só o rei pode andar.",
+          "voz": "ac8e9199edc9",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "3k1b2/ppp2ppp/5N2/8/8/8/PPP2PPP/4R1K1 w - - 2 2",
       "instruction": "Só o rei pôde responder. Contra o xeque duplo não adianta capturar nem bloquear, e o rei fugiu para o lado. Agora o cavalo protege a casa e8: entre com a torre e dê o mate.",
       "expected": ["e1e8"],
       "hint": "A torre sobe a coluna e até a última fila. O cavalo de f6 protege essa casa.",
-      "success": "Mate! O xeque duplo tirou o rei do lugar e a torre fechou a porta."
+      "success": "Mate! O xeque duplo tirou o rei do lugar e a torre fechou a porta.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Só o rei pôde responder. Contra o xeque duplo não adianta capturar nem bloquear, e o rei fugiu para o lado.",
+            "voz": "e645ddd20781",
+            "cenas": [
+              {
+                "em": "Só",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "xeque",
+                "casas": ["d8"],
+                "aponta": "d8",
+                "humor": "pensando"
+              },
+              {
+                "em": "lado",
+                "mover": "e1e8",
+                "aponta": "e8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Agora o cavalo protege a casa e8: entre com a torre e dê o mate.",
+          "voz": "ad8e0f0c65cd",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["e1"],
+              "aponta": "e1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A torre sobe a coluna e até a última fila. O cavalo de f6 protege essa casa.",
+          "voz": "6dd6965fcb6d",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["e1", "e8"],
+              "seta": "e1e8",
+              "aponta": "e8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Mate! O xeque duplo tirou o rei do lugar e a torre fechou a porta.",
+          "voz": "1b624267d61f",
+          "cenas": [
+            {
+              "em": "Mate",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "5qrk/7p/6P1/4N3/8/8/1B3PPP/6K1 w - - 0 1",
       "instruction": "Xeque duplo e mate. A dama preta poderia capturar o cavalo ou bloquear o bispo, mas não consegue fazer as duas coisas no mesmo lance. E o rei não tem para onde ir. Dê o mate em f7.",
       "expected": ["e5f7"],
       "hint": "O cavalo sai da diagonal do bispo e dá xeque no rei em h8. Uma casa faz isso: f7.",
-      "success": "Mate! Contra dois xeques só o rei pode responder, e ele está preso."
+      "success": "Mate! Contra dois xeques só o rei pode responder, e ele está preso.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Xeque duplo e mate. A dama preta poderia capturar o cavalo ou bloquear o bispo, mas não consegue fazer as duas coisas no mesmo lance. E o rei não tem para onde ir.",
+            "voz": "5d3c8b223e91",
+            "cenas": [
+              {
+                "em": "Xeque",
+                "casas": ["h8"],
+                "aponta": "h8",
+                "humor": "pensando",
+                "pip": "b3"
+              },
+              {
+                "em": "dama",
+                "casas": ["f8"],
+                "aponta": "f8"
+              },
+              {
+                "em": "cavalo",
+                "casas": ["e5"],
+                "aponta": "e5"
+              },
+              {
+                "em": "bispo",
+                "casas": ["b2"],
+                "aponta": "b2"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "ir",
+                "mover": "e5f7",
+                "aponta": "f7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Dê o mate em f7.",
+          "voz": "d4162d24926c",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "O cavalo sai da diagonal do bispo e dá xeque no rei em h8. Uma casa faz isso: f7.",
+          "voz": "c19a097cd9b6",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["e5", "f7"],
+              "seta": "e5f7",
+              "aponta": "f7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Mate! Contra dois xeques só o rei pode responder, e ele está preso.",
+          "voz": "0fde1790f3d3",
+          "cenas": [
+            {
+              "em": "Mate",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
       "instruction": "Prepare o xeque duplo. Esta posição é de uma partida famosa de 1910. A torre e o bispo estão alinhados na coluna d. Falta trazer o rei preto para essa coluna: entregue a dama em d8.",
       "expected": ["d3d8"],
       "hint": "Parece loucura, mas confie: a dama vai a d8 com xeque e o rei é obrigado a capturá-la.",
-      "success": "Que sacrifício! O rei foi atraído para a coluna da torre."
+      "success": "Que sacrifício! O rei foi atraído para a coluna da torre.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Prepare o xeque duplo. Esta posição é de uma partida famosa de 1910. A torre e o bispo estão alinhados na coluna d.",
+            "voz": "7b8a2e29cf39",
+            "cenas": [
+              {
+                "em": "Prepare",
+                "pip": "b3"
+              },
+              {
+                "em": "xeque",
+                "casas": ["e8"],
+                "aponta": "e8",
+                "humor": "pensando"
+              },
+              {
+                "em": "torre",
+                "casas": ["d1", "h1"],
+                "aponta": "d1"
+              },
+              {
+                "em": "bispo",
+                "casas": ["d2", "f1"],
+                "aponta": "d2"
+              },
+              {
+                "em": "coluna",
+                "coluna": "d"
+              },
+              {
+                "em": "d.",
+                "mover": "d3d8",
+                "aponta": "d8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Falta trazer o rei preto para essa coluna: entregue a dama em d8.",
+          "voz": "6c9bc6e629ce",
+          "cenas": [
+            {
+              "em": "dama",
+              "casas": ["d3"],
+              "aponta": "d3"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Parece loucura, mas confie: a dama vai a d8 com xeque e o rei é obrigado a capturá-la.",
+          "voz": "4ed3ab2d8928",
+          "cenas": [
+            {
+              "em": "Parece",
+              "casas": ["d3", "d8"],
+              "seta": "d3d8",
+              "aponta": "d8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Que sacrifício! O rei foi atraído para a coluna da torre.",
+          "voz": "aa4433496ee6",
+          "cenas": [
+            {
+              "em": "Que",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "rnbk1b1r/pp3ppp/2p5/4q3/4n3/8/PPPB1PPP/2KR1BNR w - - 0 10",
       "instruction": "Agora o xeque duplo. O bispo sai da frente da torre e também dá xeque. As Pretas não podem capturar o bispo, porque a torre continua dando xeque. Leve o bispo a g5.",
       "expected": ["d2g5"],
       "hint": "O bispo de d2 precisa dar xeque ao sair. A diagonal que chega ao rei em d8 passa por g5.",
-      "success": "Xeque duplo! O rei só tem duas casas, e nas duas ele leva mate."
+      "success": "Xeque duplo! O rei só tem duas casas, e nas duas ele leva mate.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Agora o xeque duplo. O bispo sai da frente da torre e também dá xeque. As Pretas não podem capturar o bispo, porque a torre continua dando xeque.",
+            "voz": "50c20ef1576b",
+            "cenas": [
+              {
+                "em": "Agora",
+                "pip": "b3"
+              },
+              {
+                "em": "xeque",
+                "casas": ["d8"],
+                "aponta": "d8",
+                "humor": "pensando"
+              },
+              {
+                "em": "bispo",
+                "casas": ["d2", "f1"],
+                "aponta": "d2"
+              },
+              {
+                "em": "torre",
+                "casas": ["d1", "h1"],
+                "aponta": "d1"
+              },
+              {
+                "em": "xeque.",
+                "mover": "d2g5",
+                "aponta": "g5"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve o bispo a g5.",
+          "voz": "db3daf906d1c",
+          "cenas": [
+            {
+              "em": "bispo",
+              "casas": ["d2"],
+              "aponta": "d2"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O bispo de d2 precisa dar xeque ao sair. A diagonal que chega ao rei em d8 passa por g5.",
+          "voz": "e2d7bd068f55",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["d2", "g5"],
+              "seta": "d2g5",
+              "aponta": "g5"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque duplo! O rei só tem duas casas, e nas duas ele leva mate.",
+          "voz": "bf7334e83dab",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "rnb1kb1r/pp3ppp/2p5/4q1B1/4n3/8/PPP2PPP/2KR1BNR w - - 2 11",
       "instruction": "Mate com a torre. O rei voltou para e8. O bispo de g5 protege a casa d8 e vigia e7. Entre com a torre em d8 e dê o mate.",
       "expected": ["d1d8"],
       "hint": "A torre sobe a coluna d inteira, até a última fila, com o bispo dando apoio.",
-      "success": "Xeque-mate! Dama entregue, xeque duplo e mate: uma combinação completa."
+      "success": "Xeque-mate! Dama entregue, xeque duplo e mate: uma combinação completa.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Mate com a torre. O rei voltou para e8. O bispo de g5 protege a casa d8 e vigia e7.",
+            "voz": "e696d77afca3",
+            "cenas": [
+              {
+                "em": "Mate",
+                "pip": "b3"
+              },
+              {
+                "em": "torre",
+                "casas": ["d1", "h1"],
+                "aponta": "d1"
+              },
+              {
+                "em": "rei",
+                "casas": ["c1"],
+                "aponta": "c1"
+              },
+              {
+                "em": "e8",
+                "casas": ["e8"],
+                "aponta": "e8",
+                "nome": "e8"
+              },
+              {
+                "em": "bispo",
+                "casas": ["g5", "f1"],
+                "aponta": "g5"
+              },
+              {
+                "em": "g5",
+                "casas": ["g5"],
+                "aponta": "g5",
+                "nome": "g5"
+              },
+              {
+                "em": "d8",
+                "casas": ["d8"],
+                "aponta": "d8",
+                "nome": "d8"
+              },
+              {
+                "em": "e7",
+                "casas": ["e7"],
+                "aponta": "d8",
+                "nome": "e7",
+                "mover": "d1d8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Entre com a torre em d8 e dê o mate.",
+          "voz": "22c13e605903",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["d1"],
+              "aponta": "d1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A torre sobe a coluna d inteira, até a última fila, com o bispo dando apoio.",
+          "voz": "06eaade842ba",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["d1", "d8"],
+              "seta": "d1d8",
+              "aponta": "d8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque-mate! Dama entregue, xeque duplo e mate: uma combinação completa.",
+          "voz": "67a363f2d10f",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "rnb2b1r/ppk2ppp/2p5/4q1B1/4n3/8/PPP2PPP/2KR1BNR w - - 2 11",
       "instruction": "E se o rei fugisse para c7? Na partida, as Pretas escolheram esta casa. A torre vigia a coluna d e o bispo fecha a rede. Dê o mate com o bispo em d8.",
       "expected": ["g5d8"],
       "hint": "O bispo volta para a coluna d, na última fila, protegido pela torre de d1.",
-      "success": "Mate! Foi assim que Réti venceu Tartakower em apenas 11 lances."
+      "success": "Mate! Foi assim que Réti venceu Tartakower em apenas 11 lances.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "E se o rei fugisse para c7? Na partida, as Pretas escolheram esta casa. A torre vigia a coluna d e o bispo fecha a rede.",
+            "voz": "4058486f4752",
+            "cenas": [
+              {
+                "em": "E",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["c1"],
+                "aponta": "c1"
+              },
+              {
+                "em": "c7",
+                "casas": ["c7"],
+                "aponta": "c7",
+                "nome": "c7"
+              },
+              {
+                "em": "torre",
+                "casas": ["d1", "h1"],
+                "aponta": "d1"
+              },
+              {
+                "em": "coluna",
+                "coluna": "d"
+              },
+              {
+                "em": "bispo",
+                "casas": ["g5", "f1"],
+                "aponta": "g5"
+              },
+              {
+                "em": "rede",
+                "mover": "g5d8",
+                "aponta": "d8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Dê o mate com o bispo em d8.",
+          "voz": "dc00174f89f2",
+          "cenas": [
+            {
+              "em": "bispo",
+              "casas": ["g5"],
+              "aponta": "g5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O bispo volta para a coluna d, na última fila, protegido pela torre de d1.",
+          "voz": "99b7c61134a7",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["g5", "d8"],
+              "seta": "g5d8",
+              "aponta": "d8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Mate! Foi assim que Réti venceu Tartakower em apenas 11 lances.",
+          "voz": "ddc3c82eedef",
+          "cenas": [
+            {
+              "em": "Mate",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

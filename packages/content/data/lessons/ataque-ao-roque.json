@@ -9,35 +9,336 @@
       "instruction": "O presente grego. As Pretas não têm cavalo defendendo h7. Sacrifique o bispo ali, com xeque.",
       "expected": ["d3h7"],
       "hint": "O bispo de d3 mira o peão de h7.",
-      "success": "O abrigo do rei foi aberto."
+      "success": "O abrigo do rei foi aberto.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "O presente grego. As Pretas não têm cavalo defendendo h7.",
+            "voz": "c1e5c2317e02",
+            "cenas": [
+              {
+                "em": "O",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "cavalo",
+                "casas": ["f3"],
+                "aponta": "f3"
+              },
+              {
+                "em": "h7",
+                "casas": ["h7"],
+                "aponta": "h7",
+                "nome": "h7",
+                "mover": "d3h7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Sacrifique o bispo ali, com xeque.",
+          "voz": "a164e447b3fe",
+          "cenas": [
+            {
+              "em": "bispo",
+              "casas": ["d3"],
+              "aponta": "d3"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O bispo de d3 mira o peão de h7.",
+          "voz": "07b5725c5cc7",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["d3", "h7"],
+              "seta": "d3h7",
+              "aponta": "h7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "O abrigo do rei foi aberto.",
+          "voz": "f4fea0275f61",
+          "cenas": [
+            {
+              "em": "O",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "r1bq1r2/pppn1ppk/4p3/3pP3/3P4/5N2/PPP2PPP/R1BQK2R w KQ - 0 2",
       "instruction": "Traga o cavalo. O rei capturou em h7. Dê xeque com o cavalo para mantê-lo exposto.",
       "expected": ["f3g5"],
       "hint": "O cavalo de f3 salta para perto do rei.",
-      "success": "O rei volta ou sai para o meio dos ataques."
+      "success": "O rei volta ou sai para o meio dos ataques.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Traga o cavalo. O rei capturou em h7.",
+            "voz": "58b050b45299",
+            "cenas": [
+              {
+                "em": "Traga",
+                "pip": "b3"
+              },
+              {
+                "em": "cavalo",
+                "casas": ["f3"],
+                "aponta": "f3"
+              },
+              {
+                "em": "rei",
+                "casas": ["e1"],
+                "aponta": "e1"
+              },
+              {
+                "em": "h7",
+                "casas": ["h7"],
+                "aponta": "h7",
+                "nome": "h7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Dê xeque com o cavalo para mantê-lo exposto.",
+          "voz": "f208fd00a226",
+          "cenas": [
+            {
+              "em": "cavalo",
+              "casas": ["f3"],
+              "aponta": "f3"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "O cavalo de f3 salta para perto do rei.",
+          "voz": "acc484a29283",
+          "cenas": [
+            {
+              "em": "O",
+              "casas": ["f3", "g5"],
+              "seta": "f3g5",
+              "aponta": "g5"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "O rei volta ou sai para o meio dos ataques.",
+          "voz": "9990ba66430a",
+          "cenas": [
+            {
+              "em": "O",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "r1bq1rk1/pppn1pp1/4p3/3pP1N1/3P4/8/PPP2PPP/R1BQK2R w KQ - 2 3",
       "instruction": "A dama entra. Ameace mate em h7 levando a dama para a coluna aberta.",
       "expected": ["d1h5"],
       "hint": "A diagonal de d1 chega até h5.",
-      "success": "Mate em h7 à vista!"
+      "success": "Mate em h7 à vista!",
+      "aula": {
+        "explica": [
+          {
+            "texto": "A dama entra.",
+            "voz": "501cf10db51e",
+            "cenas": [
+              {
+                "em": "A",
+                "pip": "b3"
+              },
+              {
+                "em": "dama",
+                "casas": ["d1"],
+                "aponta": "d1"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Ameace mate em h7 levando a dama para a coluna aberta.",
+          "voz": "8c1c27e4a068",
+          "cenas": [
+            {
+              "em": "dama",
+              "casas": ["d1"],
+              "aponta": "d1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A diagonal de d1 chega até h5.",
+          "voz": "980f54b465d0",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["d1", "h5"],
+              "seta": "d1h5",
+              "aponta": "h5"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Mate em h7 à vista!",
+          "voz": "16aa0a2a65ab",
+          "cenas": [
+            {
+              "em": "Mate",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "r1bqr1k1/pppn1pp1/4p3/3pP1NQ/3P4/8/PPP2PPP/R1B1K2R w KQ - 4 4",
       "instruction": "Invada por f7. A torre preta saiu de f8 para abrir fuga. Capture o peão que ficou, com xeque.",
       "expected": ["h5f7"],
       "hint": "A dama captura ao lado do rei, apoiada pelo cavalo.",
-      "success": "O rei preto está encurralado."
+      "success": "O rei preto está encurralado.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Invada por f7. A torre preta saiu de f8 para abrir fuga.",
+            "voz": "f6f33b7f1c14",
+            "cenas": [
+              {
+                "em": "Invada",
+                "pip": "b3"
+              },
+              {
+                "em": "f7",
+                "casas": ["f7"],
+                "aponta": "f7",
+                "nome": "f7"
+              },
+              {
+                "em": "torre",
+                "casas": ["a8", "e8"],
+                "aponta": "a8"
+              },
+              {
+                "em": "f8",
+                "casas": ["f8"],
+                "aponta": "f8",
+                "nome": "f8"
+              },
+              {
+                "em": "fuga",
+                "mover": "h5f7",
+                "aponta": "f7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture o peão que ficou, com xeque.",
+          "voz": "2d8554de5d84",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "A dama captura ao lado do rei, apoiada pelo cavalo.",
+          "voz": "ebcb96938bd0",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["h5", "f7"],
+              "seta": "h5f7",
+              "aponta": "f7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "O rei preto está encurralado.",
+          "voz": "0f6adada36a5",
+          "cenas": [
+            {
+              "em": "O",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "r4rk1/pp3p1p/5PpQ/8/8/8/PPP3PP/6K1 w - - 0 1",
       "instruction": "Casas sem guarda no roque. Um peão em f6 é uma cunha perto do rei. Use a dama para dar mate.",
       "expected": ["h6g7"],
       "hint": "A casa g7 está protegida pelo seu peão.",
-      "success": "Xeque-mate! A cunha decidiu o ataque."
+      "success": "Xeque-mate! A cunha decidiu o ataque.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Casas sem guarda no roque. Um peão em f6 é uma cunha perto do rei.",
+            "voz": "fa1898f248d8",
+            "cenas": [
+              {
+                "em": "Casas",
+                "pip": "b3"
+              },
+              {
+                "em": "peão",
+                "casas": ["f6", "a2", "b2", "c2", "g2", "h2"],
+                "aponta": "f6"
+              },
+              {
+                "em": "f6",
+                "casas": ["f6"],
+                "aponta": "f6",
+                "nome": "f6"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Use a dama para dar mate.",
+          "voz": "50e9ae22cd6e",
+          "cenas": [
+            {
+              "em": "dama",
+              "casas": ["h6"],
+              "aponta": "h6"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A casa g7 está protegida pelo seu peão.",
+          "voz": "f6bb2d9ce703",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["h6", "g7"],
+              "seta": "h6g7",
+              "aponta": "g7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque-mate! A cunha decidiu o ataque.",
+          "voz": "a47ccebdf629",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

@@ -9,42 +9,338 @@
       "instruction": "Segure a sexta fila. Você joga de Pretas, com torre contra torre e peão. Ponha a torre na sexta fila e barre o rei.",
       "expected": ["a1a6"],
       "hint": "A torre sobe pela coluna a até a6.",
-      "success": "O rei branco não consegue passar."
+      "success": "O rei branco não consegue passar.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Segure a sexta fila. Você joga de Pretas, com torre contra torre e peão.",
+            "voz": "627d17a77f36",
+            "cenas": [
+              {
+                "em": "Segure",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "torre",
+                "casas": ["a1"],
+                "aponta": "a1"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Ponha a torre na sexta fila e barre o rei.",
+          "voz": "2c159a806a9a",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["a1"],
+              "aponta": "a1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A torre sobe pela coluna a até a6.",
+          "voz": "bbb68bc1445f",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["a1", "a6"],
+              "seta": "a1a6",
+              "aponta": "a6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "O rei branco não consegue passar.",
+          "voz": "93c743bfbde6",
+          "cenas": [
+            {
+              "em": "O",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4k3/1R6/r7/4PK2/8/8/8/8 b - - 2 2",
       "instruction": "Espere com calma. Enquanto o peão não avança, mantenha a torre na sexta fila.",
       "expected": ["a6c6", "a6h6"],
       "hint": "Mova a torre pela própria fila, longe do rei branco.",
-      "success": "Paciência é a defesa certa."
+      "success": "Paciência é a defesa certa.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Espere com calma.",
+            "voz": "cb444a3b853c",
+            "cenas": [
+              {
+                "em": "Espere",
+                "pip": "b3"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Enquanto o peão não avança, mantenha a torre na sexta fila.",
+          "voz": "090193ca15b4",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["a6"],
+              "aponta": "a6"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Mova a torre pela própria fila, longe do rei branco.",
+          "voz": "b618d0f24619",
+          "cenas": [
+            {
+              "em": "Mova",
+              "casas": ["a6", "c6"],
+              "seta": "a6c6",
+              "aponta": "c6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Paciência é a defesa certa.",
+          "voz": "c4e5422acb69",
+          "cenas": [
+            {
+              "em": "Paciência",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4k3/1R6/2r1P3/5K2/8/8/8/8 b - - 0 3",
       "instruction": "Agora vá para trás. O peão chegou à sexta e o rei branco perdeu o abrigo. Leve a torre lá para baixo.",
       "expected": ["c6c1", "c6c2"],
       "hint": "Desça pela coluna c até o fim do tabuleiro.",
-      "success": "De longe a torre dá xeques sem parar."
+      "success": "De longe a torre dá xeques sem parar.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Agora vá para trás. O peão chegou à sexta e o rei branco perdeu o abrigo.",
+            "voz": "d7f21f0c07e7",
+            "cenas": [
+              {
+                "em": "Agora",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["f5"],
+                "aponta": "f5"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve a torre lá para baixo.",
+          "voz": "9014133fa7b4",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["c6"],
+              "aponta": "c6"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Desça pela coluna c até o fim do tabuleiro.",
+          "voz": "933234b996bd",
+          "cenas": [
+            {
+              "em": "Desça",
+              "casas": ["c6", "c1"],
+              "seta": "c6c1",
+              "aponta": "c1"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "De longe a torre dá xeques sem parar.",
+          "voz": "3d979fb37613",
+          "cenas": [
+            {
+              "em": "De",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4k3/1R6/4PK2/8/8/8/8/2r5 b - - 2 4",
       "instruction": "Comece os xeques. O rei branco ameaça mate. Dê xeque por trás dele.",
       "expected": ["c1f1"],
       "hint": "A torre vai para a coluna f.",
-      "success": "O rei precisa se afastar."
+      "success": "O rei precisa se afastar.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Comece os xeques. O rei branco ameaça mate.",
+            "voz": "a558f517f1b3",
+            "cenas": [
+              {
+                "em": "Comece",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["f6"],
+                "aponta": "f6"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Dê xeque por trás dele.",
+          "voz": "6bd579f425f1",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "A torre vai para a coluna f.",
+          "voz": "4cd98da8deed",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["c1", "f1"],
+              "seta": "c1f1",
+              "aponta": "f1"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "O rei precisa se afastar.",
+          "voz": "a89fd0db4c36",
+          "cenas": [
+            {
+              "em": "O",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4k3/1R6/4P3/4K3/8/8/8/5r2 b - - 4 5",
       "instruction": "Siga o rei. Ele tentou outra coluna. Continue dando xeque por trás.",
       "expected": ["f1e1"],
       "hint": "Agora o xeque vem pela coluna e.",
-      "success": "Ele não tem onde se esconder."
+      "success": "Ele não tem onde se esconder.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Siga o rei. Ele tentou outra coluna.",
+            "voz": "0c4e36446edf",
+            "cenas": [
+              {
+                "em": "Siga",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["e8"],
+                "aponta": "e8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Continue dando xeque por trás.",
+          "voz": "1ed35e256004",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "Agora o xeque vem pela coluna e.",
+          "voz": "9b5125dfb209",
+          "cenas": [
+            {
+              "em": "Agora",
+              "casas": ["f1", "e1"],
+              "seta": "f1e1",
+              "aponta": "e1"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Ele não tem onde se esconder.",
+          "voz": "8cacd1ee844f",
+          "cenas": [
+            {
+              "em": "Ele",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "4k3/1R6/3KP3/8/8/8/8/4r3 b - - 6 6",
       "instruction": "Mais um xeque. O rei voltou a ameaçar mate. Responda na coluna d.",
       "expected": ["e1d1"],
       "hint": "A torre desliza uma coluna para o lado.",
-      "success": "Empate garantido: é a defesa de Philidor."
+      "success": "Empate garantido: é a defesa de Philidor.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Mais um xeque. O rei voltou a ameaçar mate.",
+            "voz": "ec378713be09",
+            "cenas": [
+              {
+                "em": "Mais",
+                "pip": "b3"
+              },
+              {
+                "em": "xeque",
+                "casas": ["d6"],
+                "aponta": "d6",
+                "humor": "pensando"
+              },
+              {
+                "em": "rei",
+                "casas": ["e8"],
+                "aponta": "e8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Responda na coluna d.",
+          "voz": "3443b9ee33f0",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "A torre desliza uma coluna para o lado.",
+          "voz": "43856ff316c2",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["e1", "d1"],
+              "seta": "e1d1",
+              "aponta": "d1"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Empate garantido: é a defesa de Philidor.",
+          "voz": "a8e5206b5d80",
+          "cenas": [
+            {
+              "em": "Empate",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

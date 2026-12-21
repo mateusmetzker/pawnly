@@ -9,42 +9,457 @@
       "instruction": "Xeque sem saída. No xeque-mate o rei não pode fugir, ninguém bloqueia e ninguém captura: a partida acaba. Os peões pretos prendem o próprio rei. Leve a torre a a8.",
       "expected": ["a1a8"],
       "hint": "Suba a torre até a última fileira. O rei preto não tem para onde ir.",
-      "success": "Xeque-mate! O rei ficou preso atrás dos próprios peões."
+      "success": "Xeque-mate! O rei ficou preso atrás dos próprios peões.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Xeque sem saída. No xeque-mate o rei não pode fugir, ninguém bloqueia e ninguém captura: a partida acaba. Os peões pretos prendem o próprio rei.",
+            "voz": "e2e71c9684ef",
+            "cenas": [
+              {
+                "em": "Xeque",
+                "casas": ["g8"],
+                "aponta": "g8",
+                "humor": "aceno",
+                "pip": "b3"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "peões",
+                "casas": ["f7", "g7", "h7"],
+                "aponta": "f7"
+              },
+              {
+                "em": "rei.",
+                "mover": "a1a8",
+                "aponta": "a8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve a torre a a8.",
+          "voz": "68691181c8ae",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["a1"],
+              "aponta": "a1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Suba a torre até a última fileira. O rei preto não tem para onde ir.",
+          "voz": "a868451aca35",
+          "cenas": [
+            {
+              "em": "Suba",
+              "casas": ["a1", "a8"],
+              "seta": "a1a8",
+              "aponta": "a8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque-mate! O rei ficou preso atrás dos próprios peões.",
+          "voz": "7bc4b8cb9c6f",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",
       "instruction": "A dama precisa de apoio. Sozinha ela dá xeque; com o rei por perto, dá mate. O seu rei já tira as casas g7 e h7 do rei preto. Leve a dama a f8.",
       "expected": ["f1f8"],
       "hint": "Suba a dama pela coluna f até a última fileira.",
-      "success": "Xeque-mate! Dama e rei trabalharam juntos."
+      "success": "Xeque-mate! Dama e rei trabalharam juntos.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "A dama precisa de apoio. Sozinha ela dá xeque; com o rei por perto, dá mate. O seu rei já tira as casas g7 e h7 do rei preto.",
+            "voz": "e7347c2804c8",
+            "cenas": [
+              {
+                "em": "A",
+                "pip": "b3"
+              },
+              {
+                "em": "dama",
+                "casas": ["f1"],
+                "aponta": "f1"
+              },
+              {
+                "em": "xeque",
+                "casas": ["h8"],
+                "aponta": "h8",
+                "humor": "pensando"
+              },
+              {
+                "em": "rei",
+                "casas": ["g6"],
+                "aponta": "g6"
+              },
+              {
+                "em": "g7",
+                "casas": ["g7"],
+                "aponta": "g7",
+                "nome": "g7"
+              },
+              {
+                "em": "h7",
+                "casas": ["h7"],
+                "aponta": "h7",
+                "nome": "h7"
+              },
+              {
+                "em": "rei pr",
+                "casas": ["h8"],
+                "aponta": "h8"
+              },
+              {
+                "em": "preto",
+                "mover": "f1f8",
+                "aponta": "f8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve a dama a f8.",
+          "voz": "c9367b9a28d3",
+          "cenas": [
+            {
+              "em": "dama",
+              "casas": ["f1"],
+              "aponta": "f1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "Suba a dama pela coluna f até a última fileira.",
+          "voz": "c4173fe2ed1e",
+          "cenas": [
+            {
+              "em": "Suba",
+              "casas": ["f1", "f8"],
+              "seta": "f1f8",
+              "aponta": "f8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque-mate! Dama e rei trabalharam juntos.",
+          "voz": "2edcaa6d65b0",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "7k/R7/8/8/8/8/8/1R4K1 w - - 0 1",
       "instruction": "A escadinha das torres. Uma torre fecha a sétima fileira e a outra dá o xeque na oitava: o rei não tem degrau para descer. Leve a torre de b1 para b8.",
       "expected": ["b1b8"],
       "hint": "A torre de a7 já prende o rei. Suba a outra até b8.",
-      "success": "Xeque-mate! Duas torres em fileiras vizinhas fazem a escadinha."
+      "success": "Xeque-mate! Duas torres em fileiras vizinhas fazem a escadinha.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "A escadinha das torres. Uma torre fecha a sétima fileira e a outra dá o xeque na oitava: o rei não tem degrau para descer.",
+            "voz": "246fe139bc29",
+            "cenas": [
+              {
+                "em": "A",
+                "pip": "b3"
+              },
+              {
+                "em": "torres",
+                "casas": ["a7", "b1"],
+                "aponta": "a7"
+              },
+              {
+                "em": "xeque",
+                "casas": ["h8"],
+                "aponta": "h8",
+                "humor": "pensando"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "descer",
+                "mover": "b1b8",
+                "aponta": "b8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Leve a torre de b1 para b8.",
+          "voz": "941736e4008b",
+          "cenas": [
+            {
+              "em": "torre",
+              "casas": ["b1"],
+              "aponta": "b1"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A torre de a7 já prende o rei. Suba a outra até b8.",
+          "voz": "9b6bae6a916e",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["b1", "b8"],
+              "seta": "b1b8",
+              "aponta": "b8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque-mate! Duas torres em fileiras vizinhas fazem a escadinha.",
+          "voz": "b80276b22d67",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "5rk1/5ppp/8/7Q/8/3B4/5PPP/6K1 w - - 0 1",
       "instruction": "Mate em dupla. A dama pode entrar em h7 porque o bispo a protege de longe: o rei não consegue capturá-la, e a torre preta tira a casa de fuga. Capture o peão em h7.",
       "expected": ["h5h7"],
       "hint": "Suba a dama pela coluna h, de h5 até o peão em h7.",
-      "success": "Xeque-mate! O bispo protegeu a dama lá de longe."
+      "success": "Xeque-mate! O bispo protegeu a dama lá de longe.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Mate em dupla. A dama pode entrar em h7 porque o bispo a protege de longe: o rei não consegue capturá-la, e a torre preta tira a casa de fuga.",
+            "voz": "cd32d05d41ee",
+            "cenas": [
+              {
+                "em": "Mate",
+                "pip": "b3"
+              },
+              {
+                "em": "dama",
+                "casas": ["h5"],
+                "aponta": "h5"
+              },
+              {
+                "em": "h7",
+                "casas": ["h7"],
+                "aponta": "h7",
+                "nome": "h7"
+              },
+              {
+                "em": "bispo",
+                "casas": ["d3"],
+                "aponta": "d3"
+              },
+              {
+                "em": "rei",
+                "casas": ["g1"],
+                "aponta": "g1"
+              },
+              {
+                "em": "torre",
+                "casas": ["f8"],
+                "aponta": "f8"
+              },
+              {
+                "em": "fuga",
+                "mover": "h5h7",
+                "aponta": "h7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture o peão em h7.",
+          "voz": "ed519b75e9bf",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "Suba a dama pela coluna h, de h5 até o peão em h7.",
+          "voz": "f1602513d77a",
+          "cenas": [
+            {
+              "em": "Suba",
+              "casas": ["h5", "h7"],
+              "seta": "h5h7",
+              "aponta": "h7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque-mate! O bispo protegeu a dama lá de longe.",
+          "voz": "e1c768bb8799",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
       "instruction": "O mate do pastor. No começo do jogo, a casa f7 só tem o rei como defensor. A dama e o bispo miram juntos nela. Capture em f7 com a dama.",
       "expected": ["h5f7"],
       "hint": "A dama vai de h5 a f7 pela diagonal, e o bispo de c4 a protege.",
-      "success": "Mate do pastor! Agora você conhece o truque e sabe se defender dele."
+      "success": "Mate do pastor! Agora você conhece o truque e sabe se defender dele.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "O mate do pastor. No começo do jogo, a casa f7 só tem o rei como defensor. A dama e o bispo miram juntos nela.",
+            "voz": "a8ecd2675c1e",
+            "cenas": [
+              {
+                "em": "O",
+                "pip": "b3"
+              },
+              {
+                "em": "f7",
+                "casas": ["f7"],
+                "aponta": "f7",
+                "nome": "f7"
+              },
+              {
+                "em": "rei",
+                "casas": ["e1"],
+                "aponta": "e1"
+              },
+              {
+                "em": "dama",
+                "casas": ["h5"],
+                "aponta": "h5"
+              },
+              {
+                "em": "bispo",
+                "casas": ["c4", "c1"],
+                "aponta": "c4"
+              },
+              {
+                "em": "nela",
+                "mover": "h5f7",
+                "aponta": "f7"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture em f7 com a dama.",
+          "voz": "6ff5e28e55a0",
+          "cenas": [
+            {
+              "em": "dama",
+              "casas": ["h5"],
+              "aponta": "h5"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A dama vai de h5 a f7 pela diagonal, e o bispo de c4 a protege.",
+          "voz": "e053595cda54",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["h5", "f7"],
+              "seta": "h5f7",
+              "aponta": "f7"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Mate do pastor! Agora você conhece o truque e sabe se defender dele.",
+          "voz": "a8d191e2e7fa",
+          "cenas": [
+            {
+              "em": "Mate",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",
       "instruction": "O mate mais rápido. Agora você joga de Pretas. As Brancas abriram a diagonal do próprio rei em dois lances: leve a dama de d8 a h4 e dê mate.",
       "expected": ["d8h4"],
       "hint": "A dama sai de d8 pela diagonal: e7, f6, g5 e h4.",
-      "success": "Mate em dois lances! Abrir os peões do rei cedo demais sai caro."
+      "success": "Mate em dois lances! Abrir os peões do rei cedo demais sai caro.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "O mate mais rápido. Agora você joga de Pretas.",
+            "voz": "9d66e420c02d",
+            "cenas": [
+              {
+                "em": "O",
+                "pip": "b3"
+              },
+              {
+                "em": "Pretas",
+                "mover": "d8h4",
+                "aponta": "h4"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "As Brancas abriram a diagonal do próprio rei em dois lances: leve a dama de d8 a h4 e dê mate.",
+          "voz": "9eca4a7ae5bd",
+          "cenas": [
+            {
+              "em": "dama",
+              "casas": ["d8"],
+              "aponta": "d8"
+            }
+          ]
+        },
+        "dica": {
+          "texto": "A dama sai de d8 pela diagonal: e7, f6, g5 e h4.",
+          "voz": "8c5e2bb020c9",
+          "cenas": [
+            {
+              "em": "A",
+              "casas": ["d8", "h4"],
+              "seta": "d8h4",
+              "aponta": "h4"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Mate em dois lances! Abrir os peões do rei cedo demais sai caro.",
+          "voz": "88e906d54c25",
+          "cenas": [
+            {
+              "em": "Mate",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }

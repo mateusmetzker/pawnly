@@ -9,28 +9,235 @@
       "instruction": "Tarefas demais. A dama preta defende o cavalo e o bispo ao mesmo tempo. Capture o cavalo e obrigue a dama a escolher.",
       "expected": ["g5f6"],
       "hint": "Comece pela peça em f6, usando o seu bispo.",
-      "success": "A dama vai recapturar e largar o bispo."
+      "success": "A dama vai recapturar e largar o bispo.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Tarefas demais. A dama preta defende o cavalo e o bispo ao mesmo tempo.",
+            "voz": "308433c37dc5",
+            "cenas": [
+              {
+                "em": "Tarefas",
+                "pip": "b3",
+                "humor": "aceno"
+              },
+              {
+                "em": "dama",
+                "casas": ["d8"],
+                "aponta": "d8"
+              },
+              {
+                "em": "bispo",
+                "casas": ["g5"],
+                "aponta": "g5"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture o cavalo e obrigue a dama a escolher.",
+          "voz": "807ca4c6c2d1",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "Comece pela peça em f6, usando o seu bispo.",
+          "voz": "7a737afebb1d",
+          "cenas": [
+            {
+              "em": "Comece",
+              "casas": ["g5", "f6"],
+              "seta": "g5f6",
+              "aponta": "f6"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "A dama vai recapturar e largar o bispo.",
+          "voz": "ae9cb4c1ba1a",
+          "cenas": [
+            {
+              "em": "A",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/5p1p/5qp1/3b4/8/7P/5PP1/2QR2K1 w - - 0 2",
       "instruction": "Agora o outro alvo. A dama saiu para f6 e o bispo ficou sem ninguém. Capture-o.",
       "expected": ["d1d5"],
       "hint": "Sua torre tem a coluna d aberta.",
-      "success": "Peça ganha! A dama não deu conta das duas tarefas."
+      "success": "Peça ganha! A dama não deu conta das duas tarefas.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Agora o outro alvo. A dama saiu para f6 e o bispo ficou sem ninguém.",
+            "voz": "5091dee39a7b",
+            "cenas": [
+              {
+                "em": "Agora",
+                "pip": "b3"
+              },
+              {
+                "em": "dama",
+                "casas": ["c1"],
+                "aponta": "c1"
+              },
+              {
+                "em": "f6",
+                "casas": ["f6"],
+                "aponta": "f6",
+                "nome": "f6"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture-o.",
+          "voz": "f8cfa4d88a4a",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "Sua torre tem a coluna d aberta.",
+          "voz": "159285916511",
+          "cenas": [
+            {
+              "em": "Sua",
+              "casas": ["d1", "d5"],
+              "seta": "d1d5",
+              "aponta": "d5"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Peça ganha! A dama não deu conta das duas tarefas.",
+          "voz": "4e58e9051768",
+          "cenas": [
+            {
+              "em": "Peça",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "2r3k1/5ppp/8/2n5/8/8/5PPP/2R1R1K1 w - - 0 1",
       "instruction": "A torre faz dois turnos. A torre preta defende o cavalo e também a última fila. Capture o cavalo.",
       "expected": ["c1c5"],
       "hint": "Capture em c5 com a torre de c1.",
-      "success": "Se a torre preta recapturar, a última fila fica aberta."
+      "success": "Se a torre preta recapturar, a última fila fica aberta.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "A torre faz dois turnos. A torre preta defende o cavalo e também a última fila.",
+            "voz": "2506abfecd53",
+            "cenas": [
+              {
+                "em": "A",
+                "pip": "b3"
+              },
+              {
+                "em": "torre",
+                "casas": ["c1", "e1"],
+                "aponta": "c1"
+              },
+              {
+                "em": "torre p",
+                "casas": ["c8"],
+                "aponta": "c8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Capture o cavalo.",
+          "voz": "838df995869c",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "Capture em c5 com a torre de c1.",
+          "voz": "15ed0d55bf6e",
+          "cenas": [
+            {
+              "em": "Capture",
+              "casas": ["c1", "c5"],
+              "seta": "c1c5",
+              "aponta": "c5"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Se a torre preta recapturar, a última fila fica aberta.",
+          "voz": "b57b6f19fda5",
+          "cenas": [
+            {
+              "em": "Se",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     },
     {
       "fen": "6k1/5ppp/8/2r5/8/8/5PPP/4R1K1 w - - 0 2",
       "instruction": "Castigue a última fila. A torre preta saiu de c8 para recapturar. Agora ninguém protege o rei.",
       "expected": ["e1e8"],
       "hint": "Leve a torre de e1 até o fim da coluna.",
-      "success": "Xeque-mate! Sobrecarregar o defensor decide."
+      "success": "Xeque-mate! Sobrecarregar o defensor decide.",
+      "aula": {
+        "explica": [
+          {
+            "texto": "Castigue a última fila. A torre preta saiu de c8 para recapturar.",
+            "voz": "52402cf80576",
+            "cenas": [
+              {
+                "em": "Castigue",
+                "pip": "b3"
+              },
+              {
+                "em": "torre",
+                "casas": ["c5"],
+                "aponta": "c5"
+              },
+              {
+                "em": "c8",
+                "casas": ["c8"],
+                "aponta": "c8",
+                "nome": "c8"
+              }
+            ]
+          }
+        ],
+        "vez": {
+          "texto": "Agora ninguém protege o rei.",
+          "voz": "d59e50f7cfc6",
+          "cenas": []
+        },
+        "dica": {
+          "texto": "Leve a torre de e1 até o fim da coluna.",
+          "voz": "4042b9a77128",
+          "cenas": [
+            {
+              "em": "Leve",
+              "casas": ["e1", "e8"],
+              "seta": "e1e8",
+              "aponta": "e8"
+            }
+          ]
+        },
+        "acerto": {
+          "texto": "Xeque-mate! Sobrecarregar o defensor decide.",
+          "voz": "115efa1a6fed",
+          "cenas": [
+            {
+              "em": "Xeque",
+              "humor": "festa"
+            }
+          ]
+        }
+      }
     }
   ]
 }
