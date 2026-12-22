@@ -12,6 +12,8 @@ import '../../pip/pip.dart';
 import '../../rules/game_outcome.dart';
 import '../../rules/levels.dart';
 import '../../rules/notation.dart';
+import '../../rules/opening_lesson.dart';
+import '../aberturas/opening_training_screen.dart';
 import '../../rules/position.dart';
 import '../../ui/kit.dart';
 import '../../ui/theme.dart';
@@ -53,6 +55,9 @@ class _GameScreenState extends State<GameScreen> {
 
   late final ChessEngine _engine;
 
+  /// As aberturas do app, para reconhecer a partida. `null` enquanto o conteúdo não chegou inteiro.
+  Aberturas? _aberturas;
+
   @override
   void initState() {
     super.initState();
@@ -62,6 +67,38 @@ class _GameScreenState extends State<GameScreen> {
     unawaited(_engine.init().then<void>((_) {}, onError: (_) {}));
     _level = scope.notifier!.snapshot?.level ?? 1;
     unawaited(_restore());
+    unawaited(_carregarAberturas());
+  }
+
+  /// Sem o conteúdo, a partida segue sem nome e sem erro.
+  Future<void> _carregarAberturas() async {
+    final content = AppScope.read(context).content;
+    try {
+      final lista = await content.openings();
+      final todas = [for (final item in lista) await content.opening(item.id)];
+      if (mounted) setState(() => _aberturas = Aberturas(todas));
+    } on Object {
+      // fica sem nome
+    }
+  }
+
+  /// O nome da abertura que está na mesa; tocar abre a aula dela, e a partida fica salva.
+  List<Widget> _openingName(GameDoc doc) {
+    final nome = _aberturas?.naPartida(doc.moves, doc.humanColor);
+    if (nome == null) return const [];
+    return [
+      PButton(
+        T.aberturaNaPartida(nome.name, nome.variationName),
+        key: const ValueKey('game-opening'),
+        icon: 'book',
+        ghost: true,
+        compact: true,
+        onPressed: () => openScreen(
+          context,
+          OpeningTrainingScreen(openingId: nome.openingId, variationId: nome.variationId),
+        ),
+      ),
+    ];
   }
 
   @override
@@ -342,6 +379,7 @@ class _GameScreenState extends State<GameScreen> {
         trailing: Pill(yourTurn ? T.yourTurn : T.cpuTurn, key: const ValueKey('turn'), accent: yourTurn),
       ),
       _board(doc, movable: canAct),
+      ..._openingName(doc),
       MoveList([for (final san in _sans) sanPtBr(san)]),
       if (_engineFailed)
         FeedbackBar(
@@ -462,6 +500,7 @@ class _GameScreenState extends State<GameScreen> {
         mood: finish.result == 'loss' ? PipMood.pensando : PipMood.feliz,
         tone: finish.result == 'win' ? SayTone.ok : SayTone.plain,
       ),
+      ..._openingName(doc),
       // PLY-10: a lista dos lances em notação algébrica.
       GlassCard(
         child: Column(

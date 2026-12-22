@@ -62,9 +62,18 @@ Json _variation(String id, String name, double weight, String tip, List<List<Str
   'keyIdeas': ['Desenvolver as peças menores cedo.', 'Disputar o centro com os peões.'],
   'reviewedBy': 'revisão automática',
   'line': [
-    for (final move in line) {'san': move[0], 'why': move[1]},
+    for (final move in line) {'san': move[0], 'why': move[1], 'voz': _voz(move[1])},
   ],
+  'aula': {
+    'abre': _fala('$name: $tip Veja a linha.'),
+    'ideias': [_fala('Desenvolver as peças menores cedo.'), _fala('Disputar o centro com os peões.')],
+  },
 };
+
+/// Um nome de áudio por texto, no formato do contrato.
+String _voz(String texto) => texto.hashCode.toUnsigned(32).toRadixString(16).padLeft(12, '0');
+
+Json _fala(String texto) => {'texto': texto, 'voz': _voz(texto), 'cenas': <Object>[]};
 
 const List<List<String>> _italianStem = [
   ['e4', 'O peão do rei vai a e4, ocupa o centro e abre caminho para o bispo e a dama.'],

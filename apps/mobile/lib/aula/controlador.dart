@@ -216,7 +216,18 @@ class ControladorDaAula extends ChangeNotifier {
   }
 
   void pausar() {
-    if (!falando) return;
+    if (!falando) {
+      // no intervalo entre duas falas: segura a próxima, e a solta ao continuar
+      if (_espera?.isActive ?? false) {
+        _espera!.cancel();
+        pausado = true;
+        _avisar();
+      } else if (pausado && _fila.isNotEmpty) {
+        pausado = false;
+        unawaited(_proxima());
+      }
+      return;
+    }
     pausado = !pausado;
     final audio = _audio;
     if (audio != null) {

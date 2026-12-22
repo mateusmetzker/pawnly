@@ -12,6 +12,7 @@ import '../../rules/notation.dart';
 import '../../rules/opening_line.dart';
 import '../../ui/kit.dart';
 import '../../ui/theme.dart';
+import 'opening_lesson.dart';
 import 'openings_screen.dart';
 
 /// Tempo até a CPU jogar o lance da variação.
@@ -19,9 +20,12 @@ const Duration kOpeningCpuDelay = Duration(milliseconds: 600);
 
 /// O treino de uma abertura: a CPU sorteia a variação e joga os lances dela (OPN-02 a OPN-10).
 class OpeningTrainingScreen extends StatelessWidget {
-  const OpeningTrainingScreen({super.key, required this.openingId});
+  const OpeningTrainingScreen({super.key, required this.openingId, this.variationId});
 
   final String openingId;
+
+  /// A aula desta variação (o nome tocado na partida); sem ela, a CPU sorteia.
+  final String? variationId;
 
   @override
   Widget build(BuildContext context) {
@@ -30,16 +34,17 @@ class OpeningTrainingScreen extends StatelessWidget {
       child: Loader<Opening>(
         load: () => state.content.opening(openingId),
         onRetry: state.content.forget,
-        builder: (context, opening) => _Training(opening: opening),
+        builder: (context, opening) => _Training(opening: opening, variationId: variationId),
       ),
     );
   }
 }
 
 class _Training extends StatefulWidget {
-  const _Training({required this.opening});
+  const _Training({required this.opening, this.variationId});
 
   final Opening opening;
+  final String? variationId;
 
   @override
   State<_Training> createState() => _TrainingState();
@@ -51,6 +56,9 @@ class _TrainingState extends State<_Training> {
   /// A variação foi escolhida pela pessoa (OPN-10), não sorteada.
   bool _chosen = false;
   bool _choosing = false;
+
+  /// A variação cuja aula está na tela, antes do treino.
+  OpeningVariation? _lesson;
 
   /// A variação do treino anterior: a CPU não a repete (OPN-02).
   String? _lastId;
@@ -69,9 +77,10 @@ class _TrainingState extends State<_Training> {
         _lastId = event.payload['variationId'] as String;
       }
     }
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _startRandom();
-    });
+    // A primeira tela é a aula: a da variação pedida ou a sorteada.
+    final asked = opening.variations.where((item) => item.id == widget.variationId).firstOrNull;
+    _lesson = asked ?? pickVariation(opening.variations, _lastId, state.random.nextDouble);
+    _chosen = asked != null;
   }
 
   @override
@@ -85,10 +94,22 @@ class _TrainingState extends State<_Training> {
     if (variation != null) _start(variation, chosen: false);
   }
 
+  /// A aula não grava nada: o treino só conta quando começa.
+  void _teach(OpeningVariation variation) {
+    _timer?.cancel();
+    setState(() {
+      _state = null;
+      _lesson = variation;
+      _chosen = true;
+      _choosing = false;
+    });
+  }
+
   void _start(OpeningVariation variation, {required bool chosen}) {
     _timer?.cancel();
     setState(() {
       _state = TrainingState.start(variation, opening.color);
+      _lesson = null;
       _chosen = chosen;
       _choosing = false;
       _lastId = variation.id;
@@ -158,8 +179,21 @@ class _TrainingState extends State<_Training> {
         icon: 'shuffle',
       ),
     );
+    final lesson = _lesson;
+    final current = lesson ?? state?.variation;
+    if (current == null) return PawnlyPage(children: [header, const Loading()]);
+    if (_choosing) return PawnlyPage(children: [header, ..._variationList(context, current, seen.toSet())]);
+    if (lesson != null) {
+      return OpeningLesson(
+        key: ValueKey('lesson-${lesson.id}'),
+        header: header,
+        opening: opening,
+        variation: lesson,
+        onTrain: () => _start(lesson, chosen: _chosen),
+        onChoose: () => setState(() => _choosing = true),
+      );
+    }
     if (state == null) return PawnlyPage(children: [header, const Loading()]);
-    if (_choosing) return PawnlyPage(children: [header, ..._variationList(context, state, seen.toSet())]);
     if (state.status == TrainingStatus.done) return PawnlyPage(children: [header, ..._summary(context, state)]);
     final variation = state.variation;
     final played = state.played;
@@ -287,20 +321,20 @@ class _TrainingState extends State<_Training> {
   }
 
   /// OPN-10: a pessoa escolhe a variação em vez do sorteio.
-  List<Widget> _variationList(BuildContext context, TrainingState state, Set<String> seen) => [
+  List<Widget> _variationList(BuildContext context, OpeningVariation current, Set<String> seen) => [
     const SectionHeader(T.variationsTitle, icon: 'book'),
     for (final (index, variation) in opening.variations.indexed)
       ListRow(
         key: ValueKey('variation-${variation.id}'),
         number: '${index + 1}',
         title: variation.name,
-        detail: variation.id == state.variation.id
+        detail: variation.id == current.id
             ? T.variationCurrent
             : (seen.contains(variation.id) ? T.variationSeen : T.variationNew),
-        state: variation.id == state.variation.id
+        state: variation.id == current.id
             ? RowState.current
             : (seen.contains(variation.id) ? RowState.done : RowState.plain),
-        onTap: () => _start(variation, chosen: true),
+        onTap: () => _teach(variation),
       ),
     PButton(T.cancel, ghost: true, onPressed: () => setState(() => _choosing = false)),
   ];

@@ -29,11 +29,15 @@ String? pertoDe(String? alvo, Map<String, String> pieces, String orientation, It
 }
 
 class PalcoDaAula extends StatelessWidget {
-  const PalcoDaAula({super.key, required this.aula, required this.pieces, required this.orientation});
+  const PalcoDaAula({super.key, required this.aula, required this.pieces, required this.orientation, this.fixo, this.pipFixo});
 
   final ControladorDaAula aula;
   final Map<String, String> pieces;
   final String orientation;
+
+  /// Na aula de abertura o desenho e o lugar do Pip vêm do passo, não das cenas da fala.
+  final Desenho? fixo;
+  final String? pipFixo;
 
   /// Canto da casa num tabuleiro de lado [size].
   Offset _canto(String casa, double size) {
@@ -55,12 +59,12 @@ class PalcoDaAula extends StatelessWidget {
             return ListenableBuilder(
               listenable: aula,
               builder: (context, _) {
-                final desenho = aula.desenho;
+                final desenho = fixo ?? aula.desenho;
                 final mover = desenho.mover;
                 final peca = mover == null ? null : pieces[mover.substring(0, 2)];
                 final casa = size / 8;
                 final pipLargura = casa * 1.5;
-                final onde = _canto(pertoDe(aula.aponta, pieces, orientation, desenho.casas) ?? aula.pip, size);
+                final onde = _canto(pertoDe(aula.aponta, pieces, orientation, desenho.casas) ?? pipFixo ?? aula.pip, size);
                 final pip = Offset(onde.dx + casa / 2 - pipLargura / 2, onde.dy + casa * .95 - pipLargura * 124 / 120);
                 return Stack(
                   clipBehavior: Clip.none,

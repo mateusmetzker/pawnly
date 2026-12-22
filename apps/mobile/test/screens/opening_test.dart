@@ -12,6 +12,13 @@ Future<void> openOpening(WidgetTester tester, String id) async {
   await settle(tester);
   await tester.tap(find.byKey(ValueKey('opening-$id')));
   await settle(tester);
+  await skipLesson(tester);
+}
+
+/// A aula vem antes do treino (AB-12): o teste do treino pula por ela.
+Future<void> skipLesson(WidgetTester tester) async {
+  await tapVisible(tester, find.byKey(const ValueKey('skip-lesson')));
+  await settle(tester);
 }
 
 Future<void> chooseVariation(WidgetTester tester, String id) async {
@@ -19,6 +26,7 @@ Future<void> chooseVariation(WidgetTester tester, String id) async {
   await settle(tester);
   await tapVisible(tester, find.byKey(ValueKey('variation-$id')));
   await settle(tester);
+  await skipLesson(tester);
 }
 
 /// O lance da pessoa e a resposta da CPU.

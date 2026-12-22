@@ -118,6 +118,9 @@ void main() {
         await shoot(tester, '09-aberturas');
         await tester.tap(find.byKey(const ValueKey('opening-italiana')));
         await settle(tester);
+        await shoot(tester, '09b-abertura-aula');
+        await tapVisible(tester, find.byKey(const ValueKey('skip-lesson')));
+        await settle(tester);
         await playMove(tester, 'e2', 'e4');
         await tester.pump(const Duration(seconds: 1));
         await playMove(tester, 'g1', 'f3');

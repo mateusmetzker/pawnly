@@ -481,11 +481,30 @@ class OpeningSummary {
 
 /// Um lance da linha, com a explicação no mesmo nó (N5).
 class OpeningMove {
-  const OpeningMove({required this.san, required this.why});
+  const OpeningMove({required this.san, required this.why, required this.voz});
 
   /// SAN inglês (N, B, R, Q, K). A tela mostra com letras PT-BR.
   final String san;
   final String why;
+
+  /// Nome do áudio gerado do `why`.
+  final String voz;
+}
+
+/// O que a aula da variação fala fora dos lances: a abertura e as ideias-chave.
+class AulaAbertura {
+  const AulaAbertura({required this.abre, required this.ideias});
+
+  factory AulaAbertura.fromJson(Object? value) {
+    final json = _map(value);
+    return AulaAbertura(
+      abre: Fala.fromJson(json['abre']),
+      ideias: [for (final fala in json['ideias'] as List) Fala.fromJson(fala)],
+    );
+  }
+
+  final Fala abre;
+  final List<Fala> ideias;
 }
 
 class OpeningVariation {
@@ -496,7 +515,9 @@ class OpeningVariation {
     required this.tip,
     required this.keyIdeas,
     required this.line,
+    required this.aula,
   });
+  final AulaAbertura aula;
   final String id;
   final String name;
   final double weight;
@@ -533,7 +554,11 @@ class Opening {
         weight: (variation['weight'] as num).toDouble(),
         tip: variation['tip'] as String,
         keyIdeas: _strings(variation['keyIdeas']),
-        line: _list(variation['line'], (move) => OpeningMove(san: move['san'] as String, why: move['why'] as String)),
+        line: _list(
+          variation['line'],
+          (move) => OpeningMove(san: move['san'] as String, why: move['why'] as String, voz: move['voz'] as String),
+        ),
+        aula: AulaAbertura.fromJson(variation['aula']),
       ),
     ),
   );

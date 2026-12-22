@@ -18,6 +18,15 @@ abstract final class T {
   static const retry = 'Tentar de novo';
   static const cancel = 'Cancelar';
   static const aulaPausar = 'Pausar';
+  static const aberturaRepetir = 'Repetir';
+  static const aberturaVoltar = 'Voltar um lance';
+  static const aberturaAvancar = 'Avançar um lance';
+  static const aberturaPular = 'Pular para o treino';
+  static const aberturaTreinar = 'Treinar esta variação';
+  static const aberturaComeco = 'Começo';
+  static const aberturaIdeia = 'Ideias-chave';
+  static String aberturaPip(String name) => 'Primeiro eu mostro a linha $name. Depois é a sua vez.';
+  static String aberturaNaPartida(String name, String? variation) => variation == null ? name : '$name: $variation';
   static const aulaContinuar = 'Continuar';
   static const aulaRepetir = 'Mostra de novo';
   static const aulaPorque = 'Por quê?';
