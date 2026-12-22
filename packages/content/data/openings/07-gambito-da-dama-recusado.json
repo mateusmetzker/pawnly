@@ -1,0 +1,343 @@
+{
+  "id": "gambito-da-dama-recusado",
+  "name": "Gambito da Dama Recusado",
+  "color": "black",
+  "level": "Intermediário",
+  "summary": "As Pretas recusam o peão de c4 com e6 e mantêm um peão firme em d5. É uma defesa muito sólida contra 1.d4 e ensina a soltar as peças com paciência.",
+  "variations": [
+    {
+      "id": "ortodoxa",
+      "name": "Ortodoxa",
+      "weight": 3,
+      "tip": "a resposta mais clássica ao bispo em g5",
+      "keyIdeas": [
+        "e6 segura o peão de d5 sem pressa.",
+        "Be7 desfaz a cravada antes de qualquer plano.",
+        "b6 prepara o bispo de c8 para a grande diagonal."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "d4",
+          "why": "As Brancas abrem com o peão em d4 e tomam espaço no centro.",
+          "voz": "40e7326f6a78"
+        },
+        {
+          "san": "d5",
+          "why": "O peão vai a d5 e responde no mesmo tamanho: o outro lado não ganha a casa e4 de graça.",
+          "voz": "9c07d3070b35"
+        },
+        {
+          "san": "c4",
+          "why": "As Brancas oferecem o peão de c4 para tirar o seu peão do centro. Esse é o Gambito da Dama.",
+          "voz": "5742b03959c9"
+        },
+        {
+          "san": "e6",
+          "why": "O peão em e6 recusa o gambito e apoia d5. Se as Brancas trocarem em d5, você responde com peão e o centro fica de pé.",
+          "voz": "3235561c460a"
+        },
+        {
+          "san": "Nc3",
+          "why": "O cavalo vai a c3 e pressiona d5 com mais uma peça.",
+          "voz": "27fff73ab551"
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6, defende d5 e controla e4.",
+          "voz": "99b603b9f9eb"
+        },
+        {
+          "san": "Bg5",
+          "why": "O bispo vai a g5 e prende o cavalo de f6 à dama.",
+          "voz": "aa17bef6f71c"
+        },
+        {
+          "san": "Be7",
+          "why": "O bispo vai a e7 e desfaz a cravada: agora o cavalo pode sair sem expor a dama.",
+          "voz": "bb7534597506"
+        },
+        {
+          "san": "e3",
+          "why": "O peão em e3 apoia d4 e abre caminho para o bispo de f1.",
+          "voz": "f9c73f63c3c1"
+        },
+        {
+          "san": "O-O",
+          "why": "O roque leva o rei para um lugar seguro e traz a torre para o jogo.",
+          "voz": "f71259b66396"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e completa o controle das casas centrais.",
+          "voz": "52c16e256996"
+        },
+        {
+          "san": "h6",
+          "why": "O peão em h6 pergunta ao bispo de g5 o que ele vai fazer e dá uma casa de respiro ao rei.",
+          "voz": "3c37e3e90cb0"
+        },
+        {
+          "san": "Bh4",
+          "why": "O bispo recua para h4 e mantém a cravada sobre o cavalo.",
+          "voz": "25b1259b0d80"
+        },
+        {
+          "san": "b6",
+          "why": "O peão em b6 prepara o bispo de c8 para b7. Ele é a peça que mais sofre nesta defesa.",
+          "voz": "f52c5936b5a5"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Gambito da Dama Recusado, variação Ortodoxa: a resposta mais clássica ao bispo em g5. Veja a linha.",
+          "voz": "0ee003a10e8c",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "E6 segura o peão de d5 sem pressa.",
+            "voz": "e81a6ab7efbd",
+            "cenas": []
+          },
+          {
+            "texto": "O bispo em e7 desfaz a cravada antes de qualquer plano.",
+            "voz": "182336e37b8b",
+            "cenas": []
+          },
+          {
+            "texto": "B6 prepara o bispo de c8 para a grande diagonal.",
+            "voz": "d83737ba933d",
+            "cenas": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "troca",
+      "name": "Troca",
+      "weight": 2,
+      "tip": "as Brancas trocam os peões em d5 cedo",
+      "keyIdeas": [
+        "Retomar em d5 com o peão de e6 libera o bispo de c8.",
+        "c6 deixa o peão de d5 firme como uma rocha.",
+        "O cavalo em d7 apoia o de f6."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "d4",
+          "why": "As Brancas abrem com o peão em d4 e tomam espaço no centro.",
+          "voz": "40e7326f6a78"
+        },
+        {
+          "san": "d5",
+          "why": "O peão vai a d5 e responde no mesmo tamanho: o outro lado não ganha a casa e4 de graça.",
+          "voz": "9c07d3070b35"
+        },
+        {
+          "san": "c4",
+          "why": "As Brancas oferecem o peão de c4 para tirar o seu peão do centro. Esse é o Gambito da Dama.",
+          "voz": "5742b03959c9"
+        },
+        {
+          "san": "e6",
+          "why": "O peão em e6 recusa o gambito e apoia d5. Se as Brancas trocarem em d5, você responde com peão e o centro fica de pé.",
+          "voz": "3235561c460a"
+        },
+        {
+          "san": "Nc3",
+          "why": "O cavalo vai a c3 e pressiona d5 com mais uma peça.",
+          "voz": "27fff73ab551"
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6, defende d5 e controla e4.",
+          "voz": "99b603b9f9eb"
+        },
+        {
+          "san": "cxd5",
+          "why": "O peão captura em d5 e fixa a estrutura do centro.",
+          "voz": "866aa7a03e70"
+        },
+        {
+          "san": "exd5",
+          "why": "O peão de e6 retoma em d5: o centro fica firme e o bispo de c8 ganha a diagonal livre.",
+          "voz": "3ea93ac1e8f1"
+        },
+        {
+          "san": "Bg5",
+          "why": "O bispo vai a g5 e prende o cavalo que defende d5.",
+          "voz": "7b56402d996f"
+        },
+        {
+          "san": "c6",
+          "why": "O peão em c6 reforça d5 e abre uma saída para a dama.",
+          "voz": "99e2ee023979"
+        },
+        {
+          "san": "e3",
+          "why": "O peão em e3 sustenta d4 e libera o bispo de f1.",
+          "voz": "91cc14da7135"
+        },
+        {
+          "san": "Be7",
+          "why": "O bispo vai a e7 e tira a força da cravada.",
+          "voz": "d56f815b6a23"
+        },
+        {
+          "san": "Bd3",
+          "why": "O bispo vai a d3 e mira h7.",
+          "voz": "95ebdf04d7db"
+        },
+        {
+          "san": "O-O",
+          "why": "O roque guarda o rei e deixa a torre pronta para a coluna e.",
+          "voz": "d27aa746ae32"
+        },
+        {
+          "san": "Qc2",
+          "why": "A dama vai a c2 e se junta ao bispo na diagonal que aponta para h7.",
+          "voz": "10602d6c5978"
+        },
+        {
+          "san": "Nbd7",
+          "why": "O cavalo de b8 vai a d7, apoia o de f6 e não atrapalha o peão de c6.",
+          "voz": "b80825592c4a"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Gambito da Dama Recusado, variação Troca: as Brancas trocam os peões em d5 cedo. Veja a linha.",
+          "voz": "2dabca218fcc",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "Retomar em d5 com o peão de e6 libera o bispo de c8.",
+            "voz": "372dd5dd6b40",
+            "cenas": []
+          },
+          {
+            "texto": "C6 deixa o peão de d5 firme como uma rocha.",
+            "voz": "cedcb8d98a80",
+            "cenas": []
+          },
+          {
+            "texto": "O cavalo em d7 apoia o de f6.",
+            "voz": "ea70e87a2131",
+            "cenas": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "bispo-f4",
+      "name": "Bispo em f4",
+      "weight": 2,
+      "tip": "as Brancas põem o bispo em f4",
+      "keyIdeas": [
+        "O roque vem antes de abrir o centro.",
+        "c5 ataca o peão de d4 na hora certa.",
+        "Retomar em c5 deixa o bispo ativo."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "d4",
+          "why": "As Brancas abrem com o peão em d4 e tomam espaço no centro.",
+          "voz": "40e7326f6a78"
+        },
+        {
+          "san": "d5",
+          "why": "O peão vai a d5 e responde no mesmo tamanho: o outro lado não ganha a casa e4 de graça.",
+          "voz": "9c07d3070b35"
+        },
+        {
+          "san": "c4",
+          "why": "As Brancas oferecem o peão de c4 para tirar o seu peão do centro. Esse é o Gambito da Dama.",
+          "voz": "5742b03959c9"
+        },
+        {
+          "san": "e6",
+          "why": "O peão em e6 recusa o gambito e apoia d5. Se as Brancas trocarem em d5, você responde com peão e o centro fica de pé.",
+          "voz": "3235561c460a"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 primeiro e ainda não mostra onde o bispo vai.",
+          "voz": "4b2846d4e2dd"
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo salta para f6 e vigia as casas d5 e e4.",
+          "voz": "63b6483661af"
+        },
+        {
+          "san": "Nc3",
+          "why": "O cavalo entra em c3 e soma pressão sobre d5.",
+          "voz": "dbf4d2978759"
+        },
+        {
+          "san": "Be7",
+          "why": "O bispo vai a e7 e prepara o roque sem pressa.",
+          "voz": "e17b36a8a0cb"
+        },
+        {
+          "san": "Bf4",
+          "why": "O bispo sai para f4, fora da cadeia de peões, e olha para c7.",
+          "voz": "f909565d6a71"
+        },
+        {
+          "san": "O-O",
+          "why": "O roque põe o rei a salvo antes de abrir o centro.",
+          "voz": "d67e66c0529e"
+        },
+        {
+          "san": "e3",
+          "why": "O peão em e3 defende d4 e o bispo de f1 ganha uma saída.",
+          "voz": "f2cbf86fdf47"
+        },
+        {
+          "san": "c5",
+          "why": "O peão vai a c5 e golpeia d4: é a hora de as Pretas cobrarem o centro.",
+          "voz": "95c88d86bacf"
+        },
+        {
+          "san": "dxc5",
+          "why": "O peão captura em c5 e desfaz a tensão.",
+          "voz": "85587215a987"
+        },
+        {
+          "san": "Bxc5",
+          "why": "O bispo retoma em c5: o peão volta e o bispo fica ativo.",
+          "voz": "d397f5459f65"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Gambito da Dama Recusado, variação Bispo em f4: as Brancas põem o bispo em f4. Veja a linha.",
+          "voz": "9c75c21d456d",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "O roque vem antes de abrir o centro.",
+            "voz": "047eba7981a2",
+            "cenas": []
+          },
+          {
+            "texto": "C5 ataca o peão de d4 na hora certa.",
+            "voz": "13a14204051b",
+            "cenas": []
+          },
+          {
+            "texto": "Retomar em c5 deixa o bispo ativo.",
+            "voz": "389fea9c5bbc",
+            "cenas": []
+          }
+        ]
+      }
+    }
+  ]
+}

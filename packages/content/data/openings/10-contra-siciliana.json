@@ -1,0 +1,348 @@
+{
+  "id": "contra-siciliana",
+  "name": "Contra a Siciliana",
+  "color": "white",
+  "level": "Intermediário",
+  "summary": "De Brancas contra 1...c5, o plano é c3 e d4: um centro forte sem decorar dezenas de linhas.",
+  "variations": [
+    {
+      "id": "d5",
+      "name": "Resposta d5",
+      "weight": 2,
+      "tip": "o rival ataca e4 na hora",
+      "keyIdeas": [
+        "c3 permite retomar em d4 com um peão.",
+        "O roque vem antes de abrir o centro.",
+        "Retomar em d4 com o peão libera a casa c3."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "O peão vai a e4, ocupa o centro e abre caminho para a dama e para o bispo de f1.",
+          "voz": "7ce5583776fa"
+        },
+        {
+          "san": "c5",
+          "why": "O rival joga o peão a c5: é a Siciliana, que disputa d4 pelo lado.",
+          "voz": "0497ff83aca5"
+        },
+        {
+          "san": "c3",
+          "why": "O peão em c3 prepara d4. Com ele, você monta dois peões no centro com um plano só.",
+          "voz": "87acec12b378"
+        },
+        {
+          "san": "d5",
+          "why": "O rival ataca o centro com o peão em d5.",
+          "voz": "c66caa353ca7"
+        },
+        {
+          "san": "exd5",
+          "why": "O peão captura em d5.",
+          "voz": "f731804cd21e"
+        },
+        {
+          "san": "Qxd5",
+          "why": "A dama retoma em d5. Como o seu peão está em c3, o cavalo de b1 ainda não a persegue.",
+          "voz": "049f0897f214"
+        },
+        {
+          "san": "d4",
+          "why": "O peão vai a d4 e toma o centro, como você queria.",
+          "voz": "1b939ee6665b"
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6 e desenvolve.",
+          "voz": "274580f14f30"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3, protege d4 e prepara o roque.",
+          "voz": "b7f821269075"
+        },
+        {
+          "san": "e6",
+          "why": "O peão em e6 abre o bispo de f8.",
+          "voz": "988737bba731"
+        },
+        {
+          "san": "Be2",
+          "why": "O bispo vai a e2, uma casa calma que libera o roque.",
+          "voz": "fa9d4993b33b"
+        },
+        {
+          "san": "Nc6",
+          "why": "O cavalo vai a c6 e mira d4.",
+          "voz": "077568e4b367"
+        },
+        {
+          "san": "O-O",
+          "why": "O roque deixa o seu rei seguro antes de o centro abrir.",
+          "voz": "0c8417edf019"
+        },
+        {
+          "san": "cxd4",
+          "why": "O rival captura em d4.",
+          "voz": "db75dc448db3"
+        },
+        {
+          "san": "cxd4",
+          "why": "O peão de c3 retoma em d4: o centro continua seu e a casa c3 fica livre para o cavalo.",
+          "voz": "15c95f83b19e"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Contra a Siciliana, variação Resposta d5: o rival ataca e4 na hora. Veja a linha.",
+          "voz": "9fc07e23552d",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "C3 permite retomar em d4 com um peão.",
+            "voz": "1199f0bf8abd",
+            "cenas": []
+          },
+          {
+            "texto": "O roque vem antes de abrir o centro.",
+            "voz": "047eba7981a2",
+            "cenas": []
+          },
+          {
+            "texto": "Retomar em d4 com o peão libera a casa c3.",
+            "voz": "7cce44039c94",
+            "cenas": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cavalo-f6",
+      "name": "Resposta Cf6",
+      "weight": 3,
+      "tip": "o rival provoca o peão a avançar",
+      "keyIdeas": [
+        "e5 ganha espaço e empurra o cavalo.",
+        "d4 monta o centro.",
+        "Bc4 ataca o cavalo enquanto desenvolve."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "O peão vai a e4, ocupa o centro e abre caminho para a dama e para o bispo de f1.",
+          "voz": "7ce5583776fa"
+        },
+        {
+          "san": "c5",
+          "why": "O rival joga o peão a c5: é a Siciliana, que disputa d4 pelo lado.",
+          "voz": "0497ff83aca5"
+        },
+        {
+          "san": "c3",
+          "why": "O peão em c3 prepara d4. Com ele, você monta dois peões no centro com um plano só.",
+          "voz": "87acec12b378"
+        },
+        {
+          "san": "Nf6",
+          "why": "O rival leva o cavalo a f6 e ataca e4.",
+          "voz": "e1aa2a072009"
+        },
+        {
+          "san": "e5",
+          "why": "O peão avança a e5, ganha espaço e expulsa o cavalo.",
+          "voz": "6a54ab63f2e9"
+        },
+        {
+          "san": "Nd5",
+          "why": "O cavalo vai a d5, o melhor posto que sobrou.",
+          "voz": "0d686a210543"
+        },
+        {
+          "san": "d4",
+          "why": "O peão em d4 completa o centro que c3 preparou.",
+          "voz": "e992f3ef0ee4"
+        },
+        {
+          "san": "cxd4",
+          "why": "O rival captura em d4 para não ficar sem espaço.",
+          "voz": "3b515b2dbb4a"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e desenvolve antes de retomar o peão.",
+          "voz": "54de63022cc2"
+        },
+        {
+          "san": "Nc6",
+          "why": "O cavalo vai a c6 e pressiona d4 e e5.",
+          "voz": "ac8d9b50dd32"
+        },
+        {
+          "san": "cxd4",
+          "why": "O peão de c3 retoma em d4 e o centro volta a ter dois peões.",
+          "voz": "4460a751585c"
+        },
+        {
+          "san": "d6",
+          "why": "O peão em d6 ataca e5.",
+          "voz": "90a8a09d2d3e"
+        },
+        {
+          "san": "Bc4",
+          "why": "O bispo vai a c4 e aproveita para atacar o cavalo de d5.",
+          "voz": "4265664cece7"
+        },
+        {
+          "san": "Nb6",
+          "why": "O cavalo recua para b6 e ataca o bispo.",
+          "voz": "eb7a56e195ec"
+        },
+        {
+          "san": "Bb3",
+          "why": "O bispo recua para b3 e continua mirando f7.",
+          "voz": "dffda8653c7e"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Contra a Siciliana, variação Resposta Cf6: o rival provoca o peão a avançar. Veja a linha.",
+          "voz": "d0f3c750073d",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "E5 ganha espaço e empurra o cavalo.",
+            "voz": "bf7581ce5286",
+            "cenas": []
+          },
+          {
+            "texto": "D4 monta o centro.",
+            "voz": "085a1638e609",
+            "cenas": []
+          },
+          {
+            "texto": "O bispo em c4 ataca o cavalo enquanto desenvolve.",
+            "voz": "723a38752325",
+            "cenas": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "e6",
+      "name": "Resposta e6",
+      "weight": 2,
+      "tip": "o rival prepara d5 com calma",
+      "keyIdeas": [
+        "d4 completa o plano de c3.",
+        "Trocar em d5 abre linhas para as suas peças.",
+        "Be3 segura o peão de d4."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "O peão vai a e4, ocupa o centro e abre caminho para a dama e para o bispo de f1.",
+          "voz": "7ce5583776fa"
+        },
+        {
+          "san": "c5",
+          "why": "O rival joga o peão a c5: é a Siciliana, que disputa d4 pelo lado.",
+          "voz": "0497ff83aca5"
+        },
+        {
+          "san": "c3",
+          "why": "O peão em c3 prepara d4. Com ele, você monta dois peões no centro com um plano só.",
+          "voz": "87acec12b378"
+        },
+        {
+          "san": "e6",
+          "why": "O rival joga o peão a e6 para apoiar d5.",
+          "voz": "e5e074872a4c"
+        },
+        {
+          "san": "d4",
+          "why": "O peão vai a d4: os dois peões centrais estão no lugar.",
+          "voz": "f596085e75e9"
+        },
+        {
+          "san": "d5",
+          "why": "O rival responde com o peão em d5.",
+          "voz": "071a54668a3a"
+        },
+        {
+          "san": "exd5",
+          "why": "O peão captura em d5 e abre o jogo.",
+          "voz": "9419b5b0365a"
+        },
+        {
+          "san": "exd5",
+          "why": "O rival retoma em d5 com o peão de e6.",
+          "voz": "935fe47dce51"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e olha e5.",
+          "voz": "37eb9d39c249"
+        },
+        {
+          "san": "Nc6",
+          "why": "O cavalo vai a c6 e ataca d4.",
+          "voz": "4badef9d152f"
+        },
+        {
+          "san": "Be2",
+          "why": "O bispo vai a e2 e deixa o roque pronto.",
+          "voz": "286fd03227b8"
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo sai para f6.",
+          "voz": "d9dfaa5b5516"
+        },
+        {
+          "san": "O-O",
+          "why": "O rei vai para o canto seguro com o roque.",
+          "voz": "d57004324154"
+        },
+        {
+          "san": "Be7",
+          "why": "O bispo vai a e7.",
+          "voz": "5238e2ad9e04"
+        },
+        {
+          "san": "Be3",
+          "why": "O bispo vai a e3 e reforça d4.",
+          "voz": "ce496ae72df3"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Contra a Siciliana, variação Resposta e6: o rival prepara d5 com calma. Veja a linha.",
+          "voz": "60507bcdda8b",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "D4 completa o plano de c3.",
+            "voz": "24214ce3a4ae",
+            "cenas": []
+          },
+          {
+            "texto": "Trocar em d5 abre linhas para as suas peças.",
+            "voz": "6962e838e7d0",
+            "cenas": []
+          },
+          {
+            "texto": "O bispo em e3 segura o peão de d4.",
+            "voz": "a5c43cfe3508",
+            "cenas": []
+          }
+        ]
+      }
+    }
+  ]
+}

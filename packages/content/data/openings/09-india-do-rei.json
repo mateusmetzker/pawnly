@@ -1,0 +1,365 @@
+{
+  "id": "india-do-rei",
+  "name": "Índia do Rei",
+  "color": "black",
+  "level": "Avançado",
+  "summary": "As Pretas deixam as Brancas montarem o centro, põem o bispo em g7, fazem o roque e depois atacam com e5. É uma defesa de luta.",
+  "variations": [
+    {
+      "id": "classica",
+      "name": "Clássica",
+      "weight": 3,
+      "tip": "o centro fecha e o jogo corre para as alas",
+      "keyIdeas": [
+        "O bispo em g7 pressiona o centro de longe.",
+        "O roque vem cedo, antes da briga.",
+        "e5 é o golpe que dá sentido à defesa.",
+        "Ce7 abre passagem para o peão de f7."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "d4",
+          "why": "As Brancas abrem com o peão em d4 e tomam espaço no centro.",
+          "voz": "40e7326f6a78"
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6 e impede o peão branco de chegar a e4 sem preparo.",
+          "voz": "4824eb185d2b"
+        },
+        {
+          "san": "c4",
+          "why": "O peão em c4 amplia o centro das Brancas.",
+          "voz": "b9e3a5eaf254"
+        },
+        {
+          "san": "g6",
+          "why": "O peão em g6 abre a casa g7 para o bispo. É o começo da Índia do Rei.",
+          "voz": "cdaed77b9d03"
+        },
+        {
+          "san": "Nc3",
+          "why": "O cavalo vai a c3 e prepara o avanço a e4.",
+          "voz": "879bdf0d0f3d"
+        },
+        {
+          "san": "Bg7",
+          "why": "O bispo vai a g7 e olha o centro de longe, pela grande diagonal.",
+          "voz": "ecf56af383ce"
+        },
+        {
+          "san": "e4",
+          "why": "As Brancas montam três peões no centro com e4. Você deixa e depois ataca.",
+          "voz": "a180564792e5"
+        },
+        {
+          "san": "d6",
+          "why": "O peão em d6 segura e5 e prepara o seu próprio golpe no centro.",
+          "voz": "fc5630a9db45"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e apoia d4.",
+          "voz": "a6268af238a8"
+        },
+        {
+          "san": "O-O",
+          "why": "O roque acontece cedo: o rei já está seguro quando o centro abrir.",
+          "voz": "e27250ddcb5f"
+        },
+        {
+          "san": "Be2",
+          "why": "O bispo vai a e2 e libera o roque das Brancas.",
+          "voz": "435d3dc09a51"
+        },
+        {
+          "san": "e5",
+          "why": "O peão vai a e5: é o contra-ataque que a defesa vinha preparando.",
+          "voz": "d7fdd1c7bbc3"
+        },
+        {
+          "san": "O-O",
+          "why": "As Brancas fazem o roque e mantêm a tensão no centro.",
+          "voz": "542e3bc8e3b6"
+        },
+        {
+          "san": "Nc6",
+          "why": "O cavalo vai a c6 e põe mais pressão em d4.",
+          "voz": "040def99268e"
+        },
+        {
+          "san": "d5",
+          "why": "O peão avança a d5 e fecha o centro.",
+          "voz": "16ffcdf4e012"
+        },
+        {
+          "san": "Ne7",
+          "why": "O cavalo recua para e7 e abre caminho para o peão de f7 avançar na ala do rei.",
+          "voz": "2979d4627986"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Índia do Rei, variação Clássica: o centro fecha e o jogo corre para as alas. Veja a linha.",
+          "voz": "a54db5cd73fc",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "O bispo em g7 pressiona o centro de longe.",
+            "voz": "6fcef6d6abb9",
+            "cenas": []
+          },
+          {
+            "texto": "O roque vem cedo, antes da briga.",
+            "voz": "b6baa8aa16c0",
+            "cenas": []
+          },
+          {
+            "texto": "E5 é o golpe que dá sentido à defesa.",
+            "voz": "75b5e119e9dd",
+            "cenas": []
+          },
+          {
+            "texto": "O cavalo em e7 abre passagem para o peão de f7.",
+            "voz": "1b04da33a99e",
+            "cenas": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "samisch",
+      "name": "Sämisch",
+      "weight": 2,
+      "tip": "as Brancas reforçam o centro com f3",
+      "keyIdeas": [
+        "e5 desafia o centro mesmo reforçado.",
+        "Ch5 abre caminho ao peão de f7.",
+        "f5 começa o ataque na ala do rei."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "d4",
+          "why": "As Brancas abrem com o peão em d4 e tomam espaço no centro.",
+          "voz": "40e7326f6a78"
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6 e impede o peão branco de chegar a e4 sem preparo.",
+          "voz": "4824eb185d2b"
+        },
+        {
+          "san": "c4",
+          "why": "O peão em c4 amplia o centro das Brancas.",
+          "voz": "b9e3a5eaf254"
+        },
+        {
+          "san": "g6",
+          "why": "O peão em g6 abre a casa g7 para o bispo. É o começo da Índia do Rei.",
+          "voz": "cdaed77b9d03"
+        },
+        {
+          "san": "Nc3",
+          "why": "O cavalo vai a c3 e prepara o avanço a e4.",
+          "voz": "879bdf0d0f3d"
+        },
+        {
+          "san": "Bg7",
+          "why": "O bispo vai a g7 e olha o centro de longe, pela grande diagonal.",
+          "voz": "ecf56af383ce"
+        },
+        {
+          "san": "e4",
+          "why": "As Brancas montam três peões no centro com e4. Você deixa e depois ataca.",
+          "voz": "a180564792e5"
+        },
+        {
+          "san": "d6",
+          "why": "O peão em d6 segura e5 e prepara o seu próprio golpe no centro.",
+          "voz": "fc5630a9db45"
+        },
+        {
+          "san": "f3",
+          "why": "O peão em f3 reforça e4 e prepara o bispo em e3.",
+          "voz": "b5d60c1df332"
+        },
+        {
+          "san": "O-O",
+          "why": "O rei vai para o abrigo com o roque, atrás do bispo de g7.",
+          "voz": "a1423b030820"
+        },
+        {
+          "san": "Be3",
+          "why": "O bispo vai a e3 e protege d4.",
+          "voz": "7e79623de26d"
+        },
+        {
+          "san": "e5",
+          "why": "O peão vai a e5 e desafia o centro reforçado.",
+          "voz": "20895874a7b6"
+        },
+        {
+          "san": "d5",
+          "why": "O peão passa a d5 e tranca as cadeias.",
+          "voz": "6ceddd20b8ae"
+        },
+        {
+          "san": "Nh5",
+          "why": "O cavalo vai a h5 para abrir passagem ao peão de f7 e mirar f4.",
+          "voz": "e9ee38bea97c"
+        },
+        {
+          "san": "Qd2",
+          "why": "A dama vai a d2 e prepara o roque grande.",
+          "voz": "0654b1d44198"
+        },
+        {
+          "san": "f5",
+          "why": "O peão vai a f5 e começa o jogo na ala do rei, onde as Pretas são mais fortes.",
+          "voz": "aa580dee21e3"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Índia do Rei, variação Sämisch: as Brancas reforçam o centro com f3. Veja a linha.",
+          "voz": "5a1ec2f7e2fa",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "E5 desafia o centro mesmo reforçado.",
+            "voz": "647759f41854",
+            "cenas": []
+          },
+          {
+            "texto": "O cavalo em h5 abre caminho ao peão de f7.",
+            "voz": "c0bd48211382",
+            "cenas": []
+          },
+          {
+            "texto": "F5 começa o ataque na ala do rei.",
+            "voz": "c9ab440692c3",
+            "cenas": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "fianqueto",
+      "name": "Fianqueto",
+      "weight": 2,
+      "tip": "as Brancas também põem o bispo na diagonal",
+      "keyIdeas": ["Cbd7 prepara e5 sem tapar o peão de c7.", "e5 garante espaço no centro.", "c6 controla d5."],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "d4",
+          "why": "As Brancas abrem com o peão em d4 e tomam espaço no centro.",
+          "voz": "40e7326f6a78"
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6 e impede o peão branco de chegar a e4 sem preparo.",
+          "voz": "4824eb185d2b"
+        },
+        {
+          "san": "c4",
+          "why": "O peão em c4 amplia o centro das Brancas.",
+          "voz": "b9e3a5eaf254"
+        },
+        {
+          "san": "g6",
+          "why": "O peão em g6 abre a casa g7 para o bispo. É o começo da Índia do Rei.",
+          "voz": "cdaed77b9d03"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e controla d4 e e5 antes de decidir o centro.",
+          "voz": "f001f5b78c00"
+        },
+        {
+          "san": "Bg7",
+          "why": "O bispo ocupa g7 e vigia d4.",
+          "voz": "1ca3494a3193"
+        },
+        {
+          "san": "g3",
+          "why": "O peão em g3 prepara um bispo branco em g2 para disputar a diagonal.",
+          "voz": "c7f582fa17af"
+        },
+        {
+          "san": "O-O",
+          "why": "Você faz o roque logo: nada no centro pede pressa.",
+          "voz": "87b5f5111a7b"
+        },
+        {
+          "san": "Bg2",
+          "why": "O bispo vai a g2 e protege o rei das Brancas.",
+          "voz": "00e54e84e1d6"
+        },
+        {
+          "san": "d6",
+          "why": "O peão em d6 prepara o avanço a e5.",
+          "voz": "c555e335afba"
+        },
+        {
+          "san": "O-O",
+          "why": "As Brancas fazem o roque.",
+          "voz": "bd90a98ceea3"
+        },
+        {
+          "san": "Nbd7",
+          "why": "O cavalo de b8 vai a d7 e apoia e5 sem tapar o peão de c7.",
+          "voz": "a378130f3370"
+        },
+        {
+          "san": "Nc3",
+          "why": "O cavalo vai a c3 e completa o desenvolvimento.",
+          "voz": "b7e6c5010e74"
+        },
+        {
+          "san": "e5",
+          "why": "O peão vai a e5 e toma a sua parte do centro.",
+          "voz": "9725a38dbcf9"
+        },
+        {
+          "san": "e4",
+          "why": "O peão branco chega a e4 para não ceder espaço.",
+          "voz": "d6b86dda247a"
+        },
+        {
+          "san": "c6",
+          "why": "O peão em c6 tira as casas d5 e b5 das peças brancas.",
+          "voz": "aa7028eff37c"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Índia do Rei, variação Fianqueto: as Brancas também põem o bispo na diagonal. Veja a linha.",
+          "voz": "5f7d510c7eb4",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "Cbd7 prepara e5 sem tapar o peão de c7.",
+            "voz": "ef0c1e17b084",
+            "cenas": []
+          },
+          {
+            "texto": "E5 garante espaço no centro.",
+            "voz": "4c333392c571",
+            "cenas": []
+          },
+          {
+            "texto": "C6 controla d5.",
+            "voz": "424e21937e2b",
+            "cenas": []
+          }
+        ]
+      }
+    }
+  ]
+}

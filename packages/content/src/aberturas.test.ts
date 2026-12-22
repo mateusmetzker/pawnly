@@ -2,12 +2,16 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import type { Opening } from '@pawnly/core'
 import { describe, expect, it } from 'vitest'
 import { marcasDoAlinhamento } from '../scripts/elevenlabs'
 import { falasDasAberturas, falasSemAudio } from '../scripts/falas-abertura'
+import { ABERTURAS_CONFERIDAS, lancesConferidos } from '../scripts/linhas'
 import { comFalas } from '../scripts/roteiro-abertura'
 import { chaveDaFala, podeGerar } from '../scripts/voz'
 import { loadContent } from './load'
+import { openingGoals, validateOpenings } from './validate/openings'
+import { toOpeningList } from './views'
 
 const content = loadContent()
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '../../..')
@@ -84,5 +88,81 @@ describe('falas das aulas de abertura', () => {
     const release = mobile.slice(mobile.indexOf('  release)'))
     expect(release.indexOf(conferir)).toBeGreaterThan(0)
     expect(release.indexOf(conferir)).toBeLessThan(release.indexOf('flutter build apk'))
+  })
+})
+
+const NOVAS = [
+  ['gambito-da-dama-recusado', 'Gambito da Dama Recusado', 'black'],
+  ['eslava', 'Defesa Eslava', 'black'],
+  ['india-do-rei', 'Índia do Rei', 'black'],
+  ['contra-siciliana', 'Contra a Siciliana', 'white'],
+  ['contra-francesa', 'Contra a Francesa', 'white'],
+  ['contra-caro-kann', 'Contra a Caro-Kann', 'white'],
+] as const
+
+function confere(linhas: (typeof NOVAS)[number][]) {
+  for (const [id, name, color] of linhas) {
+    const opening = content.openings.find((item) => item.id === id)
+    expect(opening, id).toMatchObject({ name, color })
+    expect(opening?.variations.length, id).toBeGreaterThanOrEqual(3)
+    for (const variation of opening?.variations ?? []) {
+      expect(variation.aula.ideias.length, `${id}/${variation.id}`).toBeGreaterThan(0)
+    }
+  }
+}
+
+describe('aberturas novas', () => {
+  it('AB-18 as três defesas contra 1.d4 são de Pretas, com 3 variações ou mais e aula', () => {
+    confere(NOVAS.filter(([, , color]) => color === 'black'))
+  })
+
+  it('AB-21 as três "Contra a" são de Brancas, com 3 variações ou mais e aula', () => {
+    confere(NOVAS.filter(([, , color]) => color === 'white'))
+  })
+
+  it('AB-19 variação nova com lance ilegal, porquê sem o lance, 5 ou 13 lances da pessoa reprova', () => {
+    const eslava = content.openings.find((item) => item.id === 'eslava') as Opening
+    const com = (line: { san: string; why: string }[]) =>
+      comFalas({ ...eslava, variations: [{ ...(eslava.variations[0] as Opening['variations'][number]), line }] })
+    const boa = (eslava.variations[0] as Opening['variations'][number]).line
+    const regras = (opening: Opening) => [...validateOpenings([opening]), ...openingGoals([opening])].map((v) => v.rule)
+    expect(validateOpenings(content.openings)).toEqual([])
+    expect(openingGoals(content.openings)).toEqual([])
+    expect(regras(com(boa.map((n, i) => (i === 3 ? { ...n, san: 'Ke2' } : n))))).toContain('line.illegal_move')
+    expect(regras(com(boa.map((n, i) => (i === 3 ? { ...n, why: 'Uma boa ideia.' } : n))))).toContain(
+      'why.no_reference',
+    )
+    // de Pretas, a pessoa joga os lances ímpares: 10 lances são 5 dela, 26 são 13
+    expect(regras(com(boa.slice(0, 10)))).toContain('goal.line_length')
+    const vaivem = ['Ne5', 'Ne4', 'Nf3', 'Nf6', 'Ne5', 'Ne4', 'Nf3', 'Nf6', 'Ne5', 'Ne4']
+    const longa = [...boa, ...vaivem.map((san) => ({ san, why: 'O cavalo se move.' }))]
+    expect(longa).toHaveLength(26)
+    expect(regras(com(longa))).toContain('goal.line_length')
+    expect(regras(com(longa))).not.toContain('line.illegal_move')
+  })
+
+  it('AB-20 todo lance das linhas novas foi conferido em profundidade 20 e nenhum perde 1,0 peão ou mais', () => {
+    const relatorio = JSON.parse(readFileSync(join(RAIZ, 'packages/content/data/stockfish.json'), 'utf8')) as {
+      profundidade: number
+      perdas: Record<string, number>
+    }
+    expect(relatorio.profundidade).toBe(20)
+    expect([...ABERTURAS_CONFERIDAS].sort()).toEqual(NOVAS.map(([id]) => id).sort())
+    const lances = lancesConferidos(content.openings)
+    expect(lances.length).toBeGreaterThan(250)
+    for (const lance of lances) {
+      const perda = relatorio.perdas[lance.chave]
+      expect(perda, `${lance.onde} ${lance.san} sem conferência`).toBeDefined()
+      expect(perda, `${lance.onde} ${lance.san}`).toBeLessThan(1)
+    }
+  })
+
+  it('AB-24 os totais de variações da lista contam as doze aberturas', () => {
+    const lista = toOpeningList(content).openings
+    expect(lista).toHaveLength(12)
+    expect(lista.reduce((soma, o) => soma + o.variations.length, 0)).toBe(
+      content.openings.reduce((soma, o) => soma + o.variations.length, 0),
+    )
+    expect(lista.reduce((soma, o) => soma + o.variations.length, 0)).toBeGreaterThanOrEqual(38)
   })
 })

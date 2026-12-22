@@ -1,0 +1,368 @@
+{
+  "id": "contra-francesa",
+  "name": "Contra a Francesa",
+  "color": "white",
+  "level": "Intermediário",
+  "summary": "De Brancas contra 1...e6, avance o peão a e5, apoie d4 com c3 e jogue com mais espaço.",
+  "variations": [
+    {
+      "id": "dama-b6",
+      "name": "Resposta Db6",
+      "weight": 3,
+      "tip": "o rival põe a dama sobre d4 e b2",
+      "keyIdeas": [
+        "e5 tira casas das peças pretas.",
+        "c3 sustenta d4, o alvo do rival.",
+        "a3 e Tb1 preparam o jogo na ala da dama."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "O peão vai a e4, ocupa o centro e abre caminho para a dama e para o bispo de f1.",
+          "voz": "7ce5583776fa"
+        },
+        {
+          "san": "e6",
+          "why": "O rival joga o peão a e6: é a Francesa, que prepara d5.",
+          "voz": "b5f31e70cb69"
+        },
+        {
+          "san": "d4",
+          "why": "O peão vai a d4 e você fica com o centro completo.",
+          "voz": "f926a44a1e7a"
+        },
+        {
+          "san": "d5",
+          "why": "O rival ataca e4 com o peão em d5.",
+          "voz": "2cc30392b1ac"
+        },
+        {
+          "san": "e5",
+          "why": "O peão avança a e5: você ganha espaço e evita a troca. É a variação do avanço.",
+          "voz": "ea58f355c561"
+        },
+        {
+          "san": "c5",
+          "why": "O rival golpeia d4, a base da sua cadeia, com o peão em c5.",
+          "voz": "ac8db055824b"
+        },
+        {
+          "san": "c3",
+          "why": "O peão em c3 sustenta d4.",
+          "voz": "51b542dedf93"
+        },
+        {
+          "san": "Nc6",
+          "why": "O cavalo vai a c6 e soma pressão em d4.",
+          "voz": "06bb91ad8a11"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e defende d4 e e5.",
+          "voz": "56bc12f49852"
+        },
+        {
+          "san": "Qb6",
+          "why": "A dama vai a b6 e ataca d4 e b2 ao mesmo tempo.",
+          "voz": "907e3aaccff0"
+        },
+        {
+          "san": "a3",
+          "why": "O peão em a3 prepara b4 e ganha espaço na ala da dama.",
+          "voz": "00df97fd4c50"
+        },
+        {
+          "san": "c4",
+          "why": "O peão preto passa a c4 para travar esse plano.",
+          "voz": "a62d7d154d0d"
+        },
+        {
+          "san": "Nbd2",
+          "why": "O cavalo de b1 vai a d2, de onde controla b3.",
+          "voz": "33d11b7ae663"
+        },
+        {
+          "san": "Na5",
+          "why": "O cavalo vai a a5 e pressiona b3.",
+          "voz": "bdb60c95b8eb"
+        },
+        {
+          "san": "Rb1",
+          "why": "A torre vai a b1, apoia b2 e prepara o avanço do peão de b.",
+          "voz": "e54aa8ef20b7"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Contra a Francesa, variação Resposta Db6: o rival põe a dama sobre d4 e b2. Veja a linha.",
+          "voz": "8daebab76fcf",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "E5 tira casas das peças pretas.",
+            "voz": "b2bc952a6a57",
+            "cenas": []
+          },
+          {
+            "texto": "C3 sustenta d4, o alvo do rival.",
+            "voz": "e9806fd6bb29",
+            "cenas": []
+          },
+          {
+            "texto": "A3 e a torre em b1 preparam o jogo na ala da dama.",
+            "voz": "b7b044af985a",
+            "cenas": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "bispo-d7",
+      "name": "Resposta Bd7",
+      "weight": 2,
+      "tip": "o rival leva o cavalo a f5",
+      "keyIdeas": [
+        "Be2 deixa o roque pronto.",
+        "O cavalo vai a a3 e c2 para defender d4.",
+        "Retomar em d4 com o peão mantém a cadeia."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "O peão vai a e4, ocupa o centro e abre caminho para a dama e para o bispo de f1.",
+          "voz": "7ce5583776fa"
+        },
+        {
+          "san": "e6",
+          "why": "O rival joga o peão a e6: é a Francesa, que prepara d5.",
+          "voz": "b5f31e70cb69"
+        },
+        {
+          "san": "d4",
+          "why": "O peão vai a d4 e você fica com o centro completo.",
+          "voz": "f926a44a1e7a"
+        },
+        {
+          "san": "d5",
+          "why": "O rival ataca e4 com o peão em d5.",
+          "voz": "2cc30392b1ac"
+        },
+        {
+          "san": "e5",
+          "why": "O peão avança a e5: você ganha espaço e evita a troca. É a variação do avanço.",
+          "voz": "ea58f355c561"
+        },
+        {
+          "san": "c5",
+          "why": "O rival golpeia d4, a base da sua cadeia, com o peão em c5.",
+          "voz": "ac8db055824b"
+        },
+        {
+          "san": "c3",
+          "why": "O peão em c3 sustenta d4.",
+          "voz": "51b542dedf93"
+        },
+        {
+          "san": "Nc6",
+          "why": "O cavalo vai a c6 e soma pressão em d4.",
+          "voz": "06bb91ad8a11"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e defende d4 e e5.",
+          "voz": "56bc12f49852"
+        },
+        {
+          "san": "Bd7",
+          "why": "O rival desenvolve o bispo em d7, a peça mais apertada dele.",
+          "voz": "dded44260816"
+        },
+        {
+          "san": "Be2",
+          "why": "O bispo vai a e2 e prepara o roque.",
+          "voz": "d47e963a9ec4"
+        },
+        {
+          "san": "Nge7",
+          "why": "O cavalo de g8 vai a e7, a caminho de f5.",
+          "voz": "eb8e7c240e4a"
+        },
+        {
+          "san": "Na3",
+          "why": "O cavalo vai a a3 para ir a c2 e defender d4.",
+          "voz": "f3392342d8e5"
+        },
+        {
+          "san": "cxd4",
+          "why": "O rival captura em d4.",
+          "voz": "db75dc448db3"
+        },
+        {
+          "san": "cxd4",
+          "why": "O peão retoma em d4 e a sua cadeia continua de pé.",
+          "voz": "fe406657055a"
+        },
+        {
+          "san": "Nf5",
+          "why": "O cavalo preto chega a f5 e mira d4.",
+          "voz": "93eb0cbf4687"
+        },
+        {
+          "san": "Nc2",
+          "why": "O cavalo vai a c2 e defende d4 mais uma vez.",
+          "voz": "021eca6511a4"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Contra a Francesa, variação Resposta Bd7: o rival leva o cavalo a f5. Veja a linha.",
+          "voz": "2bba14b7753b",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "O bispo em e2 deixa o roque pronto.",
+            "voz": "d3f9f4ba86e9",
+            "cenas": []
+          },
+          {
+            "texto": "O cavalo vai a a3 e c2 para defender d4.",
+            "voz": "984f01c5b92c",
+            "cenas": []
+          },
+          {
+            "texto": "Retomar em d4 com o peão mantém a cadeia.",
+            "voz": "b069d2f65168",
+            "cenas": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cavalo-h6",
+      "name": "Resposta Ch6",
+      "weight": 2,
+      "tip": "o rival manda o cavalo pela beirada",
+      "keyIdeas": [
+        "Bd3 cuida da casa f5.",
+        "Trocar o bispo pelo cavalo em h6 deixa peões dobrados.",
+        "Cc3 protege d4 e pressiona d5."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "O peão vai a e4, ocupa o centro e abre caminho para a dama e para o bispo de f1.",
+          "voz": "7ce5583776fa"
+        },
+        {
+          "san": "e6",
+          "why": "O rival joga o peão a e6: é a Francesa, que prepara d5.",
+          "voz": "b5f31e70cb69"
+        },
+        {
+          "san": "d4",
+          "why": "O peão vai a d4 e você fica com o centro completo.",
+          "voz": "f926a44a1e7a"
+        },
+        {
+          "san": "d5",
+          "why": "O rival ataca e4 com o peão em d5.",
+          "voz": "2cc30392b1ac"
+        },
+        {
+          "san": "e5",
+          "why": "O peão avança a e5: você ganha espaço e evita a troca. É a variação do avanço.",
+          "voz": "ea58f355c561"
+        },
+        {
+          "san": "c5",
+          "why": "O rival golpeia d4, a base da sua cadeia, com o peão em c5.",
+          "voz": "ac8db055824b"
+        },
+        {
+          "san": "c3",
+          "why": "O peão em c3 sustenta d4.",
+          "voz": "51b542dedf93"
+        },
+        {
+          "san": "Nc6",
+          "why": "O cavalo vai a c6 e soma pressão em d4.",
+          "voz": "06bb91ad8a11"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e defende d4 e e5.",
+          "voz": "56bc12f49852"
+        },
+        {
+          "san": "Nh6",
+          "why": "O rival leva o cavalo a h6 para chegar a f5.",
+          "voz": "f218dac4b024"
+        },
+        {
+          "san": "Bd3",
+          "why": "O bispo vai a d3 e vigia f5.",
+          "voz": "0c8cf098d7e5"
+        },
+        {
+          "san": "cxd4",
+          "why": "O rival troca em d4 antes de continuar.",
+          "voz": "4de6459067bf"
+        },
+        {
+          "san": "Bxh6",
+          "why": "O bispo captura o cavalo em h6 e estraga os peões do rei adversário.",
+          "voz": "b0127955676a"
+        },
+        {
+          "san": "gxh6",
+          "why": "O rival retoma em h6 e fica com peões dobrados.",
+          "voz": "e2dc5ff4555a"
+        },
+        {
+          "san": "cxd4",
+          "why": "O peão retoma em d4 e o centro segue firme.",
+          "voz": "99e00d80c40c"
+        },
+        {
+          "san": "Bd7",
+          "why": "O bispo preto vai a d7.",
+          "voz": "cb915596b17e"
+        },
+        {
+          "san": "Nc3",
+          "why": "O cavalo vai a c3, protege d4 e pressiona d5.",
+          "voz": "78362ad65b40"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Contra a Francesa, variação Resposta Ch6: o rival manda o cavalo pela beirada. Veja a linha.",
+          "voz": "9909d3dd1977",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "O bispo em d3 cuida da casa f5.",
+            "voz": "66f393db7c33",
+            "cenas": []
+          },
+          {
+            "texto": "Trocar o bispo pelo cavalo em h6 deixa peões dobrados.",
+            "voz": "3e1caf9061ee",
+            "cenas": []
+          },
+          {
+            "texto": "O cavalo em c3 protege d4 e pressiona d5.",
+            "voz": "d988d24a9a08",
+            "cenas": []
+          }
+        ]
+      }
+    }
+  ]
+}

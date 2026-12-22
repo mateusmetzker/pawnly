@@ -1,0 +1,369 @@
+{
+  "id": "eslava",
+  "name": "Defesa Eslava",
+  "color": "black",
+  "level": "Intermediário",
+  "summary": "As Pretas apoiam o peão de d5 com c6 e deixam o bispo de c8 livre para sair. É sólida como o Gambito Recusado, sem trancar o bispo.",
+  "variations": [
+    {
+      "id": "principal",
+      "name": "Linha principal",
+      "weight": 3,
+      "tip": "as Pretas capturam em c4 e soltam o bispo",
+      "keyIdeas": [
+        "c6 apoia d5 sem trancar o bispo de c8.",
+        "dxc4 obriga as Brancas a gastar tempo para recuperar o peão.",
+        "Bf5 sai antes de e6.",
+        "Bb4 prende o cavalo que queria apoiar e4."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "d4",
+          "why": "As Brancas abrem com o peão em d4 e tomam espaço no centro.",
+          "voz": "40e7326f6a78"
+        },
+        {
+          "san": "d5",
+          "why": "O peão vai a d5 e responde no mesmo tamanho: o outro lado não ganha a casa e4 de graça.",
+          "voz": "9c07d3070b35"
+        },
+        {
+          "san": "c4",
+          "why": "As Brancas oferecem o peão de c4 para tirar o seu peão do centro. Esse é o Gambito da Dama.",
+          "voz": "5742b03959c9"
+        },
+        {
+          "san": "c6",
+          "why": "O peão em c6 apoia d5 e deixa aberta a diagonal do bispo de c8. Essa é a Defesa Eslava.",
+          "voz": "6b1d6b35f85e"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e desenvolve sem definir o centro.",
+          "voz": "5d3b614c11eb"
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6 e disputa a casa e4.",
+          "voz": "5230daf8e406"
+        },
+        {
+          "san": "Nc3",
+          "why": "O cavalo vai a c3 e aumenta a pressão em d5.",
+          "voz": "73109d3b8b3f"
+        },
+        {
+          "san": "dxc4",
+          "why": "O peão captura em c4. Com um cavalo em c3, as Brancas demoram mais para recuperá-lo.",
+          "voz": "29e1cc02aa41"
+        },
+        {
+          "san": "a4",
+          "why": "O peão em a4 impede b5, o lance que guardaria o peão de c4.",
+          "voz": "d14ef3a3f391"
+        },
+        {
+          "san": "Bf5",
+          "why": "O bispo vai a f5: sai antes de o peão de e6 fechar a porta.",
+          "voz": "5eff1a13641c"
+        },
+        {
+          "san": "e3",
+          "why": "O peão em e3 abre o caminho do bispo de f1 até c4.",
+          "voz": "402608073769"
+        },
+        {
+          "san": "e6",
+          "why": "O peão em e6 firma a posição, com o bispo de c8 já do lado de fora.",
+          "voz": "64dc3cd21827"
+        },
+        {
+          "san": "Bxc4",
+          "why": "O bispo recupera o peão em c4.",
+          "voz": "66163c33fec5"
+        },
+        {
+          "san": "Bb4",
+          "why": "O bispo vai a b4 e prende o cavalo de c3, que queria apoiar e4.",
+          "voz": "f0abc00822e3"
+        },
+        {
+          "san": "O-O",
+          "why": "As Brancas fazem o roque.",
+          "voz": "bd90a98ceea3"
+        },
+        {
+          "san": "O-O",
+          "why": "Você também faz o roque: o rei fica seguro e as peças menores já saíram.",
+          "voz": "8369f400403a"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Defesa Eslava, variação Linha principal: as Pretas capturam em c4 e soltam o bispo. Veja a linha.",
+          "voz": "0a5c0721afe1",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "C6 apoia d5 sem trancar o bispo de c8.",
+            "voz": "07bc287cb175",
+            "cenas": []
+          },
+          {
+            "texto": "Dxc4 obriga as Brancas a gastar tempo para recuperar o peão.",
+            "voz": "ee686902dcad",
+            "cenas": []
+          },
+          {
+            "texto": "O bispo em f5 sai antes de e6.",
+            "voz": "1fdfaf17c134",
+            "cenas": []
+          },
+          {
+            "texto": "O bispo em b4 prende o cavalo que queria apoiar e4.",
+            "voz": "e387e72b3e60",
+            "cenas": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "troca",
+      "name": "Troca",
+      "weight": 2,
+      "tip": "as Brancas trocam em d5 e a posição fica simétrica",
+      "keyIdeas": [
+        "Retomar com o peão de c6 mantém o centro firme.",
+        "O bispo sai para f5 antes de e6.",
+        "Trocar em d3 tira o bispo que mira o seu rei."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "d4",
+          "why": "As Brancas abrem com o peão em d4 e tomam espaço no centro.",
+          "voz": "40e7326f6a78"
+        },
+        {
+          "san": "d5",
+          "why": "O peão vai a d5 e responde no mesmo tamanho: o outro lado não ganha a casa e4 de graça.",
+          "voz": "9c07d3070b35"
+        },
+        {
+          "san": "c4",
+          "why": "As Brancas oferecem o peão de c4 para tirar o seu peão do centro. Esse é o Gambito da Dama.",
+          "voz": "5742b03959c9"
+        },
+        {
+          "san": "c6",
+          "why": "O peão em c6 apoia d5 e deixa aberta a diagonal do bispo de c8. Essa é a Defesa Eslava.",
+          "voz": "6b1d6b35f85e"
+        },
+        {
+          "san": "cxd5",
+          "why": "O peão captura em d5 e simplifica o centro.",
+          "voz": "26bae80842b6"
+        },
+        {
+          "san": "cxd5",
+          "why": "O peão de c6 retoma em d5 e a estrutura fica espelhada e firme.",
+          "voz": "6767017ae3e7"
+        },
+        {
+          "san": "Nc3",
+          "why": "O cavalo entra em c3 e olha para d5.",
+          "voz": "b71db482e53a"
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo sai para f6 e defende d5.",
+          "voz": "029894811723"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e controla e5.",
+          "voz": "5bb5912e14ab"
+        },
+        {
+          "san": "Nc6",
+          "why": "O cavalo vai a c6 e pressiona d4 do mesmo jeito que as Brancas pressionam d5.",
+          "voz": "44716110ecc4"
+        },
+        {
+          "san": "Bf4",
+          "why": "O bispo vai a f4 antes de o peão de e3 fechar a passagem.",
+          "voz": "fdc1d23f7c4c"
+        },
+        {
+          "san": "Bf5",
+          "why": "O bispo vai a f5 e copia a ideia: fora da cadeia antes de e6.",
+          "voz": "a136c9cf5803"
+        },
+        {
+          "san": "e3",
+          "why": "O peão em e3 apoia d4.",
+          "voz": "b57e546bd6e0"
+        },
+        {
+          "san": "e6",
+          "why": "O peão em e6 reforça d5 e abre o bispo de f8.",
+          "voz": "f8a1a22c7717"
+        },
+        {
+          "san": "Bd3",
+          "why": "O bispo vai a d3 e propõe trocar o seu bispo ativo.",
+          "voz": "6916fbac0c17"
+        },
+        {
+          "san": "Bxd3",
+          "why": "O bispo captura em d3 e tira das Brancas o bispo que mirava o seu rei.",
+          "voz": "e794db5d9c1a"
+        },
+        {
+          "san": "Qxd3",
+          "why": "A dama retoma em d3.",
+          "voz": "3a6df0aaf775"
+        },
+        {
+          "san": "Bd6",
+          "why": "O bispo vai a d6, pronto para trocar o bispo de f4 e fazer o roque.",
+          "voz": "958589ec4524"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Defesa Eslava, variação Troca: as Brancas trocam em d5 e a posição fica simétrica. Veja a linha.",
+          "voz": "c5ffbbe59d92",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "Retomar com o peão de c6 mantém o centro firme.",
+            "voz": "47500a22389b",
+            "cenas": []
+          },
+          {
+            "texto": "O bispo sai para f5 antes de e6.",
+            "voz": "1bc2e54f61a9",
+            "cenas": []
+          },
+          {
+            "texto": "Trocar em d3 tira o bispo que mira o seu rei.",
+            "voz": "2b99a18870f6",
+            "cenas": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "calma",
+      "name": "Calma",
+      "weight": 2,
+      "tip": "as Brancas defendem c4 com e3",
+      "keyIdeas": [
+        "Com c4 defendido, o bispo vai logo a f5.",
+        "Bg6 foge do cavalo sem perder a diagonal.",
+        "Retomar em g6 com o peão de h7 abre a coluna h."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "d4",
+          "why": "As Brancas abrem com o peão em d4 e tomam espaço no centro.",
+          "voz": "40e7326f6a78"
+        },
+        {
+          "san": "d5",
+          "why": "O peão vai a d5 e responde no mesmo tamanho: o outro lado não ganha a casa e4 de graça.",
+          "voz": "9c07d3070b35"
+        },
+        {
+          "san": "c4",
+          "why": "As Brancas oferecem o peão de c4 para tirar o seu peão do centro. Esse é o Gambito da Dama.",
+          "voz": "5742b03959c9"
+        },
+        {
+          "san": "c6",
+          "why": "O peão em c6 apoia d5 e deixa aberta a diagonal do bispo de c8. Essa é a Defesa Eslava.",
+          "voz": "6b1d6b35f85e"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e desenvolve sem definir o centro.",
+          "voz": "5d3b614c11eb"
+        },
+        {
+          "san": "Nf6",
+          "why": "O cavalo vai a f6 e disputa a casa e4.",
+          "voz": "5230daf8e406"
+        },
+        {
+          "san": "e3",
+          "why": "O peão em e3 protege c4 e prefere um jogo calmo.",
+          "voz": "bc73576957a3"
+        },
+        {
+          "san": "Bf5",
+          "why": "O bispo aproveita para sair a f5, o melhor posto dele.",
+          "voz": "99e1a84f4c34"
+        },
+        {
+          "san": "Nc3",
+          "why": "O cavalo vai a c3 e termina de pressionar d5.",
+          "voz": "b91cfb58c142"
+        },
+        {
+          "san": "e6",
+          "why": "O peão vai a e6 e fecha a cadeia com o bispo do lado certo.",
+          "voz": "2a4a066d5e77"
+        },
+        {
+          "san": "Nh4",
+          "why": "O cavalo vai a h4 para caçar o bispo de f5.",
+          "voz": "5b68bebddb8b"
+        },
+        {
+          "san": "Bg6",
+          "why": "O bispo recua para g6 e espera a troca numa casa boa.",
+          "voz": "1df1610bb842"
+        },
+        {
+          "san": "Nxg6",
+          "why": "O cavalo captura em g6 e fica com o par de bispos.",
+          "voz": "0a15dcab6804"
+        },
+        {
+          "san": "hxg6",
+          "why": "O peão retoma em g6 e abre a coluna h para a sua torre.",
+          "voz": "c9136510446d"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Defesa Eslava, variação Calma: as Brancas defendem c4 com e3. Veja a linha.",
+          "voz": "243e44d540bd",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "Com c4 defendido, o bispo vai logo a f5.",
+            "voz": "9c0f14e7eef4",
+            "cenas": []
+          },
+          {
+            "texto": "O bispo em g6 foge do cavalo sem perder a diagonal.",
+            "voz": "36946ba1a26c",
+            "cenas": []
+          },
+          {
+            "texto": "Retomar em g6 com o peão de h7 abre a coluna h.",
+            "voz": "b8f048ef7ab0",
+            "cenas": []
+          }
+        ]
+      }
+    }
+  ]
+}

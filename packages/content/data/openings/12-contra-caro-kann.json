@@ -1,0 +1,344 @@
+{
+  "id": "contra-caro-kann",
+  "name": "Contra a Caro-Kann",
+  "color": "white",
+  "level": "Iniciante",
+  "summary": "De Brancas contra 1...c6, avance o peão a e5, desenvolva com calma e faça o roque.",
+  "variations": [
+    {
+      "id": "bispo-f5",
+      "name": "Resposta Bf5",
+      "weight": 3,
+      "tip": "o rival solta o bispo antes de e6",
+      "keyIdeas": [
+        "e5 ganha espaço.",
+        "Be3 segura o peão de d4.",
+        "Retomar em d4 com o cavalo põe uma peça no centro."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "O peão vai a e4, ocupa o centro e abre caminho para a dama e para o bispo de f1.",
+          "voz": "7ce5583776fa"
+        },
+        {
+          "san": "c6",
+          "why": "O rival joga o peão a c6: é a Caro-Kann, que prepara d5.",
+          "voz": "03574002c56d"
+        },
+        {
+          "san": "d4",
+          "why": "O peão vai a d4 e você fica com o centro completo.",
+          "voz": "f926a44a1e7a"
+        },
+        {
+          "san": "d5",
+          "why": "O rival desafia e4 com o peão em d5.",
+          "voz": "9c557328c10a"
+        },
+        {
+          "san": "e5",
+          "why": "O peão avança a e5 e ganha espaço. Também aqui você escolhe o avanço.",
+          "voz": "8d3328f2831c"
+        },
+        {
+          "san": "Bf5",
+          "why": "O rival tira o bispo para f5 antes de jogar e6.",
+          "voz": "6b04e24d73d3"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e apoia o centro sem pressa.",
+          "voz": "7d666c488b70"
+        },
+        {
+          "san": "e6",
+          "why": "O peão preto vai a e6 e fecha a cadeia.",
+          "voz": "a28c727537fc"
+        },
+        {
+          "san": "Be2",
+          "why": "O bispo vai a e2 e prepara o roque.",
+          "voz": "d47e963a9ec4"
+        },
+        {
+          "san": "c5",
+          "why": "O rival ataca d4 com o peão em c5.",
+          "voz": "e68b4c6d4314"
+        },
+        {
+          "san": "Be3",
+          "why": "O bispo vai a e3 e defende d4.",
+          "voz": "c803bf102130"
+        },
+        {
+          "san": "cxd4",
+          "why": "O rival captura em d4.",
+          "voz": "db75dc448db3"
+        },
+        {
+          "san": "Nxd4",
+          "why": "O cavalo retoma em d4, no meio do tabuleiro, e olha para o bispo de f5.",
+          "voz": "cde06ea9d0a7"
+        },
+        {
+          "san": "Ne7",
+          "why": "O cavalo preto vai a e7.",
+          "voz": "4dc519075740"
+        },
+        {
+          "san": "O-O",
+          "why": "O roque protege o seu rei e solta a torre.",
+          "voz": "52b5f4198657"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Contra a Caro-Kann, variação Resposta Bf5: o rival solta o bispo antes de e6. Veja a linha.",
+          "voz": "144088cc28da",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "E5 ganha espaço.",
+            "voz": "d16bc58be6bb",
+            "cenas": []
+          },
+          {
+            "texto": "O bispo em e3 segura o peão de d4.",
+            "voz": "a5c43cfe3508",
+            "cenas": []
+          },
+          {
+            "texto": "Retomar em d4 com o cavalo põe uma peça no centro.",
+            "voz": "0a70d29e7fa2",
+            "cenas": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cavalo-d7",
+      "name": "Resposta Cd7",
+      "weight": 2,
+      "tip": "o rival prepara c5 com o cavalo",
+      "keyIdeas": ["O roque vem cedo.", "Cbd2 reforça o cavalo de f3.", "c3 responde ao avanço em c5."],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "O peão vai a e4, ocupa o centro e abre caminho para a dama e para o bispo de f1.",
+          "voz": "7ce5583776fa"
+        },
+        {
+          "san": "c6",
+          "why": "O rival joga o peão a c6: é a Caro-Kann, que prepara d5.",
+          "voz": "03574002c56d"
+        },
+        {
+          "san": "d4",
+          "why": "O peão vai a d4 e você fica com o centro completo.",
+          "voz": "f926a44a1e7a"
+        },
+        {
+          "san": "d5",
+          "why": "O rival desafia e4 com o peão em d5.",
+          "voz": "9c557328c10a"
+        },
+        {
+          "san": "e5",
+          "why": "O peão avança a e5 e ganha espaço. Também aqui você escolhe o avanço.",
+          "voz": "8d3328f2831c"
+        },
+        {
+          "san": "Bf5",
+          "why": "O rival tira o bispo para f5 antes de jogar e6.",
+          "voz": "6b04e24d73d3"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e apoia o centro sem pressa.",
+          "voz": "7d666c488b70"
+        },
+        {
+          "san": "e6",
+          "why": "O peão preto vai a e6 e fecha a cadeia.",
+          "voz": "a28c727537fc"
+        },
+        {
+          "san": "Be2",
+          "why": "O bispo vai a e2 e prepara o roque.",
+          "voz": "d47e963a9ec4"
+        },
+        {
+          "san": "Nd7",
+          "why": "O rival leva o cavalo a d7 e prepara c5.",
+          "voz": "37df498ef442"
+        },
+        {
+          "san": "O-O",
+          "why": "O rei se guarda com o roque enquanto o centro ainda está fechado.",
+          "voz": "29065d8968d9"
+        },
+        {
+          "san": "Ne7",
+          "why": "O outro cavalo vai a e7.",
+          "voz": "b687ecafe758"
+        },
+        {
+          "san": "Nbd2",
+          "why": "O cavalo de b1 vai a d2 e apoia o de f3.",
+          "voz": "4a5c139ef5ca"
+        },
+        {
+          "san": "c5",
+          "why": "Agora o rival avança o peão a c5.",
+          "voz": "a95390c3d934"
+        },
+        {
+          "san": "c3",
+          "why": "O peão em c3 responde e mantém d4 firme.",
+          "voz": "a5e4fbbf6fd0"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Contra a Caro-Kann, variação Resposta Cd7: o rival prepara c5 com o cavalo. Veja a linha.",
+          "voz": "497377ddfb58",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "O roque vem cedo.",
+            "voz": "15ed887d7eff",
+            "cenas": []
+          },
+          {
+            "texto": "Cbd2 reforça o cavalo de f3.",
+            "voz": "425409540029",
+            "cenas": []
+          },
+          {
+            "texto": "C3 responde ao avanço em c5.",
+            "voz": "e03448ac876a",
+            "cenas": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "c5",
+      "name": "Resposta c5",
+      "weight": 2,
+      "tip": "o rival ataca d4 sem preparar",
+      "keyIdeas": [
+        "Capturar em c5 é a resposta direta.",
+        "Dg4 pressiona g7.",
+        "Cf3 e Bd3 desenvolvem enquanto protegem o centro."
+      ],
+      "reviewedBy": "revisão automática",
+      "line": [
+        {
+          "san": "e4",
+          "why": "O peão vai a e4, ocupa o centro e abre caminho para a dama e para o bispo de f1.",
+          "voz": "7ce5583776fa"
+        },
+        {
+          "san": "c6",
+          "why": "O rival joga o peão a c6: é a Caro-Kann, que prepara d5.",
+          "voz": "03574002c56d"
+        },
+        {
+          "san": "d4",
+          "why": "O peão vai a d4 e você fica com o centro completo.",
+          "voz": "f926a44a1e7a"
+        },
+        {
+          "san": "d5",
+          "why": "O rival desafia e4 com o peão em d5.",
+          "voz": "9c557328c10a"
+        },
+        {
+          "san": "e5",
+          "why": "O peão avança a e5 e ganha espaço. Também aqui você escolhe o avanço.",
+          "voz": "8d3328f2831c"
+        },
+        {
+          "san": "c5",
+          "why": "O rival ataca a base logo, com o peão em c5.",
+          "voz": "6beaee8695f4"
+        },
+        {
+          "san": "dxc5",
+          "why": "O peão captura em c5 e aproveita que o rival gastou dois lances com o mesmo peão.",
+          "voz": "86d37a2f21ea"
+        },
+        {
+          "san": "e6",
+          "why": "O peão preto vai a e6 para recuperar o peão de c5.",
+          "voz": "a8ca80ed82e4"
+        },
+        {
+          "san": "a3",
+          "why": "O peão em a3 guarda b4 e prepara o avanço do peão de b.",
+          "voz": "4ed42b012dd8"
+        },
+        {
+          "san": "Bxc5",
+          "why": "O bispo recupera o peão em c5.",
+          "voz": "29231ea81a97"
+        },
+        {
+          "san": "Qg4",
+          "why": "A dama vai a g4 e pressiona g7.",
+          "voz": "ffb467e97af3"
+        },
+        {
+          "san": "Ne7",
+          "why": "O cavalo vai a e7 para poder ir a g6.",
+          "voz": "9c805fd94f61"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3 e defende e5.",
+          "voz": "167645d52395"
+        },
+        {
+          "san": "Ng6",
+          "why": "O cavalo vai a g6, defende g7 e ataca e5.",
+          "voz": "9485252bf94d"
+        },
+        {
+          "san": "Bd3",
+          "why": "O bispo vai a d3, desenvolve e mira g6.",
+          "voz": "5a1a56711db1"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Contra a Caro-Kann, variação Resposta c5: o rival ataca d4 sem preparar. Veja a linha.",
+          "voz": "fcd056529d51",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "Capturar em c5 é a resposta direta.",
+            "voz": "514292a2cf87",
+            "cenas": []
+          },
+          {
+            "texto": "A dama em g4 pressiona g7.",
+            "voz": "a730b5d78c39",
+            "cenas": []
+          },
+          {
+            "texto": "O cavalo em f3 e o bispo em d3 desenvolvem enquanto protegem o centro.",
+            "voz": "e34bcf138db4",
+            "cenas": []
+          }
+        ]
+      }
+    }
+  ]
+}
