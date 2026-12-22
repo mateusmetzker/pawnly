@@ -22,7 +22,7 @@ GOOGLE_CLIENT_ID=<SEU_CLIENT_ID>
 GOOGLE_CLIENT_SECRET=<SEU_CLIENT_SECRET>
 ```
 
-E suba de novo com `scripts/live-up.sh`.
+E suba de novo com `docker compose -f compose.yaml -f compose.live.yaml up -d`. Na VPS do autor, que publica no Easypanel por `scripts/live-up.sh`, as variáveis vão no ambiente do serviço `pawnly-api`.
 
 | Variável | Para que serve |
 | --- | --- |

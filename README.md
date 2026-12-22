@@ -42,12 +42,13 @@ npm ci
 Sobe o Postgres, a api e a web atrás do nginx, e publica só em `127.0.0.1:8480`:
 
 ```bash
-scripts/live-up.sh           # sobe (ou atualiza) a stack
-scripts/live-up.sh --check   # confere a página e /v1/health
-scripts/live-up.sh --down    # derruba (com -v apaga também o banco)
+docker compose -f compose.yaml -f compose.live.yaml up -d --build   # sobe (ou atualiza)
+docker compose -f compose.yaml -f compose.live.yaml down            # derruba (com -v apaga também o banco)
 ```
 
-Abra `http://localhost:8480`. O script publica também num endereço de rede privada, que vem de `LIVE_TAILSCALE_IP`; fora de `localhost` e sem HTTPS o navegador não registra service worker, então instalar e usar offline só funcionam por `http://localhost:8480` (por túnel SSH, se a stack estiver em outra máquina).
+Abra `http://localhost:8480`. O `compose.live.yaml` publica também num endereço de rede privada, que vem de `LIVE_TAILSCALE_IP`; fora de `localhost` e sem HTTPS o navegador não registra service worker, então instalar e usar offline só funcionam por `http://localhost:8480` (por túnel SSH, se a stack estiver em outra máquina).
+
+`scripts/live-up.sh` é a publicação da VPS do autor, num Easypanel; `scripts/live-up.sh --check` confere a página e `/v1/health`.
 
 ### No modo de desenvolvimento
 

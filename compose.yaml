@@ -2,7 +2,7 @@
 # nenhuma porta publicada aqui e nada que seja só de teste.
 #
 #   e2e:        scripts/e2e-docker.sh   (soma docker/compose.e2e.yaml)
-#   stack no ar: scripts/live-up.sh     (soma compose.live.yaml, que publica a porta)
+#   stack no ar: scripts/live-up.sh     (constrói com este arquivo e publica no Easypanel)
 #
 # O nome do projeto vem de COMPOSE_PROJECT_NAME (os scripts definem), para vários
 # worktrees rodarem ao mesmo tempo sem colidir.

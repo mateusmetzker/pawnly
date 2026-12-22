@@ -28,7 +28,9 @@ RUN npm run build -w @pawnly/web
 FROM nginx:1.27-alpine
 
 COPY docker/nginx-headers.conf /etc/nginx/snippets/pawnly-headers.conf
-COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+# Modelo: a imagem do nginx troca ${PAWNLY_*} pelo ambiente e grava conf.d/default.conf na subida.
+COPY docker/nginx.conf /etc/nginx/templates/default.conf.template
+ENV PAWNLY_API_HOST=api NGINX_ENVSUBST_FILTER=^PAWNLY_
 COPY --from=build /app/apps/web/dist /usr/share/nginx/html
 
 # Chave de offline do e2e: o nginx responde 503 enquanto existir /ctl/offline. O volume `e2e-ctl`
