@@ -194,21 +194,23 @@ class _ChessBoardState extends State<ChessBoard> {
                 for (final entry in widget.pieces.entries)
                   () {
                     final (col, row) = _cell(entry.key);
-                    Widget piece = PieceView(entry.value, size: cell);
+                    // Os invólucros ficam sempre: pôr ou tirar um deles remonta o SVG, e a peça
+                    // some por um quadro a cada lance (a "piscada").
+                    var from = Offset.zero;
                     if (!still && entry.key == lastTo && lastFrom != null) {
                       final (fromCol, fromRow) = _cell(lastFrom);
-                      // A peça desliza da origem até o destino em 300 ms; parada com "reduzir movimento".
-                      piece = TweenAnimationBuilder<Offset>(
-                        key: ValueKey('slide-$last-${entry.value}'),
-                        tween: Tween(begin: Offset((fromCol - col) * cell, (fromRow - row) * cell), end: Offset.zero),
-                        duration: const Duration(milliseconds: 300),
-                        curve: kEase,
-                        builder: (context, offset, child) => Transform.translate(offset: offset, child: child),
-                        child: piece,
-                      );
+                      from = Offset((fromCol - col) * cell, (fromRow - row) * cell);
                     }
+                    // A peça desliza da origem até o destino em 300 ms; parada com "reduzir movimento".
+                    Widget piece = TweenAnimationBuilder<Offset>(
+                      tween: Tween(begin: from, end: Offset.zero),
+                      duration: const Duration(milliseconds: 300),
+                      curve: kEase,
+                      builder: (context, offset, child) => Transform.translate(offset: offset, child: child),
+                      child: PieceView(entry.value, size: cell),
+                    );
                     // A peça escolhida levanta da mesa.
-                    if (entry.key == selected) piece = Transform.translate(offset: Offset(0, -cell * .14), child: piece);
+                    piece = Transform.translate(offset: Offset(0, entry.key == selected ? -cell * .14 : 0), child: piece);
                     return Positioned(
                       key: ValueKey('piece-${entry.key}-${entry.value}'),
                       left: col * cell,

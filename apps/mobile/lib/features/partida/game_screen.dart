@@ -20,6 +20,9 @@ import '../../ui/theme.dart';
 
 enum _Mode { loading, setup, playing, over }
 
+/// O computador "pensa" pelo menos isto: a resposta na mesma hora fazia os dois lances aparecerem juntos.
+const Duration kCpuMinThink = Duration(milliseconds: 600);
+
 /// A partida contra o computador (PLY-01 a PLY-10).
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key});
@@ -209,11 +212,13 @@ class _GameScreenState extends State<GameScreen> {
       _thinking = true;
       _engineFailed = false;
     });
+    final pensando = Future<void>.delayed(kCpuMinThink);
     try {
       final uci = await _engine.bestMove(fen: _position.fen, level: doc.level).timeout(
         kEngineTimeout,
         onTimeout: () => throw const EngineError(EngineFailure.timeout),
       );
+      await pensando;
       if (!mounted || request != _request) return;
       final played = _position.play(uci);
       // Lance do motor que as regras recusam conta como falha do motor.
@@ -392,7 +397,7 @@ class _GameScreenState extends State<GameScreen> {
       else if (_refused)
         const FeedbackBar(T.illegalMove, key: ValueKey('illegal'), tone: FeedbackTone.no, icon: 'undo')
       else
-        FeedbackBar(T.cpuAtRating(levelInfo(doc.level).label), icon: 'cpu'),
+        FeedbackBar(_thinking ? T.cpuThinking : T.cpuAtRating(levelInfo(doc.level).label), icon: 'cpu'),
       if (_confirmResign)
         // PLY-05: desistir pede confirmação.
         FeedbackBar(
@@ -428,7 +433,8 @@ class _GameScreenState extends State<GameScreen> {
             icon: 'bulb',
             ghost: true,
             compact: true,
-            onPressed: canAct ? _hint : null,
+            // Enquanto o computador pensa o botão não muda de cara (piscava a cada lance); o toque não faz nada.
+            onPressed: _engineFailed ? null : _hint,
           ),
           PButton(
             T.takeBack,

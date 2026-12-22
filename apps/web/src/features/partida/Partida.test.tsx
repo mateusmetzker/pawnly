@@ -1,4 +1,4 @@
-import { type GameDoc, levelInfo, START_FEN } from '@pawnly/core'
+import { CPU_MIN_THINK_MS, type GameDoc, levelInfo, START_FEN } from '@pawnly/core'
 import { act, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { type EngineScript, ScriptedTransport, setEngineFactory, UciEngine } from '../../lib/engine'
@@ -365,7 +365,7 @@ describe('resposta da CPU', () => {
     },
   )
 
-  it('PLY-03 a resposta aparece assim que o motor responde, e a vez volta para a pessoa', async () => {
+  it('PLY-03 a resposta aparece quando o motor responde, nunca antes de 600 ms, e a vez volta para a pessoa', async () => {
     scriptEngines({ moves: ['e7e5'], delayMs: 150 })
     const app = await startGame({ level: 1 })
     const user = freezeTimers()
@@ -373,7 +373,8 @@ describe('resposta da CPU', () => {
     expect(screen.getByTestId('game-turn')).toHaveTextContent('Computador pensando')
     expect(notice()).toBe('O computador está pensando…')
 
-    await advance(149)
+    // o motor respondeu aos 150 ms; o lance só sai depois do tempo mínimo de "pensar"
+    await advance(CPU_MIN_THINK_MS - 1)
     expect(pieceOn('e5')).toBeNull()
     await advance(1)
     expect(pieceOn('e5')).toBe('bp')
@@ -736,7 +737,7 @@ describe('falha do motor', () => {
 
     // "Tentar de novo" pede o lance da mesma posição a um motor novo
     await user.click(screen.getByRole('button', { name: 'Tentar de novo' }))
-    await advance(0)
+    await advance(CPU_MIN_THINK_MS)
     expect(pieceOn('e5')).toBe('bp')
     expect(screen.queryByText('O computador não respondeu')).toBeNull()
     expect(movesText()).toBe('1. e4 e5')

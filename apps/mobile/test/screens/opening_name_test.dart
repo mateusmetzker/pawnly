@@ -18,6 +18,7 @@ Future<void> _partida(WidgetTester tester) async {
 Future<void> _giuoco(WidgetTester tester) async {
   for (final (from, to) in const [('e2', 'e4'), ('g1', 'f3'), ('f1', 'c4')]) {
     await playMove(tester, from, to);
+    await tester.pump(const Duration(milliseconds: 600));
     await settle(tester);
   }
 }

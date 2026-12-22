@@ -1,5 +1,6 @@
 import {
   type Color,
+  CPU_MIN_THINK_MS,
   describeMove,
   finishedPayload,
   type Game,
@@ -199,15 +200,25 @@ export function useGame(): GameController {
   useEffect(() => {
     if (!thinking || game === null || engine.current === null) return
     const request = new AbortController()
-    engine.current.bestMove({ fen: game.pos.fen, level: game.doc.level, signal: request.signal }).then(
-      ({ uci }) => {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const thought = new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, CPU_MIN_THINK_MS)
+    })
+    Promise.all([
+      engine.current.bestMove({ fen: game.pos.fen, level: game.doc.level, signal: request.signal }),
+      thought,
+    ]).then(
+      ([{ uci }]) => {
         if (!request.signal.aborted) onCpuReply(game, uci)
       },
       () => {
         if (!request.signal.aborted) onCpuFailure()
       },
     )
-    return () => request.abort()
+    return () => {
+      clearTimeout(timer)
+      request.abort()
+    }
   }, [thinking, game])
 
   const requestHint = (from: Game) => {

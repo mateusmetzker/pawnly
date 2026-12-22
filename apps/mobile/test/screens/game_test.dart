@@ -3,6 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pawnly/rules/levels.dart';
 import 'package:pawnly/engine/chess_engine.dart';
 import 'package:pawnly/engine/fake_engine.dart';
+import 'package:pawnly/features/partida/game_screen.dart';
+
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:pawnly/l10n/texts.dart';
+import 'package:pawnly/ui/kit.dart';
 
 import '../support/harness.dart';
 import '../support/schema.dart';
@@ -19,11 +24,18 @@ Future<void> startGame(WidgetTester tester, {String? color, int? level}) async {
   if (color != null) await tapVisible(tester, find.text(color));
   if (level != null) await tapVisible(tester, find.bySemanticsLabel('Rating ${levelInfo(level).label}'));
   await tapVisible(tester, find.byKey(const ValueKey('start-game')));
-  await settle(tester);
+  // de Pretas o computador abre, e pensa antes
+  await answer(tester);
 }
 
 Future<void> move(WidgetTester tester, String from, String to) async {
   await playMove(tester, from, to);
+  await answer(tester);
+}
+
+/// O computador pensa pelo menos [kCpuMinThink].
+Future<void> answer(WidgetTester tester) async {
+  await tester.pump(kCpuMinThink);
   await settle(tester);
 }
 
@@ -57,6 +69,43 @@ void main() {
 
     expect(boardPieces(tester)['d4'], 'wp');
     expect(boardOf(tester).orientation, 'black');
+  });
+
+  testWidgets('AB-45 o computador pensa pelo menos 600 ms, com o seu lance já no tabuleiro', (tester) async {
+    await pumpApp(tester, engine: FakeEngine(moves: ['e7e5']));
+    await startGame(tester);
+    await playMove(tester, 'e2', 'e4');
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(boardPieces(tester)['e4'], 'wp');
+    expect(boardPieces(tester)['e5'], isNull);
+    expect(tester.widget<Pill>(find.byKey(const ValueKey('turn'))).text, T.cpuTurn);
+    expect(find.text(T.cpuThinking), findsOneWidget);
+    expect(tester.widget<PButton>(find.byKey(const ValueKey('game-hint'))).onPressed, isNotNull);
+    await tester.pump(const Duration(milliseconds: 200));
+    await settle(tester);
+    expect(boardPieces(tester)['e5'], 'bp');
+  });
+
+  testWidgets('AB-46 a peça não é remontada ao escolher nem depois do lance (a piscada)', (tester) async {
+    await pumpApp(tester, engine: FakeEngine(moves: ['e7e5']));
+    await startGame(tester);
+    // o movimento é ligado já na partida: com o Pip animando desde o começo a tela nunca assenta
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures();
+    await tester.pump();
+    Element svg(String key) => tester.element(
+      find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(SvgPicture)),
+    );
+    final parado = svg('piece-d2-wp');
+    await tapSquare(tester, 'd2');
+    expect(identical(svg('piece-d2-wp'), parado), isTrue, reason: 'escolhida');
+    await tapSquare(tester, 'd2');
+    await playMove(tester, 'e2', 'e4');
+    await tester.pump(const Duration(milliseconds: 100));
+    final jogada = svg('piece-e4-wp');
+    await tester.pump(const Duration(milliseconds: 800));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(boardPieces(tester)['e5'], 'bp');
+    expect(identical(svg('piece-e4-wp'), jogada), isTrue, reason: 'deixou de ser o último lance');
   });
 
   testWidgets('MOB-01 partida: lance ilegal é recusado e a posição não muda', (tester) async {
@@ -125,7 +174,7 @@ void main() {
     expect(boardPieces(tester)['e4'], 'wp');
     engine.failure = null;
     await tapVisible(tester, find.byKey(const ValueKey('engine-retry')));
-    await settle(tester);
+    await answer(tester);
     expect(boardPieces(tester)['e5'], 'bp');
   });
 

@@ -139,8 +139,10 @@ void main() {
         await tapVisible(tester, find.byKey(const ValueKey('start-game')));
         await settle(tester);
         await playMove(tester, 'e2', 'e4');
+        await tester.pump(const Duration(seconds: 1));
         await settle(tester);
         await playMove(tester, 'g1', 'f3');
+        await tester.pump(const Duration(seconds: 1));
         await settle(tester);
         await shoot(tester, '13-partida');
         await goBack(tester);

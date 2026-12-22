@@ -349,7 +349,8 @@ function Playing({ control, game }: { control: GameController; game: Game }) {
           <Button
             variant="ghost"
             icon="bulb"
-            disabled={!myTurn || control.hinting || control.engineFailed}
+            // Na vez do computador o botão não muda de cara (piscava a cada lance); o toque não faz nada.
+            disabled={game.finish !== null || control.hinting || control.engineFailed}
             onClick={control.askHint}
           >
             {t('partida.hint')}

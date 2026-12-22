@@ -47,7 +47,10 @@ export type TrainingAction =
   | { type: 'leave' }
 
 /** Tempo entre o lance da pessoa e a resposta da CPU, em ms. */
-export const CPU_REPLY_MS = 450
+export const CPU_REPLY_MS = 600
+
+/** O computador da partida "pensa" pelo menos isto, contando o tempo do motor. */
+export const CPU_MIN_THINK_MS = 600
 
 /** De quem é o lance `index` da linha. As Brancas jogam os lances pares. */
 export function trainingSideAt(color: Color, index: number): TrainingSide {
