@@ -147,6 +147,8 @@ case "${1:-}" in
     echo "mobile: APK de debug em $APK ($(du -h "$APK" | cut -f1)), api em $API_BASE"
     ;;
   release)
+    # Sem o áudio de todas as falas das aulas de abertura a entrega não sai.
+    node --import tsx packages/content/scripts/gerar-voz.ts --conferir
     lock
     ensure_volumes
     KEY_DIR="${PAWNLY_KEYSTORE_DIR:-$HOME/.local/share/pawnly/keystore}"

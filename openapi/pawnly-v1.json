@@ -1,6 +1,48 @@
 {
   "components": {
     "schemas": {
+      "AulaAbertura": {
+        "additionalProperties": false,
+        "properties": {
+          "abre": {
+            "$ref": "#/components/schemas/AulaFala"
+          },
+          "ideias": {
+            "items": {
+              "$ref": "#/components/schemas/AulaFala"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "abre",
+          "ideias"
+        ],
+        "type": "object"
+      },
+      "AulaAberturaInput": {
+        "additionalProperties": false,
+        "properties": {
+          "abre": {
+            "$ref": "#/components/schemas/AulaFalaInput"
+          },
+          "ideias": {
+            "items": {
+              "$ref": "#/components/schemas/AulaFalaInput"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "abre",
+          "ideias"
+        ],
+        "type": "object"
+      },
       "AulaCena": {
         "additionalProperties": false,
         "properties": {
@@ -1281,6 +1323,10 @@
             "minLength": 2,
             "type": "string"
           },
+          "voz": {
+            "pattern": "^[0-9a-f]{12}$",
+            "type": "string"
+          },
           "why": {
             "maxLength": 280,
             "minLength": 1,
@@ -1289,7 +1335,8 @@
         },
         "required": [
           "san",
-          "why"
+          "why",
+          "voz"
         ],
         "type": "object"
       },
@@ -1301,6 +1348,10 @@
             "minLength": 2,
             "type": "string"
           },
+          "voz": {
+            "pattern": "^[0-9a-f]{12}$",
+            "type": "string"
+          },
           "why": {
             "maxLength": 280,
             "minLength": 1,
@@ -1309,13 +1360,17 @@
         },
         "required": [
           "san",
-          "why"
+          "why",
+          "voz"
         ],
         "type": "object"
       },
       "OpeningVariation": {
         "additionalProperties": false,
         "properties": {
+          "aula": {
+            "$ref": "#/components/schemas/AulaAbertura"
+          },
           "id": {
             "$ref": "#/components/schemas/ContentId"
           },
@@ -1365,13 +1420,17 @@
           "tip",
           "keyIdeas",
           "reviewedBy",
-          "line"
+          "line",
+          "aula"
         ],
         "type": "object"
       },
       "OpeningVariationInput": {
         "additionalProperties": false,
         "properties": {
+          "aula": {
+            "$ref": "#/components/schemas/AulaAberturaInput"
+          },
           "id": {
             "$ref": "#/components/schemas/ContentIdInput"
           },
@@ -1421,7 +1480,8 @@
           "tip",
           "keyIdeas",
           "reviewedBy",
-          "line"
+          "line",
+          "aula"
         ],
         "type": "object"
       },

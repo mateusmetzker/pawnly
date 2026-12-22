@@ -14,6 +14,8 @@ import {
   trainingSideAt,
 } from './train'
 
+const VOZ = '000000000000'
+
 function variation(id: string, sans: string[], weight = 1): OpeningVariation {
   return {
     id,
@@ -22,7 +24,8 @@ function variation(id: string, sans: string[], weight = 1): OpeningVariation {
     tip: 'uma linha de teste',
     keyIdeas: ['Ocupar o centro', 'Desenvolver as peças'],
     reviewedBy: 'teste',
-    line: sans.map((san, index) => ({ san, why: `Explicação ${index + 1} de ${id}: ${san}.` })),
+    line: sans.map((san, index) => ({ san, why: `Explicação ${index + 1} de ${id}: ${san}.`, voz: VOZ })),
+    aula: { abre: { texto: 'Veja a linha.', voz: VOZ, cenas: [] }, ideias: [{ texto: 'Ideia.', voz: VOZ, cenas: [] }] },
   }
 }
 
@@ -158,7 +161,7 @@ describe('trainingReduce', () => {
     expect(state.status).toBe('off_book')
     expect(state.ply).toBe(2)
     expect(state.offBook?.book).toBe(GIUOCO.line[2])
-    expect(state.offBook?.book).toEqual({ san: 'Nf3', why: 'Explicação 3 de giuoco: Nf3.' })
+    expect(state.offBook?.book).toEqual({ san: 'Nf3', why: 'Explicação 3 de giuoco: Nf3.', voz: VOZ })
     expect(state.offBook?.move).toMatchObject({ uci: 'b1c3', san: 'Nc3' })
     // o tabuleiro mostra o lance que a pessoa fez, parado
     expect(trainingBoard(state).lastMove?.uci).toBe('b1c3')

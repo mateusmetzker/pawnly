@@ -46,6 +46,7 @@ async function withServerState(seedStore: SeedStore, patch: Partial<ProgressStat
 }
 
 function variation(id: string, name: string): Content['openings'][number]['variations'][number] {
+  const voz = '000000000000'
   return {
     id,
     name,
@@ -54,9 +55,10 @@ function variation(id: string, name: string): Content['openings'][number]['varia
     keyIdeas: ['Ocupar o centro', 'Desenvolver as peças'],
     reviewedBy: 'revisão automática',
     line: [
-      { san: 'e4', why: 'O peão vai a e4 e ocupa o centro.' },
-      { san: 'e5', why: 'As Pretas respondem em e5 e disputam o centro.' },
+      { san: 'e4', why: 'O peão vai a e4 e ocupa o centro.', voz },
+      { san: 'e5', why: 'As Pretas respondem em e5 e disputam o centro.', voz },
     ],
+    aula: { abre: { texto: 'Veja a linha.', voz, cenas: [] }, ideias: [{ texto: 'Ideia.', voz, cenas: [] }] },
   }
 }
 

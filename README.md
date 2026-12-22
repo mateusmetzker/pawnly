@@ -18,12 +18,13 @@ Funciona sem conta: o progresso de convidado fica no aparelho. Com conta, o mesm
 
 ## Voz das aulas
 
-O Pip fala com uma voz de IA (Speechify, voz Fábio, `simba-3.5`). O áudio é pré-gerado e fica fora do git, porque não há permissão de redistribuição; o app nunca chama o Speechify.
+A voz é do ElevenLabs, com uma voz para as aulas e outra para o Pip, escolhidas em `packages/content/scripts/voz.ts` (sem escolha, o gerador não gera nada). O áudio é pré-gerado e fica fora do git; o app nunca chama o serviço de voz. O áudio de lições que já existe é do Speechify e será refeito.
 
 ```bash
-echo "$SUA_CHAVE" > ~/.config/pawnly/speechify.key   # ou SPEECHIFY_API_KEY
-node --import tsx packages/content/scripts/gerar-voz.ts --contar   # quantos caracteres faltam
-node --import tsx packages/content/scripts/gerar-voz.ts            # grava em apps/web/public/voz e apps/mobile/assets/voz
+echo "$SUA_CHAVE" > ~/.config/pawnly/elevenlabs.key   # ou ELEVENLABS_API_KEY
+node --import tsx packages/content/scripts/gerar-voz.ts --contar    # quantos caracteres faltam
+node --import tsx packages/content/scripts/gerar-voz.ts             # grava em apps/web/public/voz e apps/mobile/assets/voz
+node --import tsx packages/content/scripts/gerar-voz.ts --conferir  # exigido por live-up.sh e mobile.sh release
 ```
 
 Gere antes de `scripts/live-up.sh` e de `scripts/mobile.sh apk`, que levam os arquivos junto. Sem eles o app usa a voz do aparelho ou só a legenda. O roteiro das falas está em cada lição de `packages/content/data/lessons/` (`gerar-aulas.ts` o reescreve a partir do texto da lição).

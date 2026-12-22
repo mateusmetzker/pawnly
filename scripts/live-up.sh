@@ -58,6 +58,8 @@ case "${1:-}" in
     "${COMPOSE[@]}" down --remove-orphans "$@"
     ;;
   "")
+    # Sem o áudio de todas as falas das aulas de abertura a entrega não sai.
+    node --import tsx packages/content/scripts/gerar-voz.ts --conferir
     "${COMPOSE[@]}" build
     "${COMPOSE[@]}" up -d --wait --wait-timeout "${LIVE_WAIT_TIMEOUT:-420}"
     check

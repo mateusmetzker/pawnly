@@ -1,6 +1,7 @@
 import type { Content } from '@pawnly/content'
 import { type Rng, seededRng } from '@pawnly/core'
 import type { FastifyInstance } from 'fastify'
+import { comFalas } from '../../../../packages/content/scripts/roteiro-abertura'
 import { buildApp } from '../app'
 import { baseConfig, type Config } from '../config'
 import { type Db, MIGRATIONS_DIR, migrate, pgliteDb } from '../db'
@@ -82,62 +83,64 @@ export function fixtureContent(): Content {
         ],
       },
     },
-    openings: [
-      {
-        id: 'italiana',
-        name: 'Abertura Italiana',
-        color: 'white',
-        level: 'Iniciante',
-        summary: 'Desenvolve rápido e mira f7.',
-        variations: [
-          {
-            id: 'giuoco-piano',
-            name: 'Giuoco Piano',
-            weight: 2,
-            tip: 'o caminho mais clássico',
-            keyIdeas: ['Mirar f7 com o bispo', 'Rocar cedo'],
-            reviewedBy: 'revisão automática',
-            line: [
-              { san: 'e4', why: 'O peão vai a e4 e ocupa o centro.' },
-              { san: 'e5', why: 'As Pretas respondem em e5 e disputam o centro.' },
-            ],
-          },
-          {
-            id: 'dois-cavalos',
-            name: 'Dois Cavalos',
-            weight: 1,
-            tip: 'um jogo mais agudo',
-            keyIdeas: ['Atacar e4', 'Aceitar um jogo agudo'],
-            reviewedBy: 'revisão automática',
-            line: [
-              { san: 'e4', why: 'O peão vai a e4 e ocupa o centro.' },
-              { san: 'e5', why: 'As Pretas respondem em e5 e disputam o centro.' },
-            ],
-          },
-        ],
-      },
-      {
-        id: 'siciliana',
-        name: 'Defesa Siciliana',
-        color: 'black',
-        level: 'Intermediário',
-        summary: 'As Pretas lutam pelo centro pelo flanco.',
-        variations: [
-          {
-            id: 'najdorf',
-            name: 'Najdorf',
-            weight: 1,
-            tip: 'a mais jogada pelos campeões',
-            keyIdeas: ['Controlar b5', 'Preparar e5'],
-            reviewedBy: 'revisão automática',
-            line: [
-              { san: 'e4', why: 'O peão vai a e4 e ocupa o centro.' },
-              { san: 'c5', why: 'O peão vai a c5 e ataca d4 pelo flanco.' },
-            ],
-          },
-        ],
-      },
-    ],
+    openings: (
+      [
+        {
+          id: 'italiana',
+          name: 'Abertura Italiana',
+          color: 'white',
+          level: 'Iniciante',
+          summary: 'Desenvolve rápido e mira f7.',
+          variations: [
+            {
+              id: 'giuoco-piano',
+              name: 'Giuoco Piano',
+              weight: 2,
+              tip: 'o caminho mais clássico',
+              keyIdeas: ['Mirar f7 com o bispo', 'Rocar cedo'],
+              reviewedBy: 'revisão automática',
+              line: [
+                { san: 'e4', why: 'O peão vai a e4 e ocupa o centro.' },
+                { san: 'e5', why: 'As Pretas respondem em e5 e disputam o centro.' },
+              ],
+            },
+            {
+              id: 'dois-cavalos',
+              name: 'Dois Cavalos',
+              weight: 1,
+              tip: 'um jogo mais agudo',
+              keyIdeas: ['Atacar e4', 'Aceitar um jogo agudo'],
+              reviewedBy: 'revisão automática',
+              line: [
+                { san: 'e4', why: 'O peão vai a e4 e ocupa o centro.' },
+                { san: 'e5', why: 'As Pretas respondem em e5 e disputam o centro.' },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'siciliana',
+          name: 'Defesa Siciliana',
+          color: 'black',
+          level: 'Intermediário',
+          summary: 'As Pretas lutam pelo centro pelo flanco.',
+          variations: [
+            {
+              id: 'najdorf',
+              name: 'Najdorf',
+              weight: 1,
+              tip: 'a mais jogada pelos campeões',
+              keyIdeas: ['Controlar b5', 'Preparar e5'],
+              reviewedBy: 'revisão automática',
+              line: [
+                { san: 'e4', why: 'O peão vai a e4 e ocupa o centro.' },
+                { san: 'c5', why: 'O peão vai a c5 e ataca d4 pelo flanco.' },
+              ],
+            },
+          ],
+        },
+      ] as const
+    ).map((opening) => comFalas(structuredClone(opening) as never)),
     puzzles: [],
   }
 }

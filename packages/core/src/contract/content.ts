@@ -122,11 +122,22 @@ export const OpeningMoveSchema = z
   .strictObject({
     /** Lance em SAN inglês (N, B, R, Q, K). A tela mostra com letras PT-BR. */
     san: z.string().min(2).max(10),
-    /** A explicação mora no mesmo nó do lance (N5). */
+    /** A explicação mora no mesmo nó do lance (N5). É também a fala do lance na aula. */
     why: z.string().min(1).max(OPENING_LIMITS.why),
+    /** Nome do áudio gerado do `why`. */
+    voz: z.string().regex(/^[0-9a-f]{12}$/),
   })
   .meta({ id: 'OpeningMove' })
 export type OpeningMove = z.infer<typeof OpeningMoveSchema>
+
+/** O que a aula da variação fala fora dos lances: a abertura e as ideias-chave. */
+export const AulaAberturaSchema = z
+  .strictObject({
+    abre: FalaSchema,
+    ideias: z.array(FalaSchema).min(1).max(OPENING_LIMITS.maxKeyIdeas),
+  })
+  .meta({ id: 'AulaAbertura' })
+export type AulaAbertura = z.infer<typeof AulaAberturaSchema>
 
 export const OpeningVariationSchema = z
   .strictObject({
@@ -140,6 +151,7 @@ export const OpeningVariationSchema = z
     reviewedBy: z.string().min(1).max(80),
     /** Todos os lances, dos dois lados, desde a posição inicial. */
     line: z.array(OpeningMoveSchema).min(2).max(80),
+    aula: AulaAberturaSchema,
   })
   .meta({ id: 'OpeningVariation' })
 export type OpeningVariation = z.infer<typeof OpeningVariationSchema>

@@ -1,0 +1,92 @@
+{
+  "aula": {
+    "variacao": {
+      "id": "teste",
+      "name": "Teste",
+      "weight": 1,
+      "tip": "uma linha",
+      "keyIdeas": ["Primeira ideia.", "Segunda ideia."],
+      "reviewedBy": "teste",
+      "line": [
+        {
+          "san": "e4",
+          "why": "O peão vai a e4.",
+          "voz": "000000000002"
+        },
+        {
+          "san": "e5",
+          "why": "O peão vai a e5.",
+          "voz": "000000000003"
+        },
+        {
+          "san": "Nf3",
+          "why": "O cavalo vai a f3.",
+          "voz": "000000000004"
+        }
+      ],
+      "aula": {
+        "abre": {
+          "texto": "Veja a linha.",
+          "voz": "000000000001",
+          "cenas": []
+        },
+        "ideias": [
+          {
+            "texto": "Primeira ideia.",
+            "voz": "000000000005",
+            "cenas": []
+          },
+          {
+            "texto": "Segunda ideia.",
+            "voz": "000000000006",
+            "cenas": []
+          }
+        ]
+      }
+    },
+    "passos": [
+      {
+        "tipo": "abre",
+        "texto": "Veja a linha.",
+        "seta": null,
+        "lances": 0,
+        "pip": "b3"
+      },
+      {
+        "tipo": "lance",
+        "texto": "O peão vai a e4.",
+        "seta": "e2e4",
+        "lances": 1,
+        "pip": "b3"
+      },
+      {
+        "tipo": "lance",
+        "texto": "O peão vai a e5.",
+        "seta": "e7e5",
+        "lances": 2,
+        "pip": "b3"
+      },
+      {
+        "tipo": "lance",
+        "texto": "O cavalo vai a f3.",
+        "seta": "g1f3",
+        "lances": 3,
+        "pip": "b3"
+      },
+      {
+        "tipo": "ideia",
+        "texto": "Primeira ideia.",
+        "seta": null,
+        "lances": 3,
+        "pip": "b3"
+      },
+      {
+        "tipo": "ideia",
+        "texto": "Segunda ideia.",
+        "seta": null,
+        "lances": 3,
+        "pip": "b3"
+      }
+    ]
+  }
+}

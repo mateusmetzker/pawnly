@@ -1,5 +1,6 @@
 import { type Content, ContentError, validateOpenings } from '@pawnly/content'
 import { type Opening, type OpeningVariation, startTraining } from '@pawnly/core'
+import { comFalas } from '../../../../../packages/content/scripts/roteiro-abertura'
 import { fixtureContent } from '../../test/fixture-content'
 
 /**
@@ -11,14 +12,9 @@ import { fixtureContent } from '../../test/fixture-content'
  * - `londres`: Brancas, 1 variação só, que termina num lance da CPU.
  */
 type Node = [san: string, why: string]
+type Raw = Parameters<typeof comFalas>[0]['variations'][number]
 
-function variation(
-  id: string,
-  name: string,
-  tip: string,
-  nodes: Node[],
-  extra: Partial<OpeningVariation> = {},
-): OpeningVariation {
+function variation(id: string, name: string, tip: string, nodes: Node[], extra: Partial<Raw> = {}): Raw {
   return {
     id,
     name,
@@ -39,7 +35,7 @@ const ITALIAN_TRUNK: Node[] = [
   ['Bc4', 'O bispo vai a c4 e mira f7, o ponto mais fraco das Pretas.'],
 ]
 
-const OPENINGS: Opening[] = [
+const RAW: Parameters<typeof comFalas>[0][] = [
   {
     id: 'italiana',
     name: 'Abertura Italiana',
@@ -101,6 +97,8 @@ const OPENINGS: Opening[] = [
     ],
   },
 ]
+
+const OPENINGS: Opening[] = RAW.map(comFalas)
 
 const problems = validateOpenings(OPENINGS)
 if (problems.length > 0) throw new ContentError(problems)

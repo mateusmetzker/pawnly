@@ -4,6 +4,8 @@
  */
 export {
   AULA_LIMITS,
+  type AulaAbertura,
+  AulaAberturaSchema,
   type AulaPasso,
   AulaPassoSchema,
   type Cena,

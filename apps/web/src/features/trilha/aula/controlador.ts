@@ -255,11 +255,27 @@ export class ControladorDaAula {
     this.audio = null
     this.calarAparelho = null
     this.mudar({ ...estado, ditas: estado.palavras.length, boca: 0, falando: false })
-    if (this.fila.length > 0) this.espera = setTimeout(() => this.proxima(), PAUSA_ENTRE_FALAS)
+    if (this.fila.length > 0) {
+      this.espera = setTimeout(() => {
+        this.espera = null
+        this.proxima()
+      }, PAUSA_ENTRE_FALAS)
+    }
   }
 
   pausar(): void {
-    if (!this.estado.falando) return
+    if (!this.estado.falando) {
+      // no intervalo entre duas falas: segura a próxima, e a solta ao continuar
+      if (this.espera !== null) {
+        clearTimeout(this.espera)
+        this.espera = null
+        this.mudar({ pausado: true })
+      } else if (this.estado.pausado && this.fila.length > 0) {
+        this.mudar({ pausado: false })
+        this.proxima()
+      }
+      return
+    }
     const pausado = !this.estado.pausado
     if (this.audio) {
       if (pausado) this.audio.pause()

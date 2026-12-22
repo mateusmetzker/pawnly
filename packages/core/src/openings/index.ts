@@ -1,3 +1,5 @@
+export * from './aula'
+export * from './name'
 export * from './pick'
 export * from './suggest'
 export * from './train'

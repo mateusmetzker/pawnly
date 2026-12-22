@@ -16,7 +16,7 @@ import {
   trainingReduce,
 } from '@pawnly/core'
 import { Fragment, useCallback, useEffect, useId, useRef, useState } from 'react'
-import { useParams } from 'react-router'
+import { useParams, useSearchParams } from 'react-router'
 import { t, tn } from '../../lib/i18n'
 import { appendEvent, cryptoRng, useOpening, useOpenings, useSnapshot, useStoreStatus } from '../../lib/store'
 import {
@@ -37,6 +37,7 @@ import {
   PipSay,
 } from '../../ui'
 import { countText } from './Aberturas'
+import { Aula } from './Aula'
 import { OPENINGS_PATH } from './paths'
 
 /** O lance com o número dele na linha: "3. Bc4" ou "3... Cf6". */
@@ -73,10 +74,12 @@ interface RunProps {
   chosen: boolean
   /** Começa outro treino desta abertura, com a variação dada. */
   onStart: (variation: OpeningVariation, chosen: boolean) => void
+  /** Abre a aula da variação (a escolhida no repertório é vista antes de ser treinada). */
+  onLesson: (variation: OpeningVariation) => void
 }
 
 /** Um treino em andamento: o tabuleiro, a variação, a linha jogada e a explicação de cada lance. */
-function TrainingRun({ opening, variation, chosen, onStart }: RunProps) {
+function TrainingRun({ opening, variation, chosen, onStart, onLesson }: RunProps) {
   const [state, setState] = useState<TrainingState | null>(() => startTraining(opening.color, variation))
   const [typed, setTyped] = useState<'unreadable' | 'illegal' | null>(null)
   const [choosing, setChoosing] = useState(false)
@@ -329,7 +332,7 @@ function TrainingRun({ opening, variation, chosen, onStart }: RunProps) {
                 )}
                 state={other.id === variation.id ? 'current' : 'default'}
                 trailing={null}
-                onClick={() => onStart(other, true)}
+                onClick={() => onLesson(other)}
               />
             ))}
           </div>
@@ -363,7 +366,9 @@ function TrainingRun({ opening, variation, chosen, onStart }: RunProps) {
 interface Session {
   variation: OpeningVariation
   chosen: boolean
-  /** Cada treino começado é uma tela nova: nada do anterior sobra. */
+  /** A aula vem antes do treino (abrir a abertura ou escolher a variação). */
+  lesson: boolean
+  /** Cada aula ou treino começado é uma tela nova: nada do anterior sobra. */
   run: number
 }
 
@@ -376,9 +381,17 @@ function TrainingGate({ id }: { id: string }) {
   const [session, setSession] = useState<Session | null>(null)
   const started = useRef(false)
 
+  const [search] = useSearchParams()
+  const asked = search.get('variacao')
+
+  /** A aula não grava nada: o treino só conta quando começa. */
+  const teach = useCallback((variation: OpeningVariation, chosen: boolean) => {
+    setSession((current) => ({ variation, chosen, lesson: true, run: (current?.run ?? 0) + 1 }))
+  }, [])
+
   const begin = useCallback(
     (variation: OpeningVariation, chosen: boolean) => {
-      setSession((current) => ({ variation, chosen, run: (current?.run ?? 0) + 1 }))
+      setSession((current) => ({ variation, chosen, lesson: false, run: (current?.run ?? 0) + 1 }))
       // A variação deste treino fica gravada para a CPU não repeti-la no próximo (OPN-02).
       void appendEvent('opening.training_started', { openingId: id, variationId: variation.id, chosen }).catch(
         () => undefined,
@@ -392,11 +405,13 @@ function TrainingGate({ id }: { id: string }) {
   const last = Object.hasOwn(snapshot.openings.items, id) ? (snapshot.openings.items[id]?.last ?? null) : null
   useEffect(() => {
     if (!ready || started.current || !opening.data) return
-    const picked = pickVariation(opening.data.variations, last, cryptoRng)
+    // `?variacao=` (o nome tocado na partida) abre a aula dela; sem ele, a CPU sorteia.
+    const wanted = opening.data.variations.find((variation) => variation.id === asked)
+    const picked = wanted ?? pickVariation(opening.data.variations, last, cryptoRng)
     if (!picked) return
     started.current = true
-    begin(picked, false)
-  }, [ready, opening.data, last, begin])
+    teach(picked, wanted !== undefined)
+  }, [ready, opening.data, last, asked, teach])
 
   if (opening.state === 'error' && opening.error?.code === 'not_found') {
     return (
@@ -420,6 +435,17 @@ function TrainingGate({ id }: { id: string }) {
   }
   if (!opening.data || session === null) return <LoadState state="loading" />
 
+  if (session.lesson) {
+    return (
+      <Aula
+        key={session.run}
+        opening={opening.data}
+        variation={session.variation}
+        onTrain={() => begin(session.variation, session.chosen)}
+        onLesson={(variation) => teach(variation, true)}
+      />
+    )
+  }
   return (
     <TrainingRun
       key={session.run}
@@ -427,6 +453,7 @@ function TrainingGate({ id }: { id: string }) {
       variation={session.variation}
       chosen={session.chosen}
       onStart={begin}
+      onLesson={(variation) => teach(variation, true)}
     />
   )
 }

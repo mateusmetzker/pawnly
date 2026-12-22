@@ -1,22 +1,38 @@
 /**
- * Gera o áudio das aulas pelo Speechify: `node --import tsx packages/content/scripts/gerar-voz.ts`
- * (`--contar` só soma os caracteres que faltam). A chave vem de `SPEECHIFY_API_KEY` ou de
- * `~/.config/pawnly/speechify.key` e nunca é impressa. Cada fala vira `<chave>.mp3` e `<chave>.json`
- * (tempo de cada palavra); o que já existe não é gerado de novo. Os arquivos ficam fora do git.
+ * Gera o áudio das aulas (lições e aberturas) pelo ElevenLabs, nas vozes de `voz.ts`:
+ * `node --import tsx packages/content/scripts/gerar-voz.ts`. `--contar` só soma os caracteres que
+ * faltam; `--conferir` sai 1 se faltar o áudio de alguma fala de aula de abertura. Sem as vozes do
+ * ElevenLabs escolhidas pelo usuário, nada é gerado. A chave vem de `ELEVENLABS_API_KEY` ou de
+ * `~/.config/pawnly/elevenlabs.key` e nunca é impressa. Cada fala vira `<chave>.mp3` e
+ * `<chave>.json` (tempo de cada palavra); o que já existe não é gerado de novo. Fora do git.
  */
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadContent } from '../src/load'
-import { VOZ } from './voz'
+import { falar } from './elevenlabs'
+import { falasDasAberturas, falasSemAudio } from './falas-abertura'
+import { podeGerar, vozDaChave } from './voz'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 const WEB = join(RAIZ, 'apps/web/public/voz')
 const APP = join(RAIZ, 'apps/mobile/assets/voz')
 
+const conteudo = loadContent()
 const falas = new Map<string, string>()
-for (const licao of Object.values(loadContent().lessons)) {
+
+// `--conferir`: a entrega só sai com todas as falas das aulas de abertura gravadas.
+if (process.argv.includes('--conferir')) {
+  const exigidas = falasDasAberturas(conteudo.openings)
+  const faltando = falasSemAudio(exigidas, [WEB, APP])
+  console.log(`${exigidas.size} falas das aulas de abertura, ${faltando.length} sem áudio`)
+  for (const { chave, texto } of faltando) console.log(`- ${chave}: ${texto}`)
+  process.exit(faltando.length === 0 ? 0 : 1)
+}
+
+for (const [chave, texto] of falasDasAberturas(conteudo.openings)) falas.set(chave, texto)
+for (const licao of Object.values(conteudo.lessons)) {
   for (const { aula } of licao.steps) {
     if (!aula) continue
     for (const fala of [...aula.explica, aula.vez, aula.dica, aula.acerto, ...(aula.porque ? [aula.porque] : [])])
@@ -29,51 +45,24 @@ const caracteres = faltam.reduce((soma, [, texto]) => soma + texto.length, 0)
 console.log(`${falas.size} falas, ${faltam.length} a gerar, ${caracteres} caracteres`)
 
 function chaveDaApi(): string {
-  const arquivo = join(homedir(), '.config/pawnly/speechify.key')
-  const chave = process.env.SPEECHIFY_API_KEY ?? (existsSync(arquivo) ? readFileSync(arquivo, 'utf8') : '')
-  if (!chave.trim()) throw new Error(`sem chave: defina SPEECHIFY_API_KEY ou crie ${arquivo}`)
+  const arquivo = join(homedir(), '.config/pawnly/elevenlabs.key')
+  const chave = process.env.ELEVENLABS_API_KEY ?? (existsSync(arquivo) ? readFileSync(arquivo, 'utf8') : '')
+  if (!chave.trim()) throw new Error(`sem chave: defina ELEVENLABS_API_KEY ou crie ${arquivo}`)
   return chave.trim()
 }
 
 async function gerar(chave: string, texto: string, segredo: string): Promise<void> {
-  for (let tentativa = 1; ; tentativa++) {
-    const res = await fetch('https://api.speechify.ai/v1/audio/speech', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${segredo}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        input: texto,
-        voice_id: VOZ.id,
-        language: VOZ.idioma,
-        model: VOZ.modelo,
-        audio_format: 'mp3',
-      }),
-    })
-    if (res.ok) {
-      const corpo = (await res.json()) as {
-        audio_data: string
-        speech_marks: { chunks: { start_time: number; end_time: number; start: number }[] }
-      }
-      // [início em ms, fim em ms, índice do primeiro caractere da palavra]
-      const marcas = corpo.speech_marks.chunks.map((c) => [c.start_time, c.end_time, c.start])
-      writeFileSync(join(WEB, `${chave}.mp3`), Buffer.from(corpo.audio_data, 'base64'))
-      writeFileSync(join(WEB, `${chave}.json`), JSON.stringify(marcas))
-      return
-    }
-    // 402 e 403 são cota ou plano: parar, sem insistir.
-    if ((res.status === 429 || res.status >= 500) && tentativa < 30) {
-      const espera = Number(res.headers.get('retry-after')) || Math.min(tentativa, 10)
-      await new Promise((r) => setTimeout(r, espera * 1000))
-      continue
-    }
-    const erro = (await res.json().catch(() => ({}))) as { error?: { code?: string } }
-    throw new Error(`${chave}: HTTP ${res.status} ${erro.error?.code ?? ''}`)
-  }
+  const { mp3, marcas } = await falar(texto, vozDaChave(chave, texto), segredo)
+  writeFileSync(join(WEB, `${chave}.mp3`), mp3)
+  writeFileSync(join(WEB, `${chave}.json`), JSON.stringify(marcas))
 }
 
 if (!process.argv.includes('--contar')) {
   mkdirSync(WEB, { recursive: true })
   mkdirSync(APP, { recursive: true })
   if (faltam.length > 0) {
+    if (!faltam.every(([chave, texto]) => podeGerar(vozDaChave(chave, texto))))
+      throw new Error('as vozes do ElevenLabs ainda não foram escolhidas (voz.ts): nada é gerado')
     const segredo = chaveDaApi()
     const fila = [...faltam]
     let feitas = 0
@@ -83,7 +72,7 @@ if (!process.argv.includes('--contar')) {
         if (++feitas % 50 === 0) console.log(`${feitas}/${faltam.length}`)
       }
     }
-    // um pedido de cada vez: o plano grátis limita a taxa
+    // um pedido de cada vez: o plano limita a taxa
     await trabalhar()
   }
   // o que sobrou de outra voz ou de um texto antigo não vai no build

@@ -94,6 +94,16 @@
         "left": "Treino encerrado fora do livro. A variação fica esperando por você.",
         "missing": "Não achei essa abertura, mas o repertório tem outras esperando."
       }
+    },
+    "aula": {
+      "pip": "Primeiro eu mostro a linha {name}. Depois é a sua vez.",
+      "abre": "Começo",
+      "ideia": "Ideias-chave",
+      "repetir": "Repetir",
+      "voltar": "Voltar um lance",
+      "avancar": "Avançar um lance",
+      "pular": "Pular para o treino",
+      "treinar": "Treinar esta variação"
     }
   }
 }

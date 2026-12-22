@@ -9,6 +9,7 @@ import {
 } from '@pawnly/core'
 import type { FastifyInstance } from 'fastify'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { chaveDaFala } from '../../../../../packages/content/scripts/voz'
 import type { Db } from '../../db'
 import { fixtureContent, migratedDb, startTestApp } from '../../test/harness'
 
@@ -126,7 +127,19 @@ describe('conteúdo em /v1/content', () => {
     expect(opening.variations[0]?.line[1]).toEqual({
       san: 'c5',
       why: 'O peão vai a c5 e ataca d4 pelo flanco.',
+      voz: chaveDaFala('O peão vai a c5 e ataca d4 pelo flanco.'),
     })
+  })
+
+  it('AB-10 a abertura sai com a voz de cada lance e a aula de cada variação, e id desconhecido é 404', async () => {
+    const found = await app.inject({ method: 'GET', url: '/v1/content/openings/italiana' })
+    expect(found.statusCode).toBe(200)
+    for (const variation of found.json().variations) {
+      expect(variation.aula.abre.voz).toBe(chaveDaFala(variation.aula.abre.texto))
+      expect(variation.aula.ideias.length).toBe(variation.keyIdeas.length)
+      for (const node of variation.line) expect(node.voz).toBe(chaveDaFala(node.why))
+    }
+    expect((await app.inject({ method: 'GET', url: '/v1/content/openings/nao-existe' })).statusCode).toBe(404)
   })
 
   it('API-01 abertura que não existe responde 404 not_found', async () => {

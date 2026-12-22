@@ -34,8 +34,15 @@ const ALAPIN = fixtureVariation('siciliana', 'alapin')
 
 async function openTraining(id: string, options: Parameters<typeof renderApp>[1] = {}): Promise<App> {
   const app = await renderApp(`/app/aberturas/${id}`, { content: openingsContent(), ...options })
-  await screen.findByTestId('opening-variation')
+  await skipLesson(app.user)
   return app
+}
+
+/** A aula vem antes do treino (AB-02): o teste do treino pula por ela. */
+async function skipLesson(user: User): Promise<void> {
+  await screen.findByTestId('aula-variacao')
+  await user.click(screen.getByRole('button', { name: 'Pular para o treino' }))
+  await screen.findByTestId('opening-variation')
 }
 
 /** A variação que a tela diz estar em treino. */
@@ -50,6 +57,7 @@ function shownVariation(opening: Opening): OpeningVariation {
 async function choose(user: User, line: OpeningVariation): Promise<void> {
   await user.click(screen.getByRole('button', { name: 'Escolher a variação' }))
   await user.click(screen.getByRole('button', { name: new RegExp(line.name) }))
+  await skipLesson(user)
   await waitFor(() => expect(screen.getByTestId('opening-variation')).toHaveTextContent(`Variação: ${line.name}`))
 }
 
@@ -129,7 +137,7 @@ describe('treino de abertura: a variação', () => {
     for (let visit = 0; visit < 6; visit++) {
       // o progresso fica no aparelho entre uma visita e outra: é dele que vem o treino anterior
       const app = await renderApp('/app/aberturas/siciliana', { content: openingsContent() })
-      await screen.findByTestId('opening-variation')
+      await skipLesson(app.user)
       const shown = shownVariation(SICILIANA)
       await waitFor(() => expect(store.getSnapshot().openings.items.siciliana?.last).toBe(shown.id))
       ids.push(shown.id)
@@ -159,6 +167,7 @@ describe('treino de abertura: a variação', () => {
     ).toEqual(['Giuoco Piano', 'Dois Cavalos', 'Húngara'])
 
     await app.user.click(within(list).getByRole('button', { name: /Húngara/ }))
+    await skipLesson(app.user)
     expect(screen.getByTestId('opening-variation')).toHaveTextContent('Variação: Húngara')
     expect(screen.getByText('Variação escolhida: Húngara, uma posição calma e sólida.')).toBeInTheDocument()
     expect(
@@ -329,7 +338,7 @@ describe('treino de abertura: os lances', () => {
     const opening = realContent().openings[0] as Opening
     const line = opening.variations[0] as OpeningVariation
     const app = await renderApp(`/app/aberturas/${opening.id}`, { content: realContent() })
-    await screen.findByTestId('opening-variation')
+    await skipLesson(app.user)
     await choose(app.user, line)
 
     const ucis = ucisOf(opening, line)
@@ -617,7 +626,8 @@ describe('treino de abertura: carga e layout', () => {
 
     api.fail('/v1/content/openings/italiana', null)
     await app.user.click(retry)
-    expect(await screen.findByTestId('opening-variation')).toBeInTheDocument()
+    await skipLesson(app.user)
+    expect(screen.getByTestId('opening-variation')).toBeInTheDocument()
     expect(screen.getByRole('grid', { name: /Abertura Abertura Italiana, variação/ })).toBeInTheDocument()
   })
 

@@ -13,6 +13,8 @@ import {
   trySan,
 } from '@pawnly/core'
 import { describe, expect, it } from 'vitest'
+import { aulaDaVariacao } from '../../scripts/roteiro-abertura'
+import { chaveDaFala } from '../../scripts/voz'
 import { loadContent } from '../load'
 import { ContentError } from '../types'
 import { toOpeningList } from '../views'
@@ -35,7 +37,8 @@ function variation(id: string, name: string, nodes: Node[], extra: Partial<Openi
     tip: 'o caminho mais clássico',
     keyIdeas: ['Ocupar o centro', 'Desenvolver as peças'],
     reviewedBy: 'revisão automática',
-    line: nodes.map(([san, why]) => ({ san, why })),
+    line: nodes.map(([san, why]) => ({ san, why, voz: chaveDaFala(why) })),
+    aula: aulaDaVariacao('Abertura Italiana', { name, tip: 'o caminho mais clássico', keyIdeas: ['Ocupar o centro'] }),
     ...extra,
   }
 }
