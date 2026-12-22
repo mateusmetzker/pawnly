@@ -59,6 +59,13 @@ function contagem(vistas: number, total: number): string {
 
 async function abrirTreino(page: Page, alvo: Abertura): Promise<void> {
   await page.goto(`/app/aberturas/${alvo.id}`)
+  await pularAula(page)
+}
+
+/** A aula vem antes do treino (s13): estas specs pulam por ela. */
+async function pularAula(page: Page): Promise<void> {
+  await expect(page.getByTestId('aula-variacao')).toBeVisible()
+  await page.getByRole('button', { name: 'Pular para o treino' }).click()
   await expect(page.getByTestId('opening-variation')).toBeVisible()
 }
 
@@ -75,6 +82,7 @@ async function escolher(page: Page, variacao: Variacao): Promise<void> {
     .getByRole('region', { name: 'Variações do repertório' })
     .getByRole('button', { name: new RegExp(variacao.name) })
     .click()
+  await pularAula(page)
   await expect(page.getByTestId('opening-variation')).toHaveText(`Variação: ${variacao.name}`)
 }
 
@@ -102,7 +110,7 @@ test.describe('S4: treino de aberturas', () => {
     await expect(lista.getByRole('listitem')).toHaveCount(aberturas.length)
     for (const item of aberturas) {
       expect(item.variations.length).toBeGreaterThanOrEqual(3)
-      const linha = lista.getByRole('link', { name: new RegExp(item.name) })
+      const linha = lista.getByRole('link', { name: new RegExp(`^\\W*${item.name}\\s*De (Brancas|Pretas)`) })
       await expect(linha).toContainText(item.color === 'white' ? 'De Brancas' : 'De Pretas')
       await expect(linha).toContainText(item.level)
       await expect(linha).toContainText(contagem(0, item.variations.length))

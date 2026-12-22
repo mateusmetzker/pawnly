@@ -49,6 +49,7 @@ async function fazerLicao(page: Page): Promise<void> {
 
 async function fazerLinhaDeAbertura(page: Page): Promise<void> {
   await page.goto(`/app/aberturas/${abertura.id}`)
+  await page.getByRole('button', { name: 'Pular para o treino' }).click()
   const rotulo = page.getByTestId('opening-variation')
   await expect(rotulo).toBeVisible()
   const nome = ((await rotulo.textContent()) ?? '').replace('Variação: ', '')
