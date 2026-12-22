@@ -36,7 +36,7 @@
         ],
         "vez": {
           "texto": "Force essa torre a sair da coluna d com um xeque em e8.",
-          "voz": "d6c58543b5c0",
+          "voz": "63dcee53131d",
           "cenas": [
             {
               "em": "torre",
@@ -47,7 +47,7 @@
         },
         "dica": {
           "texto": "Leve sua torre até a última fila, mesmo que ela seja capturada.",
-          "voz": "da2f78edeac5",
+          "voz": "13d382cffbe2",
           "cenas": [
             {
               "em": "Leve",
@@ -59,7 +59,7 @@
         },
         "acerto": {
           "texto": "A torre preta sai da coluna d e larga o cavalo.",
-          "voz": "00a70e8f704f",
+          "voz": "91e2172299ae",
           "cenas": [
             {
               "em": "A",
@@ -69,7 +69,7 @@
         },
         "porque": {
           "texto": "Porque a torre preta é a guarda da dama ou do cavalo. Puxando-a para e8, o outro lado cai.",
-          "voz": "0df94ca719f7",
+          "voz": "866726336a13",
           "cenas": [
             {
               "em": "Porque",
@@ -111,12 +111,12 @@
         ],
         "vez": {
           "texto": "Aproveite agora.",
-          "voz": "df341fd92c25",
+          "voz": "cb13d99fdacd",
           "cenas": []
         },
         "dica": {
           "texto": "Sua dama tem o caminho livre pela coluna d.",
-          "voz": "8af3b0387053",
+          "voz": "233c21300788",
           "cenas": [
             {
               "em": "Sua",
@@ -128,7 +128,7 @@
         },
         "acerto": {
           "texto": "Desvio perfeito: um cavalo de lucro!",
-          "voz": "6e0710175153",
+          "voz": "2ee7c42bfe9d",
           "cenas": [
             {
               "em": "Desvio",
@@ -138,7 +138,7 @@
         },
         "porque": {
           "texto": "Porque o defensor saiu do lugar. O cavalo ficou sem ninguém.",
-          "voz": "e212eedf5967",
+          "voz": "c1a09c3b01dc",
           "cenas": [
             {
               "em": "Porque",
@@ -182,7 +182,7 @@
         ],
         "vez": {
           "texto": "Um xeque em e8 obriga a torre a mudar de casa.",
-          "voz": "7710baf087ff",
+          "voz": "39896b7a4578",
           "cenas": [
             {
               "em": "torre",
@@ -193,7 +193,7 @@
         },
         "dica": {
           "texto": "Dê xeque na última fila com a sua torre.",
-          "voz": "848c43189525",
+          "voz": "0e6b98aca5e9",
           "cenas": [
             {
               "em": "Dê",
@@ -205,7 +205,7 @@
         },
         "acerto": {
           "texto": "A torre preta só pode capturar em e8.",
-          "voz": "bafbbb212d1a",
+          "voz": "9658c717452e",
           "cenas": [
             {
               "em": "A",
@@ -215,7 +215,7 @@
         },
         "porque": {
           "texto": "Porque a torre preta tem que capturar ou o peão promove. Saindo de d8, ela libera o caminho.",
-          "voz": "30cdb32030bc",
+          "voz": "16ebf9209608",
           "cenas": [
             {
               "em": "Porque",
@@ -248,7 +248,7 @@
         ],
         "vez": {
           "texto": "Seu peão agora pode capturar na diagonal e chegar ao fim do tabuleiro.",
-          "voz": "1ad31e13b14f",
+          "voz": "34cd91f43b05",
           "cenas": [
             {
               "em": "peão",
@@ -259,7 +259,7 @@
         },
         "dica": {
           "texto": "Capture a torre de e8 com o peão.",
-          "voz": "ecad9f1788ca",
+          "voz": "1d03630dc4dc",
           "cenas": [
             {
               "em": "Capture",
@@ -271,7 +271,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate com o peão promovido!",
-          "voz": "9beb22ddbf93",
+          "voz": "fea122354d72",
           "cenas": [
             {
               "em": "Xeque",
@@ -281,7 +281,7 @@
         },
         "porque": {
           "texto": "Porque capturando em e8 o peão promove e leva a torre no mesmo lance.",
-          "voz": "a3eafaaff48a",
+          "voz": "fcd1e7530ba4",
           "cenas": [
             {
               "em": "Porque",

@@ -36,7 +36,7 @@
         ],
         "vez": {
           "texto": "Leve o cavalo de g1 para f3 e ataque o peão preto.",
-          "voz": "4cb9ef68f17b",
+          "voz": "0bfd40ab1c4c",
           "cenas": [
             {
               "em": "cavalo",
@@ -47,7 +47,7 @@
         },
         "dica": {
           "texto": "Quase lá, pense em dois passos para frente e um para o lado.",
-          "voz": "c46638ac18b3",
+          "voz": "23230dbe3e44",
           "cenas": [
             {
               "em": "Quase",
@@ -59,7 +59,7 @@
         },
         "acerto": {
           "texto": "Muito bem, o cavalo ataca o peão em e5!",
-          "voz": "3018075c5c93",
+          "voz": "9adfde4d6671",
           "cenas": [
             {
               "em": "Muito",
@@ -69,7 +69,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo anda em L, e em f3 ele já ataca o peão do centro.",
-          "voz": "cd9195281e4e",
+          "voz": "b9e1e1fbb5c1",
           "cenas": [
             {
               "em": "Porque",
@@ -112,7 +112,7 @@
         ],
         "vez": {
           "texto": "O peão preto em e5 está na ponta de um L: capture com o cavalo de f3.",
-          "voz": "3247663e55c9",
+          "voz": "463efaf858a0",
           "cenas": [
             {
               "em": "cavalo",
@@ -123,7 +123,7 @@
         },
         "dica": {
           "texto": "De f3, o L que chega em e5 é dois passos para frente e um para o lado.",
-          "voz": "afa878e0afec",
+          "voz": "09b255af7fd4",
           "cenas": [
             {
               "em": "De",
@@ -135,7 +135,7 @@
         },
         "acerto": {
           "texto": "Capturou! O cavalo toma a peça da casa onde pousa.",
-          "voz": "0ce247e46e8c",
+          "voz": "701d6534dd4c",
           "cenas": [
             {
               "em": "Capturou",
@@ -145,7 +145,7 @@
         },
         "porque": {
           "texto": "Porque o peão está a um L de distância e sem defesa.",
-          "voz": "7e1a137bf762",
+          "voz": "7e7365279a34",
           "cenas": [
             {
               "em": "Porque",
@@ -188,7 +188,7 @@
         ],
         "vez": {
           "texto": "Mesmo com os peões na frente, o cavalo de g1 sai de casa: pule para f3.",
-          "voz": "9c21f93556f6",
+          "voz": "f1cbab238e0f",
           "cenas": [
             {
               "em": "cavalo",
@@ -199,7 +199,7 @@
         },
         "dica": {
           "texto": "Os peões não atrapalham o salto. De g1, vá duas casas para frente e uma para a esquerda.",
-          "voz": "854d220f3afc",
+          "voz": "3c0833ca228d",
           "cenas": [
             {
               "em": "Os",
@@ -211,7 +211,7 @@
         },
         "acerto": {
           "texto": "Saltou! Nenhuma outra peça passa por cima das companheiras.",
-          "voz": "db3ec40a465d",
+          "voz": "051b5dd7b504",
           "cenas": [
             {
               "em": "Saltou",
@@ -221,7 +221,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo é a única peça que pula. Os peões não fecham o caminho dele.",
-          "voz": "26154a99061e",
+          "voz": "ddec54a8e3c4",
           "cenas": [
             {
               "em": "Porque",
@@ -264,7 +264,7 @@
         ],
         "vez": {
           "texto": "Traga o cavalo de a1 para b3, mais perto do centro.",
-          "voz": "ab9bf1e288d9",
+          "voz": "fdeae425f7ac",
           "cenas": [
             {
               "em": "cavalo",
@@ -275,7 +275,7 @@
         },
         "dica": {
           "texto": "Do canto só há duas casas. A pedida é b3: dois passos para frente e um para o lado.",
-          "voz": "3590dc8d9f6b",
+          "voz": "d88ff83eca46",
           "cenas": [
             {
               "em": "Do",
@@ -287,7 +287,7 @@
         },
         "acerto": {
           "texto": "Isso! No centro o cavalo alcança muito mais casas.",
-          "voz": "cbc91716c557",
+          "voz": "3cdb19081a3b",
           "cenas": [
             {
               "em": "Isso",
@@ -297,7 +297,7 @@
         },
         "porque": {
           "texto": "Porque no canto o cavalo quase não anda. Sair da borda dá mais casas.",
-          "voz": "1c755952316d",
+          "voz": "567285417a6b",
           "cenas": [
             {
               "em": "Porque",
@@ -340,7 +340,7 @@
         ],
         "vez": {
           "texto": "Leve o cavalo a c7: xeque no rei e ataque à torre.",
-          "voz": "fc2ccf346a52",
+          "voz": "e222cfe68cb8",
           "cenas": [
             {
               "em": "cavalo",
@@ -351,7 +351,7 @@
         },
         "dica": {
           "texto": "Procure a casa de onde o cavalo ataca o rei em e8 e a torre em a8 ao mesmo tempo.",
-          "voz": "284a622c97ba",
+          "voz": "396cba47f07a",
           "cenas": [
             {
               "em": "Procure",
@@ -363,7 +363,7 @@
         },
         "acerto": {
           "texto": "Garfo! O rei precisa sair do xeque e a torre fica para o cavalo.",
-          "voz": "976812dbebbd",
+          "voz": "acc78385e289",
           "cenas": [
             {
               "em": "Garfo",
@@ -373,7 +373,7 @@
         },
         "porque": {
           "texto": "Porque é um garfo: xeque no rei e ataque à torre. O rei foge, a torre fica.",
-          "voz": "2749571a90ce",
+          "voz": "42c6a042ccb1",
           "cenas": [
             {
               "em": "Porque",
@@ -422,7 +422,7 @@
         ],
         "vez": {
           "texto": "Capture a torre em a8 com o cavalo.",
-          "voz": "f83554ec7b93",
+          "voz": "e73ffb17a4fd",
           "cenas": [
             {
               "em": "cavalo",
@@ -433,7 +433,7 @@
         },
         "dica": {
           "texto": "O cavalo de c7 alcança a8 com um salto em L.",
-          "voz": "ae39ed6c3a2b",
+          "voz": "73cff5e1af5d",
           "cenas": [
             {
               "em": "O",
@@ -445,7 +445,7 @@
         },
         "acerto": {
           "texto": "Torre capturada! O garfo rendeu material.",
-          "voz": "c32673b3a295",
+          "voz": "d60c9545e9bc",
           "cenas": [
             {
               "em": "Torre",
@@ -455,7 +455,7 @@
         },
         "porque": {
           "texto": "Porque o rei não protege a8. A torre que sobrou do garfo é sua.",
-          "voz": "b60965a83afc",
+          "voz": "f994a064af9c",
           "cenas": [
             {
               "em": "Porque",

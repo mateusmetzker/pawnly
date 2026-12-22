@@ -36,7 +36,7 @@
         ],
         "vez": {
           "texto": "Leve a dama de d1 até d8, no fim da coluna.",
-          "voz": "d84449c267fc",
+          "voz": "3d1d18d07091",
           "cenas": [
             {
               "em": "dama",
@@ -47,7 +47,7 @@
         },
         "dica": {
           "texto": "Suba pela coluna d, de d1 até d8.",
-          "voz": "1bacb0d5538f",
+          "voz": "821366bd6f3b",
           "cenas": [
             {
               "em": "Suba",
@@ -59,7 +59,7 @@
         },
         "acerto": {
           "texto": "Isso! Em linha reta a dama anda como uma torre.",
-          "voz": "2a9e0d7b3956",
+          "voz": "a221b9e33073",
           "cenas": [
             {
               "em": "Isso",
@@ -69,7 +69,7 @@
         },
         "porque": {
           "texto": "Porque a dama anda como a torre pelas colunas, quantas casas quiser, com o caminho livre.",
-          "voz": "836746dd3944",
+          "voz": "e44521f5cd9b",
           "cenas": [
             {
               "em": "Porque",
@@ -118,7 +118,7 @@
         ],
         "vez": {
           "texto": "Leve a dama de d1 para h5.",
-          "voz": "82b194aee231",
+          "voz": "8d7023f56e05",
           "cenas": [
             {
               "em": "dama",
@@ -129,7 +129,7 @@
         },
         "dica": {
           "texto": "Siga a diagonal a partir de d1: e2, f3, g4 e h5.",
-          "voz": "0ea012fd3879",
+          "voz": "df06e7ac9e17",
           "cenas": [
             {
               "em": "Siga",
@@ -141,7 +141,7 @@
         },
         "acerto": {
           "texto": "Boa! Torre e bispo numa peça só: essa é a dama.",
-          "voz": "23c7b3f3ccdd",
+          "voz": "ea960b58ad8f",
           "cenas": [
             {
               "em": "Boa",
@@ -151,7 +151,7 @@
         },
         "porque": {
           "texto": "Porque a dama também anda como o bispo, pelas diagonais, até onde o caminho permitir.",
-          "voz": "e0303d7ad908",
+          "voz": "da31e1bfe877",
           "cenas": [
             {
               "em": "Porque",
@@ -200,12 +200,12 @@
         ],
         "vez": {
           "texto": "Capture a torre preta em b7.",
-          "voz": "8df1d3da73ae",
+          "voz": "3a9ca956a35f",
           "cenas": []
         },
         "dica": {
           "texto": "A torre está na mesma coluna da dama. Suba de b1 até b7.",
-          "voz": "1f17fa1b6263",
+          "voz": "7d8b85e94d48",
           "cenas": [
             {
               "em": "A",
@@ -217,7 +217,7 @@
         },
         "acerto": {
           "texto": "Capturou! E ainda deu xeque no rei.",
-          "voz": "6af6d8c073f6",
+          "voz": "890a0ab645c6",
           "cenas": [
             {
               "em": "Capturou",
@@ -227,7 +227,7 @@
         },
         "porque": {
           "texto": "Porque a torre está sem defesa na linha da dama. Peça solta é peça para capturar.",
-          "voz": "886f3c21b8f0",
+          "voz": "cfa918c48f07",
           "cenas": [
             {
               "em": "Porque",
@@ -281,12 +281,12 @@
         ],
         "vez": {
           "texto": "O cavalo em a4 está sem defesa: capture-o.",
-          "voz": "0f6e5b94b632",
+          "voz": "1b2ee51cc922",
           "cenas": []
         },
         "dica": {
           "texto": "Olhe a diagonal da dama para a esquerda: de d1 até a4.",
-          "voz": "c31267b66086",
+          "voz": "3809ff7e5bc6",
           "cenas": [
             {
               "em": "Olhe",
@@ -298,7 +298,7 @@
         },
         "acerto": {
           "texto": "Isso! Peça sem defesa se captura; peça defendida, pense duas vezes.",
-          "voz": "3610e251c524",
+          "voz": "c2ceeaa9c863",
           "cenas": [
             {
               "em": "Isso",
@@ -308,7 +308,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo em a4 não tem defensor, e a diagonal da dama chega até ele.",
-          "voz": "a98d7b59be6e",
+          "voz": "d67921264064",
           "cenas": [
             {
               "em": "Porque",
@@ -351,7 +351,7 @@
         ],
         "vez": {
           "texto": "Leve a dama a d5: xeque no rei e ataque à torre.",
-          "voz": "8dda02ffdc58",
+          "voz": "44af71a08687",
           "cenas": [
             {
               "em": "dama",
@@ -362,7 +362,7 @@
         },
         "dica": {
           "texto": "Procure a casa de onde a dama enxerga o rei em g8 e a torre em a8, cada um numa diagonal.",
-          "voz": "9530b083dcd6",
+          "voz": "6708a754a4e5",
           "cenas": [
             {
               "em": "Procure",
@@ -374,7 +374,7 @@
         },
         "acerto": {
           "texto": "Ataque duplo! O rei sai do xeque e a torre fica para a dama.",
-          "voz": "d689e9890177",
+          "voz": "c35a9909924b",
           "cenas": [
             {
               "em": "Ataque",
@@ -384,7 +384,7 @@
         },
         "porque": {
           "texto": "Porque de d5 a dama ataca o rei e a torre ao mesmo tempo. O rei precisa fugir, e a torre cai.",
-          "voz": "b5772b4cc2ca",
+          "voz": "03f4fc69ec45",
           "cenas": [
             {
               "em": "Porque",

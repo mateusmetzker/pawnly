@@ -31,7 +31,7 @@
         ],
         "vez": {
           "texto": "Sua torre pode capturar um dos dois: escolha o que vale mais e capture o cavalo de d7.",
-          "voz": "b396088c0730",
+          "voz": "369772564ffa",
           "cenas": [
             {
               "em": "torre",
@@ -42,7 +42,7 @@
         },
         "dica": {
           "texto": "Compare: peão vale 1, cavalo vale 3. A torre alcança os dois, e o cavalo está na mesma coluna dela, a coluna d.",
-          "voz": "023e04d2de7b",
+          "voz": "8722ee87dca9",
           "cenas": [
             {
               "em": "Compare",
@@ -54,7 +54,7 @@
         },
         "acerto": {
           "texto": "Boa! Três pontos valem mais que um: na dúvida, capture a peça mais valiosa.",
-          "voz": "4e90ae940ab2",
+          "voz": "2bc06454017c",
           "cenas": [
             {
               "em": "Boa",
@@ -64,7 +64,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo vale mais que o peão. Entre duas capturas, pegue a maior.",
-          "voz": "9620c494a05b",
+          "voz": "e3d93ff91162",
           "cenas": [
             {
               "em": "Porque",
@@ -119,12 +119,12 @@
         ],
         "vez": {
           "texto": "Capture a peça que vale mais.",
-          "voz": "877213e77140",
+          "voz": "9f71805c9f17",
           "cenas": []
         },
         "dica": {
           "texto": "A torre vale 5 e o cavalo vale 3. Siga a diagonal longa do bispo até o canto a8.",
-          "voz": "e61b75115b83",
+          "voz": "c419dfb5932e",
           "cenas": [
             {
               "em": "A",
@@ -136,7 +136,7 @@
         },
         "acerto": {
           "texto": "Isso! Cinco pontos no bolso: a torre vale mais que bispo ou cavalo.",
-          "voz": "84d1b70012f9",
+          "voz": "49f0975428c7",
           "cenas": [
             {
               "em": "Isso",
@@ -146,7 +146,7 @@
         },
         "porque": {
           "texto": "Porque a torre vale 5 pontos, contra 3 do cavalo.",
-          "voz": "2b16798dfced",
+          "voz": "596d97129ae0",
           "cenas": [
             {
               "em": "Porque",
@@ -200,12 +200,12 @@
         ],
         "vez": {
           "texto": "Capture o cavalo de a4, que está solto.",
-          "voz": "b4699cbf59dd",
+          "voz": "3ea320be1b5f",
           "cenas": []
         },
         "dica": {
           "texto": "Dama por torre é trocar 9 por 5. Procure a peça sem defesa: o cavalo, na casa a4.",
-          "voz": "e1db71c4d3c3",
+          "voz": "f172b46b5395",
           "cenas": [
             {
               "em": "Dama",
@@ -217,7 +217,7 @@
         },
         "acerto": {
           "texto": "Perfeito! Você ganhou 3 pontos de graça e ainda deu xeque.",
-          "voz": "5391b05cc969",
+          "voz": "677ff904b657",
           "cenas": [
             {
               "em": "Perfeito",
@@ -227,7 +227,7 @@
         },
         "porque": {
           "texto": "Porque capturar o cavalo é ganho limpo. Trocar a dama pela torre perderia 4 pontos.",
-          "voz": "d44e8f712775",
+          "voz": "4671f501ebdb",
           "cenas": [
             {
               "em": "Porque",
@@ -265,7 +265,7 @@
         ],
         "vez": {
           "texto": "Cavalo e bispo valem 3: recapture o bispo em c3 com o peão e a troca fica 3 por 3.",
-          "voz": "308acad87557",
+          "voz": "373b272b22ef",
           "cenas": [
             {
               "em": "peão",
@@ -276,7 +276,7 @@
         },
         "dica": {
           "texto": "O bispo preto parou em c3. Seu peão de b2 captura na diagonal.",
-          "voz": "c8c09d946aef",
+          "voz": "c4512cd48c0f",
           "cenas": [
             {
               "em": "O",
@@ -288,7 +288,7 @@
         },
         "acerto": {
           "texto": "Boa! Três por três: ninguém saiu ganhando, é uma troca igual.",
-          "voz": "b3bbf89ea0b3",
+          "voz": "e3fd9d92f3bc",
           "cenas": [
             {
               "em": "Boa",
@@ -298,7 +298,7 @@
         },
         "porque": {
           "texto": "Porque bispo por peão é um ótimo negócio: 3 por 1.",
-          "voz": "0d235542b5b5",
+          "voz": "3e5ec053f829",
           "cenas": [
             {
               "em": "Porque",
@@ -336,7 +336,7 @@
         ],
         "vez": {
           "texto": "A torre de f6 tem a defesa do peão, mas vale a pena: capture a torre com o cavalo.",
-          "voz": "505a65d162c0",
+          "voz": "682ecd5dadb7",
           "cenas": [
             {
               "em": "cavalo",
@@ -347,7 +347,7 @@
         },
         "dica": {
           "texto": "Você entrega 3 e recebe 5. O cavalo de d5 alcança a torre em f6 com um salto em L.",
-          "voz": "121cf28a330d",
+          "voz": "c97445c3ae5b",
           "cenas": [
             {
               "em": "Você",
@@ -359,7 +359,7 @@
         },
         "acerto": {
           "texto": "Ótimo negócio! Cavalo por torre: você ganhou a qualidade.",
-          "voz": "dc9026319345",
+          "voz": "faf487356134",
           "cenas": [
             {
               "em": "Ótimo",
@@ -369,7 +369,7 @@
         },
         "porque": {
           "texto": "Porque trocar um cavalo por uma torre rende 2 pontos.",
-          "voz": "b91a25ddb553",
+          "voz": "a611bd690e7c",
           "cenas": [
             {
               "em": "Porque",
@@ -429,7 +429,7 @@
         ],
         "vez": {
           "texto": "Capture com o peão, que vale só 1.",
-          "voz": "ba3fb25760e8",
+          "voz": "465f0aaa055d",
           "cenas": [
             {
               "em": "peão",
@@ -440,7 +440,7 @@
         },
         "dica": {
           "texto": "Dois atacantes miram d5: a dama e o peão de e4. Comece pelo que vale menos.",
-          "voz": "b89c2a585b2c",
+          "voz": "2987fd3f85c0",
           "cenas": [
             {
               "em": "Dois",
@@ -452,7 +452,7 @@
         },
         "acerto": {
           "texto": "Isso! Peão por cavalo, e a dama ainda recaptura em d5 depois.",
-          "voz": "fa727dc69865",
+          "voz": "78089097817a",
           "cenas": [
             {
               "em": "Isso",
@@ -462,7 +462,7 @@
         },
         "porque": {
           "texto": "Porque o peão captura primeiro: se recapturarem, você perdeu só 1 ponto.",
-          "voz": "b25aec8273a4",
+          "voz": "72fa9561bdcb",
           "cenas": [
             {
               "em": "Porque",

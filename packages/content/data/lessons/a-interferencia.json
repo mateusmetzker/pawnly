@@ -43,7 +43,7 @@
         ],
         "vez": {
           "texto": "Coloque o cavalo no meio do caminho, com xeque.",
-          "voz": "8b1957d8675e",
+          "voz": "6de7e3bf048e",
           "cenas": [
             {
               "em": "cavalo",
@@ -54,7 +54,7 @@
         },
         "dica": {
           "texto": "Na quinta fila há casas de onde o cavalo dá xeque.",
-          "voz": "feda7282301e",
+          "voz": "dd847b08676f",
           "cenas": [
             {
               "em": "Na",
@@ -66,7 +66,7 @@
         },
         "acerto": {
           "texto": "Linha cortada! O bispo ficou sem defesa.",
-          "voz": "556553169444",
+          "voz": "5e42813db873",
           "cenas": [
             {
               "em": "Linha",
@@ -76,7 +76,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo dá xeque e ainda fica no caminho da torre preta, cortando a defesa do bispo.",
-          "voz": "f3ea3c958418",
+          "voz": "c2eade54eefb",
           "cenas": [
             {
               "em": "Porque",
@@ -130,12 +130,12 @@
         ],
         "vez": {
           "texto": "Pegue a peça solta.",
-          "voz": "0285515c01fe",
+          "voz": "524f862a3c82",
           "cenas": []
         },
         "dica": {
           "texto": "Sua torre sobe pela coluna f.",
-          "voz": "d1fb11067630",
+          "voz": "3e33b4658915",
           "cenas": [
             {
               "em": "Sua",
@@ -147,7 +147,7 @@
         },
         "acerto": {
           "texto": "A interferência rendeu um bispo!",
-          "voz": "6e8635604dfc",
+          "voz": "8fbab9c20860",
           "cenas": [
             {
               "em": "A",
@@ -157,7 +157,7 @@
         },
         "porque": {
           "texto": "Porque o bispo perdeu a proteção da torre. Agora a sua torre captura sem castigo.",
-          "voz": "12a56d14b810",
+          "voz": "778b13e28f08",
           "cenas": [
             {
               "em": "Porque",
@@ -201,7 +201,7 @@
         ],
         "vez": {
           "texto": "Use outro peão para tapar essa linha.",
-          "voz": "942cd5ce51f7",
+          "voz": "ffcbbb387316",
           "cenas": [
             {
               "em": "peão",
@@ -212,7 +212,7 @@
         },
         "dica": {
           "texto": "Avance o peão de e5: ele entra no caminho do bispo, apoiado pelo vizinho.",
-          "voz": "cfeceebf7cd1",
+          "voz": "8fce395a40dc",
           "cenas": [
             {
               "em": "Avance",
@@ -224,7 +224,7 @@
         },
         "acerto": {
           "texto": "O bispo não enxerga mais c8!",
-          "voz": "5afac54ff4d6",
+          "voz": "a0c14c34954d",
           "cenas": [
             {
               "em": "O",
@@ -234,7 +234,7 @@
         },
         "porque": {
           "texto": "Porque o peão em e6 fecha a diagonal do bispo. Sem o bispo olhando c8, o outro peão promove.",
-          "voz": "8bbeca810378",
+          "voz": "807e1cb4f134",
           "cenas": [
             {
               "em": "Porque",
@@ -284,12 +284,12 @@
         ],
         "vez": {
           "texto": "Faça uma dama.",
-          "voz": "1cd6c2ce8338",
+          "voz": "8f4a74155b6c",
           "cenas": []
         },
         "dica": {
           "texto": "Avance o peão de c7 e escolha a dama.",
-          "voz": "ccf579f06671",
+          "voz": "f57c1d50a58e",
           "cenas": [
             {
               "em": "Avance",
@@ -301,7 +301,7 @@
         },
         "acerto": {
           "texto": "Nova dama! Interferir abriu o caminho.",
-          "voz": "e73b9ed95d48",
+          "voz": "12b17180aa56",
           "cenas": [
             {
               "em": "Nova",
@@ -311,7 +311,7 @@
         },
         "porque": {
           "texto": "Porque o caminho do bispo está fechado. O peão chega à última fileira e vira dama.",
-          "voz": "3732216db464",
+          "voz": "e75e2a0f7550",
           "cenas": [
             {
               "em": "Porque",

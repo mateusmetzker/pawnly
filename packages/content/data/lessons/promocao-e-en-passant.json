@@ -37,7 +37,7 @@
         ],
         "vez": {
           "texto": "Avance o peão de b7 para b8 e escolha a dama.",
-          "voz": "3802e08ae653",
+          "voz": "496b77dbdeda",
           "cenas": [
             {
               "em": "peão",
@@ -48,7 +48,7 @@
         },
         "dica": {
           "texto": "Um passo à frente, de b7 para b8, e depois toque em Dama.",
-          "voz": "228f326ddc3a",
+          "voz": "14716394731a",
           "cenas": [
             {
               "em": "Um",
@@ -60,7 +60,7 @@
         },
         "acerto": {
           "texto": "Dama nova! Um peão que chega ao fim vale uma partida.",
-          "voz": "a68bc410e8f3",
+          "voz": "59ad9217aebb",
           "cenas": [
             {
               "em": "Dama",
@@ -70,7 +70,7 @@
         },
         "porque": {
           "texto": "Porque o peão que chega ao fim vira outra peça, e a dama é a mais forte.",
-          "voz": "9ef5b5424b76",
+          "voz": "1a4103c8969b",
           "cenas": [
             {
               "em": "Porque",
@@ -124,12 +124,12 @@
         ],
         "vez": {
           "texto": "Capture a torre preta em d8 e escolha a dama.",
-          "voz": "add26c86a8b3",
+          "voz": "af0f920f599d",
           "cenas": []
         },
         "dica": {
           "texto": "De e7, o peão captura na diagonal em d8. Depois toque em Dama.",
-          "voz": "2701a26b774d",
+          "voz": "125bf237f3ea",
           "cenas": [
             {
               "em": "De",
@@ -141,7 +141,7 @@
         },
         "acerto": {
           "texto": "Dois ganhos num lance: a torre saiu e a dama entrou.",
-          "voz": "ef9cd691773a",
+          "voz": "f114e9959e81",
           "cenas": [
             {
               "em": "Dois",
@@ -151,7 +151,7 @@
         },
         "porque": {
           "texto": "Porque capturando na diagonal você leva a torre e promove no mesmo lance.",
-          "voz": "2b31be1394c9",
+          "voz": "0df50d7a32ba",
           "cenas": [
             {
               "em": "Porque",
@@ -202,7 +202,7 @@
         ],
         "vez": {
           "texto": "Avance o peão e escolha a dama.",
-          "voz": "0cb6b296fbe8",
+          "voz": "6350185d4883",
           "cenas": [
             {
               "em": "peão",
@@ -213,7 +213,7 @@
         },
         "dica": {
           "texto": "A torre não bastaria aqui: sobraria a casa f7. Escolha a dama.",
-          "voz": "ee0f6bfd0ff5",
+          "voz": "4966b3d93eca",
           "cenas": [
             {
               "em": "A",
@@ -225,7 +225,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! A dama já nasceu vencendo.",
-          "voz": "d68d4bbb26ab",
+          "voz": "7d252563c489",
           "cenas": [
             {
               "em": "Xeque",
@@ -235,7 +235,7 @@
         },
         "porque": {
           "texto": "Porque a dama cobre a fileira e a casa f7. É mate.",
-          "voz": "3b41cbde1f36",
+          "voz": "001c7a6a5ba2",
           "cenas": [
             {
               "em": "Porque",
@@ -285,7 +285,7 @@
         ],
         "vez": {
           "texto": "Avance o peão a f8 e escolha o cavalo.",
-          "voz": "5c491019fe00",
+          "voz": "16c819a5c08f",
           "cenas": [
             {
               "em": "peão",
@@ -296,7 +296,7 @@
         },
         "dica": {
           "texto": "Em f8, só o cavalo ataca o rei e a dama juntos. Toque em Cavalo.",
-          "voz": "002e2f3f6443",
+          "voz": "b928180d8add",
           "cenas": [
             {
               "em": "Em",
@@ -308,7 +308,7 @@
         },
         "acerto": {
           "texto": "Garfo de recém-nascido! Xeque no rei e a dama preta cai.",
-          "voz": "bc54de256ffa",
+          "voz": "f07167dc7b6f",
           "cenas": [
             {
               "em": "Garfo",
@@ -318,7 +318,7 @@
         },
         "porque": {
           "texto": "Porque nem sempre é dama: só o cavalo dá o garfo no rei e na dama.",
-          "voz": "2529d4942ebd",
+          "voz": "de6d765b762c",
           "cenas": [
             {
               "em": "Porque",
@@ -361,7 +361,7 @@
         ],
         "vez": {
           "texto": "Você pode capturá-lo como se ele tivesse andado só uma: leve o peão de e5 para d6.",
-          "voz": "516a27754a79",
+          "voz": "4d4b655d1d93",
           "cenas": [
             {
               "em": "peão",
@@ -372,7 +372,7 @@
         },
         "dica": {
           "texto": "O seu peão vai na diagonal para d6, a casa por onde o peão preto passou.",
-          "voz": "72d9cc57d562",
+          "voz": "4f1723175db0",
           "cenas": [
             {
               "em": "O",
@@ -384,7 +384,7 @@
         },
         "acerto": {
           "texto": "En passant! O peão preto saiu do tabuleiro mesmo sem estar em d6.",
-          "voz": "c37fa1684aad",
+          "voz": "2ad9ce25b604",
           "cenas": [
             {
               "em": "En",
@@ -394,7 +394,7 @@
         },
         "porque": {
           "texto": "Porque o peão preto passou pela casa atacada. Só neste lance vale capturar en passant.",
-          "voz": "283262be6d3d",
+          "voz": "968d14a763e9",
           "cenas": [
             {
               "em": "Porque",
@@ -432,7 +432,7 @@
         ],
         "vez": {
           "texto": "O peão preto pulou para f5 agora: capture de passagem em f6.",
-          "voz": "a5f2a6e2f092",
+          "voz": "913d18996c4f",
           "cenas": [
             {
               "em": "peão",
@@ -443,7 +443,7 @@
         },
         "dica": {
           "texto": "O seu peão vai de e5 para f6, na diagonal, atrás do peão preto.",
-          "voz": "10694d3fa65e",
+          "voz": "029b1b6d67c7",
           "cenas": [
             {
               "em": "O",
@@ -455,7 +455,7 @@
         },
         "acerto": {
           "texto": "Isso! En passant se captura na hora, logo depois do salto duplo.",
-          "voz": "e6aa53edef5b",
+          "voz": "f3251a69ff4b",
           "cenas": [
             {
               "em": "Isso",
@@ -465,7 +465,7 @@
         },
         "porque": {
           "texto": "Porque o en passant existe para o peão não escapar andando duas casas.",
-          "voz": "8ef60ce42cfb",
+          "voz": "6d4d16b0e328",
           "cenas": [
             {
               "em": "Porque",

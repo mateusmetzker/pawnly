@@ -36,12 +36,12 @@
         ],
         "vez": {
           "texto": "Capture o cavalo e obrigue a dama a escolher.",
-          "voz": "1c7c44cd51f9",
+          "voz": "cd770bb942f2",
           "cenas": []
         },
         "dica": {
           "texto": "Comece pela peça em f6, usando o seu bispo.",
-          "voz": "da95437c50b9",
+          "voz": "af1d891f13df",
           "cenas": [
             {
               "em": "Comece",
@@ -53,7 +53,7 @@
         },
         "acerto": {
           "texto": "A dama vai recapturar e largar o bispo.",
-          "voz": "98c5dac680ee",
+          "voz": "cbd125f9b265",
           "cenas": [
             {
               "em": "A",
@@ -63,7 +63,7 @@
         },
         "porque": {
           "texto": "Porque o defensor tem duas tarefas. Forçando uma, ele abandona a outra.",
-          "voz": "c4613bc8f78e",
+          "voz": "ce9fb2efe930",
           "cenas": [
             {
               "em": "Porque",
@@ -107,12 +107,12 @@
         ],
         "vez": {
           "texto": "Capture-o.",
-          "voz": "111e2c3f9a69",
+          "voz": "3c30d97d4273",
           "cenas": []
         },
         "dica": {
           "texto": "Sua torre tem a coluna d aberta.",
-          "voz": "4ea417389564",
+          "voz": "1a7d02c6bdd9",
           "cenas": [
             {
               "em": "Sua",
@@ -124,7 +124,7 @@
         },
         "acerto": {
           "texto": "Peça ganha! A dama não deu conta das duas tarefas.",
-          "voz": "52d96bbe1d7c",
+          "voz": "d857bc494fbe",
           "cenas": [
             {
               "em": "Peça",
@@ -134,7 +134,7 @@
         },
         "porque": {
           "texto": "Porque a dama preta tinha que cuidar de mais de uma peça. O bispo ficou solto.",
-          "voz": "ce31c2562484",
+          "voz": "da380c2c2987",
           "cenas": [
             {
               "em": "Porque",
@@ -177,12 +177,12 @@
         ],
         "vez": {
           "texto": "Capture o cavalo.",
-          "voz": "b230bf566618",
+          "voz": "4b2380110054",
           "cenas": []
         },
         "dica": {
           "texto": "Capture em c5 com a torre de c1.",
-          "voz": "bc9ced5c8626",
+          "voz": "551e5dd48d95",
           "cenas": [
             {
               "em": "Capture",
@@ -194,7 +194,7 @@
         },
         "acerto": {
           "texto": "Se a torre preta recapturar, a última fila fica aberta.",
-          "voz": "f253b9eccfcb",
+          "voz": "a12cc2e25a1e",
           "cenas": [
             {
               "em": "Se",
@@ -204,7 +204,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo é defendido por uma torre que também guarda a última fileira.",
-          "voz": "ceeee6632812",
+          "voz": "32cea377ddbe",
           "cenas": [
             {
               "em": "Porque",
@@ -248,12 +248,12 @@
         ],
         "vez": {
           "texto": "Agora ninguém protege o rei.",
-          "voz": "1ee506d1dcc1",
+          "voz": "fd4f32cb26b2",
           "cenas": []
         },
         "dica": {
           "texto": "Leve a torre de e1 até o fim da coluna.",
-          "voz": "08e8c2706ea8",
+          "voz": "41416a5785f7",
           "cenas": [
             {
               "em": "Leve",
@@ -265,7 +265,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! Sobrecarregar o defensor decide.",
-          "voz": "ec6de07447b7",
+          "voz": "e95574da969f",
           "cenas": [
             {
               "em": "Xeque",
@@ -275,7 +275,7 @@
         },
         "porque": {
           "texto": "Porque a torre preta saiu da última fileira. A sua entra e é mate.",
-          "voz": "a2dbdd06bcee",
+          "voz": "58f75263a81d",
           "cenas": [
             {
               "em": "Porque",

@@ -9,10 +9,12 @@ import type { AulaPasso, Fala, Lesson } from '@pawnly/core'
 import { DATA_DIR } from '../src/load'
 import { PORQUES } from './porques'
 import { roteiroDoPasso } from './roteiro'
-import { chaveDaFala } from './voz'
+import { chaveDaFala, VOZES, type Voz } from './voz'
 
 const FEITAS_A_MAO = ['o-peao']
-const rechaveada = (fala: Fala): Fala => ({ ...fala, voz: chaveDaFala(fala.texto) })
+const rechaveada = (fala: Fala, voz: Voz): Fala => ({ ...fala, voz: chaveDaFala(fala.texto, voz) })
+const daAula = (fala: Fala) => rechaveada(fala, VOZES.aulas)
+const doPip = (fala: Fala) => rechaveada(fala, VOZES.pip)
 
 const pasta = join(DATA_DIR, 'lessons')
 for (const nome of readdirSync(pasta).filter((n) => n.endsWith('.json'))) {
@@ -23,10 +25,10 @@ for (const nome of readdirSync(pasta).filter((n) => n.endsWith('.json'))) {
     const aula: AulaPasso =
       FEITAS_A_MAO.includes(licao.id) && pronta
         ? {
-            explica: pronta.explica.map(rechaveada),
-            vez: rechaveada(pronta.vez),
-            dica: rechaveada(pronta.dica),
-            acerto: rechaveada(pronta.acerto),
+            explica: pronta.explica.map(daAula),
+            vez: doPip(pronta.vez),
+            dica: doPip(pronta.dica),
+            acerto: doPip(pronta.acerto),
           }
         : roteiroDoPasso(passo, i === 0)
     const porque = PORQUES[licao.id]?.[i]
@@ -34,7 +36,11 @@ for (const nome of readdirSync(pasta).filter((n) => n.endsWith('.json'))) {
     const lance = (passo.expected[0] as string).slice(0, 4)
     const para = lance.slice(2)
     const em = /^\S+/.exec(porque)?.[0] as string
-    aula.porque = { texto: porque, voz: chaveDaFala(porque), cenas: [{ em, seta: lance, casas: [para], aponta: para }] }
+    aula.porque = {
+      texto: porque,
+      voz: chaveDaFala(porque, VOZES.pip),
+      cenas: [{ em, seta: lance, casas: [para], aponta: para }],
+    }
     return { ...passo, aula }
   })
   writeFileSync(arquivo, `${JSON.stringify(licao, null, 2)}\n`)

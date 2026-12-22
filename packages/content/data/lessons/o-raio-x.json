@@ -47,7 +47,7 @@
         ],
         "vez": {
           "texto": "Entre com a dama na última fila.",
-          "voz": "fc28368a7909",
+          "voz": "5d70ca64f4eb",
           "cenas": [
             {
               "em": "dama",
@@ -58,7 +58,7 @@
         },
         "dica": {
           "texto": "A dama vai à frente e a torre garante a recaptura.",
-          "voz": "8922923f9bdb",
+          "voz": "f1e013212d7f",
           "cenas": [
             {
               "em": "A",
@@ -70,7 +70,7 @@
         },
         "acerto": {
           "texto": "A torre preta é obrigada a capturar.",
-          "voz": "0e609e7b2dd2",
+          "voz": "45fde03a87af",
           "cenas": [
             {
               "em": "A",
@@ -80,7 +80,7 @@
         },
         "porque": {
           "texto": "Porque a torre atrás da dama enxerga e8 através dela. Se capturarem, você recaptura.",
-          "voz": "69d14f1ce739",
+          "voz": "8ec9fac6e9c5",
           "cenas": [
             {
               "em": "Porque",
@@ -125,12 +125,12 @@
         ],
         "vez": {
           "texto": "Termine a partida.",
-          "voz": "8fe912bfc6b2",
+          "voz": "8aec7a7c421a",
           "cenas": []
         },
         "dica": {
           "texto": "Capture em e8 com a torre.",
-          "voz": "e96824f2abc6",
+          "voz": "2042d82ed04d",
           "cenas": [
             {
               "em": "Capture",
@@ -142,7 +142,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! A torre já mirava e8 o tempo todo.",
-          "voz": "3cf899823afe",
+          "voz": "f821f9b40ad1",
           "cenas": [
             {
               "em": "Xeque",
@@ -152,7 +152,7 @@
         },
         "porque": {
           "texto": "Porque a sua torre tem apoio pela coluna, e a defesa preta não basta.",
-          "voz": "0d757db65303",
+          "voz": "a5f154ade9a9",
           "cenas": [
             {
               "em": "Porque",
@@ -192,7 +192,7 @@
         ],
         "vez": {
           "texto": "Entre em d8 com a torre da frente.",
-          "voz": "a30d14110500",
+          "voz": "53abadd05242",
           "cenas": [
             {
               "em": "torre",
@@ -203,7 +203,7 @@
         },
         "dica": {
           "texto": "A torre de d2 vai à última fila; a de d1 dá o apoio.",
-          "voz": "baa234024697",
+          "voz": "fa1f8f719684",
           "cenas": [
             {
               "em": "A",
@@ -215,7 +215,7 @@
         },
         "acerto": {
           "texto": "A torre preta precisa capturar em d8.",
-          "voz": "a9a5fd11209f",
+          "voz": "8accc38e3a16",
           "cenas": [
             {
               "em": "A",
@@ -225,7 +225,7 @@
         },
         "porque": {
           "texto": "Porque as duas torres na mesma coluna se protegem, mesmo com a de trás escondida.",
-          "voz": "7c31b86eddf7",
+          "voz": "1a9b252e5e90",
           "cenas": [
             {
               "em": "Porque",
@@ -268,12 +268,12 @@
         ],
         "vez": {
           "texto": "Capture em d8 e veja o rei sem saída.",
-          "voz": "1af38299899d",
+          "voz": "4770bbe6d738",
           "cenas": []
         },
         "dica": {
           "texto": "Use a torre que ficou na coluna d.",
-          "voz": "cb8f99d4d226",
+          "voz": "8a5653e0b515",
           "cenas": [
             {
               "em": "Use",
@@ -285,7 +285,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate na última fila!",
-          "voz": "76339fac8439",
+          "voz": "a14af2e59afb",
           "cenas": [
             {
               "em": "Xeque",
@@ -295,7 +295,7 @@
         },
         "porque": {
           "texto": "Porque a troca em d8 deixa a última fileira sem defensor, e o mate aparece.",
-          "voz": "e5671d0d43d8",
+          "voz": "cfe0e26868c3",
           "cenas": [
             {
               "em": "Porque",

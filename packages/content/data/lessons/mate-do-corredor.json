@@ -70,7 +70,7 @@
         ],
         "vez": {
           "texto": "Leve a torre até a8.",
-          "voz": "2c52183ec901",
+          "voz": "c711ff807b79",
           "cenas": [
             {
               "em": "torre",
@@ -81,7 +81,7 @@
         },
         "dica": {
           "texto": "A torre sobe a coluna a inteira. Na oitava fila ninguém pode bloquear nem capturar.",
-          "voz": "ea0e63d1ba77",
+          "voz": "b0c33201bb5f",
           "cenas": [
             {
               "em": "A",
@@ -93,7 +93,7 @@
         },
         "acerto": {
           "texto": "Mate do corredor! O rei ficou trancado atrás dos próprios peões.",
-          "voz": "a71ec10b1c30",
+          "voz": "adb12a372a3a",
           "cenas": [
             {
               "em": "Mate",
@@ -103,7 +103,7 @@
         },
         "porque": {
           "texto": "Porque os próprios peões trancam o rei na última fileira. Um xeque ali é mate.",
-          "voz": "e1904f4ee332",
+          "voz": "25495e177a35",
           "cenas": [
             {
               "em": "Porque",
@@ -152,12 +152,12 @@
         ],
         "vez": {
           "texto": "O corredor continua fechado: dê o xeque na última fila.",
-          "voz": "67d7000e9750",
+          "voz": "6ab9d29935b3",
           "cenas": []
         },
         "dica": {
           "texto": "O bispo de d3 cobre h7. Falta só a torre entrar na oitava fila, por e8.",
-          "voz": "722b1fe8eadd",
+          "voz": "a68eecb22016",
           "cenas": [
             {
               "em": "O",
@@ -169,7 +169,7 @@
         },
         "acerto": {
           "texto": "Mate! Quando toda casa de fuga está vigiada, o corredor está fechado.",
-          "voz": "7676ec223b08",
+          "voz": "57faea8f7b9b",
           "cenas": [
             {
               "em": "Mate",
@@ -179,7 +179,7 @@
         },
         "porque": {
           "texto": "Porque o bispo tira h7 do rei. A torre fecha o resto do corredor.",
-          "voz": "7cf22f3052d4",
+          "voz": "8dc883182cbe",
           "cenas": [
             {
               "em": "Porque",
@@ -237,7 +237,7 @@
         ],
         "vez": {
           "texto": "Capture em d8 com xeque: quando as Pretas recapturarem, vem a segunda torre.",
-          "voz": "c7c3db08a43e",
+          "voz": "051090de54ce",
           "cenas": [
             {
               "em": "torre",
@@ -248,7 +248,7 @@
         },
         "dica": {
           "texto": "Comece pela torre da frente, a de d2. Ela captura em d8 e dá xeque.",
-          "voz": "ef6ef2dd2b84",
+          "voz": "8f1986e35ea7",
           "cenas": [
             {
               "em": "Comece",
@@ -260,7 +260,7 @@
         },
         "acerto": {
           "texto": "Isso! As Pretas recapturam, mas a segunda torre ainda está na coluna.",
-          "voz": "1eb34da69bbe",
+          "voz": "ea8176c1cd9f",
           "cenas": [
             {
               "em": "Isso",
@@ -270,7 +270,7 @@
         },
         "porque": {
           "texto": "Porque com duas torres na coluna, a segunda recaptura. A defesa não aguenta.",
-          "voz": "e3a7ae6ce596",
+          "voz": "2885484bcba1",
           "cenas": [
             {
               "em": "Porque",
@@ -313,7 +313,7 @@
         ],
         "vez": {
           "texto": "Capture a torre de d8 e dê o mate.",
-          "voz": "45ae8cc32a61",
+          "voz": "f1e8bb346f12",
           "cenas": [
             {
               "em": "torre",
@@ -324,7 +324,7 @@
         },
         "dica": {
           "texto": "Sua torre de d1 sobe a coluna inteira e captura em d8.",
-          "voz": "558f0d361c03",
+          "voz": "61000370cb4b",
           "cenas": [
             {
               "em": "Sua",
@@ -336,7 +336,7 @@
         },
         "acerto": {
           "texto": "Mate do corredor! Você tinha uma torre a mais na coluna.",
-          "voz": "2d0b805650a9",
+          "voz": "8ea75369b3ab",
           "cenas": [
             {
               "em": "Mate",
@@ -346,7 +346,7 @@
         },
         "porque": {
           "texto": "Porque a torre captura o único defensor da última fileira, e é mate.",
-          "voz": "f598f2294a6b",
+          "voz": "3e86141240b5",
           "cenas": [
             {
               "em": "Porque",
@@ -401,7 +401,7 @@
         ],
         "vez": {
           "texto": "Entregue a dama em e8 com xeque: a torre é obrigada a capturar e a sua torre recaptura com mate.",
-          "voz": "9ec1fd25dc0b",
+          "voz": "d7ce69c2a390",
           "cenas": [
             {
               "em": "dama",
@@ -412,7 +412,7 @@
         },
         "dica": {
           "texto": "Dama e torre estão na coluna e. A dama vai na frente, até e8, e a torre vem atrás.",
-          "voz": "820deafca31c",
+          "voz": "b735e75be1f1",
           "cenas": [
             {
               "em": "Dama",
@@ -424,7 +424,7 @@
         },
         "acerto": {
           "texto": "Que lance! A dama se entrega para a torre dar o mate em seguida.",
-          "voz": "bb7325117f7e",
+          "voz": "063a1c75cf96",
           "cenas": [
             {
               "em": "Que",
@@ -434,7 +434,7 @@
         },
         "porque": {
           "texto": "Porque a dama vai na frente e a torre atrás: se capturarem a dama, a torre dá o mate.",
-          "voz": "7769b56acfa4",
+          "voz": "d39c69787bf4",
           "cenas": [
             {
               "em": "Porque",
@@ -477,7 +477,7 @@
         ],
         "vez": {
           "texto": "Capture a torre de e8 e dê o mate do corredor.",
-          "voz": "15ede6d928f0",
+          "voz": "41c6e64978d9",
           "cenas": [
             {
               "em": "torre",
@@ -488,7 +488,7 @@
         },
         "dica": {
           "texto": "A torre de e1 captura em e8. A dama preta está longe e não consegue ajudar.",
-          "voz": "4b25fe14927a",
+          "voz": "3b7c492f39e4",
           "cenas": [
             {
               "em": "A",
@@ -500,7 +500,7 @@
         },
         "acerto": {
           "texto": "Mate! Uma dama por um rei: no xadrez, o mate vale mais que tudo.",
-          "voz": "784d5d2a3140",
+          "voz": "3fa08873d621",
           "cenas": [
             {
               "em": "Mate",
@@ -510,7 +510,7 @@
         },
         "porque": {
           "texto": "Porque a torre captura o defensor com xeque e a outra torre garante. A dama preta está longe.",
-          "voz": "e7b23d932fe4",
+          "voz": "3dacca5c5566",
           "cenas": [
             {
               "em": "Porque",

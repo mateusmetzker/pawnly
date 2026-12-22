@@ -32,12 +32,12 @@
         ],
         "vez": {
           "texto": "Há um lance muito mais forte.",
-          "voz": "1c5b7561b960",
+          "voz": "d14b1c495d60",
           "cenas": []
         },
         "dica": {
           "texto": "Olhe a última fila do rei preto.",
-          "voz": "f1011cdbffae",
+          "voz": "8397e1b17b09",
           "cenas": [
             {
               "em": "Olhe",
@@ -49,7 +49,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! Retomar podia esperar para sempre.",
-          "voz": "2759664bac6c",
+          "voz": "a828b6e2cb0d",
           "cenas": [
             {
               "em": "Xeque",
@@ -59,7 +59,7 @@
         },
         "porque": {
           "texto": "Porque o xeque vem antes da recaptura. As Pretas têm que responder, e o resto espera.",
-          "voz": "ed407c2c0b55",
+          "voz": "153cd207f542",
           "cenas": [
             {
               "em": "Porque",
@@ -103,7 +103,7 @@
         ],
         "vez": {
           "texto": "Antes de retomar, veja o que o seu bispo alcança.",
-          "voz": "d1798151ab8e",
+          "voz": "3c4148df0fcf",
           "cenas": [
             {
               "em": "bispo",
@@ -114,7 +114,7 @@
         },
         "dica": {
           "texto": "O bispo de f3 enxerga a dama preta.",
-          "voz": "468b9c8ce565",
+          "voz": "85305ea6ce1f",
           "cenas": [
             {
               "em": "O",
@@ -126,7 +126,7 @@
         },
         "acerto": {
           "texto": "Lance intermediário: a dama primeiro, o cavalo depois.",
-          "voz": "04cfab6c6677",
+          "voz": "d522747d0246",
           "cenas": [
             {
               "em": "Lance",
@@ -136,7 +136,7 @@
         },
         "porque": {
           "texto": "Porque antes de recapturar o cavalo, há algo maior: a dama preta está solta.",
-          "voz": "b2e5b072b3aa",
+          "voz": "64d9dac423d8",
           "cenas": [
             {
               "em": "Porque",
@@ -176,12 +176,12 @@
         ],
         "vez": {
           "texto": "Recupere o material.",
-          "voz": "3b24cd23bf5b",
+          "voz": "0f857d07ceac",
           "cenas": []
         },
         "dica": {
           "texto": "Qualquer uma das suas torres alcança d1.",
-          "voz": "1b1f662e5c1d",
+          "voz": "a41a8420eacd",
           "cenas": [
             {
               "em": "Qualquer",
@@ -193,7 +193,7 @@
         },
         "acerto": {
           "texto": "Você terminou com uma peça a mais.",
-          "voz": "476b14fd3739",
+          "voz": "280373a65766",
           "cenas": [
             {
               "em": "Você",
@@ -203,7 +203,7 @@
         },
         "porque": {
           "texto": "Porque a torre captura o cavalo que ficou preso no fundo. Primeiro a ameaça, depois a cobrança.",
-          "voz": "8d200c5de6ee",
+          "voz": "e049fb727baf",
           "cenas": [
             {
               "em": "Porque",
@@ -258,7 +258,7 @@
         ],
         "vez": {
           "texto": "Mova o bispo dando xeque.",
-          "voz": "5662ef79663e",
+          "voz": "05afdcc19a45",
           "cenas": [
             {
               "em": "bispo",
@@ -269,7 +269,7 @@
         },
         "dica": {
           "texto": "O peão de h7 está na mira do bispo.",
-          "voz": "5dc0d1b9cb89",
+          "voz": "2ba3c6f5e52b",
           "cenas": [
             {
               "em": "O",
@@ -281,7 +281,7 @@
         },
         "acerto": {
           "texto": "Enquanto o rei responde, a dama fica livre.",
-          "voz": "01f468f0546c",
+          "voz": "a95f9c9a889f",
           "cenas": [
             {
               "em": "Enquanto",
@@ -291,7 +291,7 @@
         },
         "porque": {
           "texto": "Porque o xeque em h7 ganha um tempo: o rei precisa responder e a sua dama age depois.",
-          "voz": "c64f4a888c87",
+          "voz": "e9f93afa6165",
           "cenas": [
             {
               "em": "Porque",
@@ -329,7 +329,7 @@
         ],
         "vez": {
           "texto": "Agora a dama pega o cavalo.",
-          "voz": "bab81016ab69",
+          "voz": "a57bb161798e",
           "cenas": [
             {
               "em": "dama",
@@ -340,7 +340,7 @@
         },
         "dica": {
           "texto": "A coluna d está aberta para a dama.",
-          "voz": "71536c76082b",
+          "voz": "bde20743f543",
           "cenas": [
             {
               "em": "A",
@@ -352,7 +352,7 @@
         },
         "acerto": {
           "texto": "Cavalo de volta e um peão de lucro!",
-          "voz": "06a27d0858a8",
+          "voz": "1a9b70aa9c76",
           "cenas": [
             {
               "em": "Cavalo",
@@ -362,7 +362,7 @@
         },
         "porque": {
           "texto": "Porque o rei saiu para h7 e o cavalo ficou sem defesa. Agora a dama cobra.",
-          "voz": "db07a310f287",
+          "voz": "10f95dea3056",
           "cenas": [
             {
               "em": "Porque",

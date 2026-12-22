@@ -41,7 +41,7 @@
         ],
         "vez": {
           "texto": "Toque no rei e depois na casa g1.",
-          "voz": "247bec0c82ea",
+          "voz": "dac5eb80c515",
           "cenas": [
             {
               "em": "rei",
@@ -52,7 +52,7 @@
         },
         "dica": {
           "texto": "No roque quem você move é o rei: de e1 para g1. A torre vai sozinha.",
-          "voz": "c2e9fdce5452",
+          "voz": "55910be22873",
           "cenas": [
             {
               "em": "No",
@@ -64,7 +64,7 @@
         },
         "acerto": {
           "texto": "Roque feito! O rei ficou atrás dos peões e a torre entrou no jogo.",
-          "voz": "d7437fac718b",
+          "voz": "12bee20ffb4e",
           "cenas": [
             {
               "em": "Roque",
@@ -74,7 +74,7 @@
         },
         "porque": {
           "texto": "Porque o roque esconde o rei no canto e põe a torre em jogo, num lance só.",
-          "voz": "910ca0014d4f",
+          "voz": "4e0fb35b3e91",
           "cenas": [
             {
               "em": "Porque",
@@ -122,7 +122,7 @@
         ],
         "vez": {
           "texto": "Toque no rei e depois na casa c1.",
-          "voz": "0ac128be4af2",
+          "voz": "0654c3cd94c0",
           "cenas": [
             {
               "em": "rei",
@@ -133,7 +133,7 @@
         },
         "dica": {
           "texto": "O rei anda duas casas para a esquerda: de e1 para c1.",
-          "voz": "aa62b4009aae",
+          "voz": "d229cbfb0af8",
           "cenas": [
             {
               "em": "O",
@@ -145,7 +145,7 @@
         },
         "acerto": {
           "texto": "Roque grande! A torre já sai no centro do tabuleiro.",
-          "voz": "a1a4c3d7a9ad",
+          "voz": "706bc3688f89",
           "cenas": [
             {
               "em": "Roque",
@@ -155,7 +155,7 @@
         },
         "porque": {
           "texto": "Porque o roque também vale para o lado da dama: o rei anda duas e a torre salta.",
-          "voz": "4a353e59484d",
+          "voz": "8834e523b687",
           "cenas": [
             {
               "em": "Porque",
@@ -203,7 +203,7 @@
         ],
         "vez": {
           "texto": "Tire o bispo do caminho: leve-o de f1 para e2.",
-          "voz": "e0e69a758969",
+          "voz": "c99b7098eb22",
           "cenas": [
             {
               "em": "bispo",
@@ -214,7 +214,7 @@
         },
         "dica": {
           "texto": "O bispo está entre o rei e a torre. Um passo na diagonal e ele chega a e2.",
-          "voz": "f2fa3a19634c",
+          "voz": "2bde1d28a8f0",
           "cenas": [
             {
               "em": "O",
@@ -226,7 +226,7 @@
         },
         "acerto": {
           "texto": "Caminho aberto! Agora nada separa o rei da torre.",
-          "voz": "36eca57da6b4",
+          "voz": "31980d95731e",
           "cenas": [
             {
               "em": "Caminho",
@@ -236,7 +236,7 @@
         },
         "porque": {
           "texto": "Porque só dá para rocar com as casas entre rei e torre vazias. O bispo precisa sair.",
-          "voz": "c473b88fda71",
+          "voz": "f10fbd937c02",
           "cenas": [
             {
               "em": "Porque",
@@ -296,12 +296,12 @@
         ],
         "vez": {
           "texto": "Faça o roque pequeno.",
-          "voz": "218237844c36",
+          "voz": "83fc19185106",
           "cenas": []
         },
         "dica": {
           "texto": "Toque no rei e depois em g1, duas casas para a direita.",
-          "voz": "064016393ab2",
+          "voz": "d41552e38275",
           "cenas": [
             {
               "em": "Toque",
@@ -313,7 +313,7 @@
         },
         "acerto": {
           "texto": "Rei guardado! Rocar cedo é um dos melhores hábitos do xadrez.",
-          "voz": "f35df846fb48",
+          "voz": "7d7ce9eef950",
           "cenas": [
             {
               "em": "Rei",
@@ -323,7 +323,7 @@
         },
         "porque": {
           "texto": "Porque o caminho ficou livre e nenhuma casa do rei está atacada.",
-          "voz": "b020f7840724",
+          "voz": "c06598db7b28",
           "cenas": [
             {
               "em": "Porque",
@@ -379,7 +379,7 @@
         ],
         "vez": {
           "texto": "Feche a diagonal dele: avance o peão de c2 para c4.",
-          "voz": "8886a54f0d71",
+          "voz": "ac554f92525a",
           "cenas": [
             {
               "em": "peão",
@@ -390,7 +390,7 @@
         },
         "dica": {
           "texto": "O peão em c4 entra na diagonal do bispo e fecha a visão dele até f1.",
-          "voz": "7c84e1e3dcf9",
+          "voz": "02baff0c1053",
           "cenas": [
             {
               "em": "O",
@@ -402,7 +402,7 @@
         },
         "acerto": {
           "texto": "Diagonal fechada! A casa f1 voltou a ser segura para o rei.",
-          "voz": "18dca849e1d4",
+          "voz": "8e877427b0fe",
           "cenas": [
             {
               "em": "Diagonal",
@@ -412,7 +412,7 @@
         },
         "porque": {
           "texto": "Porque o rei não pode passar por casa atacada. Fechando a diagonal do bispo, f1 fica segura.",
-          "voz": "f0547b5b5828",
+          "voz": "9ba5d7979bdb",
           "cenas": [
             {
               "em": "Porque",
@@ -450,12 +450,12 @@
         ],
         "vez": {
           "texto": "Faça o roque pequeno.",
-          "voz": "218237844c36",
+          "voz": "83fc19185106",
           "cenas": []
         },
         "dica": {
           "texto": "Toque no rei e depois em g1.",
-          "voz": "f26f9c29ed9e",
+          "voz": "b3bfb4600ebc",
           "cenas": [
             {
               "em": "Toque",
@@ -467,7 +467,7 @@
         },
         "acerto": {
           "texto": "Feito! Antes de rocar, confira se o caminho do rei está seguro.",
-          "voz": "d308896c8208",
+          "voz": "76cbbb7bb76f",
           "cenas": [
             {
               "em": "Feito",
@@ -477,7 +477,7 @@
         },
         "porque": {
           "texto": "Porque agora nada ataca o caminho do rei. Roque liberado.",
-          "voz": "2a50245c3a0b",
+          "voz": "ef25649d507b",
           "cenas": [
             {
               "em": "Porque",

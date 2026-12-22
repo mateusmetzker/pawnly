@@ -49,7 +49,7 @@
         ],
         "vez": {
           "texto": "Capture o cavalo com o bispo.",
-          "voz": "9f1017d88063",
+          "voz": "6ef5046f9117",
           "cenas": [
             {
               "em": "bispo",
@@ -60,7 +60,7 @@
         },
         "dica": {
           "texto": "Quem defende o bispo preto? O cavalo de c6. Seu bispo de b5 pode capturá-lo.",
-          "voz": "cd36b062f299",
+          "voz": "9f6280f362b0",
           "cenas": [
             {
               "em": "Quem",
@@ -72,7 +72,7 @@
         },
         "acerto": {
           "texto": "Boa! Sem o cavalo, o bispo de e5 ficou sem defesa.",
-          "voz": "4c64caf9b9f0",
+          "voz": "9ca125fd7d4b",
           "cenas": [
             {
               "em": "Boa",
@@ -82,7 +82,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo é o único guarda do bispo. Sem ele, o bispo cai no lance seguinte.",
-          "voz": "48e88c122122",
+          "voz": "53a8e6c18ac9",
           "cenas": [
             {
               "em": "Porque",
@@ -127,7 +127,7 @@
         ],
         "vez": {
           "texto": "Ataque o cavalo com o peão: se ele sair, a torre captura o bispo.",
-          "voz": "3e52f1dc44dd",
+          "voz": "5a677e3fdb5f",
           "cenas": [
             {
               "em": "peão",
@@ -138,7 +138,7 @@
         },
         "dica": {
           "texto": "O peão de b4 avança uma casa e ataca o cavalo. Ele não tem casa de onde continue defendendo d4.",
-          "voz": "ad5bb5b79d95",
+          "voz": "fb442b478ede",
           "cenas": [
             {
               "em": "O",
@@ -150,7 +150,7 @@
         },
         "acerto": {
           "texto": "Isso! As Pretas não conseguem salvar o cavalo e o bispo ao mesmo tempo.",
-          "voz": "277cc313681f",
+          "voz": "0b8a4a8b2391",
           "cenas": [
             {
               "em": "Isso",
@@ -160,7 +160,7 @@
         },
         "porque": {
           "texto": "Porque expulsando o cavalo, a peça que ele defendia fica sozinha.",
-          "voz": "a1653d81c4c0",
+          "voz": "074b303ea5de",
           "cenas": [
             {
               "em": "Porque",
@@ -232,12 +232,12 @@
         ],
         "vez": {
           "texto": "Capture o cavalo.",
-          "voz": "b230bf566618",
+          "voz": "4b2380110054",
           "cenas": []
         },
         "dica": {
           "texto": "Dama e bispo miram h7, mas o cavalo defende essa casa. O bispo de g5 pode capturá-lo.",
-          "voz": "c2fa28b6b838",
+          "voz": "88b0b19edf62",
           "cenas": [
             {
               "em": "Dama",
@@ -249,7 +249,7 @@
         },
         "acerto": {
           "texto": "Defensor removido! Agora h7 está aberta para a sua dama.",
-          "voz": "4a93829df8a7",
+          "voz": "cbc6271b10ec",
           "cenas": [
             {
               "em": "Defensor",
@@ -259,7 +259,7 @@
         },
         "porque": {
           "texto": "Porque sem o cavalo de f6, o mate em h7 não tem mais quem impeça.",
-          "voz": "5d5f9e89ee73",
+          "voz": "6a6e0be3e1e9",
           "cenas": [
             {
               "em": "Porque",
@@ -315,7 +315,7 @@
         ],
         "vez": {
           "texto": "Capture esse cavalo com xeque: as Pretas precisam cuidar do rei e a dama fica sem proteção.",
-          "voz": "e4d3693adbf8",
+          "voz": "97ae984abaa2",
           "cenas": [
             {
               "em": "cavalo",
@@ -326,7 +326,7 @@
         },
         "dica": {
           "texto": "Seu cavalo de e4 captura o cavalo em f6 e dá xeque. Depois disso, a dama de d5 fica solta.",
-          "voz": "2eb2ecd5a707",
+          "voz": "3295b741fb49",
           "cenas": [
             {
               "em": "Seu",
@@ -338,7 +338,7 @@
         },
         "acerto": {
           "texto": "Isso! Com xeque não sobra tempo: a sua dama captura a dama preta.",
-          "voz": "ad7c446afd56",
+          "voz": "945f817ef3a3",
           "cenas": [
             {
               "em": "Isso",
@@ -348,7 +348,7 @@
         },
         "porque": {
           "texto": "Porque o xeque força a recaptura, e a dama perde o único defensor.",
-          "voz": "7f78e7893fcd",
+          "voz": "2e090b5497f2",
           "cenas": [
             {
               "em": "Porque",
@@ -408,7 +408,7 @@
         ],
         "vez": {
           "texto": "Capture o cavalo com a torre, mesmo perdendo a torre.",
-          "voz": "20cca52cc13a",
+          "voz": "794389d099b7",
           "cenas": [
             {
               "em": "torre",
@@ -419,7 +419,7 @@
         },
         "dica": {
           "texto": "O guarda de g7 é o cavalo de e8. Sua torre de e1 chega até ele pela coluna e.",
-          "voz": "e1ea7aa5a24d",
+          "voz": "afebefade703",
           "cenas": [
             {
               "em": "O",
@@ -431,7 +431,7 @@
         },
         "acerto": {
           "texto": "Sem o cavalo, ninguém mais defende g7: o mate vem em seguida.",
-          "voz": "6278b11f897c",
+          "voz": "180a9849d057",
           "cenas": [
             {
               "em": "Sem",
@@ -441,7 +441,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo de e8 é quem protege g7. Tirando-o, a dama ameaça mate.",
-          "voz": "afa876a44a7d",
+          "voz": "ff2d985a630d",
           "cenas": [
             {
               "em": "Porque",

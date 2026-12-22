@@ -47,7 +47,7 @@
         ],
         "vez": {
           "texto": "Leve a dama a g4.",
-          "voz": "d0f1603e9040",
+          "voz": "5aeffd7c0664",
           "cenas": [
             {
               "em": "dama",
@@ -58,7 +58,7 @@
         },
         "dica": {
           "texto": "O rei está em e5. Conte como um cavalo: duas casas para o lado e uma para baixo dão g4.",
-          "voz": "9f705d3cac4d",
+          "voz": "d75d906dfeb6",
           "cenas": [
             {
               "em": "O",
@@ -70,7 +70,7 @@
         },
         "acerto": {
           "texto": "Boa! A dama fez uma cerca: o rei preto não passa da fila 4 nem da coluna g.",
-          "voz": "3f6aef6b74f6",
+          "voz": "17894afdc37d",
           "cenas": [
             {
               "em": "Boa",
@@ -80,7 +80,7 @@
         },
         "porque": {
           "texto": "Porque a um salto de cavalo do rei, a dama tira casas dele sem poder ser atacada.",
-          "voz": "94f31d175786",
+          "voz": "1f9b244b02f3",
           "cenas": [
             {
               "em": "Porque",
@@ -128,7 +128,7 @@
         ],
         "vez": {
           "texto": "Leve a dama a f4.",
-          "voz": "2187c931bdca",
+          "voz": "72c52deb5306",
           "cenas": [
             {
               "em": "dama",
@@ -139,7 +139,7 @@
         },
         "dica": {
           "texto": "O rei foi para d5. O salto de cavalo a partir dele, do seu lado, cai em f4.",
-          "voz": "33f8b5384ae8",
+          "voz": "425afb3e57f8",
           "cenas": [
             {
               "em": "O",
@@ -151,7 +151,7 @@
         },
         "acerto": {
           "texto": "Isso! A cada passo do rei, a dama aperta a cerca um pouco mais.",
-          "voz": "b0cc96b3087d",
+          "voz": "ef97ec4618f5",
           "cenas": [
             {
               "em": "Isso",
@@ -161,7 +161,7 @@
         },
         "porque": {
           "texto": "Porque repetir o salto de cavalo vai empurrando o rei para a borda, sem risco de afogar.",
-          "voz": "4b4da2563899",
+          "voz": "0ab156c01b72",
           "cenas": [
             {
               "em": "Porque",
@@ -212,7 +212,7 @@
         ],
         "vez": {
           "texto": "Agora quem trabalha é o seu rei: leve-o a g6.",
-          "voz": "d0411a7d63c9",
+          "voz": "1c2774ac7135",
           "cenas": [
             {
               "em": "rei",
@@ -223,7 +223,7 @@
         },
         "dica": {
           "texto": "Deixe a dama onde está. O rei sobe para a sexta fila, pertinho do canto: g6 ou f6.",
-          "voz": "ef13550d496f",
+          "voz": "9f441fba3eb6",
           "cenas": [
             {
               "em": "Deixe",
@@ -235,7 +235,7 @@
         },
         "acerto": {
           "texto": "Perfeito! O rei preto ainda tem um lance, e o seu rei já apoia o mate.",
-          "voz": "d3347338ff51",
+          "voz": "bd5f1a6802d5",
           "cenas": [
             {
               "em": "Perfeito",
@@ -245,7 +245,7 @@
         },
         "porque": {
           "texto": "Porque com o rei preto no canto, é o seu rei que precisa chegar. A dama sozinha não dá mate.",
-          "voz": "2f27836e7bc4",
+          "voz": "4b3397c127c3",
           "cenas": [
             {
               "em": "Porque",
@@ -299,12 +299,12 @@
         ],
         "vez": {
           "texto": "Escolha um e dê o mate.",
-          "voz": "4409317a3059",
+          "voz": "00de2822ffb1",
           "cenas": []
         },
         "dica": {
           "texto": "A dama sobe para a oitava fila, em e8, ou entra em g7, onde o seu rei a protege.",
-          "voz": "02f5d37b8cb6",
+          "voz": "bfcd92c94337",
           "cenas": [
             {
               "em": "A",
@@ -316,7 +316,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! Dama e rei juntos resolvem: cercar, aproximar e finalizar.",
-          "voz": "7ccbf6ad77a2",
+          "voz": "bc11a9e5f179",
           "cenas": [
             {
               "em": "Xeque",
@@ -326,7 +326,7 @@
         },
         "porque": {
           "texto": "Porque o seu rei apoia a dama. O rei preto não pode capturá-la nem fugir.",
-          "voz": "1ba51f966316",
+          "voz": "97b6f63d0c87",
           "cenas": [
             {
               "em": "Porque",
@@ -387,12 +387,12 @@
         ],
         "vez": {
           "texto": "Dê o mate.",
-          "voz": "1234c6267ae1",
+          "voz": "dec26afd89e3",
           "cenas": []
         },
         "dica": {
           "texto": "Procure um xeque na oitava fila. A dama chega lá pela coluna g.",
-          "voz": "87a4ea54de90",
+          "voz": "75e05defe7d8",
           "cenas": [
             {
               "em": "Procure",
@@ -404,7 +404,7 @@
         },
         "acerto": {
           "texto": "Mate! Antes de cada lance, veja se o rei adversário ainda tem um lance ou está em xeque.",
-          "voz": "96cf35a63f23",
+          "voz": "2e1f68f0323b",
           "cenas": [
             {
               "em": "Mate",
@@ -414,7 +414,7 @@
         },
         "porque": {
           "texto": "Porque na oitava fileira a dama dá xeque e o seu rei fecha as saídas.",
-          "voz": "3bd3c575370a",
+          "voz": "e9e89cb30c13",
           "cenas": [
             {
               "em": "Porque",

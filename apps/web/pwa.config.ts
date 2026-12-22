@@ -6,7 +6,7 @@ const FLOOR = '#f7f1e5'
 
 /**
  * O manifesto do app instalável (PWA-01). Os ícones são o Pip sobre o ébano,
- * em PNG gerado por `scripts/pip/`, em `public/icons/`: nenhuma imagem vem de fora.
+ * em PNG, em `public/icons/`: nenhuma imagem vem de fora.
  */
 export const manifest: Partial<ManifestOptions> = {
   name: 'Pawnly',

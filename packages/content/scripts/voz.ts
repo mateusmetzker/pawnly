@@ -20,6 +20,7 @@ const elevenlabs = (id: string): Voz => ({
 
 /**
  * As duas vozes, escolhidas pelo usuário (AD-009): Will Deep narra as aulas e Nikolas é o Pip.
+ * Do Pip são a vez, a dica, o acerto e o "por quê?" das lições; explicações e aberturas são das aulas.
  * Uma fala do Pip é a que o roteiro chaveia com `chaveDaFala(texto, VOZES.pip)`. Trocar uma voz
  * muda as chaves: rode `gerar-aulas.ts`, `gerar-aulas-aberturas.ts` e `gerar-voz.ts`.
  */

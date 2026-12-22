@@ -31,7 +31,7 @@
         ],
         "vez": {
           "texto": "Ponha a torre na sexta fila e barre o rei.",
-          "voz": "7ad66deaf13e",
+          "voz": "6b5f52c07e2e",
           "cenas": [
             {
               "em": "torre",
@@ -42,7 +42,7 @@
         },
         "dica": {
           "texto": "A torre sobe pela coluna a até a6.",
-          "voz": "95da185d9bed",
+          "voz": "57c8e12fbe41",
           "cenas": [
             {
               "em": "A",
@@ -54,7 +54,7 @@
         },
         "acerto": {
           "texto": "O rei branco não consegue passar.",
-          "voz": "2a8e15aa9dcb",
+          "voz": "cc77071664ce",
           "cenas": [
             {
               "em": "O",
@@ -64,7 +64,7 @@
         },
         "porque": {
           "texto": "Porque a torre na sexta fileira impede o rei branco de avançar antes do peão.",
-          "voz": "c0b276a36d0b",
+          "voz": "a2d035b98256",
           "cenas": [
             {
               "em": "Porque",
@@ -97,7 +97,7 @@
         ],
         "vez": {
           "texto": "Enquanto o peão não avança, mantenha a torre na sexta fila.",
-          "voz": "fd20028b3763",
+          "voz": "f64ee9b173c9",
           "cenas": [
             {
               "em": "torre",
@@ -108,7 +108,7 @@
         },
         "dica": {
           "texto": "Mova a torre pela própria fila, longe do rei branco.",
-          "voz": "6801f7486fae",
+          "voz": "84617fa7b44b",
           "cenas": [
             {
               "em": "Mova",
@@ -120,7 +120,7 @@
         },
         "acerto": {
           "texto": "Paciência é a defesa certa.",
-          "voz": "7917058f1302",
+          "voz": "5c5f11f2078a",
           "cenas": [
             {
               "em": "Paciência",
@@ -130,7 +130,7 @@
         },
         "porque": {
           "texto": "Porque enquanto a torre fica na sexta, o rei branco não passa. Ande sem sair dela.",
-          "voz": "fba6e634d411",
+          "voz": "5e6d9dc9780f",
           "cenas": [
             {
               "em": "Porque",
@@ -168,7 +168,7 @@
         ],
         "vez": {
           "texto": "Leve a torre lá para baixo.",
-          "voz": "ba0fac02cae4",
+          "voz": "a7c02392d6f3",
           "cenas": [
             {
               "em": "torre",
@@ -179,7 +179,7 @@
         },
         "dica": {
           "texto": "Desça pela coluna c até o fim do tabuleiro.",
-          "voz": "4155fe4ffc6a",
+          "voz": "79c03236f789",
           "cenas": [
             {
               "em": "Desça",
@@ -191,7 +191,7 @@
         },
         "acerto": {
           "texto": "De longe a torre dá xeques sem parar.",
-          "voz": "d48b443940ad",
+          "voz": "0b4bc44c71ce",
           "cenas": [
             {
               "em": "De",
@@ -201,7 +201,7 @@
         },
         "porque": {
           "texto": "Porque o peão já avançou. Agora a torre desce para dar xeques por trás, onde há espaço.",
-          "voz": "6181d24a641a",
+          "voz": "ef4dc69c1707",
           "cenas": [
             {
               "em": "Porque",
@@ -239,12 +239,12 @@
         ],
         "vez": {
           "texto": "Dê xeque por trás dele.",
-          "voz": "7ad6bbe78d13",
+          "voz": "b684259eca84",
           "cenas": []
         },
         "dica": {
           "texto": "A torre vai para a coluna f.",
-          "voz": "8361f9aff8b0",
+          "voz": "648aad8b4558",
           "cenas": [
             {
               "em": "A",
@@ -256,7 +256,7 @@
         },
         "acerto": {
           "texto": "O rei precisa se afastar.",
-          "voz": "9533b7112742",
+          "voz": "a7730014c33e",
           "cenas": [
             {
               "em": "O",
@@ -266,7 +266,7 @@
         },
         "porque": {
           "texto": "Porque o xeque por trás não deixa o rei se esconder: o peão não o protege mais.",
-          "voz": "62e548a185cf",
+          "voz": "8cad1022cbb6",
           "cenas": [
             {
               "em": "Porque",
@@ -304,12 +304,12 @@
         ],
         "vez": {
           "texto": "Continue dando xeque por trás.",
-          "voz": "7dee6493a59f",
+          "voz": "dc350ee20517",
           "cenas": []
         },
         "dica": {
           "texto": "Agora o xeque vem pela coluna e.",
-          "voz": "2361173ea2eb",
+          "voz": "2e895a9f781d",
           "cenas": [
             {
               "em": "Agora",
@@ -321,7 +321,7 @@
         },
         "acerto": {
           "texto": "Ele não tem onde se esconder.",
-          "voz": "e6684d810c27",
+          "voz": "dab79434ac96",
           "cenas": [
             {
               "em": "Ele",
@@ -331,7 +331,7 @@
         },
         "porque": {
           "texto": "Porque a cada passo do rei vem outro xeque. Sem abrigo, ele não consegue progredir.",
-          "voz": "82a688223d5a",
+          "voz": "6dd972a453fc",
           "cenas": [
             {
               "em": "Porque",
@@ -375,12 +375,12 @@
         ],
         "vez": {
           "texto": "Responda na coluna d.",
-          "voz": "fbf8f240f738",
+          "voz": "59225c53a8df",
           "cenas": []
         },
         "dica": {
           "texto": "A torre desliza uma coluna para o lado.",
-          "voz": "c224daa5febf",
+          "voz": "8546e8f6cddd",
           "cenas": [
             {
               "em": "A",
@@ -392,7 +392,7 @@
         },
         "acerto": {
           "texto": "Empate garantido: é a defesa de Philidor.",
-          "voz": "acced81394d8",
+          "voz": "f3881494d4cd",
           "cenas": [
             {
               "em": "Empate",
@@ -402,7 +402,7 @@
         },
         "porque": {
           "texto": "Porque manter a distância é a força da torre. O empate está garantido com xeques.",
-          "voz": "b907c6cc8555",
+          "voz": "1bdcc2b38901",
           "cenas": [
             {
               "em": "Porque",

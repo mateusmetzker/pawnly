@@ -1,6 +1,6 @@
 import { AULA_LIMITS, type Fala, positionFromFen, tryUci } from '@pawnly/core'
 import { describe, expect, it } from 'vitest'
-import { chaveDaFala } from '../scripts/voz'
+import { chaveDaFala, VOZES, vozDaChave } from '../scripts/voz'
 import { loadContent } from './load'
 
 const content = loadContent()
@@ -24,9 +24,22 @@ describe('aulas animadas', () => {
     for (const { onde, passo } of passos) {
       if (!passo.aula) continue
       for (const fala of falasDe(passo.aula)) {
-        expect(fala.voz, onde).toBe(chaveDaFala(fala.texto))
+        expect(fala.voz, onde).toBe(chaveDaFala(fala.texto, vozDaChave(fala.voz, fala.texto)))
         expect(fala.texto.length, onde).toBeLessThanOrEqual(AULA_LIMITS.texto)
         for (const cena of fala.cenas) expect(fala.texto, `${onde}: ${cena.em}`).toContain(cena.em)
+      }
+    }
+  })
+
+  it('AB-39 o Pip fala a vez, a dica, o acerto e o porquê; a explicação é da voz das aulas', () => {
+    expect(VOZES.pip.id).not.toBe(VOZES.aulas.id)
+    for (const { onde, passo } of passos) {
+      const aula = passo.aula
+      if (!aula) continue
+      for (const fala of aula.explica) expect(fala.voz, onde).toBe(chaveDaFala(fala.texto, VOZES.aulas))
+      for (const fala of [aula.vez, aula.dica, aula.acerto, ...(aula.porque ? [aula.porque] : [])]) {
+        expect(fala.voz, onde).toBe(chaveDaFala(fala.texto, VOZES.pip))
+        expect(vozDaChave(fala.voz, fala.texto), onde).toBe(VOZES.pip)
       }
     }
   })

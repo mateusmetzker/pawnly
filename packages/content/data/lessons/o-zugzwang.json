@@ -31,7 +31,7 @@
         ],
         "vez": {
           "texto": "Leve o rei a c5 e deixe as Pretas obrigadas a jogar.",
-          "voz": "125495f6eaf5",
+          "voz": "5daed4752d87",
           "cenas": [
             {
               "em": "rei",
@@ -42,7 +42,7 @@
         },
         "dica": {
           "texto": "Seu rei deve atacar o peão preto sem largar o seu.",
-          "voz": "2342b61040d8",
+          "voz": "e1204a2f914c",
           "cenas": [
             {
               "em": "Seu",
@@ -54,7 +54,7 @@
         },
         "acerto": {
           "texto": "Zugzwang! O rei preto tem que abandonar o peão.",
-          "voz": "0628b3ce1d74",
+          "voz": "ba8ba07e4656",
           "cenas": [
             {
               "em": "Zugzwang",
@@ -64,7 +64,7 @@
         },
         "porque": {
           "texto": "Porque o rei preto vai ter que andar, e qualquer lance larga a defesa do peão dele.",
-          "voz": "9f67cd2fd861",
+          "voz": "e894e0e4c544",
           "cenas": [
             {
               "em": "Porque",
@@ -118,7 +118,7 @@
         ],
         "vez": {
           "texto": "Capture com o rei.",
-          "voz": "34182f8c62e9",
+          "voz": "5173e1ab6405",
           "cenas": [
             {
               "em": "rei",
@@ -129,7 +129,7 @@
         },
         "dica": {
           "texto": "O peão preto está ao lado do seu rei.",
-          "voz": "91baa85ee353",
+          "voz": "c9c121eba125",
           "cenas": [
             {
               "em": "O",
@@ -141,7 +141,7 @@
         },
         "acerto": {
           "texto": "Peão ganho, e com ele o final.",
-          "voz": "9801889c6a91",
+          "voz": "25223cd7d862",
           "cenas": [
             {
               "em": "Peão",
@@ -151,7 +151,7 @@
         },
         "porque": {
           "texto": "Porque as Pretas são obrigadas a mover o rei para longe do peão. É o zugzwang.",
-          "voz": "d743775c46d8",
+          "voz": "4e33a142ada3",
           "cenas": [
             {
               "em": "Porque",
@@ -189,7 +189,7 @@
         ],
         "vez": {
           "texto": "Ponha a torre em a6: qualquer resposta delas perde.",
-          "voz": "a0d2c24e7012",
+          "voz": "047fc1a010dc",
           "cenas": [
             {
               "em": "torre",
@@ -200,7 +200,7 @@
         },
         "dica": {
           "texto": "Não dê xeque ainda. Ofereça a torre ao peão de b7.",
-          "voz": "fd4debc513b7",
+          "voz": "9a12e89c6db6",
           "cenas": [
             {
               "em": "Não",
@@ -212,7 +212,7 @@
         },
         "acerto": {
           "texto": "Brilhante! Agora qualquer lance preto leva mate.",
-          "voz": "2308b46454c4",
+          "voz": "9a6c052fc762",
           "cenas": [
             {
               "em": "Brilhante",
@@ -222,7 +222,7 @@
         },
         "porque": {
           "texto": "Porque é um lance de espera: se o peão capturar, o seu peão avança e dá mate.",
-          "voz": "ddf71a6ac0b6",
+          "voz": "ba21fbfea50c",
           "cenas": [
             {
               "em": "Porque",
@@ -272,7 +272,7 @@
         ],
         "vez": {
           "texto": "Avance o seu peão.",
-          "voz": "b8d3ca1e5d75",
+          "voz": "4fb3b5d39fba",
           "cenas": [
             {
               "em": "peão",
@@ -283,7 +283,7 @@
         },
         "dica": {
           "texto": "O peão de b6 anda uma casa com xeque.",
-          "voz": "62f07aeb0d46",
+          "voz": "c4e7de139995",
           "cenas": [
             {
               "em": "O",
@@ -295,7 +295,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate com um simples peão!",
-          "voz": "085db3abff23",
+          "voz": "e5d32053c418",
           "cenas": [
             {
               "em": "Xeque",
@@ -305,7 +305,7 @@
         },
         "porque": {
           "texto": "Porque o peão dá xeque e o rei preto não tem para onde ir.",
-          "voz": "dbc2f2b00f28",
+          "voz": "e63d75546c68",
           "cenas": [
             {
               "em": "Porque",

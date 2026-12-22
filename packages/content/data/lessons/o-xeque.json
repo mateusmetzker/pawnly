@@ -38,7 +38,7 @@
         ],
         "vez": {
           "texto": "Leve a torre de a1 para a8 e dê xeque.",
-          "voz": "427b986bbb48",
+          "voz": "bca7358aa986",
           "cenas": [
             {
               "em": "torre",
@@ -49,7 +49,7 @@
         },
         "dica": {
           "texto": "Suba a torre até a8. Dali ela ataca o rei pela fileira.",
-          "voz": "42a00699dc05",
+          "voz": "6d078a7bf77e",
           "cenas": [
             {
               "em": "Suba",
@@ -61,7 +61,7 @@
         },
         "acerto": {
           "texto": "Xeque! O rei preto é obrigado a responder.",
-          "voz": "c5afecd961d2",
+          "voz": "4b5887fd7acb",
           "cenas": [
             {
               "em": "Xeque",
@@ -71,7 +71,7 @@
         },
         "porque": {
           "texto": "Porque xeque é atacar o rei. A torre faz isso de longe, pela fileira.",
-          "voz": "a8a64b6f7b0d",
+          "voz": "10cc05b3706f",
           "cenas": [
             {
               "em": "Porque",
@@ -115,12 +115,12 @@
         ],
         "vez": {
           "texto": "A primeira saída é andar para uma casa que nenhuma peça adversária ataca: saia da coluna e.",
-          "voz": "51d88009cfdd",
+          "voz": "f93f80be241f",
           "cenas": []
         },
         "dica": {
           "texto": "O rei precisa sair da coluna e. As casas d1 e f1 estão livres.",
-          "voz": "2d0b4e47079f",
+          "voz": "5088b63706cd",
           "cenas": [
             {
               "em": "O",
@@ -132,7 +132,7 @@
         },
         "acerto": {
           "texto": "Isso! Fugir para uma casa segura resolve o xeque.",
-          "voz": "6a40ec642d9b",
+          "voz": "9f751a7f735c",
           "cenas": [
             {
               "em": "Isso",
@@ -142,7 +142,7 @@
         },
         "porque": {
           "texto": "Porque a primeira saída do xeque é tirar o rei da linha atacada.",
-          "voz": "fe5be3250346",
+          "voz": "22b3a890f590",
           "cenas": [
             {
               "em": "Porque",
@@ -201,7 +201,7 @@
         ],
         "vez": {
           "texto": "Ponha o bispo em e2.",
-          "voz": "10799a151c86",
+          "voz": "5496ab79413a",
           "cenas": [
             {
               "em": "bispo",
@@ -212,7 +212,7 @@
         },
         "dica": {
           "texto": "O bispo de f1 chega a e2 com um passo na diagonal e tapa a coluna.",
-          "voz": "b30684745922",
+          "voz": "7180cf5382fc",
           "cenas": [
             {
               "em": "O",
@@ -224,7 +224,7 @@
         },
         "acerto": {
           "texto": "Bloqueado! O bispo ficou entre o rei e a torre.",
-          "voz": "4a2a55a6152f",
+          "voz": "3be6cf1838b8",
           "cenas": [
             {
               "em": "Bloqueado",
@@ -234,7 +234,7 @@
         },
         "porque": {
           "texto": "Porque a segunda saída é tapar: o bispo entra entre a torre e o rei.",
-          "voz": "812d663140db",
+          "voz": "1c13a8df8888",
           "cenas": [
             {
               "em": "Porque",
@@ -278,7 +278,7 @@
         ],
         "vez": {
           "texto": "Capture o cavalo em f3 com um peão.",
-          "voz": "63d5a342f190",
+          "voz": "082af7a61ce5",
           "cenas": [
             {
               "em": "peão",
@@ -289,7 +289,7 @@
         },
         "dica": {
           "texto": "Dois peões alcançam f3 na diagonal: o de g2 e o de e2.",
-          "voz": "65681490bc3f",
+          "voz": "252e40d2f0ee",
           "cenas": [
             {
               "em": "Dois",
@@ -301,7 +301,7 @@
         },
         "acerto": {
           "texto": "Capturado! Tomar quem dá o xeque costuma ser a melhor saída.",
-          "voz": "ee8ec8d5684e",
+          "voz": "e30b863354cb",
           "cenas": [
             {
               "em": "Capturado",
@@ -311,7 +311,7 @@
         },
         "porque": {
           "texto": "Porque a terceira saída é capturar quem dá o xeque. Aqui o peão dá conta.",
-          "voz": "e486dd57bbee",
+          "voz": "c11517f47ce0",
           "cenas": [
             {
               "em": "Porque",
@@ -358,7 +358,7 @@
         ],
         "vez": {
           "texto": "Leve o bispo de f1 para c4 e ataque o rei preto pela diagonal.",
-          "voz": "dac71fefb68d",
+          "voz": "ec9aea713715",
           "cenas": [
             {
               "em": "bispo",
@@ -369,7 +369,7 @@
         },
         "dica": {
           "texto": "De c4 a diagonal segue por d5, e6 e f7 até o rei em g8.",
-          "voz": "1daf8089aa13",
+          "voz": "679fa691d289",
           "cenas": [
             {
               "em": "De",
@@ -381,7 +381,7 @@
         },
         "acerto": {
           "texto": "Xeque de bispo! Cada peça ataca do seu jeito.",
-          "voz": "ecbc2aca4d2d",
+          "voz": "127d2e435ffb",
           "cenas": [
             {
               "em": "Xeque",
@@ -391,7 +391,7 @@
         },
         "porque": {
           "texto": "Porque o bispo dá xeque de longe pela diagonal aberta.",
-          "voz": "5a9bf0ed5d1c",
+          "voz": "2314f77a3da3",
           "cenas": [
             {
               "em": "Porque",
@@ -440,12 +440,12 @@
         ],
         "vez": {
           "texto": "Fugir não dá e bloquear também não: capture a dama.",
-          "voz": "30babe9148e6",
+          "voz": "4daac092c3eb",
           "cenas": []
         },
         "dica": {
           "texto": "A torre de a1 e a dama estão na mesma fileira. Capture em d1.",
-          "voz": "844fef8d73f9",
+          "voz": "967d6a7ba681",
           "cenas": [
             {
               "em": "A",
@@ -457,7 +457,7 @@
         },
         "acerto": {
           "texto": "Que troca! O xeque custou a dama às Pretas.",
-          "voz": "8404f2d9f3a5",
+          "voz": "95b835a241b3",
           "cenas": [
             {
               "em": "Que",
@@ -467,7 +467,7 @@
         },
         "porque": {
           "texto": "Porque a torre captura a atacante e o xeque acaba.",
-          "voz": "1ad43a39cd3f",
+          "voz": "aed142b93a07",
           "cenas": [
             {
               "em": "Porque",

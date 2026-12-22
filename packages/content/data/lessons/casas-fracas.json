@@ -36,7 +36,7 @@
         ],
         "vez": {
           "texto": "Instale o cavalo em d5.",
-          "voz": "d17fafac58d7",
+          "voz": "e6824bdacd10",
           "cenas": [
             {
               "em": "cavalo",
@@ -47,7 +47,7 @@
         },
         "dica": {
           "texto": "Olhe a casa à frente do peão atrasado das Pretas.",
-          "voz": "6988ee0d69fb",
+          "voz": "353c6a56d534",
           "cenas": [
             {
               "em": "Olhe",
@@ -59,7 +59,7 @@
         },
         "acerto": {
           "texto": "Um cavalo assim vale muito, e nenhum peão o expulsa.",
-          "voz": "7b8505faff6d",
+          "voz": "b4524e732dfa",
           "cenas": [
             {
               "em": "Um",
@@ -69,7 +69,7 @@
         },
         "porque": {
           "texto": "Porque nenhum peão preto consegue mais expulsar uma peça de d5. É um posto para o cavalo.",
-          "voz": "313e69888a9f",
+          "voz": "379e442a19ba",
           "cenas": [
             {
               "em": "Porque",
@@ -135,7 +135,7 @@
         ],
         "vez": {
           "texto": "Entre com o cavalo.",
-          "voz": "7ab0f54ed6c1",
+          "voz": "2f78c0ebe16f",
           "cenas": [
             {
               "em": "cavalo",
@@ -146,7 +146,7 @@
         },
         "dica": {
           "texto": "Procure o salto que dá xeque e ataca a torre de d7.",
-          "voz": "6be1ae01feca",
+          "voz": "e7cebb236287",
           "cenas": [
             {
               "em": "Procure",
@@ -158,7 +158,7 @@
         },
         "acerto": {
           "texto": "Garfo saído de uma casa fraca!",
-          "voz": "11e203914f6a",
+          "voz": "c41ec4ee02a8",
           "cenas": [
             {
               "em": "Garfo",
@@ -168,7 +168,7 @@
         },
         "porque": {
           "texto": "Porque em f6 o cavalo dá xeque e ataca a torre ao mesmo tempo, apoiado numa casa fraca.",
-          "voz": "507e94787445",
+          "voz": "261fec9a38c7",
           "cenas": [
             {
               "em": "Porque",
@@ -217,7 +217,7 @@
         ],
         "vez": {
           "texto": "Aproxime a dama.",
-          "voz": "152a2b06718c",
+          "voz": "d2c6cd1f4981",
           "cenas": [
             {
               "em": "dama",
@@ -228,7 +228,7 @@
         },
         "dica": {
           "texto": "Leve a dama a h6 e ameace entrar em g7.",
-          "voz": "cf73e45012ca",
+          "voz": "3719b3964054",
           "cenas": [
             {
               "em": "Leve",
@@ -240,7 +240,7 @@
         },
         "acerto": {
           "texto": "Não há como defender g7!",
-          "voz": "f317f062a4ce",
+          "voz": "db2bf81b3f5c",
           "cenas": [
             {
               "em": "Não",
@@ -250,7 +250,7 @@
         },
         "porque": {
           "texto": "Porque o bispo controla g7. Com a dama em h6, o mate fica na porta.",
-          "voz": "89cc6005d2ec",
+          "voz": "b10b5dd46319",
           "cenas": [
             {
               "em": "Porque",
@@ -290,12 +290,12 @@
         ],
         "vez": {
           "texto": "Dê o mate.",
-          "voz": "1234c6267ae1",
+          "voz": "dec26afd89e3",
           "cenas": []
         },
         "dica": {
           "texto": "A dama vai à casa apoiada pelo bispo.",
-          "voz": "0c1bb0a152ce",
+          "voz": "2681bf2d662e",
           "cenas": [
             {
               "em": "A",
@@ -307,7 +307,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate na casa fraca!",
-          "voz": "3b992764b04f",
+          "voz": "4e3064b852a6",
           "cenas": [
             {
               "em": "Xeque",
@@ -317,7 +317,7 @@
         },
         "porque": {
           "texto": "Porque g7 está fraca e o bispo a defende para você. A dama entra e é mate.",
-          "voz": "21b240b56862",
+          "voz": "5770456b4207",
           "cenas": [
             {
               "em": "Porque",

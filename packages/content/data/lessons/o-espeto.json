@@ -26,7 +26,7 @@
         ],
         "vez": {
           "texto": "Dê xeque na fila 4 e ganhe a torre que está atrás do rei.",
-          "voz": "e19dca1905f2",
+          "voz": "ce6b5f9925af",
           "cenas": [
             {
               "em": "torre",
@@ -37,7 +37,7 @@
         },
         "dica": {
           "texto": "Rei e torre pretos estão na mesma fila. Sua torre entra nessa fila por a4.",
-          "voz": "d11c4b55d618",
+          "voz": "83296716c1bd",
           "cenas": [
             {
               "em": "Rei",
@@ -49,7 +49,7 @@
         },
         "acerto": {
           "texto": "Espeto! O rei sai do xeque e a torre de h4 fica sem proteção.",
-          "voz": "8a6f50596d80",
+          "voz": "a96e41e6f922",
           "cenas": [
             {
               "em": "Espeto",
@@ -59,7 +59,7 @@
         },
         "porque": {
           "texto": "Porque o rei está na frente da torre. Ele é obrigado a sair, e a torre atrás cai.",
-          "voz": "fc5dbcac5dac",
+          "voz": "0832ade9cf62",
           "cenas": [
             {
               "em": "Porque",
@@ -127,12 +127,12 @@
         ],
         "vez": {
           "texto": "Quando o rei sair, a dama fica na mira.",
-          "voz": "7205b113906c",
+          "voz": "b898ab257b1f",
           "cenas": []
         },
         "dica": {
           "texto": "Rei em d4 e dama em g7 estão na grande diagonal. O bispo entra nela pela casa b2.",
-          "voz": "118ee4889e15",
+          "voz": "2a4210182230",
           "cenas": [
             {
               "em": "Rei",
@@ -144,7 +144,7 @@
         },
         "acerto": {
           "texto": "Que espeto! O rei sai da diagonal e o bispo captura a dama.",
-          "voz": "5fbec41e4e69",
+          "voz": "0ac6adeffb02",
           "cenas": [
             {
               "em": "Que",
@@ -154,7 +154,7 @@
         },
         "porque": {
           "texto": "Porque rei e dama estão na mesma diagonal. O rei sai e a dama fica para o bispo.",
-          "voz": "0288371d51c6",
+          "voz": "9a5a4b884594",
           "cenas": [
             {
               "em": "Porque",
@@ -192,12 +192,12 @@
         ],
         "vez": {
           "texto": "O rei preto e a torre estão na mesma diagonal: dê o xeque de uma casa segura e ganhe a torre.",
-          "voz": "e6d93383bed7",
+          "voz": "21360cbaa20b",
           "cenas": []
         },
         "dica": {
           "texto": "A diagonal passa por d4, f6 e h8. Sua dama chega a d4 subindo pela coluna d.",
-          "voz": "197b811cf7b6",
+          "voz": "447e874eb62d",
           "cenas": [
             {
               "em": "A",
@@ -209,7 +209,7 @@
         },
         "acerto": {
           "texto": "Xeque e espeto! O rei se afasta e a torre de h8 é sua.",
-          "voz": "9f5d080005c4",
+          "voz": "06d0364da1c1",
           "cenas": [
             {
               "em": "Xeque",
@@ -219,7 +219,7 @@
         },
         "porque": {
           "texto": "Porque o xeque atravessa o rei e mira a torre no canto. É o espeto.",
-          "voz": "a8990767495d",
+          "voz": "06def787f381",
           "cenas": [
             {
               "em": "Porque",
@@ -281,7 +281,7 @@
         ],
         "vez": {
           "texto": "Ataque a dama com o bispo, em b2.",
-          "voz": "77aa670cdcce",
+          "voz": "617634efec72",
           "cenas": [
             {
               "em": "bispo",
@@ -292,7 +292,7 @@
         },
         "dica": {
           "texto": "A grande diagonal vai de a1 a h8 e passa pela dama em e5. O bispo entra nela por b2, protegido pelo rei.",
-          "voz": "99c3b923d338",
+          "voz": "6602fcc607d6",
           "cenas": [
             {
               "em": "A",
@@ -304,7 +304,7 @@
         },
         "acerto": {
           "texto": "Boa! A dama precisa sair da diagonal, e a torre do canto fica para o bispo.",
-          "voz": "4c83114603be",
+          "voz": "5b43a12621ec",
           "cenas": [
             {
               "em": "Boa",
@@ -314,7 +314,7 @@
         },
         "porque": {
           "texto": "Porque a dama está no meio da diagonal com a torre atrás. Quando ela sair, a torre cai.",
-          "voz": "5a2bbb93572e",
+          "voz": "7c228cc24c25",
           "cenas": [
             {
               "em": "Porque",
@@ -368,7 +368,7 @@
         ],
         "vez": {
           "texto": "Jogue a torre para h8: se as Pretas capturarem o peão, rei e torre ficam na mesma fila.",
-          "voz": "e662acef9f2d",
+          "voz": "741f1330332f",
           "cenas": [
             {
               "em": "torre",
@@ -379,7 +379,7 @@
         },
         "dica": {
           "texto": "Saia com a torre para o canto h8. O peão fica livre para promover e você arma o truque.",
-          "voz": "c23a3e6e5819",
+          "voz": "fbad792197cc",
           "cenas": [
             {
               "em": "Saia",
@@ -391,7 +391,7 @@
         },
         "acerto": {
           "texto": "Isso! Agora o peão ameaça virar dama, e capturá-lo custa caro.",
-          "voz": "bca287acac89",
+          "voz": "362386213b4b",
           "cenas": [
             {
               "em": "Isso",
@@ -401,7 +401,7 @@
         },
         "porque": {
           "texto": "Porque o peão ameaça virar dama. Se a torre preta der xeque, o seu rei se aproxima dela.",
-          "voz": "1a02888795a0",
+          "voz": "e3cd76e02505",
           "cenas": [
             {
               "em": "Porque",
@@ -444,7 +444,7 @@
         ],
         "vez": {
           "texto": "Dê xeque com a torre nessa fila e ganhe a torre de a7.",
-          "voz": "977a240fbbf8",
+          "voz": "b9f467e0f4c0",
           "cenas": [
             {
               "em": "torre",
@@ -455,7 +455,7 @@
         },
         "dica": {
           "texto": "Rei em f7 e torre em a7 estão na mesma fila. Sua torre desce uma casa, até h7.",
-          "voz": "8150d727bfbd",
+          "voz": "d31ae512a16e",
           "cenas": [
             {
               "em": "Rei",
@@ -467,7 +467,7 @@
         },
         "acerto": {
           "texto": "Espeto perfeito! O rei sai do xeque e você captura a torre.",
-          "voz": "c05cc3074c4b",
+          "voz": "3dcee1dc6e79",
           "cenas": [
             {
               "em": "Espeto",
@@ -477,7 +477,7 @@
         },
         "porque": {
           "texto": "Porque o rei e a torre estão na mesma fileira: se ela capturar o peão, o xeque a espeta.",
-          "voz": "d147f7a76059",
+          "voz": "e95ba13e108e",
           "cenas": [
             {
               "em": "Porque",

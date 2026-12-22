@@ -59,7 +59,7 @@
         ],
         "vez": {
           "texto": "Salte com o cavalo para f6.",
-          "voz": "ba91cf1eb62e",
+          "voz": "39e5c4d715ca",
           "cenas": [
             {
               "em": "cavalo",
@@ -70,7 +70,7 @@
         },
         "dica": {
           "texto": "O cavalo sai da coluna e, onde está a torre, e precisa dar xeque também. Olhe a casa f6.",
-          "voz": "fdbdc46ca633",
+          "voz": "acdb5ad6a062",
           "cenas": [
             {
               "em": "O",
@@ -82,7 +82,7 @@
         },
         "acerto": {
           "texto": "Xeque duplo! Capturar o cavalo não resolve o xeque da torre: só o rei pode andar.",
-          "voz": "84933899ee81",
+          "voz": "7bd36f763cf7",
           "cenas": [
             {
               "em": "Xeque",
@@ -92,7 +92,7 @@
         },
         "porque": {
           "texto": "Porque duas peças dão xeque juntas. Não dá para capturar nem tapar: só mover o rei.",
-          "voz": "2da6c09bcf7f",
+          "voz": "99fee5060b04",
           "cenas": [
             {
               "em": "Porque",
@@ -141,7 +141,7 @@
         ],
         "vez": {
           "texto": "Agora o cavalo protege a casa e8: entre com a torre e dê o mate.",
-          "voz": "ca723a92bc1a",
+          "voz": "90dd28d48dcb",
           "cenas": [
             {
               "em": "torre",
@@ -152,7 +152,7 @@
         },
         "dica": {
           "texto": "A torre sobe a coluna e até a última fila. O cavalo de f6 protege essa casa.",
-          "voz": "faf651d82464",
+          "voz": "8c3f3eba992d",
           "cenas": [
             {
               "em": "A",
@@ -164,7 +164,7 @@
         },
         "acerto": {
           "texto": "Mate! O xeque duplo tirou o rei do lugar e a torre fechou a porta.",
-          "voz": "2880e90b1d16",
+          "voz": "d5193af8700c",
           "cenas": [
             {
               "em": "Mate",
@@ -174,7 +174,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo protege e8 e o rei preto não tem saída. Mate.",
-          "voz": "65b0505a32cc",
+          "voz": "e7bcf93df4cf",
           "cenas": [
             {
               "em": "Porque",
@@ -235,12 +235,12 @@
         ],
         "vez": {
           "texto": "Dê o mate em f7.",
-          "voz": "cb56c9643442",
+          "voz": "c2a08e0cc2bb",
           "cenas": []
         },
         "dica": {
           "texto": "O cavalo sai da diagonal do bispo e dá xeque no rei em h8. Uma casa faz isso: f7.",
-          "voz": "98caef668c9b",
+          "voz": "c59947e208e4",
           "cenas": [
             {
               "em": "O",
@@ -252,7 +252,7 @@
         },
         "acerto": {
           "texto": "Mate! Contra dois xeques só o rei pode responder, e ele está preso.",
-          "voz": "8deaabfcc301",
+          "voz": "d3bcb28f89d7",
           "cenas": [
             {
               "em": "Mate",
@@ -262,7 +262,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo e o bispo dão xeque ao mesmo tempo, e o rei sufocado não escapa.",
-          "voz": "870accb58a65",
+          "voz": "2ca32d28db7b",
           "cenas": [
             {
               "em": "Porque",
@@ -320,7 +320,7 @@
         ],
         "vez": {
           "texto": "Falta trazer o rei preto para essa coluna: entregue a dama em d8.",
-          "voz": "e2109555c863",
+          "voz": "14cd223a30b3",
           "cenas": [
             {
               "em": "dama",
@@ -331,7 +331,7 @@
         },
         "dica": {
           "texto": "Parece loucura, mas confie: a dama vai a d8 com xeque e o rei é obrigado a capturá-la.",
-          "voz": "94a0ea4b1066",
+          "voz": "782b77bb3f56",
           "cenas": [
             {
               "em": "Parece",
@@ -343,7 +343,7 @@
         },
         "acerto": {
           "texto": "Que sacrifício! O rei foi atraído para a coluna da torre.",
-          "voz": "e2cd00b36b31",
+          "voz": "7a1f3d789b09",
           "cenas": [
             {
               "em": "Que",
@@ -353,7 +353,7 @@
         },
         "porque": {
           "texto": "Porque a dama atrai o rei para d8, onde o xeque duplo vai acertar.",
-          "voz": "139dc14d4e93",
+          "voz": "7108873e1906",
           "cenas": [
             {
               "em": "Porque",
@@ -407,7 +407,7 @@
         ],
         "vez": {
           "texto": "Leve o bispo a g5.",
-          "voz": "2fc3d5259c49",
+          "voz": "e14c1d897c7f",
           "cenas": [
             {
               "em": "bispo",
@@ -418,7 +418,7 @@
         },
         "dica": {
           "texto": "O bispo de d2 precisa dar xeque ao sair. A diagonal que chega ao rei em d8 passa por g5.",
-          "voz": "68772f1bea43",
+          "voz": "ff34433cebc7",
           "cenas": [
             {
               "em": "O",
@@ -430,7 +430,7 @@
         },
         "acerto": {
           "texto": "Xeque duplo! O rei só tem duas casas, e nas duas ele leva mate.",
-          "voz": "7a247b8cb700",
+          "voz": "3f14f985ed4b",
           "cenas": [
             {
               "em": "Xeque",
@@ -440,7 +440,7 @@
         },
         "porque": {
           "texto": "Porque o bispo sai e abre a torre: são dois xeques de uma vez.",
-          "voz": "1800680bd04a",
+          "voz": "622920e0d5a0",
           "cenas": [
             {
               "em": "Porque",
@@ -513,7 +513,7 @@
         ],
         "vez": {
           "texto": "Entre com a torre em d8 e dê o mate.",
-          "voz": "4ca6e7c4116f",
+          "voz": "f22b28046a17",
           "cenas": [
             {
               "em": "torre",
@@ -524,7 +524,7 @@
         },
         "dica": {
           "texto": "A torre sobe a coluna d inteira, até a última fila, com o bispo dando apoio.",
-          "voz": "99d7498a66b8",
+          "voz": "636ec2cf65fd",
           "cenas": [
             {
               "em": "A",
@@ -536,7 +536,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! Dama entregue, xeque duplo e mate: uma combinação completa.",
-          "voz": "87e5c251a3f3",
+          "voz": "e50615ca1856",
           "cenas": [
             {
               "em": "Xeque",
@@ -546,7 +546,7 @@
         },
         "porque": {
           "texto": "Porque o bispo apoia a torre na última fileira. É mate.",
-          "voz": "6e21d2776c04",
+          "voz": "9fd9278f4c2a",
           "cenas": [
             {
               "em": "Porque",
@@ -609,7 +609,7 @@
         ],
         "vez": {
           "texto": "Dê o mate com o bispo em d8.",
-          "voz": "509266e5db26",
+          "voz": "7a190e98b522",
           "cenas": [
             {
               "em": "bispo",
@@ -620,7 +620,7 @@
         },
         "dica": {
           "texto": "O bispo volta para a coluna d, na última fila, protegido pela torre de d1.",
-          "voz": "12ef444d6a1f",
+          "voz": "b6d180966583",
           "cenas": [
             {
               "em": "O",
@@ -632,7 +632,7 @@
         },
         "acerto": {
           "texto": "Mate! Foi assim que Réti venceu Tartakower em apenas 11 lances.",
-          "voz": "c0892e779ac1",
+          "voz": "4394b78f2010",
           "cenas": [
             {
               "em": "Mate",
@@ -642,7 +642,7 @@
         },
         "porque": {
           "texto": "Porque o bispo captura, e a torre continua dando apoio na coluna. Mate.",
-          "voz": "cd7927972069",
+          "voz": "316c0ce2a3c5",
           "cenas": [
             {
               "em": "Porque",

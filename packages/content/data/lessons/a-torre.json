@@ -36,7 +36,7 @@
         ],
         "vez": {
           "texto": "Leve a torre de a1 até a8, no fim da coluna.",
-          "voz": "ab72b779974f",
+          "voz": "2a30d14cd985",
           "cenas": [
             {
               "em": "torre",
@@ -47,7 +47,7 @@
         },
         "dica": {
           "texto": "Suba com a torre pela coluna a até a última casa, a8.",
-          "voz": "7dbf953e1919",
+          "voz": "db01a5864050",
           "cenas": [
             {
               "em": "Suba",
@@ -59,7 +59,7 @@
         },
         "acerto": {
           "texto": "Isso! A torre atravessa o tabuleiro num lance só.",
-          "voz": "1bf78e0a2240",
+          "voz": "b2d6a8bcca33",
           "cenas": [
             {
               "em": "Isso",
@@ -69,7 +69,7 @@
         },
         "porque": {
           "texto": "Porque a torre anda em linha reta, e a coluna a está livre até o fim.",
-          "voz": "85f679d424b1",
+          "voz": "bd4e7efa5f94",
           "cenas": [
             {
               "em": "Porque",
@@ -112,7 +112,7 @@
         ],
         "vez": {
           "texto": "Leve a torre de a4 até h4, do outro lado do tabuleiro.",
-          "voz": "a61449556c15",
+          "voz": "ec183dacd1ad",
           "cenas": [
             {
               "em": "torre",
@@ -123,7 +123,7 @@
         },
         "dica": {
           "texto": "A torre anda para o lado quantas casas quiser: de a4 até h4.",
-          "voz": "145c8933a651",
+          "voz": "b3227702e1cc",
           "cenas": [
             {
               "em": "A",
@@ -135,7 +135,7 @@
         },
         "acerto": {
           "texto": "Boa! Coluna ou fileira, a torre vai longe.",
-          "voz": "70001e78db44",
+          "voz": "0dc1c91c0a76",
           "cenas": [
             {
               "em": "Boa",
@@ -145,7 +145,7 @@
         },
         "porque": {
           "texto": "Porque a torre também anda de lado, pela fileira, quantas casas quiser.",
-          "voz": "a66d6d8573b3",
+          "voz": "ec9fb7405c99",
           "cenas": [
             {
               "em": "Porque",
@@ -188,12 +188,12 @@
         ],
         "vez": {
           "texto": "Capture o peão preto em h4.",
-          "voz": "dc31d5e4a6eb",
+          "voz": "574bc7dcdd38",
           "cenas": []
         },
         "dica": {
           "texto": "O peão está na mesma fileira da torre. Vá de a4 até h4.",
-          "voz": "d230ed3d3a9a",
+          "voz": "980fe07533fb",
           "cenas": [
             {
               "em": "O",
@@ -205,7 +205,7 @@
         },
         "acerto": {
           "texto": "Capturou! A torre para na casa da peça que toma.",
-          "voz": "6235e1e3c4be",
+          "voz": "f7d10fc6d927",
           "cenas": [
             {
               "em": "Capturou",
@@ -215,7 +215,7 @@
         },
         "porque": {
           "texto": "Porque o peão está sozinho na mesma fileira. A torre captura parando na casa dele.",
-          "voz": "a37305041f6e",
+          "voz": "7d85789c7c46",
           "cenas": [
             {
               "em": "Porque",
@@ -258,7 +258,7 @@
         ],
         "vez": {
           "texto": "O peão em a3 fecha a coluna, então a saída é pela fileira: leve a torre de a1 para d1.",
-          "voz": "b1727153e33d",
+          "voz": "1fb2ec1a1cad",
           "cenas": [
             {
               "em": "torre",
@@ -269,7 +269,7 @@
         },
         "dica": {
           "texto": "Para cima o caminho está fechado. Ande de lado, de a1 para d1.",
-          "voz": "fc165919653c",
+          "voz": "98438f43d22f",
           "cenas": [
             {
               "em": "Para",
@@ -281,7 +281,7 @@
         },
         "acerto": {
           "texto": "Isso! Com a coluna fechada, a torre sai pela fileira.",
-          "voz": "63611ebf13d1",
+          "voz": "ef6d954704db",
           "cenas": [
             {
               "em": "Isso",
@@ -291,7 +291,7 @@
         },
         "porque": {
           "texto": "Porque a torre não pula peças. Com o próprio peão na frente, o caminho é pela fileira.",
-          "voz": "827802d7d0fa",
+          "voz": "138d208d932d",
           "cenas": [
             {
               "em": "Porque",
@@ -336,7 +336,7 @@
         ],
         "vez": {
           "texto": "Leve a torre de d1 para d7.",
-          "voz": "77bb9f952d81",
+          "voz": "bb2da1d06405",
           "cenas": [
             {
               "em": "torre",
@@ -347,7 +347,7 @@
         },
         "dica": {
           "texto": "Suba pela coluna d até a fileira dos peões pretos e pare em d7.",
-          "voz": "c2c6821fb409",
+          "voz": "c1fed016550d",
           "cenas": [
             {
               "em": "Suba",
@@ -359,7 +359,7 @@
         },
         "acerto": {
           "texto": "Ótimo! Na sétima fileira a torre ataca dois peões de uma vez.",
-          "voz": "96c53c0a3077",
+          "voz": "6d70566df5c9",
           "cenas": [
             {
               "em": "Ótimo",
@@ -369,7 +369,7 @@
         },
         "porque": {
           "texto": "Porque a torre na sétima fileira ataca os peões pretos pelo lado, onde eles não se defendem.",
-          "voz": "56ed1fc0518e",
+          "voz": "0c6fdf0e945e",
           "cenas": [
             {
               "em": "Porque",

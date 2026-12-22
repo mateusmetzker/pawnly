@@ -31,7 +31,7 @@
         ],
         "vez": {
           "texto": "Avance o peão do meio e ofereça a troca.",
-          "voz": "8afebb85db52",
+          "voz": "00b328496f02",
           "cenas": [
             {
               "em": "peão",
@@ -42,7 +42,7 @@
         },
         "dica": {
           "texto": "Comece pelo peão de b5.",
-          "voz": "9afed92cf784",
+          "voz": "ae3790e8232e",
           "cenas": [
             {
               "em": "Comece",
@@ -54,7 +54,7 @@
         },
         "acerto": {
           "texto": "As Pretas precisam capturar.",
-          "voz": "bd3c5bf926fd",
+          "voz": "70688e06678d",
           "cenas": [
             {
               "em": "As",
@@ -64,7 +64,7 @@
         },
         "porque": {
           "texto": "Porque o peão do meio rompe a barreira: qualquer captura abre caminho para outro.",
-          "voz": "d1466c8f369d",
+          "voz": "e274ad47b539",
           "cenas": [
             {
               "em": "Porque",
@@ -108,7 +108,7 @@
         ],
         "vez": {
           "texto": "Avance o peão de c5 para desviar o de b7.",
-          "voz": "a3f99a50d6b1",
+          "voz": "06bbf7894429",
           "cenas": [
             {
               "em": "peão",
@@ -119,7 +119,7 @@
         },
         "dica": {
           "texto": "O peão de c5 anda uma casa.",
-          "voz": "356128c051de",
+          "voz": "28dad00bb97a",
           "cenas": [
             {
               "em": "O",
@@ -131,7 +131,7 @@
         },
         "acerto": {
           "texto": "Mais uma isca. A coluna a vai se abrir.",
-          "voz": "43cbdda06b58",
+          "voz": "9ad082178e33",
           "cenas": [
             {
               "em": "Mais",
@@ -141,7 +141,7 @@
         },
         "porque": {
           "texto": "Porque de novo, quem capturar tira um peão do caminho do vizinho.",
-          "voz": "c93e8f85c363",
+          "voz": "d8170d9e1362",
           "cenas": [
             {
               "em": "Porque",
@@ -188,12 +188,12 @@
         ],
         "vez": {
           "texto": "Avance.",
-          "voz": "85e7df27d2ce",
+          "voz": "25886ef219b8",
           "cenas": []
         },
         "dica": {
           "texto": "O peão de a5 segue em frente.",
-          "voz": "7509fc4dd9f8",
+          "voz": "77ca9ceb5402",
           "cenas": [
             {
               "em": "O",
@@ -205,7 +205,7 @@
         },
         "acerto": {
           "texto": "Peão passado! Nada de peão preto à frente dele.",
-          "voz": "6da6b5b16167",
+          "voz": "07672fd1d532",
           "cenas": [
             {
               "em": "Peão",
@@ -215,7 +215,7 @@
         },
         "porque": {
           "texto": "Porque agora esse peão não tem ninguém na frente. Ele virou passado.",
-          "voz": "216171e53cce",
+          "voz": "028f95837311",
           "cenas": [
             {
               "em": "Porque",
@@ -253,7 +253,7 @@
         ],
         "vez": {
           "texto": "Leve o peão até a sétima fila.",
-          "voz": "37e02ca5809d",
+          "voz": "c31acc7be1e0",
           "cenas": [
             {
               "em": "peão",
@@ -264,7 +264,7 @@
         },
         "dica": {
           "texto": "Uma casa de cada vez: o peão está em a6.",
-          "voz": "3a536bf9fa3d",
+          "voz": "c7845039a6a4",
           "cenas": [
             {
               "em": "Uma",
@@ -276,7 +276,7 @@
         },
         "acerto": {
           "texto": "Falta um passo para a coroação.",
-          "voz": "9eae99fef603",
+          "voz": "299c24f128cc",
           "cenas": [
             {
               "em": "Falta",
@@ -286,7 +286,7 @@
         },
         "porque": {
           "texto": "Porque peão passado corre. O rei preto está longe demais para pará-lo.",
-          "voz": "1026ce69f6f9",
+          "voz": "fbb91f75e4db",
           "cenas": [
             {
               "em": "Porque",
@@ -336,7 +336,7 @@
         ],
         "vez": {
           "texto": "Transforme o peão em dama.",
-          "voz": "66ea047c2d49",
+          "voz": "56ada54a564f",
           "cenas": [
             {
               "em": "peão",
@@ -347,7 +347,7 @@
         },
         "dica": {
           "texto": "Avance para a8 e escolha a dama.",
-          "voz": "20b7601a3126",
+          "voz": "5549200b77a7",
           "cenas": [
             {
               "em": "Avance",
@@ -359,7 +359,7 @@
         },
         "acerto": {
           "texto": "Dama nova! A ruptura venceu a partida.",
-          "voz": "46490752024f",
+          "voz": "c8b64356b02f",
           "cenas": [
             {
               "em": "Dama",
@@ -369,7 +369,7 @@
         },
         "porque": {
           "texto": "Porque na última fileira ele vira dama, e a partida se decide.",
-          "voz": "939da16c0434",
+          "voz": "f79ec9bdb481",
           "cenas": [
             {
               "em": "Porque",

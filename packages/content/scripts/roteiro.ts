@@ -5,7 +5,7 @@
  */
 import type { AulaPasso, Cena, Fala, LessonStep } from '@pawnly/core'
 import { Chess, type Square } from 'chess.js'
-import { chaveDaFala } from './voz'
+import { chaveDaFala, VOZES, type Voz } from './voz'
 
 const PECAS: Record<string, string> = {
   peão: 'p',
@@ -51,8 +51,8 @@ function lugarDoPip(jogo: Chess, ocupadas: string[]): string {
   return LUGARES.find(livre) ?? 'h4'
 }
 
-function fala(texto: string, cenas: Cena[]): Fala {
-  return { texto, voz: chaveDaFala(texto), cenas: cenas.slice(0, 12) }
+function fala(texto: string, cenas: Cena[], voz: Voz = VOZES.aulas): Fala {
+  return { texto, voz: chaveDaFala(texto, voz), cenas: cenas.slice(0, 12) }
 }
 
 export function roteiroDoPasso(passo: LessonStep, abreALicao: boolean): AulaPasso {
@@ -126,8 +126,12 @@ export function roteiroDoPasso(passo: LessonStep, abreALicao: boolean): AulaPass
 
   return {
     explica: [fala(explicacao, roteiro)],
-    vez: fala(pedido, doPedido),
-    dica: fala(passo.hint, [{ em: ancora(passo.hint, 0), casas: [de, para], seta: lance.slice(0, 4), aponta: para }]),
-    acerto: fala(passo.success, [{ em: ancora(passo.success, 0), humor: 'festa' }]),
+    vez: fala(pedido, doPedido, VOZES.pip),
+    dica: fala(
+      passo.hint,
+      [{ em: ancora(passo.hint, 0), casas: [de, para], seta: lance.slice(0, 4), aponta: para }],
+      VOZES.pip,
+    ),
+    acerto: fala(passo.success, [{ em: ancora(passo.success, 0), humor: 'festa' }], VOZES.pip),
   }
 }

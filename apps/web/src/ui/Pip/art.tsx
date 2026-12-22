@@ -1,6 +1,6 @@
 /**
- * Pip, o mascote do Pawnly (MIT): o peão de pelúcia, em camadas `webp` de `./img/`, geradas por
- * `scripts/pip/`. O app Flutter usa as mesmas imagens (MAS-12). As cores vêm gravadas nelas, na
+ * Pip, o mascote do Pawnly (MIT): o peão de pelúcia, em camadas `webp` de `./img/`, geradas
+ * no ElevenLabs e recortadas fora do repositório. O app Flutter usa as mesmas imagens (MAS-12). As cores vêm gravadas nelas, na
  * paleta do design system: o mesmo arquivo serve claro e noite.
  *
  * `pip-b` é o grupo que respira e `pip-e` os olhos que piscam.

@@ -43,7 +43,7 @@
         ],
         "vez": {
           "texto": "Leve a torre a a8.",
-          "voz": "6b042b4c19eb",
+          "voz": "252cced1ecf1",
           "cenas": [
             {
               "em": "torre",
@@ -54,7 +54,7 @@
         },
         "dica": {
           "texto": "Suba a torre até a última fileira. O rei preto não tem para onde ir.",
-          "voz": "fae4bcd536b1",
+          "voz": "2503b40937e5",
           "cenas": [
             {
               "em": "Suba",
@@ -66,7 +66,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! O rei ficou preso atrás dos próprios peões.",
-          "voz": "f352bc95a107",
+          "voz": "14adc910bd6c",
           "cenas": [
             {
               "em": "Xeque",
@@ -76,7 +76,7 @@
         },
         "porque": {
           "texto": "Porque é xeque, o rei não tem casa, ninguém captura nem bloqueia. Isso é mate.",
-          "voz": "3cefff03f4ae",
+          "voz": "993f882637c7",
           "cenas": [
             {
               "em": "Porque",
@@ -147,7 +147,7 @@
         ],
         "vez": {
           "texto": "Leve a dama a f8.",
-          "voz": "a9a02d9e0aaa",
+          "voz": "87dea6041562",
           "cenas": [
             {
               "em": "dama",
@@ -158,7 +158,7 @@
         },
         "dica": {
           "texto": "Suba a dama pela coluna f até a última fileira.",
-          "voz": "3dc8c007ed83",
+          "voz": "8de2b1091a7a",
           "cenas": [
             {
               "em": "Suba",
@@ -170,7 +170,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! Dama e rei trabalharam juntos.",
-          "voz": "82b2d558bb77",
+          "voz": "c982cec9bd73",
           "cenas": [
             {
               "em": "Xeque",
@@ -180,7 +180,7 @@
         },
         "porque": {
           "texto": "Porque o seu rei tira as casas da frente, e a dama fecha a fileira.",
-          "voz": "26e87750f100",
+          "voz": "25f876180f20",
           "cenas": [
             {
               "em": "Porque",
@@ -234,7 +234,7 @@
         ],
         "vez": {
           "texto": "Leve a torre de b1 para b8.",
-          "voz": "ac11ddec098d",
+          "voz": "8d5a3f407c8a",
           "cenas": [
             {
               "em": "torre",
@@ -245,7 +245,7 @@
         },
         "dica": {
           "texto": "A torre de a7 já prende o rei. Suba a outra até b8.",
-          "voz": "a0a20f854539",
+          "voz": "664b96e0dc8e",
           "cenas": [
             {
               "em": "A",
@@ -257,7 +257,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! Duas torres em fileiras vizinhas fazem a escadinha.",
-          "voz": "100d7133c981",
+          "voz": "54ed88c3e5c9",
           "cenas": [
             {
               "em": "Xeque",
@@ -267,7 +267,7 @@
         },
         "porque": {
           "texto": "Porque uma torre prende o rei na sétima e a outra dá o xeque na oitava.",
-          "voz": "ad36bdfd8191",
+          "voz": "c84bc984bbb8",
           "cenas": [
             {
               "em": "Porque",
@@ -331,12 +331,12 @@
         ],
         "vez": {
           "texto": "Capture o peão em h7.",
-          "voz": "6a9e21145434",
+          "voz": "0dbb21ba8927",
           "cenas": []
         },
         "dica": {
           "texto": "Suba a dama pela coluna h, de h5 até o peão em h7.",
-          "voz": "f7877b2e5c40",
+          "voz": "5e807c65faf3",
           "cenas": [
             {
               "em": "Suba",
@@ -348,7 +348,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! O bispo protegeu a dama lá de longe.",
-          "voz": "0e757026406f",
+          "voz": "5cc4f90decd6",
           "cenas": [
             {
               "em": "Xeque",
@@ -358,7 +358,7 @@
         },
         "porque": {
           "texto": "Porque o bispo protege h7, e o rei não pode capturar a dama.",
-          "voz": "57f2bd836418",
+          "voz": "588b7a162df6",
           "cenas": [
             {
               "em": "Porque",
@@ -417,7 +417,7 @@
         ],
         "vez": {
           "texto": "Capture em f7 com a dama.",
-          "voz": "bdec5b16a8ad",
+          "voz": "2b2196d9332e",
           "cenas": [
             {
               "em": "dama",
@@ -428,7 +428,7 @@
         },
         "dica": {
           "texto": "A dama vai de h5 a f7 pela diagonal, e o bispo de c4 a protege.",
-          "voz": "99a25e8332a4",
+          "voz": "48e0488b85f0",
           "cenas": [
             {
               "em": "A",
@@ -440,7 +440,7 @@
         },
         "acerto": {
           "texto": "Mate do pastor! Agora você conhece o truque e sabe se defender dele.",
-          "voz": "8ade6f6b3ddf",
+          "voz": "a37e9dbab989",
           "cenas": [
             {
               "em": "Mate",
@@ -450,7 +450,7 @@
         },
         "porque": {
           "texto": "Porque f7 só é defendida pelo rei, e o bispo apoia a dama. É o mate do pastor.",
-          "voz": "a3c9f7ddfa3f",
+          "voz": "85ed9495e7d9",
           "cenas": [
             {
               "em": "Porque",
@@ -488,7 +488,7 @@
         ],
         "vez": {
           "texto": "As Brancas abriram a diagonal do próprio rei em dois lances: leve a dama de d8 a h4 e dê mate.",
-          "voz": "1ea36705a9e7",
+          "voz": "88afe4b2a243",
           "cenas": [
             {
               "em": "dama",
@@ -499,7 +499,7 @@
         },
         "dica": {
           "texto": "A dama sai de d8 pela diagonal: e7, f6, g5 e h4.",
-          "voz": "1883da0e40cc",
+          "voz": "8180e692a497",
           "cenas": [
             {
               "em": "A",
@@ -511,7 +511,7 @@
         },
         "acerto": {
           "texto": "Mate em dois lances! Abrir os peões do rei cedo demais sai caro.",
-          "voz": "8292b0c9bb7b",
+          "voz": "1d3e7b197c2c",
           "cenas": [
             {
               "em": "Mate",
@@ -521,7 +521,7 @@
         },
         "porque": {
           "texto": "Porque os peões brancos abriram a diagonal do próprio rei. A dama entra e é mate.",
-          "voz": "079d8019c8c0",
+          "voz": "bfcc75ca200d",
           "cenas": [
             {
               "em": "Porque",

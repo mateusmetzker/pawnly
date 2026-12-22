@@ -31,7 +31,7 @@
         ],
         "vez": {
           "texto": "O cavalo preto em d4 não tem quem o proteja: capture com a torre.",
-          "voz": "959725eef14f",
+          "voz": "79d55f1a1e4b",
           "cenas": [
             {
               "em": "torre",
@@ -42,7 +42,7 @@
         },
         "dica": {
           "texto": "O cavalo está na coluna da torre. Suba de d1 até d4.",
-          "voz": "1326c1557750",
+          "voz": "1078fde158e6",
           "cenas": [
             {
               "em": "O",
@@ -54,7 +54,7 @@
         },
         "acerto": {
           "texto": "Isso! Peça sem defesa a gente captura.",
-          "voz": "0d3eb68ca6e7",
+          "voz": "b220645caf4f",
           "cenas": [
             {
               "em": "Isso",
@@ -64,7 +64,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo não tem nenhum defensor. Capturar peça solta é ganho limpo.",
-          "voz": "f0cd3603320f",
+          "voz": "207c0bcb6e1c",
           "cenas": [
             {
               "em": "Porque",
@@ -118,12 +118,12 @@
         ],
         "vez": {
           "texto": "O bispo em a2 está solto: capture-o.",
-          "voz": "147df15baae9",
+          "voz": "ecae0aa1db21",
           "cenas": []
         },
         "dica": {
           "texto": "A peça sem defesa é o bispo. A torre de a1 está logo abaixo dele.",
-          "voz": "4dcbb1ef1076",
+          "voz": "d03445bf1482",
           "cenas": [
             {
               "em": "A",
@@ -135,7 +135,7 @@
         },
         "acerto": {
           "texto": "Boa escolha! Você capturou a peça que ninguém defendia.",
-          "voz": "39d463e787ea",
+          "voz": "1c6b85e0e18a",
           "cenas": [
             {
               "em": "Boa",
@@ -145,7 +145,7 @@
         },
         "porque": {
           "texto": "Porque o bispo é a peça sem defesa. A outra tem quem recapture.",
-          "voz": "e0604345cc22",
+          "voz": "9ca5af06568e",
           "cenas": [
             {
               "em": "Porque",
@@ -201,7 +201,7 @@
         ],
         "vez": {
           "texto": "Tire a torre do perigo e aproveite para atacar o bispo: leve-a para d1.",
-          "voz": "a459dca86cb4",
+          "voz": "ddd3b76c9f5f",
           "cenas": [
             {
               "em": "torre",
@@ -212,7 +212,7 @@
         },
         "dica": {
           "texto": "A torre precisa sair da diagonal do bispo. Em d1 ela fica segura e ainda ataca.",
-          "voz": "580e6cc75c13",
+          "voz": "32176ccc88de",
           "cenas": [
             {
               "em": "A",
@@ -224,7 +224,7 @@
         },
         "acerto": {
           "texto": "Isso! A torre saiu do ataque e agora quem está atacado é o bispo.",
-          "voz": "c8fbeba57bd7",
+          "voz": "0fd122b1cd1f",
           "cenas": [
             {
               "em": "Isso",
@@ -234,7 +234,7 @@
         },
         "porque": {
           "texto": "Porque a torre foge do ataque e, no mesmo lance, ameaça o bispo. Defender atacando é melhor.",
-          "voz": "740c684a2ea0",
+          "voz": "fa6d869714da",
           "cenas": [
             {
               "em": "Porque",
@@ -277,7 +277,7 @@
         ],
         "vez": {
           "texto": "A torre preta ataca o cavalo em d4: avance o peão de e2 para e3.",
-          "voz": "53c5306d5d0e",
+          "voz": "226346bc0d84",
           "cenas": [
             {
               "em": "peão",
@@ -288,7 +288,7 @@
         },
         "dica": {
           "texto": "O peão defende na diagonal. Em e3 ele protege a casa d4.",
-          "voz": "f631242e3422",
+          "voz": "88d440c1bc6a",
           "cenas": [
             {
               "em": "O",
@@ -300,7 +300,7 @@
         },
         "acerto": {
           "texto": "Defendido! Se a torre capturar o cavalo, o peão captura a torre.",
-          "voz": "60da5796d352",
+          "voz": "e715528a4183",
           "cenas": [
             {
               "em": "Defendido",
@@ -310,7 +310,7 @@
         },
         "porque": {
           "texto": "Porque o peão é o defensor mais barato. Quem capturar o cavalo perde mais do que ganha.",
-          "voz": "d24dec21861f",
+          "voz": "8346c68b7d18",
           "cenas": [
             {
               "em": "Porque",
@@ -364,7 +364,7 @@
         ],
         "vez": {
           "texto": "Comece pela peça de menor valor: capture com o bispo.",
-          "voz": "ecb2a1eebcba",
+          "voz": "0eedc07c5ba4",
           "cenas": [
             {
               "em": "bispo",
@@ -375,7 +375,7 @@
         },
         "dica": {
           "texto": "Se o bispo capturar primeiro, a sua torre fica guardada para o fim da troca.",
-          "voz": "463129e65ada",
+          "voz": "e75934869afd",
           "cenas": [
             {
               "em": "Se",
@@ -387,7 +387,7 @@
         },
         "acerto": {
           "texto": "Isso! Mais atacantes que defensores, e a peça mais barata na frente.",
-          "voz": "8b28557019c0",
+          "voz": "35d566f668bf",
           "cenas": [
             {
               "em": "Isso",
@@ -397,7 +397,7 @@
         },
         "porque": {
           "texto": "Porque na troca vale a ordem: comece pela peça de menor valor e deixe a torre por último.",
-          "voz": "13bc7a0074ec",
+          "voz": "0b836ff6e0cf",
           "cenas": [
             {
               "em": "Porque",
@@ -435,7 +435,7 @@
         ],
         "vez": {
           "texto": "Capture o bispo com a torre.",
-          "voz": "cecd02a92e06",
+          "voz": "a0893be53e98",
           "cenas": [
             {
               "em": "torre",
@@ -446,7 +446,7 @@
         },
         "dica": {
           "texto": "O bispo está na coluna da torre. Suba de d1 até d4.",
-          "voz": "74076c074809",
+          "voz": "b1178d009979",
           "cenas": [
             {
               "em": "O",
@@ -458,7 +458,7 @@
         },
         "acerto": {
           "texto": "Conta fechada! Você terminou a troca com uma torre a mais.",
-          "voz": "2bc966b7326a",
+          "voz": "47a955bca4e3",
           "cenas": [
             {
               "em": "Conta",
@@ -468,7 +468,7 @@
         },
         "porque": {
           "texto": "Porque o bispo não tem defesa. Sua torre captura e não leva nada em troca.",
-          "voz": "3d172c78cca3",
+          "voz": "90d7665d79e8",
           "cenas": [
             {
               "em": "Porque",
