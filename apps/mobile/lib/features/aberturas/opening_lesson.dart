@@ -132,6 +132,15 @@ class _OpeningLessonState extends State<OpeningLesson> {
             ],
           ),
         ),
+        // logo abaixo do tabuleiro, para ficarem à vista no celular
+        if (passo.tipo == TipoDePasso.ideia)
+          PButton(T.aberturaTreinar, key: const ValueKey('train-this'), arrow: true, onPressed: widget.onTrain),
+        ButtonRow(
+          children: [
+            PButton(T.aberturaPular, key: const ValueKey('skip-lesson'), ghost: true, compact: true, onPressed: widget.onTrain),
+            PButton(T.chooseVariation, key: const ValueKey('choose-variation'), ghost: true, compact: true, onPressed: widget.onChoose),
+          ],
+        ),
         GlassCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -203,10 +212,6 @@ class _OpeningLessonState extends State<OpeningLesson> {
             ],
           ),
         ),
-        if (passo.tipo == TipoDePasso.ideia)
-          PButton(T.aberturaTreinar, key: const ValueKey('train-this'), arrow: true, onPressed: widget.onTrain),
-        PButton(T.aberturaPular, key: const ValueKey('skip-lesson'), ghost: true, onPressed: widget.onTrain),
-        PButton(T.chooseVariation, key: const ValueKey('choose-variation'), icon: 'list', ghost: true, onPressed: widget.onChoose),
       ],
     );
   }

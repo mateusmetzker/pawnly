@@ -109,6 +109,19 @@ export function Aula({ opening, variation, onTrain, onLesson }: AulaProps) {
             {titulo}
           </span>
         </div>
+        <div className="btns">
+          {terminou ? (
+            <Button arrow onClick={onTrain}>
+              {t('aberturas.aula.treinar')}
+            </Button>
+          ) : null}
+          <Button variant="ghost" icon="arrow" onClick={onTrain}>
+            {t('aberturas.aula.pular')}
+          </Button>
+          <Button variant="ghost" icon="list" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>
+            {t('aberturas.treino.choose')}
+          </Button>
+        </div>
         <section className="aula-fala card" aria-label={t('trilha.aula.titulo')}>
           <p className="aula-legenda" data-testid="aula-legenda">
             {estado.fala === passo.fala
@@ -181,20 +194,6 @@ export function Aula({ opening, variation, onTrain, onLesson }: AulaProps) {
             </div>
           </Card>
         ) : null}
-
-        <div className="btns">
-          {terminou ? (
-            <Button arrow onClick={onTrain}>
-              {t('aberturas.aula.treinar')}
-            </Button>
-          ) : null}
-          <Button variant="ghost" icon="arrow" onClick={onTrain}>
-            {t('aberturas.aula.pular')}
-          </Button>
-          <Button variant="ghost" icon="list" aria-expanded={choosing} onClick={() => setChoosing(!choosing)}>
-            {t('aberturas.treino.choose')}
-          </Button>
-        </div>
       </div>
     </div>
   )
