@@ -1,7 +1,7 @@
 /**
  * Gera o áudio das aulas (lições e aberturas) pelo ElevenLabs, nas vozes de `voz.ts`:
  * `node --import tsx packages/content/scripts/gerar-voz.ts`. `--contar` só soma os caracteres que
- * faltam; `--conferir` sai 1 se faltar o áudio de alguma fala de aula de abertura. Sem as vozes do
+ * faltam; `--conferir` sai 1 se faltar o áudio de alguma fala de aula de abertura (nas pastas dadas depois dele, ou nas da web e do app). Sem as vozes do
  * ElevenLabs escolhidas pelo usuário, nada é gerado. A chave vem de `ELEVENLABS_API_KEY` ou de
  * `~/.config/pawnly/elevenlabs.key` e nunca é impressa. Cada fala vira `<chave>.mp3` e
  * `<chave>.json` (tempo de cada palavra); o que já existe não é gerado de novo. Fora do git.
@@ -25,7 +25,9 @@ const falas = new Map<string, string>()
 // `--conferir`: a entrega só sai com todas as falas das aulas de abertura gravadas.
 if (process.argv.includes('--conferir')) {
   const exigidas = falasDasAberturas(conteudo.openings)
-  const faltando = falasSemAudio(exigidas, [WEB, APP])
+  // as pastas depois de `--conferir`, se houver, no lugar das da web e do app
+  const dadas = process.argv.slice(process.argv.indexOf('--conferir') + 1)
+  const faltando = falasSemAudio(exigidas, dadas.length > 0 ? dadas : [WEB, APP])
   console.log(`${exigidas.size} falas das aulas de abertura, ${faltando.length} sem áudio`)
   for (const { chave, texto } of faltando) console.log(`- ${chave}: ${texto}`)
   process.exit(faltando.length === 0 ? 0 : 1)

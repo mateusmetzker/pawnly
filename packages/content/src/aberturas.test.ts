@@ -1,4 +1,5 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -78,6 +79,24 @@ describe('falas das aulas de abertura', () => {
       [400, 700, 4],
     ])
   })
+
+  it('AB-09 a conferência sai 1 com um arquivo faltando e 0 com todos', () => {
+    const pasta = mkdtempSync(join(tmpdir(), 'voz-conferir-'))
+    const chaves = [...falasDasAberturas(content.openings).keys()]
+    for (const chave of chaves) {
+      for (const tipo of ['mp3', 'json']) writeFileSync(join(pasta, `${chave}.${tipo}`), '')
+    }
+    const conferir = () =>
+      spawnSync(process.execPath, ['--import', 'tsx', 'packages/content/scripts/gerar-voz.ts', '--conferir', pasta], {
+        cwd: RAIZ,
+        encoding: 'utf8',
+      })
+    expect(conferir().status).toBe(0)
+    rmSync(join(pasta, `${chaves[0]}.mp3`))
+    const reprovada = conferir()
+    expect(reprovada.status).toBe(1)
+    expect(reprovada.stdout).toContain(chaves[0])
+  }, 60_000)
 
   it('AB-09 os scripts de entrega conferem o áudio antes de construir', () => {
     const conferir = 'gerar-voz.ts --conferir'
