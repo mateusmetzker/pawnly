@@ -1,6 +1,12 @@
 import { routeBase } from '../../app/feature'
 import { useRegistry } from '../../app/useRegistry'
 
+/**
+ * O endereço do repositório público. Vazio enquanto o repositório não existe: este é o único
+ * lugar a preencher. Com o endereço, os botões viram links e o comando de clonar fica completo.
+ */
+export const REPO = { url: '' }
+
 /** As telas do app para onde a apresentação leva. */
 export const APP = {
   home: '/app',
@@ -11,7 +17,6 @@ export const APP = {
   progress: '/app/progresso',
   install: '/app/instalar',
   daily: '/app/lance',
-  album: '/app/caderno',
 } as const
 
 /**

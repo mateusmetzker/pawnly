@@ -64,7 +64,7 @@ Com um Postgres de verdade, troque por `DATABASE_URL=postgres://usuario:senha@ho
 
 | Endereço | O que é |
 | --- | --- |
-| `/` | Apresentação, com as telas do app funcionando em miniatura |
+| `/` | Apresentação do projeto para quem quer usar e contribuir. O endereço do repositório se preenche em `apps/web/src/features/landing/links.ts` |
 | `/app` | O app: início, trilha, treinar, progresso e ajustes |
 | `/privacidade` | O que é coletado, em português, conforme a LGPD |
 | `/licencas` | As licenças do Pawnly e de cada peça de terceiro |
