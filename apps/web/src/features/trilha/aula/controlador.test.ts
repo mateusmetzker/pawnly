@@ -41,6 +41,16 @@ describe('aula animada', () => {
     expect(aula.ler().ditas).toBe(2)
   })
 
+  it('AB-43 um áudio que o sistema pausou não prende a aula: passa para a fala seguinte', async () => {
+    const tocador: Tocador = { play: async () => {}, pause: vi.fn(), currentTime: 0.2, onended: null }
+    const aula = new ControladorDaAula({ ...semVoz, carregar: async () => ({ audio: tocador, marcas: [] }) })
+    aula.dizer([explica, vez])
+    await passar(3000)
+    expect(aula.ler()).toMatchObject({ fala: explica, falando: true })
+    await passar(2000)
+    expect(aula.ler().fala).toBe(vez)
+  })
+
   it('AUL-09 pausar para o relógio, continuar retoma, pular passa para a fala seguinte', async () => {
     const aula = new ControladorDaAula(semVoz)
     aula.dizer([explica, vez])

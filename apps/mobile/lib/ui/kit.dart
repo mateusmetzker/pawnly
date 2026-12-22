@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../l10n/texts.dart';
@@ -1290,13 +1291,18 @@ class PawnlyPage extends StatelessWidget {
     final pad = em * 1.2;
     final safe = MediaQuery.paddingOf(context);
     final hasTabs = tab != null;
-    return ShellBackground(
+    // Os ícones da barra de status contrastam com o chão, também quando o tema não é o do aparelho.
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: context.tk.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      child: ShellBackground(
       child: Stack(
         children: [
+          // A rolagem começa abaixo da barra de status: nada passa por baixo dela.
           Positioned.fill(
+            top: safe.top,
             child: SingleChildScrollView(
               padding: EdgeInsets.only(
-                top: safe.top + em * .9,
+                top: em * .9,
                 bottom: safe.bottom + (hasTabs ? em * 6.6 : em * 1.7) + MediaQuery.viewInsetsOf(context).bottom,
               ),
               child: Column(
@@ -1318,6 +1324,7 @@ class PawnlyPage extends StatelessWidget {
               child: TabsBar(current: tab!, onSelect: onSelectTab ?? (_) {}),
             ),
         ],
+      ),
       ),
     );
   }

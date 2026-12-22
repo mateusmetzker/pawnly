@@ -66,6 +66,8 @@ export interface Meios {
 
 const TIQUE = 60
 const PAUSA_ENTRE_FALAS = 350
+/** Áudio sem sair do lugar por este tempo, sem pausa pedida, não vai acabar sozinho. */
+const AUDIO_PARADO = 4000
 const CHAVE_MUDO = 'pawnly-aula-muda'
 
 function lerMudo(): boolean {
@@ -125,6 +127,7 @@ export class ControladorDaAula {
   private cenas: { ms: number; cena: Cena }[] = []
   private feitas = 0
   private ms = 0
+  private parado = 0
   private antes = 0
   /** Muda a cada fala nova ou interrupção: o que chegar de uma fala velha é ignorado. */
   private vez = 0
@@ -191,6 +194,7 @@ export class ControladorDaAula {
     if (!fala) return
     const vez = ++this.vez
     this.ms = 0
+    this.parado = 0
     this.feitas = 0
     this.antes = Date.now()
     const comecar = (palavras: PalavraDita[], modo: ModoDeVoz) => {
@@ -230,7 +234,9 @@ export class ControladorDaAula {
     const passou = agora - this.antes
     this.antes = agora
     if (this.estado.pausado) return
+    const antes = this.ms
     this.ms = this.audio ? this.audio.currentTime * 1000 : this.ms + passou * this.ritmo
+    this.parado = this.estado.modo === 'audio' && this.ms === antes ? this.parado + passou : 0
     let estado = this.estado
     while (this.feitas < this.cenas.length && (this.cenas[this.feitas]?.ms ?? 0) <= this.ms) {
       estado = aplicar(estado, (this.cenas[this.feitas++] as { cena: Cena }).cena)
@@ -242,6 +248,8 @@ export class ControladorDaAula {
     })
     const fim = fimDaFala(estado.palavras)
     if (estado.modo === 'legenda' && this.ms >= fim) this.acabar(this.vez)
+    // o sistema pode pausar o áudio ou não avisar que acabou: a aula não fica presa nele
+    if (this.parado >= AUDIO_PARADO) this.acabar(this.vez)
     // a voz do aparelho pode não avisar que acabou
     if (estado.modo === 'aparelho' && this.ms >= fim * 2 + 3000) this.acabar(this.vez)
   }

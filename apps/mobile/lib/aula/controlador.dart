@@ -25,6 +25,9 @@ class Desenho {
 const _tique = Duration(milliseconds: 60);
 const _pausaEntreFalas = Duration(milliseconds: 350);
 
+/// Áudio sem sair do lugar por este tempo, sem pausa pedida, não vai acabar sozinho.
+const _audioParado = Duration(seconds: 4);
+
 class ControladorDaAula extends ChangeNotifier {
   ControladorDaAula(this.meios, {this.mudo = false, this.aoMudar});
 
@@ -63,6 +66,7 @@ class ControladorDaAula extends ChangeNotifier {
   List<(int, Cena)> _cenas = const [];
   int _feitas = 0;
   int _ms = 0;
+  int _parado = 0;
 
   /// Muda a cada fala nova ou interrupção: o que chegar de uma fala velha é ignorado.
   int _vez = 0;
@@ -123,6 +127,7 @@ class ControladorDaAula extends ChangeNotifier {
     final atual = _fila.removeAt(0);
     final vez = ++_vez;
     _ms = 0;
+    _parado = 0;
     _feitas = 0;
     void comecar(List<PalavraDita> ditasNovas, ModoDeVoz novo) {
       palavras = ditasNovas;
@@ -159,13 +164,17 @@ class ControladorDaAula extends ChangeNotifier {
 
   void _andar() {
     if (pausado) return;
+    final antes = _ms;
     _ms = _audio?.posicao ?? _ms + (_tique.inMilliseconds * ritmo).round();
+    _parado = modo == ModoDeVoz.audio && _ms == antes ? _parado + _tique.inMilliseconds : 0;
     _cenasAte(_ms);
     ditas = palavras.where((p) => p.de <= _ms).length;
     boca = bocaEm(_ms, palavras);
     _avisar();
     final fim = fimDaFala(palavras);
     if (modo == ModoDeVoz.legenda && _ms >= fim) _acabar(_vez);
+    // o sistema pode pausar o áudio ou não avisar que acabou: a aula não fica presa nele
+    if (_parado >= _audioParado.inMilliseconds) _acabar(_vez);
     // a voz do aparelho pode não avisar que acabou
     if (modo == ModoDeVoz.aparelho && _ms >= fim * 2 + 3000) _acabar(_vez);
   }
