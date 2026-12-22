@@ -87,6 +87,147 @@
         "lances": 3,
         "pip": "b3"
       }
+    ],
+    "outros": [
+      {
+        "nome": "de Pretas o Pip não tapa o peão da fileira de baixo",
+        "cor": "black",
+        "variacao": {
+          "id": "teste",
+          "name": "Teste",
+          "weight": 1,
+          "tip": "uma linha",
+          "keyIdeas": ["Primeira ideia.", "Segunda ideia."],
+          "reviewedBy": "teste",
+          "line": [
+            {
+              "san": "e4",
+              "why": "O peão vai a e4.",
+              "voz": "000000000002"
+            },
+            {
+              "san": "e5",
+              "why": "O peão vai a e5.",
+              "voz": "000000000003"
+            },
+            {
+              "san": "Nf3",
+              "why": "O cavalo vai a f3.",
+              "voz": "000000000004"
+            }
+          ],
+          "aula": {
+            "abre": {
+              "texto": "Veja a linha.",
+              "voz": "000000000001",
+              "cenas": []
+            },
+            "ideias": [
+              {
+                "texto": "Primeira ideia.",
+                "voz": "000000000005",
+                "cenas": []
+              },
+              {
+                "texto": "Segunda ideia.",
+                "voz": "000000000006",
+                "cenas": []
+              }
+            ]
+          }
+        },
+        "passos": [
+          {
+            "pip": "b6",
+            "posicao": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR"
+          },
+          {
+            "pip": "b6",
+            "posicao": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR"
+          },
+          {
+            "pip": "b6",
+            "posicao": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR"
+          },
+          {
+            "pip": "b6",
+            "posicao": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R"
+          },
+          {
+            "pip": "b6",
+            "posicao": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R"
+          },
+          {
+            "pip": "b6",
+            "posicao": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R"
+          }
+        ]
+      },
+      {
+        "nome": "com b3 ocupada o Pip vai para g3",
+        "cor": "white",
+        "variacao": {
+          "id": "teste",
+          "name": "Teste",
+          "weight": 1,
+          "tip": "uma linha",
+          "keyIdeas": ["Primeira ideia.", "Segunda ideia."],
+          "reviewedBy": "teste",
+          "line": [
+            {
+              "san": "b3",
+              "why": "O peão vai a b3.",
+              "voz": "000000000000"
+            },
+            {
+              "san": "e5",
+              "why": "O peão vai a e5.",
+              "voz": "000000000000"
+            }
+          ],
+          "aula": {
+            "abre": {
+              "texto": "Veja a linha.",
+              "voz": "000000000001",
+              "cenas": []
+            },
+            "ideias": [
+              {
+                "texto": "Primeira ideia.",
+                "voz": "000000000005",
+                "cenas": []
+              },
+              {
+                "texto": "Segunda ideia.",
+                "voz": "000000000006",
+                "cenas": []
+              }
+            ]
+          }
+        },
+        "passos": [
+          {
+            "pip": "b3",
+            "posicao": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR"
+          },
+          {
+            "pip": "g3",
+            "posicao": "rnbqkbnr/pppppppp/8/8/8/1P6/P1PPPPPP/RNBQKBNR"
+          },
+          {
+            "pip": "g3",
+            "posicao": "rnbqkbnr/pppp1ppp/8/4p3/8/1P6/P1PPPPPP/RNBQKBNR"
+          },
+          {
+            "pip": "g3",
+            "posicao": "rnbqkbnr/pppp1ppp/8/4p3/8/1P6/P1PPPPPP/RNBQKBNR"
+          },
+          {
+            "pip": "g3",
+            "posicao": "rnbqkbnr/pppp1ppp/8/4p3/8/1P6/P1PPPPPP/RNBQKBNR"
+          }
+        ]
+      }
     ]
   },
   "nome": {

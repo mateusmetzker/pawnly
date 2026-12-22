@@ -27,6 +27,27 @@ void main() {
     ], aula['passos']);
   });
 
+  test('AB-17 o lugar do Pip e a posição, de Pretas e com b3 ocupada, são os da web', () {
+    final outros = ((_paridade['aula'] as Map)['outros'] as List).cast<Map<String, dynamic>>();
+    expect(outros, hasLength(2));
+    for (final caso in outros) {
+      final variacao = _abertura({
+        'id': 'x',
+        'name': 'x',
+        'color': caso['cor'],
+        'level': 'x',
+        'summary': 'x',
+        'variations': [caso['variacao']],
+      }).variations.single;
+      final passos = montarAulaDeAbertura(variacao, caso['cor'] as String)!;
+      expect(
+        [for (final p in passos) {'pip': p.pip, 'posicao': p.position.fen.split(' ').first}],
+        caso['passos'],
+        reason: caso['nome'] as String,
+      );
+    }
+  });
+
   test('AB-28 o nome da abertura é o da web nos casos de paridade', () {
     final nome = (_paridade['nome'] as Map).cast<String, dynamic>();
     final aberturas = Aberturas([for (final item in nome['aberturas'] as List) _abertura(item)]);

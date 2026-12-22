@@ -48,6 +48,17 @@ describe('roteiro da aula de abertura', () => {
     expect(montarAulaDeAbertura(VARIACAO, 'white')?.[0]?.pip).toBe('b3')
   })
 
+  it('AB-17 o lugar do Pip e a posição, de Pretas e com b3 ocupada, são os dos casos de paridade', () => {
+    expect(paridade.aula.outros).toHaveLength(2)
+    for (const caso of paridade.aula.outros) {
+      const passos = montarAulaDeAbertura(caso.variacao as OpeningVariation, caso.cor as 'white' | 'black') ?? []
+      expect(
+        passos.map((p) => ({ pip: p.pip, posicao: p.fen.split(' ')[0] })),
+        caso.nome,
+      ).toEqual(caso.passos)
+    }
+  })
+
   it('AB-03 linha com lance ilegal não tem aula', () => {
     const quebrada = { ...VARIACAO, line: [{ san: 'e5', why: 'x', voz: '000000000009' }] }
     expect(montarAulaDeAbertura(quebrada)).toBeNull()
