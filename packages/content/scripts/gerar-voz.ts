@@ -72,8 +72,8 @@ if (!process.argv.includes('--contar')) {
         if (++feitas % 50 === 0) console.log(`${feitas}/${faltam.length}`)
       }
     }
-    // um pedido de cada vez: o plano limita a taxa
-    await trabalhar()
+    // poucos pedidos juntos, dentro do limite do plano; o 429 espera e repete
+    await Promise.all(Array.from({ length: 5 }, trabalhar))
   }
   // o que sobrou de outra voz ou de um texto antigo não vai no build
   for (const pasta of [WEB, APP]) {
