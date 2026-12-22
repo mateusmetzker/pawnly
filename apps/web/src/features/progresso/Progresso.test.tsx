@@ -3,7 +3,7 @@ import { emptyProgressState, type ProgressState, ratingDelta, toneProblem } from
 import { act, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { store } from '../../lib/store'
-import { content, installFakeApi, renderApp } from '../../test/harness'
+import { content, installFakeApi, realContent, renderApp } from '../../test/harness'
 import { mockMatchMedia } from '../../test/setup'
 import { WIDE_QUERY } from '../../ui'
 
@@ -270,6 +270,15 @@ describe('tela de progresso: o que PRG-04 pede', () => {
     const openings = card('Aberturas')
     expect(within(openings).getByText('Abertura Italiana').parentElement).toHaveTextContent(/^Abertura Italiana1 de 2$/)
     expect(within(openings).getByText('Defesa Siciliana').parentElement).toHaveTextContent(/^Defesa Siciliana0 de 1$/)
+  })
+})
+
+describe('tela de progresso: o conteúdo de verdade', () => {
+  it('AB-24 o total de variações do progresso conta as doze aberturas', async () => {
+    const { openings } = realContent()
+    expect(openings).toHaveLength(12)
+    await renderApp('/app/progresso', { content: realContent() })
+    await waitFor(() => expect(screen.getByTestId('progress-openings')).toHaveTextContent(/^0 \/ 38$/))
   })
 })
 
