@@ -96,7 +96,7 @@
       }
     },
     "aula": {
-      "pip": "Primeiro eu mostro a linha {name}. Depois é a sua vez.",
+      "pip": "Primeiro eu mostro a variação {name}. Depois é a sua vez.",
       "abre": "Começo",
       "ideia": "Ideias-chave",
       "repetir": "Repetir",

@@ -4,6 +4,7 @@
  */
 import { startPosition, trySan } from '../chess/position'
 import type { Fala, OpeningVariation } from '../contract/content'
+import type { Color } from '../contract/primitives'
 
 export interface PassoDaAula {
   tipo: 'abre' | 'lance' | 'ideia'
@@ -36,19 +37,20 @@ function ocupadas(fen: string): Set<string> {
   return casas
 }
 
-/** O Pip ocupa a casa dele e a de cima. */
-function lugarDoPip(fen: string, seta: string | null): string {
+/** O Pip ocupa a casa dele e a de cima na tela: de Pretas, a fileira de cima é a de número menor. */
+function lugarDoPip(fen: string, seta: string | null, color: Color): string {
+  const acima = color === 'white' ? 1 : -1
   const cheias = ocupadas(fen)
   if (seta) cheias.add(seta.slice(0, 2)).add(seta.slice(2, 4))
-  return LUGARES.find((casa) => !cheias.has(casa) && !cheias.has(`${casa[0]}${Number(casa[1]) + 1}`)) ?? 'h4'
+  return LUGARES.find((casa) => !cheias.has(casa) && !cheias.has(`${casa[0]}${Number(casa[1]) + acima}`)) ?? 'h4'
 }
 
 /** `null` quando a linha tem um lance ilegal: sem aula, como sem treino. */
-export function montarAulaDeAbertura(variation: OpeningVariation): PassoDaAula[] | null {
+export function montarAulaDeAbertura(variation: OpeningVariation, color: Color = 'white'): PassoDaAula[] | null {
   let position = startPosition()
   const passos: PassoDaAula[] = []
   const passo = (tipo: PassoDaAula['tipo'], fala: Fala, seta: string | null, ultimo: string | null, lances: number) =>
-    passos.push({ tipo, fala, fen: position.fen, seta, ultimo, lances, pip: lugarDoPip(position.fen, seta) })
+    passos.push({ tipo, fala, fen: position.fen, seta, ultimo, lances, pip: lugarDoPip(position.fen, seta, color) })
 
   passo('abre', variation.aula.abre, null, null, 0)
   let ultimo: string | null = null

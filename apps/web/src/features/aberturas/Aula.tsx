@@ -38,7 +38,7 @@ interface AulaProps {
 
 /** A aula antes do treino: o Pip joga a linha falando e depois diz as ideias-chave. */
 export function Aula({ opening, variation, onTrain, onLesson }: AulaProps) {
-  const passos = useMemo(() => montarAulaDeAbertura(variation), [variation])
+  const passos = useMemo(() => montarAulaDeAbertura(variation, opening.color), [variation, opening.color])
   const moves = useMemo(() => startTraining(opening.color, variation)?.moves ?? [], [opening.color, variation])
   const [controlador] = useState(() => new ControladorDaAula(meiosDoNavegador))
   const estado = useSyncExternalStore(controlador.assinar, controlador.ler)

@@ -7,7 +7,7 @@
   "variations": [
     {
       "id": "principal",
-      "name": "Linha principal",
+      "name": "Principal",
       "weight": 3,
       "tip": "as Pretas capturam em c4 e soltam o bispo",
       "keyIdeas": [
@@ -101,8 +101,8 @@
       ],
       "aula": {
         "abre": {
-          "texto": "Defesa Eslava, variação Linha principal: as Pretas capturam em c4 e soltam o bispo. Veja a linha.",
-          "voz": "0a5c0721afe1",
+          "texto": "Defesa Eslava, variação Principal: as Pretas capturam em c4 e soltam o bispo. Veja a linha.",
+          "voz": "7c647aa8249f",
           "cenas": []
         },
         "ideias": [

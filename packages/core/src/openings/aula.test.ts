@@ -34,6 +34,20 @@ describe('roteiro da aula de abertura', () => {
     ).toEqual(paridade.aula.passos)
   })
 
+  it('AB-03 o Pip não tapa peça nem a seta, também com o tabuleiro virado para as Pretas', () => {
+    for (const color of ['white', 'black'] as const) {
+      for (const passo of montarAulaDeAbertura(VARIACAO, color) ?? []) {
+        const acima = `${passo.pip[0]}${Number(passo.pip[1]) + (color === 'white' ? 1 : -1)}`
+        for (const casa of [passo.pip, acima]) {
+          expect(passo.seta?.slice(2, 4), `${color} ${passo.lances}`).not.toBe(casa)
+        }
+      }
+    }
+    // de Pretas, a casa de cima de b3 é b2, que tem um peão no começo
+    expect(montarAulaDeAbertura(VARIACAO, 'black')?.[0]?.pip).not.toBe('b3')
+    expect(montarAulaDeAbertura(VARIACAO, 'white')?.[0]?.pip).toBe('b3')
+  })
+
   it('AB-03 linha com lance ilegal não tem aula', () => {
     const quebrada = { ...VARIACAO, line: [{ san: 'e5', why: 'x', voz: '000000000009' }] }
     expect(montarAulaDeAbertura(quebrada)).toBeNull()

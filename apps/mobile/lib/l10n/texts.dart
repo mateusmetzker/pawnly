@@ -25,7 +25,7 @@ abstract final class T {
   static const aberturaTreinar = 'Treinar esta variação';
   static const aberturaComeco = 'Começo';
   static const aberturaIdeia = 'Ideias-chave';
-  static String aberturaPip(String name) => 'Primeiro eu mostro a linha $name. Depois é a sua vez.';
+  static String aberturaPip(String name) => 'Primeiro eu mostro a variação $name. Depois é a sua vez.';
   static String aberturaNaPartida(String name, String? variation) => variation == null ? name : '$name: $variation';
   static const aulaContinuar = 'Continuar';
   static const aulaRepetir = 'Mostra de novo';

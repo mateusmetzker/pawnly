@@ -44,7 +44,7 @@ class OpeningLesson extends StatefulWidget {
 }
 
 class _OpeningLessonState extends State<OpeningLesson> {
-  late final List<PassoDaAula> _passos = montarAulaDeAbertura(widget.variation) ?? const [];
+  late final List<PassoDaAula> _passos = montarAulaDeAbertura(widget.variation, widget.opening.color) ?? const [];
   late final ControladorDaAula _aula;
   int _indice = 0;
 

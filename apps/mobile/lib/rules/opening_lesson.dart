@@ -40,17 +40,18 @@ class PassoDaAula {
 
 const _lugares = ['b3', 'g3', 'b6', 'g6', 'a2', 'h2', 'c4', 'f4', 'a5', 'h5', 'a3', 'h3'];
 
-/// O Pip ocupa a casa dele e a de cima.
-String _lugarDoPip(Position position, String? seta) {
+/// O Pip ocupa a casa dele e a de cima na tela: de Pretas, a fileira de cima é a de número menor.
+String _lugarDoPip(Position position, String? seta, String color) {
+  final acima = color == 'white' ? 1 : -1;
   final cheias = {...position.pieces.keys, if (seta != null) ...[seta.substring(0, 2), seta.substring(2, 4)]};
   return _lugares.firstWhere(
-    (casa) => !cheias.contains(casa) && !cheias.contains('${casa[0]}${int.parse(casa[1]) + 1}'),
+    (casa) => !cheias.contains(casa) && !cheias.contains('${casa[0]}${int.parse(casa[1]) + acima}'),
     orElse: () => 'h4',
   );
 }
 
 /// `null` quando a linha tem um lance ilegal: sem aula, como sem treino.
-List<PassoDaAula>? montarAulaDeAbertura(OpeningVariation variation) {
+List<PassoDaAula>? montarAulaDeAbertura(OpeningVariation variation, [String color = 'white']) {
   var position = Position.start();
   final passos = <PassoDaAula>[];
   void passo(TipoDePasso tipo, Fala fala, String? seta, String? ultimo, int lances) => passos.add(
@@ -61,7 +62,7 @@ List<PassoDaAula>? montarAulaDeAbertura(OpeningVariation variation) {
       seta: seta,
       ultimo: ultimo,
       lances: lances,
-      pip: _lugarDoPip(position, seta),
+      pip: _lugarDoPip(position, seta, color),
     ),
   );
 
