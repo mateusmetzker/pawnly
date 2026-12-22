@@ -19,6 +19,7 @@ import {
 } from '@pawnly/core'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { hasText, t, tn } from '../../lib/i18n'
+import { play } from '../../lib/sound'
 import { appendEvent, useSnapshot, useStoreStatus } from '../../lib/store'
 import {
   Board,
@@ -201,6 +202,7 @@ function PuzzleBoard({ view, snapshot, recents, onAttempt, onHint, onNext, onRet
         highlights={view.hint ? [view.hint] : undefined}
         label={t('quebra-cabecas.board', { turn })}
         announcement={view.announcement}
+        quiet={run.phase === 'solved'}
         onMoveAttempt={(attempt: MoveAttempt) => onAttempt(`${attempt.from}${attempt.to}${attempt.promotion ?? ''}`)}
       />
       <div className="panel">
@@ -321,7 +323,9 @@ function PuzzleSession() {
     } catch {
       // Banco do aparelho fechado no meio da leitura: a tela oferece tentar de novo.
     }
-    if (alive.current) setView(next)
+    if (!alive.current) return
+    setView(next)
+    if (next.kind === 'play') play('inicio')
   }, [stopTimer])
 
   useEffect(() => {
@@ -394,7 +398,10 @@ function PuzzleSession() {
         ? { ...current, run, announcement: move ? describeMove(move) : current.announcement }
         : current,
     )
-    if (run.phase === 'solved') void finish(run)
+    if (run.phase === 'solved') {
+      play('vitoria')
+      void finish(run)
+    }
   }
 
   const onAttempt = (uci: string) => {
@@ -407,8 +414,10 @@ function PuzzleSession() {
       return
     }
     setView({ kind: 'play', run: result.run, hint: null, said: null, announcement: describeMove(result.move) })
-    if (result.run.phase === 'solved') void finish(result.run)
-    else timer.current = setTimeout(() => reply(result.run), OPPONENT_REPLY_MS)
+    if (result.run.phase === 'solved') {
+      play('vitoria')
+      void finish(result.run)
+    } else timer.current = setTimeout(() => reply(result.run), OPPONENT_REPLY_MS)
   }
 
   const onHint = () => {

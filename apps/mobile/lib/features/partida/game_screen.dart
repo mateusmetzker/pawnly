@@ -16,6 +16,7 @@ import '../../rules/opening_lesson.dart';
 import '../aberturas/opening_training_screen.dart';
 import '../../rules/position.dart';
 import '../../ui/kit.dart';
+import '../../ui/sound.dart';
 import '../../ui/theme.dart';
 
 enum _Mode { loading, setup, playing, over }
@@ -166,6 +167,7 @@ class _GameScreenState extends State<GameScreen> {
       _refused = false;
       _mode = _Mode.playing;
     });
+    playSound(GameSound.inicio);
     unawaited(_save(doc));
     if (color == 'black') _cpuMove();
   }
@@ -286,6 +288,7 @@ class _GameScreenState extends State<GameScreen> {
   void _end(String result, String reason) {
     final state = AppScope.read(context);
     _request++;
+    playSound(resultSound(result));
     final doc = _doc!.copyWith(status: 'finished', updatedAt: instantOf(state.now()));
     setState(() {
       _doc = doc;
@@ -478,6 +481,8 @@ class _GameScreenState extends State<GameScreen> {
       movable: movable ? (doc.humanColor == 'white' ? 'w' : 'b') : null,
       dests: movable ? _position.legalDests() : const {},
       lastMove: doc.moves.isEmpty ? null : doc.moves.last,
+      // O lance que encerra a partida toca o resultado, não o da peça.
+      quiet: _mode == _Mode.over,
       arrow: _arrow,
       isPromotion: _position.isPromotion,
       onMove: _humanMove,

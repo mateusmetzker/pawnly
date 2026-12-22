@@ -2,6 +2,7 @@ import './clube.css'
 import { dailyPuzzle, describeMove, legalDests, positionFromFen, tryUci, turnOf } from '@pawnly/core'
 import { useEffect, useState } from 'react'
 import { t } from '../../lib/i18n'
+import { play } from '../../lib/sound'
 import { appendEvent, useSnapshot, useStoreStatus } from '../../lib/store'
 import {
   Board,
@@ -51,6 +52,7 @@ function Daily({ today }: { today: string }) {
       return false
     }
     const seconds = Math.round((Date.now() - startedAt) / 1000)
+    play('vitoria')
     setResult({ fen: played.pos.fen, move: uci, said: describeMove(played.move), seconds })
     void appendEvent('daily.solved', { puzzleId: puzzle.id, seconds: Math.min(seconds, 86400) }).catch(() =>
       setFailed(true),
@@ -64,6 +66,7 @@ function Daily({ today }: { today: string }) {
         fen={result?.fen ?? position.fen}
         orientation={turnOf(position)}
         movable={result === null}
+        quiet={result !== null}
         dests={legalDests(position)}
         lastMove={result?.move ?? null}
         label={t('clube.daily.board')}

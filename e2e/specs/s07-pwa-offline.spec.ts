@@ -32,6 +32,21 @@ function guardados(page: Page): Promise<string[]> {
   })
 }
 
+/** A duração de cada som que a página tocou, em segundos (0,2 e não 0 quando o arquivo decodificou). */
+async function ouvirSons(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const ouvidos: number[] = []
+    ;(window as unknown as { sons: number[] }).sons = ouvidos
+    const tocar = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      ouvidos.push(this.buffer?.duration ?? 0)
+      tocar.apply(this, args)
+    }
+  })
+}
+
+const sons = (page: Page) => page.evaluate(() => (window as unknown as { sons: number[] }).sons)
+
 async function concluirALicao(page: Page): Promise<void> {
   for (let indice = 0; indice < primeira.steps.length; indice++) {
     await expect(page.getByTestId('lesson-step')).toHaveText(contador(indice))
@@ -42,6 +57,7 @@ async function concluirALicao(page: Page): Promise<void> {
 
 test.describe('S7: o app sem rede', () => {
   test('PWA-03 a lição aberta na primeira visita continua funcionando sem rede', async ({ page, context, diario }) => {
+    await ouvirSons(page)
     await page.goto(`/app/licao/${primeira.id}`)
     await expect(page.getByTestId('lesson-step')).toHaveText(contador(0))
     await prontoParaOffline(page, ['/v1/content/trail', `/v1/content/lessons/${primeira.id}`])
@@ -69,6 +85,9 @@ test.describe('S7: o app sem rede', () => {
     // e a lição funciona até o fim, com o dia contado no aparelho
     await concluirALicao(page)
     await expect(page.getByTestId('lesson-streak')).toHaveText('1 dia seguido')
+    // SOM-02: sem rede, um som por lance, todos decodificados do que o aparelho guardou
+    await expect.poll(async () => (await sons(page)).length).toBe(primeira.steps.length)
+    expect((await sons(page)).every((duracao) => duracao > 0)).toBe(true)
     expect(diario.errosDePagina).toEqual([])
   })
 

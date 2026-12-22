@@ -18,6 +18,7 @@ import '../../rules/lesson_rule.dart';
 import '../../rules/notation.dart';
 import '../../rules/position.dart';
 import '../../ui/kit.dart';
+import '../../ui/sound.dart';
 import '../../ui/theme.dart';
 import '../inicio/streak_card.dart';
 
@@ -190,6 +191,7 @@ class _LessonRunState extends State<_LessonRun> {
     _comentar(_step.aula?.acerto);
     _typed.clear();
     final isLast = _index == lesson.steps.length - 1;
+    if (isLast) playSound(GameSound.vitoria);
     setState(() {
       _phase = _Phase.advancing;
       _played = played.position;
@@ -284,6 +286,7 @@ class _LessonRunState extends State<_LessonRun> {
             movable: playing && preview == null ? (position.whiteToMove ? 'w' : 'b') : null,
             dests: playing && preview == null ? position.legalDests() : const {},
             lastMove: preview?.lastMove ?? _lastMove,
+            quiet: !playing && _index == total - 1,
             target: _target,
             isPromotion: position.isPromotion,
             onMove: _attempt,

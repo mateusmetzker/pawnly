@@ -18,6 +18,7 @@ import {
 import { Fragment, useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router'
 import { t, tn } from '../../lib/i18n'
+import { play } from '../../lib/sound'
 import { appendEvent, cryptoRng, useOpening, useOpenings, useSnapshot, useStoreStatus } from '../../lib/store'
 import {
   Board,
@@ -117,8 +118,17 @@ function TrainingRun({ opening, variation, chosen, onStart, onLesson }: RunProps
   useEffect(() => {
     if (!completed || recording.current) return
     recording.current = true
+    play('vitoria')
     void record()
   }, [completed, record])
+
+  // O treino nasce de um toque: o início soa uma vez.
+  const announced = useRef(false)
+  useEffect(() => {
+    if (announced.current) return
+    announced.current = true
+    play('inicio')
+  }, [])
 
   useEffect(() => {
     if (status === 'done') summary.current?.scrollIntoView?.({ block: 'nearest' })
@@ -149,6 +159,7 @@ function TrainingRun({ opening, variation, chosen, onStart, onLesson }: RunProps
     if (!playing) return false
     const read = parseTypedMove(text, state.positions[state.ply] as Position)
     if (!read.ok) {
+      if (read.reason === 'illegal') play('ilegal')
       setTyped(read.reason)
       return false
     }
@@ -169,6 +180,7 @@ function TrainingRun({ opening, variation, chosen, onStart, onLesson }: RunProps
         orientation={opening.color}
         movable={playing}
         dests={board.dests}
+        quiet={completed}
         lastMove={board.lastMove?.uci ?? null}
         label={t('aberturas.treino.board', { name: opening.name, variation: variation.name })}
         announcement={board.lastMove ? describeMove(board.lastMove) : ''}

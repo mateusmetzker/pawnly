@@ -13,6 +13,7 @@ import '../../rules/levels.dart';
 import '../../rules/position.dart';
 import '../../rules/puzzle_judge.dart';
 import '../../ui/kit.dart';
+import '../../ui/sound.dart';
 import '../../ui/theme.dart';
 
 enum _Load { loading, ready, emptyOffline, emptyOnline, failed }
@@ -120,6 +121,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       _solvedEventId = null;
       _levelBefore = state.snapshot?.level ?? 1;
     });
+    if (_load == _Load.ready) playSound(GameSound.inicio);
   }
 
   void _attempt(String uci) {
@@ -152,6 +154,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       }
     });
     if (last) {
+      playSound(GameSound.vitoria);
       unawaited(_recordSolved(puzzle));
     } else {
       // PUZ-02: a resposta do adversário vem em seguida, e a tela espera o próximo lance.
@@ -174,7 +177,10 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
         _ply += 2;
       }
     });
-    if (reply == null) unawaited(_recordSolved(puzzle));
+    if (reply == null) {
+      playSound(GameSound.vitoria);
+      unawaited(_recordSolved(puzzle));
+    }
   }
 
   Future<void> _recordSolved(Puzzle puzzle) async {
@@ -294,6 +300,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
           movable: canPlay ? (position.whiteToMove ? 'w' : 'b') : null,
           dests: canPlay ? position.legalDests() : const {},
           lastMove: _lastMove,
+          quiet: _solved,
           target: _target,
           isPromotion: position.isPromotion,
           onMove: _attempt,

@@ -11,6 +11,7 @@ import '../../pip/pip.dart';
 import '../../rules/notation.dart';
 import '../../rules/opening_line.dart';
 import '../../ui/kit.dart';
+import '../../ui/sound.dart';
 import '../../ui/theme.dart';
 import 'opening_lesson.dart';
 import 'openings_screen.dart';
@@ -114,6 +115,7 @@ class _TrainingState extends State<_Training> {
       _choosing = false;
       _lastId = variation.id;
     });
+    playSound(GameSound.inicio);
     unawaited(
       AppScope.read(context).record(EventKinds.openingTrainingStarted, {
         'openingId': opening.id,
@@ -137,6 +139,7 @@ class _TrainingState extends State<_Training> {
       });
     } else if (state.completed) {
       // OPN-08: a variação conta como vista e o dia conta como ativo.
+      playSound(GameSound.vitoria);
       unawaited(
         AppScope.read(context).record(EventKinds.openingLineCompleted, {
           'openingId': opening.id,

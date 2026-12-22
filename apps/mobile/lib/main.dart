@@ -13,7 +13,7 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   final state = AppState(api: ApiClient(baseUrl: kApiBase), prefs: prefs);
   pieceSounds = prefs.getBool('pawnly.sons') ?? true;
-  pieceSoundPlayer = assetClack();
+  pieceSoundPlayer = assetSounds();
   runApp(PawnlyApp(state: state, engine: createEngine()));
   await state.restore();
 }

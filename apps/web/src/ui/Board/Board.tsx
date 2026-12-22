@@ -12,9 +12,10 @@ import {
   useState,
 } from 'react'
 import { t } from '../../lib/i18n'
-import { clack } from '../../lib/sound'
+import { play } from '../../lib/sound'
 import { cx } from '../cx'
 import { isLightSquare, isSquare, type Orientation, type Piece, parseFen, placeOf, type Square, squareAt } from './fen'
+import { moveSound } from './move-sound'
 import { PieceShape } from './pieces'
 
 export type PromotionPiece = 'q' | 'r' | 'b' | 'n'
@@ -64,6 +65,8 @@ export interface BoardProps {
   /** Mantém o tabuleiro dentro do recuo da tela no celular, em vez de ir de borda a borda (DA-13). */
   inset?: boolean
   className?: string
+  /** Sem o som do lance: quem chama toca outro no lugar (o fim de jogo). */
+  quiet?: boolean
   /** Desenho por cima das casas (a aula animada); não recebe toque. */
   overlay?: ReactNode
 }
@@ -138,6 +141,7 @@ export function Board({
   showDests = true,
   inset,
   className,
+  quiet = false,
   overlay,
 }: BoardProps) {
   const position = useMemo(() => parseFen(fen), [fen])
@@ -192,13 +196,14 @@ export function Board({
   // biome-ignore lint/correctness/useExhaustiveDependencies: PLY-02 - roda de propósito a cada posição nova; fen e movable são o gatilho
   useEffect(() => dropPress, [fen, movable])
 
-  // A peça que chega faz barulho; com uma peça a menos, o som é o da captura.
-  const sounded = useRef({ fen, count: position.pieces.size })
+  // Um som por lance que chega ao tabuleiro.
+  const sounded = useRef({ fen, pieces: position.pieces })
   useEffect(() => {
     const before = sounded.current
-    sounded.current = { fen, count: position.pieces.size }
-    if (before.fen !== fen && lastMove) clack(position.pieces.size < before.count)
-  }, [fen, lastMove, position.pieces.size])
+    sounded.current = { fen, pieces: position.pieces }
+    const move = moveOf(lastMove)
+    if (before.fen !== fen && move && !quiet) play(moveSound(before.pieces, position.pieces, move.from, move.to))
+  }, [fen, lastMove, quiet, position.pieces])
 
   useEffect(() => {
     if (promo !== null) firstPromoRef.current?.focus()
@@ -224,6 +229,7 @@ export function Board({
   const reject = (from: Square, to: Square) => {
     setSelected(null)
     setNotice(t('ui.board.illegal', { square: from }))
+    play('ilegal')
     onIllegalAttempt?.({ from, to })
   }
 

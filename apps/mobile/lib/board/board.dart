@@ -8,6 +8,7 @@ import '../theme/tokens.dart';
 import '../ui/kit.dart';
 import '../ui/theme.dart';
 import '../ui/sound.dart';
+import 'move_sound.dart';
 import 'piece_shapes.dart';
 
 const String _files = 'abcdefgh';
@@ -46,7 +47,11 @@ class ChessBoard extends StatefulWidget {
     this.onMove,
     this.isPromotion,
     this.label,
+    this.quiet = false,
   });
+
+  /// Sem o som do lance: a tela toca outro no lugar (o fim de jogo).
+  final bool quiet;
 
   /// Casa -> peça (`wp`, `bk`...).
   final Map<String, String> pieces;
@@ -87,9 +92,10 @@ class _ChessBoardState extends State<ChessBoard> {
   @override
   void didUpdateWidget(ChessBoard oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // A peça que chega faz barulho; com uma peça a menos, o som é o da captura.
-    if (!_samePieces(oldWidget.pieces, widget.pieces) && widget.lastMove != null) {
-      clack(capture: widget.pieces.length < oldWidget.pieces.length);
+    // Um som por lance que chega ao tabuleiro.
+    final move = widget.lastMove;
+    if (!widget.quiet && move != null && !_samePieces(oldWidget.pieces, widget.pieces)) {
+      playSound(moveSound(oldWidget.pieces, widget.pieces, move));
     }
     // Posição nova ou tabuleiro parado: a escolha anterior não vale mais.
     if (!_samePieces(oldWidget.pieces, widget.pieces) || widget.movable != oldWidget.movable) {
@@ -136,6 +142,7 @@ class _ChessBoardState extends State<ChessBoard> {
       setState(() => _promoting = (from: from, to: square));
       return;
     }
+    if (!(widget.dests[from]?.contains(square) ?? false)) playSound(GameSound.ilegal);
     setState(() => _selected = null);
     widget.onMove!('$from$square');
   }

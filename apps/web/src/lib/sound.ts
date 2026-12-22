@@ -1,30 +1,89 @@
 /**
- * O som da peça pousando na madeira, gerado na hora (sem arquivo, então vale sem rede): um estalo
- * de ruído curto filtrado. A captura é mais grave. Respeita o ajuste "Som das peças".
+ * Os sons do jogo, arquivos em `/sons/` que entram no pré-cache do service worker (valem sem rede).
+ * Tocam pela Web Audio, que se mistura com a voz do Pip sem pausá-la. Respeita "Som das peças".
  */
 import { getSettings } from './settings'
 
-let context: AudioContext | null = null
+export const SOUNDS = [
+  'inicio',
+  'lance',
+  'captura',
+  'roque',
+  'xeque',
+  'promocao',
+  'ilegal',
+  'vitoria',
+  'derrota',
+  'empate',
+] as const
 
-export function clack(capture = false): void {
-  if (!getSettings().sounds || typeof AudioContext === 'undefined') return
+export type Sound = (typeof SOUNDS)[number]
+
+export const soundUrl = (sound: Sound): string => `/sons/${sound}.wav`
+
+/** O som do resultado, do ponto de vista da pessoa. */
+export const RESULT_SOUND = { win: 'vitoria', loss: 'derrota', draw: 'empate' } as const
+
+let context: AudioContext | null = null
+const buffers = new Map<Sound, Promise<AudioBuffer>>()
+
+function load(audio: AudioContext, sound: Sound): Promise<AudioBuffer> {
+  let buffer = buffers.get(sound)
+  if (!buffer) {
+    buffer = fetch(soundUrl(sound))
+      .then((response) => {
+        if (!response.ok) throw new Error(`som ${sound}: ${response.status}`)
+        return response.arrayBuffer()
+      })
+      .then((data) => audio.decodeAudioData(data))
+    buffers.set(sound, buffer)
+    // Falhou agora (sem rede na primeira visita): a próxima vez tenta de novo.
+    buffer.catch(() => buffers.delete(sound))
+  }
+  return buffer
+}
+
+/** O contexto de áudio, já carregando todos os sons, para nenhum lance esperar pelo arquivo. */
+function open(): AudioContext | null {
+  if (typeof AudioContext === 'undefined') return null
+  if (context === null) {
+    context = new AudioContext()
+    for (const sound of SOUNDS) load(context, sound).catch(() => undefined)
+  }
+  return context
+}
+
+export function play(sound: Sound): void {
+  // Antes do primeiro gesto o navegador segura o áudio, e o som sairia atrasado, no meio de outra coisa.
+  if (!getSettings().sounds || navigator.userActivation?.hasBeenActive === false) return
   try {
-    context ??= new AudioContext()
-    const length = Math.floor(context.sampleRate * 0.09)
-    const buffer = context.createBuffer(1, length, context.sampleRate)
-    const data = buffer.getChannelData(0)
-    for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length) ** 6
-    const source = context.createBufferSource()
-    const filter = context.createBiquadFilter()
-    const gain = context.createGain()
-    source.buffer = buffer
-    filter.type = 'bandpass'
-    filter.frequency.value = capture ? 420 : 780
-    filter.Q.value = 1.4
-    gain.gain.value = capture ? 0.9 : 0.55
-    source.connect(filter).connect(gain).connect(context.destination)
-    source.start()
+    const audio = open()
+    if (audio === null) return
+    if (audio.state === 'suspended') void audio.resume()
+    load(audio, sound).then(
+      (buffer) => {
+        const source = audio.createBufferSource()
+        source.buffer = buffer
+        source.connect(audio.destination)
+        source.start()
+      },
+      () => undefined,
+    )
   } catch {
     // Sem áudio liberado pelo navegador: a jogada segue sem som.
   }
+}
+
+/** No primeiro gesto da pessoa os sons são carregados, antes do primeiro lance. */
+if (typeof window !== 'undefined') {
+  const warm = () => {
+    if (!getSettings().sounds) return
+    try {
+      open()
+    } catch {
+      // Sem áudio neste navegador.
+    }
+  }
+  window.addEventListener('pointerdown', warm, { once: true, capture: true })
+  window.addEventListener('keydown', warm, { once: true, capture: true })
 }

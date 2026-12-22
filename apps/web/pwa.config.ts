@@ -41,7 +41,7 @@ const pwa: Partial<VitePWAOptions> = {
   injectManifest: {
     rollupFormat: 'iife',
     // O pré-cache de T-11: o build, as fontes e o motor em `/engine/`. Os ícones e o manifesto o plugin já inclui.
-    globPatterns: ['**/*.{html,js,css,ttf,wasm,txt,webp}'],
+    globPatterns: ['**/*.{html,js,css,ttf,wasm,txt,webp,wav}'],
     // O motor em WASM tem 1,8 MB; o padrão do workbox deixaria de fora arquivo acima de 2 MiB.
     maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
   },

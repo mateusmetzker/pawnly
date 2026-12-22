@@ -290,6 +290,8 @@ function Playing({ control, game }: { control: GameController; game: Game }) {
           control.attempt(`${attempt.from}${attempt.to}${attempt.promotion ?? ''}`)
         }
         onIllegalAttempt={control.refuse}
+        // O lance que encerra a partida toca o resultado, não o da peça.
+        quiet={game.finish !== null}
       />
       <div className="panel">
         <Header

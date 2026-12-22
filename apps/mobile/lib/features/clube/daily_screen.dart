@@ -12,6 +12,7 @@ import '../../pip/pip.dart';
 import '../../rules/notation.dart';
 import '../../rules/position.dart';
 import '../../ui/kit.dart';
+import '../../ui/sound.dart';
 import '../../ui/theme.dart';
 
 class DailyPuzzle {
@@ -89,6 +90,7 @@ class _DailyState extends State<_Daily> {
       setState(() => _wrong = true);
       return;
     }
+    playSound(GameSound.vitoria);
     setState(() {
       _solved = played.position;
       _move = uci;
@@ -130,6 +132,7 @@ class _DailyState extends State<_Daily> {
             movable: done ? null : (start.whiteToMove ? 'w' : 'b'),
             dests: done ? const {} : start.legalDests(),
             lastMove: _move,
+            quiet: done,
             isPromotion: start.isPromotion,
             onMove: _attempt,
             label: T.dailyBoard,

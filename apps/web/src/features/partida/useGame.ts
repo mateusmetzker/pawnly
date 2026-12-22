@@ -21,6 +21,7 @@ import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import { createEngine, type Engine } from '../../lib/engine'
 import { t } from '../../lib/i18n'
 import { useSettings } from '../../lib/settings'
+import { play, RESULT_SOUND } from '../../lib/sound'
 import { appendEvent, cryptoRng, gameDoc, useStoreStatus } from '../../lib/store'
 
 /**
@@ -159,6 +160,7 @@ export function useGame(): GameController {
 
   /** A partida acabou: conta a atividade do dia, grava o documento encerrado e só então mostra o resultado. */
   const finish = async (ended: Game) => {
+    if (ended.finish) play(RESULT_SOUND[ended.finish.result])
     const payload = finishedPayload(ended)
     let days: number | null = null
     try {
@@ -291,6 +293,7 @@ export function useGame(): GameController {
       setStored(created)
       setNotice({ kind: 'start' })
       setPhase('playing')
+      play('inicio')
       void save(created.doc)
     },
     attempt,
@@ -298,6 +301,7 @@ export function useGame(): GameController {
       if (!myTurn) return false
       const parsed = parseTypedMove(text, game.pos)
       if (!parsed.ok) {
+        if (parsed.reason === 'illegal') play('ilegal')
         setNotice({ kind: parsed.reason })
         return false
       }

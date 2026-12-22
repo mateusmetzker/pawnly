@@ -19,6 +19,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router'
 import { t, tn } from '../../lib/i18n'
+import { play } from '../../lib/sound'
 import { appendEvent, useLesson, useSnapshot, useStoreStatus, useTrail } from '../../lib/store'
 import {
   Board,
@@ -195,6 +196,7 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
       feedback: { kind: 'ok', text: step.aula?.acerto.texto ?? step.success },
     })
     if (isLast) {
+      play('vitoria')
       void finish(STEP_ADVANCE_MS)
       return
     }
@@ -250,7 +252,10 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
     const typed = parseTypedMove(text, position)
     if (!typed.ok) {
       if (typed.reason === 'unreadable') setRun((current) => ({ ...current, feedback: { kind: 'unreadable' } }))
-      else miss()
+      else {
+        play('ilegal')
+        miss()
+      }
       return false
     }
     onAttempt(typed.move.uci)
@@ -272,6 +277,7 @@ function LessonRun({ lesson, placed, startStep }: LessonRunProps) {
         target={run.target}
         label={t('trilha.licao.board', { title: lesson.title, step: stepNumber })}
         announcement={run.announcement}
+        quiet={run.index === total - 1 && run.phase === 'advancing'}
         onMoveAttempt={(attempt: MoveAttempt) => onAttempt(`${attempt.from}${attempt.to}${attempt.promotion ?? ''}`)}
         overlay={
           aula.aula && playing && !run.preview ? (
