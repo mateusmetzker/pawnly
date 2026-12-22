@@ -92,4 +92,4 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 ## Desenho próprio
 
-Os ícones, a marca, o Pip e os personagens das peças são desenhos do próprio projeto, em SVG, sob a licença MIT.
+Os ícones, a marca e os personagens das peças são desenhos do próprio projeto, sob a licença MIT. As camadas do Pip são imagens geradas no ElevenLabs a partir do desenho do projeto.

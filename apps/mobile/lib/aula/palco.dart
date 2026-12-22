@@ -199,7 +199,7 @@ class _RostoPainter extends CustomPainter {
     final festa = humor == 'festa';
     canvas.drawOval(
       Rect.fromCenter(
-        center: const Offset(60, 45.2),
+        center: const Offset(60, 40.8),
         width: festa ? 11 : 9.2 * (1 - boca * .2),
         height: festa ? 10 : 2.4 * (1 + boca * 3.5),
       ),

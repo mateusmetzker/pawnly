@@ -102,6 +102,12 @@ describe('aula antes do treino', () => {
     expect(inicio?.payload).toMatchObject({ openingId: 'italiana', chosen: false })
   })
 
+  it('AB-36 o Pip da aula tem a boca na altura da arte nova', async () => {
+    await abrir()
+    await waitFor(() => expect(document.querySelector('.aula-pip .boca')).not.toBeNull())
+    expect(document.querySelector('.aula-pip .boca')).toHaveAttribute('cy', '40.8')
+  })
+
   it('AB-04 a aula avança um lance por fala, com o tabuleiro depois do lance, a seta e o porquê na legenda', async () => {
     await abrir()
     await tocando(0)

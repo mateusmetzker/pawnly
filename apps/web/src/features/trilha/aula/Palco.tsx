@@ -159,7 +159,7 @@ export function Palco({ estado, fen, orientacao }: PalcoProps) {
                   <ellipse
                     className="ink boca"
                     cx="60"
-                    cy="45.2"
+                    cy="40.8"
                     rx="4.6"
                     ry="1.2"
                     style={{ transform: `scaleY(${1 + estado.boca * 3.5}) scaleX(${1 - estado.boca * 0.2})` }}
