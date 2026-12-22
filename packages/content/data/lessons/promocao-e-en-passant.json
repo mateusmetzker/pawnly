@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Promoção é prêmio. O peão que atravessa o tabuleiro vira dama, torre, bispo ou cavalo, à sua escolha.",
-            "voz": "0b48f472bbcb",
+            "voz": "f2b1d7ea1b8a",
             "cenas": [
               {
                 "em": "Promoção",
@@ -37,7 +37,7 @@
         ],
         "vez": {
           "texto": "Avance o peão de b7 para b8 e escolha a dama.",
-          "voz": "dc00444269f1",
+          "voz": "3802e08ae653",
           "cenas": [
             {
               "em": "peão",
@@ -48,7 +48,7 @@
         },
         "dica": {
           "texto": "Um passo à frente, de b7 para b8, e depois toque em Dama.",
-          "voz": "d1defe01c487",
+          "voz": "228f326ddc3a",
           "cenas": [
             {
               "em": "Um",
@@ -60,7 +60,7 @@
         },
         "acerto": {
           "texto": "Dama nova! Um peão que chega ao fim vale uma partida.",
-          "voz": "bce0b4063335",
+          "voz": "a68bc410e8f3",
           "cenas": [
             {
               "em": "Dama",
@@ -70,7 +70,7 @@
         },
         "porque": {
           "texto": "Porque o peão que chega ao fim vira outra peça, e a dama é a mais forte.",
-          "voz": "4ab2fecfca52",
+          "voz": "9ef5b5424b76",
           "cenas": [
             {
               "em": "Porque",
@@ -92,7 +92,7 @@
         "explica": [
           {
             "texto": "Promoção com captura. O peão também captura na diagonal ao chegar à última fileira, e promove do mesmo jeito.",
-            "voz": "650d39227c42",
+            "voz": "7784f2f5dc5b",
             "cenas": [
               {
                 "em": "Promoção",
@@ -124,12 +124,12 @@
         ],
         "vez": {
           "texto": "Capture a torre preta em d8 e escolha a dama.",
-          "voz": "970a381375dc",
+          "voz": "add26c86a8b3",
           "cenas": []
         },
         "dica": {
           "texto": "De e7, o peão captura na diagonal em d8. Depois toque em Dama.",
-          "voz": "c7f4b19ac9f1",
+          "voz": "2701a26b774d",
           "cenas": [
             {
               "em": "De",
@@ -141,7 +141,7 @@
         },
         "acerto": {
           "texto": "Dois ganhos num lance: a torre saiu e a dama entrou.",
-          "voz": "2c60ada17e46",
+          "voz": "ef9cd691773a",
           "cenas": [
             {
               "em": "Dois",
@@ -151,7 +151,7 @@
         },
         "porque": {
           "texto": "Porque capturando na diagonal você leva a torre e promove no mesmo lance.",
-          "voz": "1778fa26da54",
+          "voz": "2b31be1394c9",
           "cenas": [
             {
               "em": "Porque",
@@ -173,7 +173,7 @@
         "explica": [
           {
             "texto": "Promoção que dá mate. A dama nova já entra jogando. Em e8 ela cobre a fileira e a diagonal ao mesmo tempo.",
-            "voz": "3290cf7bed2e",
+            "voz": "16a4a6ce33a7",
             "cenas": [
               {
                 "em": "Promoção",
@@ -202,7 +202,7 @@
         ],
         "vez": {
           "texto": "Avance o peão e escolha a dama.",
-          "voz": "fa377d1af1fb",
+          "voz": "0cb6b296fbe8",
           "cenas": [
             {
               "em": "peão",
@@ -213,7 +213,7 @@
         },
         "dica": {
           "texto": "A torre não bastaria aqui: sobraria a casa f7. Escolha a dama.",
-          "voz": "0988e59ab7cc",
+          "voz": "ee0f6bfd0ff5",
           "cenas": [
             {
               "em": "A",
@@ -225,7 +225,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! A dama já nasceu vencendo.",
-          "voz": "68e708dc933b",
+          "voz": "d68d4bbb26ab",
           "cenas": [
             {
               "em": "Xeque",
@@ -235,7 +235,7 @@
         },
         "porque": {
           "texto": "Porque a dama cobre a fileira e a casa f7. É mate.",
-          "voz": "1a90eacde449",
+          "voz": "3b41cbde1f36",
           "cenas": [
             {
               "em": "Porque",
@@ -257,7 +257,7 @@
         "explica": [
           {
             "texto": "Nem sempre a dama. Às vezes o cavalo vale mais: ele nasce dando xeque e atacando a dama preta ao mesmo tempo.",
-            "voz": "60778f5e3546",
+            "voz": "50bcf2012594",
             "cenas": [
               {
                 "em": "Nem",
@@ -285,7 +285,7 @@
         ],
         "vez": {
           "texto": "Avance o peão a f8 e escolha o cavalo.",
-          "voz": "f8f1a8df3ac9",
+          "voz": "5c491019fe00",
           "cenas": [
             {
               "em": "peão",
@@ -296,7 +296,7 @@
         },
         "dica": {
           "texto": "Em f8, só o cavalo ataca o rei e a dama juntos. Toque em Cavalo.",
-          "voz": "0cba8e118236",
+          "voz": "002e2f3f6443",
           "cenas": [
             {
               "em": "Em",
@@ -308,7 +308,7 @@
         },
         "acerto": {
           "texto": "Garfo de recém-nascido! Xeque no rei e a dama preta cai.",
-          "voz": "4404879573d9",
+          "voz": "bc54de256ffa",
           "cenas": [
             {
               "em": "Garfo",
@@ -318,7 +318,7 @@
         },
         "porque": {
           "texto": "Porque nem sempre é dama: só o cavalo dá o garfo no rei e na dama.",
-          "voz": "f2fdebb1eda7",
+          "voz": "2529d4942ebd",
           "cenas": [
             {
               "em": "Porque",
@@ -340,7 +340,7 @@
         "explica": [
           {
             "texto": "A captura en passant. O peão preto acabou de andar duas casas e parou ao lado do seu.",
-            "voz": "b9e4cd26d6d3",
+            "voz": "8f9607d38938",
             "cenas": [
               {
                 "em": "A",
@@ -361,7 +361,7 @@
         ],
         "vez": {
           "texto": "Você pode capturá-lo como se ele tivesse andado só uma: leve o peão de e5 para d6.",
-          "voz": "491b4a7f9ade",
+          "voz": "516a27754a79",
           "cenas": [
             {
               "em": "peão",
@@ -372,7 +372,7 @@
         },
         "dica": {
           "texto": "O seu peão vai na diagonal para d6, a casa por onde o peão preto passou.",
-          "voz": "ece4b2d43898",
+          "voz": "72d9cc57d562",
           "cenas": [
             {
               "em": "O",
@@ -384,7 +384,7 @@
         },
         "acerto": {
           "texto": "En passant! O peão preto saiu do tabuleiro mesmo sem estar em d6.",
-          "voz": "7166e11ab1b1",
+          "voz": "c37fa1684aad",
           "cenas": [
             {
               "em": "En",
@@ -394,7 +394,7 @@
         },
         "porque": {
           "texto": "Porque o peão preto passou pela casa atacada. Só neste lance vale capturar en passant.",
-          "voz": "d08bf1f0fc39",
+          "voz": "283262be6d3d",
           "cenas": [
             {
               "em": "Porque",
@@ -416,7 +416,7 @@
         "explica": [
           {
             "texto": "Vale só na resposta. O direito ao en passant dura um lance: se você jogar outra coisa, ele acaba.",
-            "voz": "a5e9cd832ef7",
+            "voz": "efb71a383ac2",
             "cenas": [
               {
                 "em": "Vale",
@@ -432,7 +432,7 @@
         ],
         "vez": {
           "texto": "O peão preto pulou para f5 agora: capture de passagem em f6.",
-          "voz": "f40d9aa18566",
+          "voz": "a5f2a6e2f092",
           "cenas": [
             {
               "em": "peão",
@@ -443,7 +443,7 @@
         },
         "dica": {
           "texto": "O seu peão vai de e5 para f6, na diagonal, atrás do peão preto.",
-          "voz": "a6eeed338f2a",
+          "voz": "10694d3fa65e",
           "cenas": [
             {
               "em": "O",
@@ -455,7 +455,7 @@
         },
         "acerto": {
           "texto": "Isso! En passant se captura na hora, logo depois do salto duplo.",
-          "voz": "88bec4ad285d",
+          "voz": "e6aa53edef5b",
           "cenas": [
             {
               "em": "Isso",
@@ -465,7 +465,7 @@
         },
         "porque": {
           "texto": "Porque o en passant existe para o peão não escapar andando duas casas.",
-          "voz": "11a4c47d0633",
+          "voz": "8ef60ce42cfb",
           "cenas": [
             {
               "em": "Porque",

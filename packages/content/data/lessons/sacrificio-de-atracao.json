@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Atraia o rei. Às vezes vale entregar uma peça para puxar o rei a uma casa ruim.",
-            "voz": "bb033865436e",
+            "voz": "5e9fa3447c48",
             "cenas": [
               {
                 "em": "Atraia",
@@ -36,7 +36,7 @@
         ],
         "vez": {
           "texto": "Dê xeque com a torre em h8: o rei terá que capturar.",
-          "voz": "ab224c745beb",
+          "voz": "9a10973dd790",
           "cenas": [
             {
               "em": "torre",
@@ -47,7 +47,7 @@
         },
         "dica": {
           "texto": "A torre sobe pela coluna h até a última fila.",
-          "voz": "e8f87dcc81e6",
+          "voz": "9d36cef76451",
           "cenas": [
             {
               "em": "A",
@@ -59,7 +59,7 @@
         },
         "acerto": {
           "texto": "Isca lançada! O rei preto precisa capturar em h8.",
-          "voz": "b7c70179bcd1",
+          "voz": "d0af0217e2d6",
           "cenas": [
             {
               "em": "Isca",
@@ -69,7 +69,7 @@
         },
         "porque": {
           "texto": "Porque o rei é obrigado a ir para h8, justamente onde o garfo funciona.",
-          "voz": "8c1565d43c58",
+          "voz": "4ab901ee91b5",
           "cenas": [
             {
               "em": "Porque",
@@ -91,7 +91,7 @@
         "explica": [
           {
             "texto": "Agora o garfo. O rei capturou a torre e parou em h8.",
-            "voz": "332e8a09f3fb",
+            "voz": "d910aace72d6",
             "cenas": [
               {
                 "em": "Agora",
@@ -113,7 +113,7 @@
         ],
         "vez": {
           "texto": "Salte com o cavalo e ataque o rei e a dama ao mesmo tempo.",
-          "voz": "c72aa220381c",
+          "voz": "ea5da21f5121",
           "cenas": [
             {
               "em": "cavalo",
@@ -124,7 +124,7 @@
         },
         "dica": {
           "texto": "O cavalo de g5 pode capturar um peão com xeque.",
-          "voz": "2e4fc751e682",
+          "voz": "bdad2864347c",
           "cenas": [
             {
               "em": "O",
@@ -136,7 +136,7 @@
         },
         "acerto": {
           "texto": "Garfo! A dama não tem como escapar.",
-          "voz": "8d1057d17975",
+          "voz": "cd21b2ff47ef",
           "cenas": [
             {
               "em": "Garfo",
@@ -146,7 +146,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo dá xeque e mira a dama. O rei foi puxado para a armadilha.",
-          "voz": "14d7199b1682",
+          "voz": "e752ebd91e7e",
           "cenas": [
             {
               "em": "Porque",
@@ -168,7 +168,7 @@
         "explica": [
           {
             "texto": "Recolha o prêmio. O rei saiu do xeque e a dama ficou para trás.",
-            "voz": "986021084a0c",
+            "voz": "144427b7a9f2",
             "cenas": [
               {
                 "em": "Recolha",
@@ -190,7 +190,7 @@
         ],
         "vez": {
           "texto": "Capture a dama com o cavalo.",
-          "voz": "243295e792d3",
+          "voz": "e4a96d142c2a",
           "cenas": [
             {
               "em": "cavalo",
@@ -201,7 +201,7 @@
         },
         "dica": {
           "texto": "A dama está em d6, a um salto do cavalo.",
-          "voz": "bd2ff85f5dbf",
+          "voz": "ca9817cade60",
           "cenas": [
             {
               "em": "A",
@@ -213,7 +213,7 @@
         },
         "acerto": {
           "texto": "Uma torre por uma dama e um peão. Grande troca!",
-          "voz": "4321a97efe30",
+          "voz": "a64c8bd1e08b",
           "cenas": [
             {
               "em": "Uma",
@@ -223,7 +223,7 @@
         },
         "porque": {
           "texto": "Porque o garfo se completa: a dama vale muito mais que a torre entregue.",
-          "voz": "e25848fb9175",
+          "voz": "776a638be322",
           "cenas": [
             {
               "em": "Porque",
@@ -245,7 +245,7 @@
         "explica": [
           {
             "texto": "Atraia e dê mate. O cavalo em e7 tira as casas do rei.",
-            "voz": "811870b3247e",
+            "voz": "d1d17319475f",
             "cenas": [
               {
                 "em": "Atraia",
@@ -273,7 +273,7 @@
         ],
         "vez": {
           "texto": "Entregue a dama em h7 para abrir o caminho da torre.",
-          "voz": "48f46545711a",
+          "voz": "646401ad719a",
           "cenas": [
             {
               "em": "dama",
@@ -284,7 +284,7 @@
         },
         "dica": {
           "texto": "Capture o peão de h7 com a dama, com xeque.",
-          "voz": "5990e92610c1",
+          "voz": "71bcf6b29f27",
           "cenas": [
             {
               "em": "Capture",
@@ -296,7 +296,7 @@
         },
         "acerto": {
           "texto": "Que entrega! O rei vem para a coluna h.",
-          "voz": "7902240b58e5",
+          "voz": "045a34cd9c62",
           "cenas": [
             {
               "em": "Que",
@@ -306,7 +306,7 @@
         },
         "porque": {
           "texto": "Porque o rei precisa capturar a dama e vai parar na coluna aberta.",
-          "voz": "4d1aeab8693e",
+          "voz": "5be3c05cd220",
           "cenas": [
             {
               "em": "Porque",
@@ -328,7 +328,7 @@
         "explica": [
           {
             "texto": "O golpe final. O rei está em h7, sem casas de fuga.",
-            "voz": "a668c81e0485",
+            "voz": "604487037fbb",
             "cenas": [
               {
                 "em": "O",
@@ -350,7 +350,7 @@
         ],
         "vez": {
           "texto": "Leve a torre para a coluna h.",
-          "voz": "f635286b1bf0",
+          "voz": "3c5f6702ab06",
           "cenas": [
             {
               "em": "torre",
@@ -361,7 +361,7 @@
         },
         "dica": {
           "texto": "A torre anda pela terceira fila até h3.",
-          "voz": "a6cd71096014",
+          "voz": "e6f969929839",
           "cenas": [
             {
               "em": "A",
@@ -373,7 +373,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! A dama valeu cada ponto.",
-          "voz": "181a8b31a41a",
+          "voz": "9079c9bc3436",
           "cenas": [
             {
               "em": "Xeque",
@@ -383,7 +383,7 @@
         },
         "porque": {
           "texto": "Porque a torre entra na coluna h e o cavalo cobre a fuga. É mate.",
-          "voz": "374261fe63cd",
+          "voz": "a1cab2a7162d",
           "cenas": [
             {
               "em": "Porque",

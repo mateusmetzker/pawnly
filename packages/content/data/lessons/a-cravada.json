@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Cravar é prender uma peça. Se o cavalo de c6 sair do lugar, o rei que está atrás dele fica em xeque, e isso é proibido.",
-            "voz": "c19bd542a0ab",
+            "voz": "85e4ff5c2f09",
             "cenas": [
               {
                 "em": "Cravar",
@@ -48,7 +48,7 @@
         ],
         "vez": {
           "texto": "Leve o bispo a b5 e crave o cavalo no rei.",
-          "voz": "7556663b17e1",
+          "voz": "fe4bb6914506",
           "cenas": [
             {
               "em": "bispo",
@@ -59,7 +59,7 @@
         },
         "dica": {
           "texto": "Procure a diagonal que passa pelo cavalo e termina no rei em e8. O bispo entra nela por b5.",
-          "voz": "70855fa4c9a8",
+          "voz": "de7b5486d939",
           "cenas": [
             {
               "em": "Procure",
@@ -71,7 +71,7 @@
         },
         "acerto": {
           "texto": "Cravado! Esse cavalo não pode se mexer enquanto o rei estiver atrás.",
-          "voz": "1335c82e0996",
+          "voz": "d3e65b1bdc88",
           "cenas": [
             {
               "em": "Cravado",
@@ -81,7 +81,7 @@
         },
         "porque": {
           "texto": "Porque o rei está atrás do cavalo, na mesma diagonal do bispo. Se o cavalo sair, o rei fica em xeque, então ele está preso.",
-          "voz": "76ea906d926a",
+          "voz": "773f29f84a00",
           "cenas": [
             {
               "em": "Porque",
@@ -103,7 +103,7 @@
         "explica": [
           {
             "texto": "Ataque a peça cravada. O cavalo de c6 está cravado pelo bispo e não pode fugir. Quando uma peça está presa, traga mais um atacante, de preferência o mais barato.",
-            "voz": "b0d9588d47e6",
+            "voz": "04e2796ef001",
             "cenas": [
               {
                 "em": "Ataque",
@@ -130,7 +130,7 @@
         ],
         "vez": {
           "texto": "Avance o peão até d5.",
-          "voz": "5800eda00b51",
+          "voz": "0586d8adab87",
           "cenas": [
             {
               "em": "peão",
@@ -141,7 +141,7 @@
         },
         "dica": {
           "texto": "O cavalo não pode sair de c6. Um peão que chega a d5 ataca essa casa na diagonal.",
-          "voz": "e49b9b9d0805",
+          "voz": "13103ef183e2",
           "cenas": [
             {
               "em": "O",
@@ -153,7 +153,7 @@
         },
         "acerto": {
           "texto": "Isso! O cavalo está atacado e não pode se mexer: ele vai cair.",
-          "voz": "e9d7becfdc10",
+          "voz": "a6ed126eccaf",
           "cenas": [
             {
               "em": "Isso",
@@ -163,7 +163,7 @@
         },
         "porque": {
           "texto": "Porque peça cravada não foge. O peão em d5 ataca o cavalo, e ele não pode sair do lugar.",
-          "voz": "0fbff01d2e73",
+          "voz": "c3e06ceb3204",
           "cenas": [
             {
               "em": "Porque",
@@ -185,7 +185,7 @@
         "explica": [
           {
             "texto": "Peça cravada não defende. A dama preta parece protegida pelo cavalo de c6. Só que ele está cravado: se capturar, deixa o rei em xeque.",
-            "voz": "866b093421a7",
+            "voz": "11b9f43e32da",
             "cenas": [
               {
                 "em": "Peça",
@@ -223,7 +223,7 @@
         ],
         "vez": {
           "texto": "Capture a dama com o seu cavalo.",
-          "voz": "87ead74febe2",
+          "voz": "af101a052896",
           "cenas": [
             {
               "em": "cavalo",
@@ -234,7 +234,7 @@
         },
         "dica": {
           "texto": "O cavalo de c6 não pode sair da diagonal do bispo. Então a dama em d4 está solta.",
-          "voz": "1bb3b9f8aaaf",
+          "voz": "4f11fb01d65b",
           "cenas": [
             {
               "em": "O",
@@ -246,7 +246,7 @@
         },
         "acerto": {
           "texto": "Dama capturada! Uma peça cravada só finge que defende.",
-          "voz": "0e7b36e7ba53",
+          "voz": "fe2e22048622",
           "cenas": [
             {
               "em": "Dama",
@@ -256,7 +256,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo de c6 parece defender d4, mas está cravado. Sem defensor de verdade, a dama está de graça.",
-          "voz": "097b23a1f73e",
+          "voz": "41d39d11e8ba",
           "cenas": [
             {
               "em": "Porque",
@@ -278,7 +278,7 @@
         "explica": [
           {
             "texto": "Crave a dama. A torre também crava, em colunas e filas. A dama preta está na mesma coluna do rei: se a torre atacar por ali, a dama não pode sair.",
-            "voz": "36932dfac82b",
+            "voz": "c354382b350e",
             "cenas": [
               {
                 "em": "Crave",
@@ -309,7 +309,7 @@
         ],
         "vez": {
           "texto": "Leve a torre a e1.",
-          "voz": "2c3683c049ab",
+          "voz": "743acbfa54a8",
           "cenas": [
             {
               "em": "torre",
@@ -320,7 +320,7 @@
         },
         "dica": {
           "texto": "Dama em e5 e rei em e8 estão na coluna e. A torre entra nela por e1, protegida pelo seu rei.",
-          "voz": "de2b0484aa46",
+          "voz": "1e5563ec46a0",
           "cenas": [
             {
               "em": "Dama",
@@ -332,7 +332,7 @@
         },
         "acerto": {
           "texto": "Cravada! A dama não pode sair da coluna e vai ser trocada pela sua torre.",
-          "voz": "24ed4dced20b",
+          "voz": "c3743c4b3dcd",
           "cenas": [
             {
               "em": "Cravada",
@@ -342,7 +342,7 @@
         },
         "porque": {
           "texto": "Porque a dama está na frente do rei na coluna e. A torre crava a dama: ela não pode sair, e a torre está protegida.",
-          "voz": "b13686cc7926",
+          "voz": "2b18f765bc80",
           "cenas": [
             {
               "em": "Porque",
@@ -364,7 +364,7 @@
         "explica": [
           {
             "texto": "Cravada relativa. Aqui atrás do cavalo está a dama, não o rei. O cavalo até pode sair, mas custaria a dama.",
-            "voz": "61ae005666d5",
+            "voz": "e19c2181823a",
             "cenas": [
               {
                 "em": "Cravada",
@@ -395,7 +395,7 @@
         ],
         "vez": {
           "texto": "Esta posição aparece em muitas aberturas: leve o bispo a g5 e crave o cavalo de f6.",
-          "voz": "6a030c9e2f7b",
+          "voz": "347edb286d53",
           "cenas": [
             {
               "em": "bispo",
@@ -406,7 +406,7 @@
         },
         "dica": {
           "texto": "O bispo de c1 tem a diagonal livre até g5. De lá ele olha para o cavalo e, atrás dele, para a dama.",
-          "voz": "5b2aae38fc81",
+          "voz": "d4ac2de2d91a",
           "cenas": [
             {
               "em": "O",
@@ -418,7 +418,7 @@
         },
         "acerto": {
           "texto": "Boa! O cavalo de f6 ficou preso à dama: mexer nele sai caro.",
-          "voz": "b1dca2bfda15",
+          "voz": "e7d987c822a3",
           "cenas": [
             {
               "em": "Boa",
@@ -428,7 +428,7 @@
         },
         "porque": {
           "texto": "Porque atrás do cavalo está a dama. Se o cavalo sair, o bispo captura a dama.",
-          "voz": "ae44489dbe20",
+          "voz": "62144217ceb2",
           "cenas": [
             {
               "em": "Porque",
@@ -450,7 +450,7 @@
         "explica": [
           {
             "texto": "Empilhe ataques na peça cravada. As Pretas fizeram o roque e o cavalo continua cravado.",
-            "voz": "c9d5d2643838",
+            "voz": "c257d77ef011",
             "cenas": [
               {
                 "em": "Empilhe",
@@ -466,7 +466,7 @@
         ],
         "vez": {
           "texto": "Traga mais uma peça contra ele: o seu cavalo salta para o centro e ataca f6 pela segunda vez.",
-          "voz": "53d8aab66c83",
+          "voz": "9b6a2ac74132",
           "cenas": [
             {
               "em": "cavalo",
@@ -477,7 +477,7 @@
         },
         "dica": {
           "texto": "O cavalo de c3 salta para d5. De lá ele ataca o cavalo cravado, que não pode fugir.",
-          "voz": "0bb626c20235",
+          "voz": "ff6180d31db8",
           "cenas": [
             {
               "em": "O",
@@ -489,7 +489,7 @@
         },
         "acerto": {
           "texto": "Pressão dupla! O cavalo cravado não pode fugir e o roque preto fica em perigo.",
-          "voz": "7d3e20e7e22c",
+          "voz": "91a3a8e6e442",
           "cenas": [
             {
               "em": "Pressão",
@@ -499,7 +499,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo cravado não pode se mexer. Atacar de novo a mesma peça costuma ganhar material.",
-          "voz": "92435d4daa59",
+          "voz": "2185db715b1c",
           "cenas": [
             {
               "em": "Porque",

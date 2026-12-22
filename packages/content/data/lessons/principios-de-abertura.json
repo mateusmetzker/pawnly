@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Comece pelo centro. As quatro casas do meio valem ouro: dali as peças alcançam o tabuleiro todo.",
-            "voz": "8af06358a0fb",
+            "voz": "a12e5659be1a",
             "cenas": [
               {
                 "em": "Comece",
@@ -31,7 +31,7 @@
         ],
         "vez": {
           "texto": "Avance dois passos o peão do rei, até e4, e abra caminho para o bispo e a dama.",
-          "voz": "3ff05d111572",
+          "voz": "38223f1c88ba",
           "cenas": [
             {
               "em": "peão",
@@ -42,7 +42,7 @@
         },
         "dica": {
           "texto": "Os peões centrais estão em d2 e e2. Leve um deles duas casas à frente.",
-          "voz": "1a1bd66419e1",
+          "voz": "a90610aadabb",
           "cenas": [
             {
               "em": "Os",
@@ -54,7 +54,7 @@
         },
         "acerto": {
           "texto": "Ótimo começo! Um peão no centro e duas peças com caminho livre.",
-          "voz": "7db6e33c1d72",
+          "voz": "3e6db2e49fa9",
           "cenas": [
             {
               "em": "Ótimo",
@@ -64,7 +64,7 @@
         },
         "porque": {
           "texto": "Porque ocupar o centro dá espaço e abre caminho para o bispo e a dama.",
-          "voz": "217d06b967e0",
+          "voz": "96215f1e98ce",
           "cenas": [
             {
               "em": "Porque",
@@ -86,7 +86,7 @@
         "explica": [
           {
             "texto": "Cavalos antes dos bispos. Desenvolver é tirar as peças da fila de trás. O cavalo já sabe a melhor casa dele: f3, de onde ataca o peão de e5 e olha para o centro.",
-            "voz": "59fa57da6bc4",
+            "voz": "68c5e73c3a80",
             "cenas": [
               {
                 "em": "Cavalos",
@@ -124,7 +124,7 @@
         ],
         "vez": {
           "texto": "Leve o cavalo de g1 a f3.",
-          "voz": "ba0d156bafec",
+          "voz": "f03a2fb449d8",
           "cenas": [
             {
               "em": "cavalo",
@@ -135,7 +135,7 @@
         },
         "dica": {
           "texto": "O cavalo de g1 salta em L para f3. Na borda, em h3, ele alcançaria menos casas.",
-          "voz": "e770ce9eb6c7",
+          "voz": "637b003cd73d",
           "cenas": [
             {
               "em": "O",
@@ -147,7 +147,7 @@
         },
         "acerto": {
           "texto": "Boa! Peça desenvolvida e uma ameaça de quebra: o peão de e5 está atacado.",
-          "voz": "ece6d3ae183f",
+          "voz": "7db3844e950d",
           "cenas": [
             {
               "em": "Boa",
@@ -157,7 +157,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo sai para o centro e já ataca o peão de e5.",
-          "voz": "5f47772bb7d3",
+          "voz": "49a3b161a600",
           "cenas": [
             {
               "em": "Porque",
@@ -179,7 +179,7 @@
         "explica": [
           {
             "texto": "Agora o bispo. Cada lance da abertura deve pôr uma peça nova em jogo.",
-            "voz": "19212ebaab44",
+            "voz": "401fca70dd0b",
             "cenas": [
               {
                 "em": "Agora",
@@ -200,7 +200,7 @@
         ],
         "vez": {
           "texto": "Tire o bispo de f1: em c4 ele mira o ponto fraco f7, ao lado do rei preto, e libera o roque.",
-          "voz": "38c56a39a567",
+          "voz": "0a2f25eca366",
           "cenas": [
             {
               "em": "bispo",
@@ -211,7 +211,7 @@
         },
         "dica": {
           "texto": "O bispo sai pela diagonal aberta pelo peão de e4. Pare em c4, apontando para f7.",
-          "voz": "92f4fc8931da",
+          "voz": "7bd4f4febaa1",
           "cenas": [
             {
               "em": "O",
@@ -223,7 +223,7 @@
         },
         "acerto": {
           "texto": "Isso! Três lances, três peças úteis, e o roque já está liberado.",
-          "voz": "34017c006489",
+          "voz": "567fd84225b3",
           "cenas": [
             {
               "em": "Isso",
@@ -233,7 +233,7 @@
         },
         "porque": {
           "texto": "Porque o bispo entra em jogo mirando f7, a casa mais fraca das Pretas.",
-          "voz": "ba5329c07108",
+          "voz": "de47f8817de1",
           "cenas": [
             {
               "em": "Porque",
@@ -255,7 +255,7 @@
         "explica": [
           {
             "texto": "Rei em segurança. No centro o rei fica na linha de tiro. O roque o leva para trás dos peões e ainda põe a torre em jogo.",
-            "voz": "81feb82603a9",
+            "voz": "3bf67c4e228e",
             "cenas": [
               {
                 "em": "Rei",
@@ -278,7 +278,7 @@
         ],
         "vez": {
           "texto": "As casas entre rei e torre já estão livres: faça o roque pequeno.",
-          "voz": "22e335085542",
+          "voz": "4a0c129bf245",
           "cenas": [
             {
               "em": "rei",
@@ -289,7 +289,7 @@
         },
         "dica": {
           "texto": "Toque no rei e leve-o duas casas para a direita, até g1. A torre pula para o outro lado.",
-          "voz": "57d772926620",
+          "voz": "9f3095b2f996",
           "cenas": [
             {
               "em": "Toque",
@@ -301,7 +301,7 @@
         },
         "acerto": {
           "texto": "Roque feito! Centro, peças desenvolvidas e rei seguro: a abertura ideal.",
-          "voz": "0cc55394becc",
+          "voz": "d62482fa391d",
           "cenas": [
             {
               "em": "Roque",
@@ -311,7 +311,7 @@
         },
         "porque": {
           "texto": "Porque o rei fica seguro cedo, antes de o centro abrir.",
-          "voz": "73c178fd31a3",
+          "voz": "e9caace9f032",
           "cenas": [
             {
               "em": "Porque",
@@ -333,7 +333,7 @@
         "explica": [
           {
             "texto": "A dama não sai cedo. As Pretas trouxeram a dama para o centro logo no segundo lance. Aproveite: desenvolva uma peça atacando a dama e ganhe um lance de presente.",
-            "voz": "dd059e52276c",
+            "voz": "792e73b7c9c1",
             "cenas": [
               {
                 "em": "A",
@@ -354,7 +354,7 @@
         ],
         "vez": {
           "texto": "Leve o cavalo a c3.",
-          "voz": "2d046c13a0e9",
+          "voz": "d5c9981a5b26",
           "cenas": [
             {
               "em": "cavalo",
@@ -365,7 +365,7 @@
         },
         "dica": {
           "texto": "O cavalo de b1 salta para c3 e ataca a dama em d5. Ela vai ter que andar de novo.",
-          "voz": "cc6e60c73a7f",
+          "voz": "609b59354996",
           "cenas": [
             {
               "em": "O",
@@ -377,7 +377,7 @@
         },
         "acerto": {
           "texto": "Tempo ganho! Você desenvolveu uma peça e a dama preta precisa fugir.",
-          "voz": "f412d2b3b1b3",
+          "voz": "10d6403eea1a",
           "cenas": [
             {
               "em": "Tempo",
@@ -387,7 +387,7 @@
         },
         "porque": {
           "texto": "Porque você desenvolve uma peça e ganha tempo: a dama que saiu cedo tem que fugir.",
-          "voz": "a58138b905ad",
+          "voz": "205ec40575d0",
           "cenas": [
             {
               "em": "Porque",
@@ -409,7 +409,7 @@
         "explica": [
           {
             "texto": "Defenda o ponto f7. Você joga de Pretas. A dama de h5 e o bispo de c4 miram f7, e a ameaça é mate em um lance: o mate do pastor.",
-            "voz": "7ae3442658f9",
+            "voz": "318bcc45634d",
             "cenas": [
               {
                 "em": "Defenda",
@@ -459,7 +459,7 @@
         ],
         "vez": {
           "texto": "Feche o caminho da dama com o peão: jogue g6.",
-          "voz": "f24c2a28031e",
+          "voz": "faae3041bb4a",
           "cenas": [
             {
               "em": "peão",
@@ -470,7 +470,7 @@
         },
         "dica": {
           "texto": "A dama branca quer capturar em f7. O peão de g7 avança uma casa, bloqueia e ainda ataca a dama.",
-          "voz": "e41211c867fd",
+          "voz": "1a22b9fffa98",
           "cenas": [
             {
               "em": "A",
@@ -482,7 +482,7 @@
         },
         "acerto": {
           "texto": "Defendido! Quem sai cedo com a dama acaba fugindo com ela.",
-          "voz": "cad8735ecf55",
+          "voz": "a28be15b37ba",
           "cenas": [
             {
               "em": "Defendido",
@@ -492,7 +492,7 @@
         },
         "porque": {
           "texto": "Porque o peão bloqueia a ameaça de mate e ainda expulsa a dama.",
-          "voz": "22d481bc687e",
+          "voz": "aff855233197",
           "cenas": [
             {
               "em": "Porque",

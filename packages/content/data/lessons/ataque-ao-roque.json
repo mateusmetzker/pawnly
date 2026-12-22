@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "O presente grego. As Pretas não têm cavalo defendendo h7.",
-            "voz": "5b00456aba99",
+            "voz": "e75e208cd1dc",
             "cenas": [
               {
                 "em": "O",
@@ -38,7 +38,7 @@
         ],
         "vez": {
           "texto": "Sacrifique o bispo ali, com xeque.",
-          "voz": "a55b12661aaf",
+          "voz": "5c849be0f9c2",
           "cenas": [
             {
               "em": "bispo",
@@ -49,7 +49,7 @@
         },
         "dica": {
           "texto": "O bispo de d3 mira o peão de h7.",
-          "voz": "962939ad0ca1",
+          "voz": "56b9b834fcbe",
           "cenas": [
             {
               "em": "O",
@@ -61,7 +61,7 @@
         },
         "acerto": {
           "texto": "O abrigo do rei foi aberto.",
-          "voz": "7ff73624a45e",
+          "voz": "ddb064962520",
           "cenas": [
             {
               "em": "O",
@@ -71,7 +71,7 @@
         },
         "porque": {
           "texto": "Porque só o rei defende h7. Entregar o bispo arranca o rei para fora do abrigo.",
-          "voz": "6d4bf47f1328",
+          "voz": "5c19a163dfab",
           "cenas": [
             {
               "em": "Porque",
@@ -93,7 +93,7 @@
         "explica": [
           {
             "texto": "Traga o cavalo. O rei capturou em h7.",
-            "voz": "e5f5a2d3883f",
+            "voz": "dde059eb9953",
             "cenas": [
               {
                 "em": "Traga",
@@ -120,7 +120,7 @@
         ],
         "vez": {
           "texto": "Dê xeque com o cavalo para mantê-lo exposto.",
-          "voz": "aeeae22723bf",
+          "voz": "84cfa03ae12f",
           "cenas": [
             {
               "em": "cavalo",
@@ -131,7 +131,7 @@
         },
         "dica": {
           "texto": "O cavalo de f3 salta para perto do rei.",
-          "voz": "29395e3dcf58",
+          "voz": "05ab8a6e715e",
           "cenas": [
             {
               "em": "O",
@@ -143,7 +143,7 @@
         },
         "acerto": {
           "texto": "O rei volta ou sai para o meio dos ataques.",
-          "voz": "9d22d554add3",
+          "voz": "63ed1b993353",
           "cenas": [
             {
               "em": "O",
@@ -153,7 +153,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo chega com xeque perto do rei exposto e abre a diagonal para a dama.",
-          "voz": "ab66edf57ed3",
+          "voz": "d516c264dec2",
           "cenas": [
             {
               "em": "Porque",
@@ -175,7 +175,7 @@
         "explica": [
           {
             "texto": "A dama entra.",
-            "voz": "8feed60c13bb",
+            "voz": "1b3dc2b6ad26",
             "cenas": [
               {
                 "em": "A",
@@ -191,7 +191,7 @@
         ],
         "vez": {
           "texto": "Ameace mate em h7 levando a dama para a coluna aberta.",
-          "voz": "0d867dc8174d",
+          "voz": "63145836eef3",
           "cenas": [
             {
               "em": "dama",
@@ -202,7 +202,7 @@
         },
         "dica": {
           "texto": "A diagonal de d1 chega até h5.",
-          "voz": "eb20e3f77d68",
+          "voz": "acfd43c74477",
           "cenas": [
             {
               "em": "A",
@@ -214,7 +214,7 @@
         },
         "acerto": {
           "texto": "Mate em h7 à vista!",
-          "voz": "443ad5965b22",
+          "voz": "723d3a126c65",
           "cenas": [
             {
               "em": "Mate",
@@ -224,7 +224,7 @@
         },
         "porque": {
           "texto": "Porque a dama em h5 ameaça mate em h7. As Pretas não têm tempo para mais nada.",
-          "voz": "34db1dcd33d0",
+          "voz": "db672d052a22",
           "cenas": [
             {
               "em": "Porque",
@@ -246,7 +246,7 @@
         "explica": [
           {
             "texto": "Invada por f7. A torre preta saiu de f8 para abrir fuga.",
-            "voz": "fb5d6aab393d",
+            "voz": "e1554400d2a1",
             "cenas": [
               {
                 "em": "Invada",
@@ -279,12 +279,12 @@
         ],
         "vez": {
           "texto": "Capture o peão que ficou, com xeque.",
-          "voz": "d177662725cf",
+          "voz": "ecc14c12b92a",
           "cenas": []
         },
         "dica": {
           "texto": "A dama captura ao lado do rei, apoiada pelo cavalo.",
-          "voz": "101c339a7314",
+          "voz": "f08e445f29f7",
           "cenas": [
             {
               "em": "A",
@@ -296,7 +296,7 @@
         },
         "acerto": {
           "texto": "O rei preto está encurralado.",
-          "voz": "84a1db9bc440",
+          "voz": "215b0bf6906d",
           "cenas": [
             {
               "em": "O",
@@ -306,7 +306,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo protege f7. A dama entra ao lado do rei e ele não pode capturá-la.",
-          "voz": "fde868bd3223",
+          "voz": "fabf2d7d6159",
           "cenas": [
             {
               "em": "Porque",
@@ -328,7 +328,7 @@
         "explica": [
           {
             "texto": "Casas sem guarda no roque. Um peão em f6 é uma cunha perto do rei.",
-            "voz": "7c38080940bd",
+            "voz": "f677e9421867",
             "cenas": [
               {
                 "em": "Casas",
@@ -355,7 +355,7 @@
         ],
         "vez": {
           "texto": "Use a dama para dar mate.",
-          "voz": "336c7d73df6b",
+          "voz": "89a34c5a526c",
           "cenas": [
             {
               "em": "dama",
@@ -366,7 +366,7 @@
         },
         "dica": {
           "texto": "A casa g7 está protegida pelo seu peão.",
-          "voz": "f0ac0821467b",
+          "voz": "59e93b59e372",
           "cenas": [
             {
               "em": "A",
@@ -378,7 +378,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! A cunha decidiu o ataque.",
-          "voz": "673e4397dcad",
+          "voz": "49e0bd9d1cd7",
           "cenas": [
             {
               "em": "Xeque",
@@ -388,7 +388,7 @@
         },
         "porque": {
           "texto": "Porque o peão de f6 defende g7. A dama entra ali protegida e é mate.",
-          "voz": "33b78157b9da",
+          "voz": "931d80c8632d",
           "cenas": [
             {
               "em": "Porque",

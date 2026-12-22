@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "O rei anda uma casa. Em qualquer direção, mas só uma casa por vez.",
-            "voz": "cd5a8dd7b46e",
+            "voz": "f28daa74b963",
             "cenas": [
               {
                 "em": "O",
@@ -36,7 +36,7 @@
         ],
         "vez": {
           "texto": "Leve o rei de e1 para e2.",
-          "voz": "2048daece2f7",
+          "voz": "1f67a04673a3",
           "cenas": [
             {
               "em": "rei",
@@ -47,7 +47,7 @@
         },
         "dica": {
           "texto": "Um passo só, para frente: de e1 para e2.",
-          "voz": "73dbb98cbb78",
+          "voz": "ded334cd4f19",
           "cenas": [
             {
               "em": "Um",
@@ -59,7 +59,7 @@
         },
         "acerto": {
           "texto": "Isso! O rei anda devagar, uma casa por vez.",
-          "voz": "d6c9d7fe1c29",
+          "voz": "c4230f2f6e4f",
           "cenas": [
             {
               "em": "Isso",
@@ -69,7 +69,7 @@
         },
         "porque": {
           "texto": "Porque o rei anda uma casa em qualquer direção.",
-          "voz": "d1c1cf7484bc",
+          "voz": "10a06b2b5244",
           "cenas": [
             {
               "em": "Porque",
@@ -91,7 +91,7 @@
         "explica": [
           {
             "texto": "O rei também captura. Ele toma a peça vizinha que estiver sem defesa.",
-            "voz": "b1d4cce7fc3a",
+            "voz": "78b248892519",
             "cenas": [
               {
                 "em": "O",
@@ -112,12 +112,12 @@
         ],
         "vez": {
           "texto": "Capture o peão preto em e2.",
-          "voz": "920413e4940f",
+          "voz": "ceb326565fe2",
           "cenas": []
         },
         "dica": {
           "texto": "O peão está colado no rei, logo à frente. Capture em e2.",
-          "voz": "bd5d4f3fe8fa",
+          "voz": "03b6e8da47db",
           "cenas": [
             {
               "em": "O",
@@ -129,7 +129,7 @@
         },
         "acerto": {
           "texto": "Capturou! O rei também sabe se defender.",
-          "voz": "16eab8870590",
+          "voz": "c3d205cf5bfe",
           "cenas": [
             {
               "em": "Capturou",
@@ -139,7 +139,7 @@
         },
         "porque": {
           "texto": "Porque o peão não tem defensor. O rei também captura.",
-          "voz": "926d9640d3b8",
+          "voz": "137a6e32c175",
           "cenas": [
             {
               "em": "Porque",
@@ -161,7 +161,7 @@
         "explica": [
           {
             "texto": "Só casa segura. O rei nunca pisa numa casa atacada. As torres pretas dominam as colunas d e f inteiras: sobra uma casa livre.",
-            "voz": "9500ef5da7d8",
+            "voz": "4a127d3bc993",
             "cenas": [
               {
                 "em": "Só",
@@ -187,7 +187,7 @@
         ],
         "vez": {
           "texto": "Leve o rei para e2.",
-          "voz": "6c96663ceeb1",
+          "voz": "8247a7608015",
           "cenas": [
             {
               "em": "rei",
@@ -198,7 +198,7 @@
         },
         "dica": {
           "texto": "As casas das colunas d e f estão atacadas pelas torres. Fique na coluna e.",
-          "voz": "e62677f0a669",
+          "voz": "ea824169adf0",
           "cenas": [
             {
               "em": "As",
@@ -210,7 +210,7 @@
         },
         "acerto": {
           "texto": "Isso! O rei só anda para casas que ninguém ataca.",
-          "voz": "53af1a8ee13d",
+          "voz": "21d6cf119121",
           "cenas": [
             {
               "em": "Isso",
@@ -220,7 +220,7 @@
         },
         "porque": {
           "texto": "Porque o rei nunca pode entrar numa casa atacada. Só a coluna e está segura.",
-          "voz": "15829934f7b5",
+          "voz": "6fca400f6347",
           "cenas": [
             {
               "em": "Porque",
@@ -242,7 +242,7 @@
         "explica": [
           {
             "texto": "O rei protege. Peça defendida pelo seu rei não pode ser capturada pelo rei adversário.",
-            "voz": "5363101491ac",
+            "voz": "e4a8ad743fb0",
             "cenas": [
               {
                 "em": "O",
@@ -263,7 +263,7 @@
         ],
         "vez": {
           "texto": "O rei preto ataca o peão em e4: chegue com o seu rei a e3 e defenda-o.",
-          "voz": "be926b4aa5d5",
+          "voz": "c71878f5e141",
           "cenas": [
             {
               "em": "rei",
@@ -274,7 +274,7 @@
         },
         "dica": {
           "texto": "Encoste o rei no peão. De e3 ele protege a casa e4.",
-          "voz": "cb71352389e4",
+          "voz": "3d7d338c6b02",
           "cenas": [
             {
               "em": "Encoste",
@@ -286,7 +286,7 @@
         },
         "acerto": {
           "texto": "Protegido! Agora o rei preto não pode capturar o peão.",
-          "voz": "dfa8731d89de",
+          "voz": "ba68be51e8eb",
           "cenas": [
             {
               "em": "Protegido",
@@ -296,7 +296,7 @@
         },
         "porque": {
           "texto": "Porque no final o rei é peça forte: perto do peão ele o protege e abre caminho.",
-          "voz": "d518a7cb58a1",
+          "voz": "27e4d659fdd5",
           "cenas": [
             {
               "em": "Porque",
@@ -318,7 +318,7 @@
         "explica": [
           {
             "texto": "No final, o rei ataca. Com poucas peças no tabuleiro, o rei sai de casa e vai trabalhar.",
-            "voz": "f82bae243666",
+            "voz": "3de1210db338",
             "cenas": [
               {
                 "em": "No",
@@ -339,7 +339,7 @@
         ],
         "vez": {
           "texto": "Leve o rei de c2 para b3 e ataque o peão preto em b4.",
-          "voz": "780d92ef425c",
+          "voz": "d171473e17d5",
           "cenas": [
             {
               "em": "rei",
@@ -350,7 +350,7 @@
         },
         "dica": {
           "texto": "Um passo na diagonal, de c2 para b3, e o rei encosta no peão.",
-          "voz": "b3b25e708653",
+          "voz": "82b06b86050d",
           "cenas": [
             {
               "em": "Um",
@@ -362,7 +362,7 @@
         },
         "acerto": {
           "texto": "Boa! No fim do jogo o rei é uma peça de ataque.",
-          "voz": "dd559f378fec",
+          "voz": "dcabcbcad371",
           "cenas": [
             {
               "em": "Boa",
@@ -372,7 +372,7 @@
         },
         "porque": {
           "texto": "Porque um passo na diagonal aproxima o rei duas vezes: de lado e para frente.",
-          "voz": "9dbb6d0771fa",
+          "voz": "bb9e48539d3a",
           "cenas": [
             {
               "em": "Porque",

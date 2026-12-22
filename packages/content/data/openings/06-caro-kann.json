@@ -21,129 +21,129 @@
         {
           "san": "e4",
           "why": "As Brancas abrem com o peão em e4 e ocupam o centro.",
-          "voz": "1bafb9a3e354"
+          "voz": "be2d750b7cd4"
         },
         {
           "san": "c6",
           "why": "O peão em c6 prepara o avanço do peão de d7 em dois passos, com apoio. Diferente de outras defesas, a diagonal do bispo de c8 continua aberta.",
-          "voz": "440c4396ba19"
+          "voz": "e312d56cf70a"
         },
         {
           "san": "d4",
           "why": "O peão vai a d4 e as Brancas formam o centro ideal, com dois peões lado a lado.",
-          "voz": "7d8b755c6790"
+          "voz": "0decdb28df55"
         },
         {
           "san": "d5",
           "why": "O peão vai a d5 e ataca e4. As Brancas precisam decidir o que fazer com o peão atacado, e cada escolha é uma variação.",
-          "voz": "4953bff76e05"
+          "voz": "3306905f0424"
         },
         {
           "san": "Nc3",
           "why": "O cavalo vai a c3 e defende e4. É a Variante Clássica: as Brancas mantêm a tensão e desenvolvem uma peça.",
-          "voz": "10decb96e1c4"
+          "voz": "010b1b9d4527"
         },
         {
           "san": "dxe4",
           "why": "O peão captura em e4 e desfaz o centro branco. As Pretas abrem a posição para as peças, começando pelo bispo de c8.",
-          "voz": "7bd65d976804"
+          "voz": "5d2e97815760"
         },
         {
           "san": "Nxe4",
           "why": "O cavalo retoma em e4 e fica centralizado. As Brancas ficam com mais espaço e um cavalo forte no meio do tabuleiro.",
-          "voz": "a45bd291d49a"
+          "voz": "04ea6b0aa696"
         },
         {
           "san": "Bf5",
           "why": "O bispo vai a f5 e ataca o cavalo de e4. É a ideia da Caro-Kann: o bispo sai para uma casa ativa antes de o peão de e7 avançar.",
-          "voz": "324671ec9868"
+          "voz": "800921321f01"
         },
         {
           "san": "Ng3",
           "why": "O cavalo recua para g3 e ataca o bispo. As Brancas ganham um tempo na Clássica obrigando o bispo a se mover de novo.",
-          "voz": "5bf4834cad7e"
+          "voz": "b2f73b83964b"
         },
         {
           "san": "Bg6",
           "why": "O bispo recua para g6 e continua na mesma diagonal, protegido pelos peões. Dali ele controla as casas claras do centro.",
-          "voz": "f004493910b5"
+          "voz": "a0fa26cc020a"
         },
         {
           "san": "h4",
           "why": "O peão avança a h4 e ameaça seguir adiante para prender o bispo. É o plano típico da Clássica: ganhar espaço na ala do rei.",
-          "voz": "e559b8115508"
+          "voz": "5ea6a5d0e800"
         },
         {
           "san": "h6",
           "why": "O peão em h6 abre a casa h7 para o bispo fugir. É um lance necessário: sem ele o bispo ficaria sem saída.",
-          "voz": "53363276098d"
+          "voz": "2ff4649e46a6"
         },
         {
           "san": "Nf3",
           "why": "O cavalo vai a f3 e controla e5. As Brancas desenvolvem antes de continuar o avanço do peão da coluna h.",
-          "voz": "ff134160c882"
+          "voz": "f77e37c380eb"
         },
         {
           "san": "Nd7",
           "why": "O cavalo vai a d7 para impedir que o cavalo branco se instale em e5. De d7 ele também apoia o outro cavalo quando este sair para f6.",
-          "voz": "f44414acbf4f"
+          "voz": "774e722572d4"
         },
         {
           "san": "h5",
           "why": "O peão avança a h5 e empurra o bispo. As Brancas fixam os peões pretos da ala do rei e ganham espaço.",
-          "voz": "0bac0b3149a3"
+          "voz": "c10bb1669625"
         },
         {
           "san": "Bh7",
           "why": "O bispo recua para h7, a casa preparada pelo peão de h6. Ele segue na diagonal e enfrenta o bispo branco que vai aparecer.",
-          "voz": "678b79d4de5e"
+          "voz": "ec7f8b97ed71"
         },
         {
           "san": "Bd3",
           "why": "O bispo vai a d3 e propõe a troca dos bispos. Sem o bispo ativo das Pretas, as Brancas ficam com um pouco mais de espaço.",
-          "voz": "28be7d4aeb86"
+          "voz": "c9f57e7d83fa"
         },
         {
           "san": "Bxd3",
           "why": "O bispo captura em d3. As Pretas trocam o bispo que já trabalhou bastante: ele saiu da cadeia de peões e não é mais um problema.",
-          "voz": "dd0f58c14d42"
+          "voz": "e30bb1f64cf4"
         },
         {
           "san": "Qxd3",
           "why": "A dama retoma em d3 e fica bem colocada no centro. As Brancas preparam o roque grande, típico desta variação.",
-          "voz": "91729129d5b4"
+          "voz": "e756cfe6b7d8"
         },
         {
           "san": "e6",
           "why": "O peão em e6 abre a diagonal do bispo de f8 e completa a estrutura sólida da Caro-Kann, com o bispo problemático já trocado.",
-          "voz": "b220cb95de2b"
+          "voz": "2d8db1151672"
         }
       ],
       "aula": {
         "abre": {
           "texto": "Defesa Caro-Kann, variação Clássica: o bispo de c8 sai antes de os peões fecharem. Veja a linha.",
-          "voz": "fc66782299c2",
+          "voz": "93be66b73f77",
           "cenas": []
         },
         "ideias": [
           {
             "texto": "Capture em e4 e desenvolva o bispo para f5 antes de jogar e6.",
-            "voz": "3c0869859922",
+            "voz": "71ce512a3a3e",
             "cenas": []
           },
           {
             "texto": "H6 dá ao bispo a casa de fuga h7.",
-            "voz": "b7e1cecd3cbf",
+            "voz": "833567e8ef2a",
             "cenas": []
           },
           {
             "texto": "O cavalo em d7 impede o cavalo branco de se instalar em e5.",
-            "voz": "204cd16244c8",
+            "voz": "947b9ffc85c8",
             "cenas": []
           },
           {
             "texto": "Depois de trocar os bispos, e6 completa uma estrutura sem fraquezas.",
-            "voz": "dcae0e5aea37",
+            "voz": "723c19eb327e",
             "cenas": []
           }
         ]
@@ -165,109 +165,109 @@
         {
           "san": "e4",
           "why": "As Brancas abrem com o peão em e4 e ocupam o centro.",
-          "voz": "1bafb9a3e354"
+          "voz": "be2d750b7cd4"
         },
         {
           "san": "c6",
           "why": "O peão em c6 prepara o avanço do peão de d7 em dois passos, com apoio. Diferente de outras defesas, a diagonal do bispo de c8 continua aberta.",
-          "voz": "440c4396ba19"
+          "voz": "e312d56cf70a"
         },
         {
           "san": "d4",
           "why": "O peão vai a d4 e as Brancas formam o centro ideal, com dois peões lado a lado.",
-          "voz": "7d8b755c6790"
+          "voz": "0decdb28df55"
         },
         {
           "san": "d5",
           "why": "O peão vai a d5 e ataca e4. As Brancas precisam decidir o que fazer com o peão atacado, e cada escolha é uma variação.",
-          "voz": "4953bff76e05"
+          "voz": "3306905f0424"
         },
         {
           "san": "e5",
           "why": "O peão avança a e5 e ganha espaço. É a Variante do Avanço: as Brancas travam o centro e tiram a casa f6 do cavalo preto.",
-          "voz": "703b92d77be3"
+          "voz": "7b1758266922"
         },
         {
           "san": "Bf5",
           "why": "O bispo vai a f5 antes de o peão de e7 avançar. É a vantagem da Caro-Kann sobre outras defesas: o bispo fica fora da cadeia de peões.",
-          "voz": "ded61b13e0dd"
+          "voz": "6ab27694fd13"
         },
         {
           "san": "Nf3",
           "why": "O cavalo vai a f3 e as Brancas desenvolvem com calma. Com mais espaço, não há pressa: o plano é rocar e só depois agir.",
-          "voz": "b94ba44e3fec"
+          "voz": "eb681e2c776c"
         },
         {
           "san": "e6",
           "why": "O peão em e6 abre a diagonal do bispo de f8 e sustenta d5. Com o bispo de c8 já em f5, este lance não prende nenhuma peça.",
-          "voz": "ea718c75d5e6"
+          "voz": "8ecbedb46fa8"
         },
         {
           "san": "Be2",
           "why": "O bispo vai a e2 e prepara o roque. É o desenvolvimento discreto que marca esta linha do Avanço.",
-          "voz": "e5f69d777e5e"
+          "voz": "63dcd3e09cef"
         },
         {
           "san": "c5",
           "why": "O peão avança a c5 e ataca d4, a base da cadeia de peões brancos. Atacar a cadeia pela base é o plano das Pretas.",
-          "voz": "b52e56cba259"
+          "voz": "e273cb3331e5"
         },
         {
           "san": "Be3",
           "why": "O bispo vai a e3 e defende d4. As Brancas reforçam a base da cadeia e desenvolvem mais uma peça.",
-          "voz": "8a8e1d632578"
+          "voz": "156aed579615"
         },
         {
           "san": "cxd4",
           "why": "O peão captura em d4 e abre a coluna c. As Pretas trocam para tirar um defensor do centro branco.",
-          "voz": "c86fa4e38bb6"
+          "voz": "f2202a7b6129"
         },
         {
           "san": "Nxd4",
           "why": "O cavalo retoma em d4 e ataca o bispo de f5. As Brancas trocam a cadeia de peões por atividade das peças.",
-          "voz": "6050cd92e78b"
+          "voz": "32bdbc27e8a0"
         },
         {
           "san": "Ne7",
           "why": "O cavalo vai a e7 e defende o bispo de f5. Se as Brancas trocarem ali, o cavalo retoma e fica numa casa excelente.",
-          "voz": "469c0618ff36"
+          "voz": "59274700cf42"
         },
         {
           "san": "O-O",
           "why": "Roque pequeno das Brancas, que completam o desenvolvimento da ala do rei antes de abrir o jogo.",
-          "voz": "72f1cfebfeb4"
+          "voz": "3ee487286ba3"
         },
         {
           "san": "Nbc6",
           "why": "O cavalo de b8 vai a c6 e pressiona o cavalo de d4 e o peão de e5. As Pretas terminam de desenvolver atacando o centro.",
-          "voz": "934bf45db20f"
+          "voz": "184ee7e666a6"
         }
       ],
       "aula": {
         "abre": {
           "texto": "Defesa Caro-Kann, variação Avanço: as Brancas ganham espaço com e5. Veja a linha.",
-          "voz": "27535a19580b",
+          "voz": "eb19eedac399",
           "cenas": []
         },
         "ideias": [
           {
             "texto": "Desenvolva o bispo para f5 antes de jogar e6.",
-            "voz": "16eeec90ddd0",
+            "voz": "bf4e30007175",
             "cenas": []
           },
           {
             "texto": "C5 ataca a base da cadeia de peões, em d4.",
-            "voz": "0ab208e5004f",
+            "voz": "53fdd6996501",
             "cenas": []
           },
           {
             "texto": "O cavalo em e7 defende o bispo de f5 e pode retomar ali.",
-            "voz": "2c6d357879d1",
+            "voz": "a2a089e21352",
             "cenas": []
           },
           {
             "texto": "O cavalo em c6 pressiona d4 e e5, apoiado pelo cavalo em e7.",
-            "voz": "b666338ae3a5",
+            "voz": "28936a135fa4",
             "cenas": []
           }
         ]
@@ -289,109 +289,109 @@
         {
           "san": "e4",
           "why": "As Brancas abrem com o peão em e4 e ocupam o centro.",
-          "voz": "1bafb9a3e354"
+          "voz": "be2d750b7cd4"
         },
         {
           "san": "c6",
           "why": "O peão em c6 prepara o avanço do peão de d7 em dois passos, com apoio. Diferente de outras defesas, a diagonal do bispo de c8 continua aberta.",
-          "voz": "440c4396ba19"
+          "voz": "e312d56cf70a"
         },
         {
           "san": "d4",
           "why": "O peão vai a d4 e as Brancas formam o centro ideal, com dois peões lado a lado.",
-          "voz": "7d8b755c6790"
+          "voz": "0decdb28df55"
         },
         {
           "san": "d5",
           "why": "O peão vai a d5 e ataca e4. As Brancas precisam decidir o que fazer com o peão atacado, e cada escolha é uma variação.",
-          "voz": "4953bff76e05"
+          "voz": "3306905f0424"
         },
         {
           "san": "exd5",
           "why": "O peão captura em d5 e simplifica o centro. É a Variante da Troca: uma estrutura clara, com planos fáceis de entender.",
-          "voz": "63185c57e50c"
+          "voz": "c0b1660c3c96"
         },
         {
           "san": "cxd5",
           "why": "O peão de c6 retoma em d5. As Pretas mantêm um peão no centro e ficam com a coluna c semiaberta para a torre.",
-          "voz": "697d717f39e8"
+          "voz": "f2b8ad195c73"
         },
         {
           "san": "Bd3",
           "why": "O bispo vai a d3 e ocupa a diagonal que o bispo preto queria usar em f5. É o lance que caracteriza esta linha da Troca.",
-          "voz": "07fa41f3003f"
+          "voz": "3b7ae0b67911"
         },
         {
           "san": "Nc6",
           "why": "O cavalo vai a c6 e ataca o peão de d4. As Pretas desenvolvem com ganho de tempo, porque as Brancas precisam defender o peão.",
-          "voz": "2861bb94a7b5"
+          "voz": "dccafb89c8ed"
         },
         {
           "san": "c3",
           "why": "O peão em c3 defende d4 e monta uma estrutura sólida. As Brancas querem desenvolver com calma atrás dela.",
-          "voz": "3abc4c3c8850"
+          "voz": "c02cddac617e"
         },
         {
           "san": "Nf6",
           "why": "O cavalo vai a f6, a casa natural, e controla e4. As Pretas completam o desenvolvimento dos cavalos antes dos bispos.",
-          "voz": "9a53095345f3"
+          "voz": "a83b33305491"
         },
         {
           "san": "Bf4",
           "why": "O bispo vai a f4, a diagonal mais ativa, e controla e5. As Brancas colocam os dois bispos apontando para o lado preto.",
-          "voz": "745b854cdc80"
+          "voz": "ca18467842ce"
         },
         {
           "san": "Bg4",
           "why": "O bispo vai a g4, já que a casa f5 está vigiada. Ele sai da cadeia de peões antes de as Pretas jogarem o peão de e7.",
-          "voz": "daf2fc1f6ab2"
+          "voz": "50aac0b233cc"
         },
         {
           "san": "Qb3",
           "why": "A dama vai a b3 e ataca os peões de b7 e d5 ao mesmo tempo, aproveitando que o bispo de c8 saiu da defesa.",
-          "voz": "a0593916d6c1"
+          "voz": "2cc2b6476792"
         },
         {
           "san": "Qd7",
           "why": "A dama vai a d7 e defende b7 com um lance só, mantendo o cavalo de c6 protegido. É a resposta mais sólida à pressão da dama branca.",
-          "voz": "e2f61233d790"
+          "voz": "b50868cdac58"
         },
         {
           "san": "Nd2",
           "why": "O cavalo vai a d2 para apoiar a saída do outro cavalo por f3: se o bispo preto capturar lá, um cavalo retoma e os peões ficam inteiros.",
-          "voz": "5c68743ffa64"
+          "voz": "d5b5a8be3567"
         },
         {
           "san": "e6",
           "why": "O peão em e6 sustenta d5 e abre a diagonal do bispo de f8. Com o bispo de c8 já em g4, a estrutura fica sólida e sem peça presa.",
-          "voz": "45593fe82c38"
+          "voz": "2f489b8e7a72"
         }
       ],
       "aula": {
         "abre": {
           "texto": "Defesa Caro-Kann, variação Troca: estrutura simétrica e planos claros. Veja a linha.",
-          "voz": "f5d5590dc7cf",
+          "voz": "313045e9ffc5",
           "cenas": []
         },
         "ideias": [
           {
             "texto": "Retomar com o peão de c6 dá às Pretas a coluna c semiaberta.",
-            "voz": "0099a0e59cdd",
+            "voz": "44e2f6ee2158",
             "cenas": []
           },
           {
             "texto": "Tire o bispo de c8 da cadeia de peões antes de jogar e6.",
-            "voz": "ed359a7c0c42",
+            "voz": "7439a17ec56a",
             "cenas": []
           },
           {
             "texto": "Contra a dama em b3, a dama em d7 defende b7 e mantém tudo protegido.",
-            "voz": "d289ad0d3867",
+            "voz": "b307aca74ce2",
             "cenas": []
           },
           {
             "texto": "O plano das Pretas é pressionar pela coluna c.",
-            "voz": "c8ccde010b15",
+            "voz": "efe2ff2cdab5",
             "cenas": []
           }
         ]
@@ -413,119 +413,119 @@
         {
           "san": "e4",
           "why": "As Brancas abrem com o peão em e4 e ocupam o centro.",
-          "voz": "1bafb9a3e354"
+          "voz": "be2d750b7cd4"
         },
         {
           "san": "c6",
           "why": "O peão em c6 prepara o avanço do peão de d7 em dois passos, com apoio. Diferente de outras defesas, a diagonal do bispo de c8 continua aberta.",
-          "voz": "440c4396ba19"
+          "voz": "e312d56cf70a"
         },
         {
           "san": "d4",
           "why": "O peão vai a d4 e as Brancas formam o centro ideal, com dois peões lado a lado.",
-          "voz": "7d8b755c6790"
+          "voz": "0decdb28df55"
         },
         {
           "san": "d5",
           "why": "O peão vai a d5 e ataca e4. As Brancas precisam decidir o que fazer com o peão atacado, e cada escolha é uma variação.",
-          "voz": "4953bff76e05"
+          "voz": "3306905f0424"
         },
         {
           "san": "exd5",
           "why": "O peão captura em d5. A troca no centro é o primeiro passo do Ataque Panov: as Brancas vão atacar o peão que retomar.",
-          "voz": "96e2e914a95a"
+          "voz": "092b558e72b9"
         },
         {
           "san": "cxd5",
           "why": "O peão de c6 retoma em d5 e mantém um peão no centro. As Pretas ficam com a coluna c semiaberta.",
-          "voz": "2f2ff49444d3"
+          "voz": "92e1b9a773ef"
         },
         {
           "san": "c4",
           "why": "O peão vai a c4 e ataca d5. É o lance do Ataque Panov: as Brancas abrem o jogo e aceitam um peão isolado em troca de iniciativa.",
-          "voz": "104fe5c3c187"
+          "voz": "6478f7d145c0"
         },
         {
           "san": "Nf6",
           "why": "O cavalo vai a f6 e defende d5. As Pretas desenvolvem e mantêm o peão central o quanto der.",
-          "voz": "c7ba7608a12e"
+          "voz": "c3f486e7a0e4"
         },
         {
           "san": "Nc3",
           "why": "O cavalo vai a c3 e ataca d5 de novo. No Panov as Brancas desenvolvem sem perder tempo, sempre com pressão sobre esse peão.",
-          "voz": "85a8ba57b2f9"
+          "voz": "6f79ed645b47"
         },
         {
           "san": "e6",
           "why": "O peão em e6 dá apoio firme a d5 e abre a diagonal do bispo de f8. O bispo de c8 fica atrás dos peões, mas a posição é muito sólida.",
-          "voz": "5cb7ad102077"
+          "voz": "17c0fc643861"
         },
         {
           "san": "Nf3",
           "why": "O cavalo vai a f3 e controla e5. As Brancas completam o desenvolvimento dos cavalos e preparam o roque.",
-          "voz": "af277529ff47"
+          "voz": "0eedb3adecec"
         },
         {
           "san": "Be7",
           "why": "O bispo vai a e7 e prepara o roque. É um posto discreto, de onde ele protege o rei e o cavalo de f6.",
-          "voz": "379ec2a447c7"
+          "voz": "a33b9da8087a"
         },
         {
           "san": "cxd5",
           "why": "O peão captura em d5 e define a estrutura: depois da retomada, o peão branco de d4 fica isolado. É a posição que o Panov procura.",
-          "voz": "d67643b8565d"
+          "voz": "e1302f8338d8"
         },
         {
           "san": "Nxd5",
           "why": "O cavalo retoma em d5 e bloqueia o peão isolado das Brancas. Um cavalo na frente do peão isolado é a melhor peça das Pretas.",
-          "voz": "9b6f37cbdac9"
+          "voz": "9e86545d59fd"
         },
         {
           "san": "Bd3",
           "why": "O bispo vai a d3 e aponta para o roque preto. Com o peão isolado, as Brancas jogam para atacar na ala do rei.",
-          "voz": "d505a4f47401"
+          "voz": "faa3e8185e5a"
         },
         {
           "san": "Nc6",
           "why": "O cavalo vai a c6 e pressiona o peão isolado de d4. As Pretas dividem as tarefas: um cavalo bloqueia, o outro ataca.",
-          "voz": "38ec97da6b26"
+          "voz": "8d7d9fa8fcb7"
         },
         {
           "san": "O-O",
           "why": "Roque pequeno das Brancas, com o rei seguro e a torre pronta para ocupar a coluna e.",
-          "voz": "8362dffc0119"
+          "voz": "e6f10c395dd3"
         },
         {
           "san": "O-O",
           "why": "Roque pequeno: o rei fica seguro. O plano das Pretas é trocar peças, porque no final o peão isolado vira uma fraqueza.",
-          "voz": "7e529087a767"
+          "voz": "e6194645af50"
         }
       ],
       "aula": {
         "abre": {
           "texto": "Defesa Caro-Kann, variação Panov: as Brancas atacam d5 com o peão de c4. Veja a linha.",
-          "voz": "5d9f75fc8792",
+          "voz": "8688180f720b",
           "cenas": []
         },
         "ideias": [
           {
             "texto": "Contra c4, sustente d5 com o cavalo em f6 e e6.",
-            "voz": "848c7ed720ad",
+            "voz": "926b03711571",
             "cenas": []
           },
           {
             "texto": "Retome em d5 com o cavalo: ele bloqueia o peão isolado.",
-            "voz": "f85e9fff2615",
+            "voz": "bd7ad15ad810",
             "cenas": []
           },
           {
             "texto": "Pressione o peão de d4 com o cavalo em c6.",
-            "voz": "a1333cb3302d",
+            "voz": "0d561946003c",
             "cenas": []
           },
           {
             "texto": "Trocar peças favorece quem joga contra o peão isolado.",
-            "voz": "ff8349dec7a6",
+            "voz": "1fa901efd195",
             "cenas": []
           }
         ]

@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Garfo é um ataque duplo. Uma peça ataca duas ao mesmo tempo e o adversário só salva uma.",
-            "voz": "3523f8de7248",
+            "voz": "e14c6dd03c89",
             "cenas": [
               {
                 "em": "Garfo",
@@ -31,7 +31,7 @@
         ],
         "vez": {
           "texto": "Leve o cavalo a e7: ele dá xeque no rei e ataca a torre de c8.",
-          "voz": "1005660ee427",
+          "voz": "9b2a4bbff80c",
           "cenas": [
             {
               "em": "cavalo",
@@ -42,7 +42,7 @@
         },
         "dica": {
           "texto": "Procure a casa de onde o cavalo ataca o rei em g8 e a torre em c8 ao mesmo tempo.",
-          "voz": "fb0887f6041b",
+          "voz": "373c794cd841",
           "cenas": [
             {
               "em": "Procure",
@@ -54,7 +54,7 @@
         },
         "acerto": {
           "texto": "Garfo! O rei tem que sair do xeque e a torre fica para o cavalo.",
-          "voz": "858d42cc8395",
+          "voz": "1f31c80986ea",
           "cenas": [
             {
               "em": "Garfo",
@@ -64,7 +64,7 @@
         },
         "porque": {
           "texto": "Porque o cavalo ataca duas peças de uma vez. O rei precisa sair do xeque e a torre fica.",
-          "voz": "c49908a3eac7",
+          "voz": "e41873ce7b27",
           "cenas": [
             {
               "em": "Porque",
@@ -86,7 +86,7 @@
         "explica": [
           {
             "texto": "O garfo que ganha a dama. Quando o cavalo dá xeque e ataca a dama no mesmo lance, ela não tem como fugir: o rei precisa sair primeiro.",
-            "voz": "8128246d8445",
+            "voz": "1a02d229f379",
             "cenas": [
               {
                 "em": "O",
@@ -113,12 +113,12 @@
         ],
         "vez": {
           "texto": "Ache o salto que ataca o rei de e8 e a dama de d5.",
-          "voz": "8b155c130a7d",
+          "voz": "d5a883e03144",
           "cenas": []
         },
         "dica": {
           "texto": "Do cavalo em b5 saem dois saltos com xeque. Só um deles também ataca a dama.",
-          "voz": "5227d0dcba45",
+          "voz": "91cbec832102",
           "cenas": [
             {
               "em": "Do",
@@ -130,7 +130,7 @@
         },
         "acerto": {
           "texto": "Garfo real! Depois que o rei sair, o cavalo captura a dama.",
-          "voz": "851b06160f8f",
+          "voz": "94a86bbeb2c3",
           "cenas": [
             {
               "em": "Garfo",
@@ -140,7 +140,7 @@
         },
         "porque": {
           "texto": "Porque só de c7 o salto dá xeque e mira a dama junto.",
-          "voz": "80a4e3ec2d2e",
+          "voz": "4d2b596c3757",
           "cenas": [
             {
               "em": "Porque",
@@ -162,7 +162,7 @@
         "explica": [
           {
             "texto": "Até o peão dá garfo. Um peão que avança pode atacar duas peças de uma vez, e trocar um peão por uma peça é ótimo negócio.",
-            "voz": "afba0ca25882",
+            "voz": "60a8faddfefa",
             "cenas": [
               {
                 "em": "Até",
@@ -178,7 +178,7 @@
         ],
         "vez": {
           "texto": "Avance o peão de e4 e ataque o bispo e o cavalo.",
-          "voz": "ca171d130d63",
+          "voz": "aef437a5da4b",
           "cenas": [
             {
               "em": "peão",
@@ -189,7 +189,7 @@
         },
         "dica": {
           "texto": "O peão captura na diagonal, para os dois lados. De e5 ele ataca d6 e f6.",
-          "voz": "2d35abe8b2d8",
+          "voz": "bdbf219e4ad5",
           "cenas": [
             {
               "em": "O",
@@ -201,7 +201,7 @@
         },
         "acerto": {
           "texto": "Garfo de peão! Uma das duas peças vai cair.",
-          "voz": "770d54e8ce5c",
+          "voz": "e65504922c65",
           "cenas": [
             {
               "em": "Garfo",
@@ -211,7 +211,7 @@
         },
         "porque": {
           "texto": "Porque o peão ataca as duas diagonais da frente. As Pretas só salvam uma peça.",
-          "voz": "c61cccaa241d",
+          "voz": "b5d280bea189",
           "cenas": [
             {
               "em": "Porque",
@@ -233,7 +233,7 @@
         "explica": [
           {
             "texto": "A dama é mestra em garfos. Ela anda em linha reta e na diagonal, então alcança duas peças distantes.",
-            "voz": "fc8044e5514a",
+            "voz": "4d22a58aa7ab",
             "cenas": [
               {
                 "em": "A",
@@ -249,12 +249,12 @@
         ],
         "vez": {
           "texto": "Dê um xeque que também ataque a torre de a8.",
-          "voz": "61b647ac2541",
+          "voz": "1539fb02bdfc",
           "cenas": []
         },
         "dica": {
           "texto": "Procure uma casa central: de lá uma diagonal chega ao rei e a outra chega à torre.",
-          "voz": "78283591b868",
+          "voz": "d86124543e67",
           "cenas": [
             {
               "em": "Procure",
@@ -266,7 +266,7 @@
         },
         "acerto": {
           "texto": "Xeque e garfo! O rei sai e a dama captura a torre.",
-          "voz": "3f69d582b805",
+          "voz": "12045d283ba6",
           "cenas": [
             {
               "em": "Xeque",
@@ -276,7 +276,7 @@
         },
         "porque": {
           "texto": "Porque a dama no centro olha em oito direções: daqui ela acerta o rei e a torre.",
-          "voz": "81a3497542c5",
+          "voz": "aa12edfd84aa",
           "cenas": [
             {
               "em": "Porque",
@@ -298,7 +298,7 @@
         "explica": [
           {
             "texto": "A torre também dá garfo. Qualquer peça pode atacar duas ao mesmo tempo, mesmo sem xeque. O cavalo de b5 e o bispo de g5 estão soltos na mesma fila.",
-            "voz": "d9f6cf3622a0",
+            "voz": "b155cd24addd",
             "cenas": [
               {
                 "em": "A",
@@ -332,7 +332,7 @@
         ],
         "vez": {
           "texto": "Leve a torre a essa fila e ataque os dois.",
-          "voz": "f31c7404c3cb",
+          "voz": "d2ce062c8d23",
           "cenas": [
             {
               "em": "torre",
@@ -343,7 +343,7 @@
         },
         "dica": {
           "texto": "Cavalo e bispo estão na fila 5. Sua torre sobe pela coluna d até d5 e fica entre os dois.",
-          "voz": "bcb1d2e0f056",
+          "voz": "7b27e3b3653d",
           "cenas": [
             {
               "em": "Cavalo",
@@ -355,7 +355,7 @@
         },
         "acerto": {
           "texto": "Garfo de torre! As Pretas salvam uma peça e você captura a outra.",
-          "voz": "90a2eaf37370",
+          "voz": "a3a9bf49d572",
           "cenas": [
             {
               "em": "Garfo",
@@ -365,7 +365,7 @@
         },
         "porque": {
           "texto": "Porque a torre em d5 ataca o cavalo e o bispo na fileira, um de cada lado.",
-          "voz": "6a2d161ba508",
+          "voz": "d3b1eee3d9cb",
           "cenas": [
             {
               "em": "Porque",
@@ -387,7 +387,7 @@
         "explica": [
           {
             "texto": "A casa do garfo precisa ser segura. Há dois xeques de cavalo aqui. Em c7 o cavalo atacaria rei e torre, mas a dama o capturaria.",
-            "voz": "e53d2f9bf5cc",
+            "voz": "ba54502b487f",
             "cenas": [
               {
                 "em": "A",
@@ -419,12 +419,12 @@
         ],
         "vez": {
           "texto": "Escolha o xeque que ataca a dama numa casa sem defesa.",
-          "voz": "57b64741b5e1",
+          "voz": "f0161571d640",
           "cenas": []
         },
         "dica": {
           "texto": "Em c7 a dama de d7 captura o cavalo. Olhe o outro salto com xeque, para o lado do rei.",
-          "voz": "1a17c7f7e60c",
+          "voz": "64ebfac0405c",
           "cenas": [
             {
               "em": "Em",
@@ -436,7 +436,7 @@
         },
         "acerto": {
           "texto": "Perfeito! Garfo numa casa segura: a dama preta é sua.",
-          "voz": "410ba99f4fd2",
+          "voz": "aeb30f1f670f",
           "cenas": [
             {
               "em": "Perfeito",
@@ -446,7 +446,7 @@
         },
         "porque": {
           "texto": "Porque o xeque em f6 não deixa escolha, e a dama em d7 também está no alcance.",
-          "voz": "dc4a0ca6223c",
+          "voz": "8939f9c1e134",
           "cenas": [
             {
               "em": "Porque",

@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Afogamento é empate. Se quem joga não está em xeque e não tem nenhum lance legal, a partida empata na hora. Aqui Dc7 afogaria o rei preto.",
-            "voz": "ba9ab001fc2f",
+            "voz": "593d8cc748c8",
             "cenas": [
               {
                 "em": "Afogamento",
@@ -42,7 +42,7 @@
         ],
         "vez": {
           "texto": "Prefira o mate: leve a dama a h8.",
-          "voz": "8ea1f45aee78",
+          "voz": "3c3978f3761f",
           "cenas": [
             {
               "em": "dama",
@@ -53,7 +53,7 @@
         },
         "dica": {
           "texto": "Suba a dama pela coluna h até h8. Da última fileira ela dá xeque sem deixar saída.",
-          "voz": "c00b1731f38e",
+          "voz": "ebe4a31e0d9c",
           "cenas": [
             {
               "em": "Suba",
@@ -65,7 +65,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! Um lance descuidado teria deixado escapar a vitória.",
-          "voz": "b882eede1155",
+          "voz": "d63dbda66537",
           "cenas": [
             {
               "em": "Xeque",
@@ -75,7 +75,7 @@
         },
         "porque": {
           "texto": "Porque o xeque na oitava fileira é mate. Um lance quieto poderia afogar o rei.",
-          "voz": "b8907723eb0e",
+          "voz": "5e624f4e1e7c",
           "cenas": [
             {
               "em": "Porque",
@@ -97,7 +97,7 @@
         "explica": [
           {
             "texto": "Deixe uma casa. A dama já prendeu o rei preto no canto, e Df7 tiraria o último lance dele: empate.",
-            "voz": "dff92047eae6",
+            "voz": "bd1c584ace39",
             "cenas": [
               {
                 "em": "Deixe",
@@ -118,7 +118,7 @@
         ],
         "vez": {
           "texto": "Deixe a casa g8 livre e traga o seu rei para perto: jogue Rg6.",
-          "voz": "9d66862d0727",
+          "voz": "2fc2e361f1c7",
           "cenas": [
             {
               "em": "rei",
@@ -129,7 +129,7 @@
         },
         "dica": {
           "texto": "A dama fica onde está. Quem anda agora é o rei, de f5 para g6.",
-          "voz": "b16f7d610c21",
+          "voz": "73bc6e5f439a",
           "cenas": [
             {
               "em": "A",
@@ -141,7 +141,7 @@
         },
         "acerto": {
           "texto": "Isso! O rei preto ainda tem um lance, e o mate vem em seguida.",
-          "voz": "86b670542643",
+          "voz": "99e2d3164388",
           "cenas": [
             {
               "em": "Isso",
@@ -151,7 +151,7 @@
         },
         "porque": {
           "texto": "Porque o rei se aproxima deixando uma casa livre ao rei preto. Assim não há afogamento.",
-          "voz": "5113170825d1",
+          "voz": "a9b8b4dc2895",
           "cenas": [
             {
               "em": "Porque",
@@ -173,7 +173,7 @@
         "explica": [
           {
             "texto": "Agora, o mate. Com o seu rei ao lado, a dama pode chegar perto sem risco.",
-            "voz": "8477be78bdd4",
+            "voz": "08cc424ff843",
             "cenas": [
               {
                 "em": "Agora",
@@ -199,7 +199,7 @@
         ],
         "vez": {
           "texto": "Dê mate em g7: o rei preto não consegue capturar a dama protegida.",
-          "voz": "510897bffd54",
+          "voz": "3967cfb7aaa0",
           "cenas": [
             {
               "em": "dama",
@@ -210,7 +210,7 @@
         },
         "dica": {
           "texto": "A dama vai para g7, colada no rei preto e defendida pelo seu rei.",
-          "voz": "4f62b0c422a9",
+          "voz": "5836ea4cb33d",
           "cenas": [
             {
               "em": "A",
@@ -222,7 +222,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! Primeiro o rei chega perto, depois a dama finaliza.",
-          "voz": "79c3d58a4a57",
+          "voz": "83d996310809",
           "cenas": [
             {
               "em": "Xeque",
@@ -232,7 +232,7 @@
         },
         "porque": {
           "texto": "Porque colada no rei e protegida, a dama dá xeque sem saída: é mate, não empate.",
-          "voz": "9161a7f7d961",
+          "voz": "29194f70f019",
           "cenas": [
             {
               "em": "Porque",
@@ -254,7 +254,7 @@
         "explica": [
           {
             "texto": "O empate que salva. Agora você está em desvantagem: rei contra rei e peão. Quem defende fica na frente do peão e espera o afogamento.",
-            "voz": "aec964d5accc",
+            "voz": "687f194ab5dd",
             "cenas": [
               {
                 "em": "O",
@@ -275,7 +275,7 @@
         ],
         "vez": {
           "texto": "Bloqueie: leve o rei a e2.",
-          "voz": "028d7976dfcc",
+          "voz": "ba0c6775de5a",
           "cenas": [
             {
               "em": "rei",
@@ -286,7 +286,7 @@
         },
         "dica": {
           "texto": "O rei vai para a casa logo à frente do peão preto: e2.",
-          "voz": "3abbb73b510d",
+          "voz": "cad45a385023",
           "cenas": [
             {
               "em": "O",
@@ -298,7 +298,7 @@
         },
         "acerto": {
           "texto": "Isso! Com o rei na frente, o peão não passa.",
-          "voz": "a4f4ab78e2c1",
+          "voz": "bb4936e1a12c",
           "cenas": [
             {
               "em": "Isso",
@@ -308,7 +308,7 @@
         },
         "porque": {
           "texto": "Porque na frente do peão o seu rei o detém de vez.",
-          "voz": "06ddb300ba40",
+          "voz": "244c244de814",
           "cenas": [
             {
               "em": "Porque",
@@ -330,7 +330,7 @@
         "explica": [
           {
             "texto": "Recue em linha reta. Na hora de recuar, volte pela coluna do peão. Assim, quando o rei preto avançar, o seu rei consegue ficar bem na frente dele.",
-            "voz": "836ba9493589",
+            "voz": "35b993b5ab75",
             "cenas": [
               {
                 "em": "Recue",
@@ -356,7 +356,7 @@
         ],
         "vez": {
           "texto": "Leve o rei a e1.",
-          "voz": "9a5c2120e365",
+          "voz": "985fe1dec1e6",
           "cenas": [
             {
               "em": "rei",
@@ -367,7 +367,7 @@
         },
         "dica": {
           "texto": "Nada de ir para o lado: desça reto, de e2 para e1.",
-          "voz": "77ea73f40bbc",
+          "voz": "8e2df2e048d3",
           "cenas": [
             {
               "em": "Nada",
@@ -379,7 +379,7 @@
         },
         "acerto": {
           "texto": "Perfeito! Recuar em linha reta mantém o empate.",
-          "voz": "546943adc12e",
+          "voz": "ebd237eb08f7",
           "cenas": [
             {
               "em": "Perfeito",
@@ -389,7 +389,7 @@
         },
         "porque": {
           "texto": "Porque recuando reto você mantém a oposição, e o peão não passa. É empate.",
-          "voz": "0e234a9cd768",
+          "voz": "c9cdb41beb0f",
           "cenas": [
             {
               "em": "Porque",
@@ -411,7 +411,7 @@
         "explica": [
           {
             "texto": "Fique de frente. O rei preto foi para d3. Ponha o seu bem na frente dele, em d1, com uma casa entre os dois.",
-            "voz": "c27a48a1788c",
+            "voz": "4fb9189041e3",
             "cenas": [
               {
                 "em": "Fique",
@@ -444,12 +444,12 @@
         ],
         "vez": {
           "texto": "Isso se chama oposição, e é ela que segura o empate.",
-          "voz": "516c001d1abf",
+          "voz": "14a9ab6e8cbe",
           "cenas": []
         },
         "dica": {
           "texto": "O rei preto está em d3. A casa de frente para ele, na primeira fileira, é d1.",
-          "voz": "4b106773a13d",
+          "voz": "0d5d16cf16ca",
           "cenas": [
             {
               "em": "O",
@@ -461,7 +461,7 @@
         },
         "acerto": {
           "texto": "Oposição! O rei preto não consegue entrar.",
-          "voz": "7a8b5949fcd6",
+          "voz": "416805434490",
           "cenas": [
             {
               "em": "Oposição",
@@ -471,7 +471,7 @@
         },
         "porque": {
           "texto": "Porque de frente para o rei preto, ele não consegue avançar sem deixar o peão afogar você.",
-          "voz": "63ea4d7ab3cd",
+          "voz": "56d5745ab0ff",
           "cenas": [
             {
               "em": "Porque",
@@ -493,7 +493,7 @@
         "explica": [
           {
             "texto": "A última casa. O peão deu xeque. Volte para a frente dele, em e1.",
-            "voz": "bbf2859a9261",
+            "voz": "e3dedc998e3c",
             "cenas": [
               {
                 "em": "A",
@@ -517,7 +517,7 @@
         ],
         "vez": {
           "texto": "Se o rei preto proteger o peão, você fica sem lance e sem xeque: afogamento, e a partida empata.",
-          "voz": "45eecf4b86e9",
+          "voz": "11a7304e8c66",
           "cenas": [
             {
               "em": "rei",
@@ -528,7 +528,7 @@
         },
         "dica": {
           "texto": "Só uma casa serve: e1, bem na frente do peão.",
-          "voz": "9e65bd213261",
+          "voz": "0aa347b3bb6c",
           "cenas": [
             {
               "em": "Só",
@@ -540,7 +540,7 @@
         },
         "acerto": {
           "texto": "Empate garantido! O afogamento salvou meio ponto.",
-          "voz": "302cb0eeb196",
+          "voz": "7a31900ac55f",
           "cenas": [
             {
               "em": "Empate",
@@ -550,7 +550,7 @@
         },
         "porque": {
           "texto": "Porque bem diante do peão só resta às Pretas afogar o seu rei ou largar o peão. Empate.",
-          "voz": "ce7b0b3a69b6",
+          "voz": "32ebb788a615",
           "cenas": [
             {
               "em": "Porque",

@@ -801,7 +801,7 @@
         "lead": "Ele explica, aponta a casa, mostra o lance e passa a vez. Se errar, o tabuleiro mostra o que custaria.",
         "board": "Tabuleiro da primeira aula",
         "listen": "Ouvir a aula",
-        "voice": "Voz gerada por IA (Speechify)."
+        "voice": "Voz gerada por IA (ElevenLabs)."
       },
       "lance": {
         "title": "Um mate **por dia.**",

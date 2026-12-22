@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Passe a vez. Zugzwang é quando qualquer lance piora a posição.",
-            "voz": "4e9d84527c17",
+            "voz": "75586f3a2bc2",
             "cenas": [
               {
                 "em": "Passe",
@@ -31,7 +31,7 @@
         ],
         "vez": {
           "texto": "Leve o rei a c5 e deixe as Pretas obrigadas a jogar.",
-          "voz": "dcab9e79c771",
+          "voz": "125495f6eaf5",
           "cenas": [
             {
               "em": "rei",
@@ -42,7 +42,7 @@
         },
         "dica": {
           "texto": "Seu rei deve atacar o peão preto sem largar o seu.",
-          "voz": "389f408219c1",
+          "voz": "2342b61040d8",
           "cenas": [
             {
               "em": "Seu",
@@ -54,7 +54,7 @@
         },
         "acerto": {
           "texto": "Zugzwang! O rei preto tem que abandonar o peão.",
-          "voz": "3a9705ddb965",
+          "voz": "0628b3ce1d74",
           "cenas": [
             {
               "em": "Zugzwang",
@@ -64,7 +64,7 @@
         },
         "porque": {
           "texto": "Porque o rei preto vai ter que andar, e qualquer lance larga a defesa do peão dele.",
-          "voz": "52e0f62659d2",
+          "voz": "9f67cd2fd861",
           "cenas": [
             {
               "em": "Porque",
@@ -86,7 +86,7 @@
         "explica": [
           {
             "texto": "Colha o peão. O rei preto se afastou e o peão de d5 ficou sem defesa.",
-            "voz": "2bf6d01a6993",
+            "voz": "d60431e95436",
             "cenas": [
               {
                 "em": "Colha",
@@ -118,7 +118,7 @@
         ],
         "vez": {
           "texto": "Capture com o rei.",
-          "voz": "100bd785adce",
+          "voz": "34182f8c62e9",
           "cenas": [
             {
               "em": "rei",
@@ -129,7 +129,7 @@
         },
         "dica": {
           "texto": "O peão preto está ao lado do seu rei.",
-          "voz": "3c34bc5c7175",
+          "voz": "91baa85ee353",
           "cenas": [
             {
               "em": "O",
@@ -141,7 +141,7 @@
         },
         "acerto": {
           "texto": "Peão ganho, e com ele o final.",
-          "voz": "aa2492f2c982",
+          "voz": "9801889c6a91",
           "cenas": [
             {
               "em": "Peão",
@@ -151,7 +151,7 @@
         },
         "porque": {
           "texto": "Porque as Pretas são obrigadas a mover o rei para longe do peão. É o zugzwang.",
-          "voz": "13fd1be8358d",
+          "voz": "d743775c46d8",
           "cenas": [
             {
               "em": "Porque",
@@ -173,7 +173,7 @@
         "explica": [
           {
             "texto": "O lance de Morphy. As Pretas quase não têm lances.",
-            "voz": "64a43cdff5c7",
+            "voz": "17a40a257917",
             "cenas": [
               {
                 "em": "O",
@@ -189,7 +189,7 @@
         ],
         "vez": {
           "texto": "Ponha a torre em a6: qualquer resposta delas perde.",
-          "voz": "330d6e0af204",
+          "voz": "a0d2c24e7012",
           "cenas": [
             {
               "em": "torre",
@@ -200,7 +200,7 @@
         },
         "dica": {
           "texto": "Não dê xeque ainda. Ofereça a torre ao peão de b7.",
-          "voz": "42570f15a16d",
+          "voz": "fd4debc513b7",
           "cenas": [
             {
               "em": "Não",
@@ -212,7 +212,7 @@
         },
         "acerto": {
           "texto": "Brilhante! Agora qualquer lance preto leva mate.",
-          "voz": "d487a8b73b49",
+          "voz": "2308b46454c4",
           "cenas": [
             {
               "em": "Brilhante",
@@ -222,7 +222,7 @@
         },
         "porque": {
           "texto": "Porque é um lance de espera: se o peão capturar, o seu peão avança e dá mate.",
-          "voz": "fbdec044e0aa",
+          "voz": "ddf71a6ac0b6",
           "cenas": [
             {
               "em": "Porque",
@@ -244,7 +244,7 @@
         "explica": [
           {
             "texto": "Mate de peão. O peão preto capturou a torre e saiu de b7.",
-            "voz": "683cc9ba101d",
+            "voz": "ab1e333f05d9",
             "cenas": [
               {
                 "em": "Mate",
@@ -272,7 +272,7 @@
         ],
         "vez": {
           "texto": "Avance o seu peão.",
-          "voz": "3cca1162bc28",
+          "voz": "b8d3ca1e5d75",
           "cenas": [
             {
               "em": "peão",
@@ -283,7 +283,7 @@
         },
         "dica": {
           "texto": "O peão de b6 anda uma casa com xeque.",
-          "voz": "492eb16667b3",
+          "voz": "62f07aeb0d46",
           "cenas": [
             {
               "em": "O",
@@ -295,7 +295,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate com um simples peão!",
-          "voz": "8d561a95b37c",
+          "voz": "085db3abff23",
           "cenas": [
             {
               "em": "Xeque",
@@ -305,7 +305,7 @@
         },
         "porque": {
           "texto": "Porque o peão dá xeque e o rei preto não tem para onde ir.",
-          "voz": "5ae2e0684e21",
+          "voz": "dbc2f2b00f28",
           "cenas": [
             {
               "em": "Porque",

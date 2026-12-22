@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "O roque guarda o rei. É o único lance em que duas peças andam: o rei pula duas casas e a torre passa para o outro lado dele.",
-            "voz": "ffe1a0a22659",
+            "voz": "7bc1aa90eb71",
             "cenas": [
               {
                 "em": "O",
@@ -41,7 +41,7 @@
         ],
         "vez": {
           "texto": "Toque no rei e depois na casa g1.",
-          "voz": "3adc96783aa3",
+          "voz": "247bec0c82ea",
           "cenas": [
             {
               "em": "rei",
@@ -52,7 +52,7 @@
         },
         "dica": {
           "texto": "No roque quem você move é o rei: de e1 para g1. A torre vai sozinha.",
-          "voz": "3029241af8f9",
+          "voz": "c2e9fdce5452",
           "cenas": [
             {
               "em": "No",
@@ -64,7 +64,7 @@
         },
         "acerto": {
           "texto": "Roque feito! O rei ficou atrás dos peões e a torre entrou no jogo.",
-          "voz": "d97dd3f0c3ed",
+          "voz": "d7437fac718b",
           "cenas": [
             {
               "em": "Roque",
@@ -74,7 +74,7 @@
         },
         "porque": {
           "texto": "Porque o roque esconde o rei no canto e põe a torre em jogo, num lance só.",
-          "voz": "24a11bed807c",
+          "voz": "910ca0014d4f",
           "cenas": [
             {
               "em": "Porque",
@@ -96,7 +96,7 @@
         "explica": [
           {
             "texto": "Roque grande. Para o lado da dama o caminho da torre é mais comprido, mas a regra é igual: o rei anda duas casas.",
-            "voz": "85c6b0f8dd95",
+            "voz": "3c3a2cf54892",
             "cenas": [
               {
                 "em": "Roque",
@@ -122,7 +122,7 @@
         ],
         "vez": {
           "texto": "Toque no rei e depois na casa c1.",
-          "voz": "a25b1fd5f1f3",
+          "voz": "0ac128be4af2",
           "cenas": [
             {
               "em": "rei",
@@ -133,7 +133,7 @@
         },
         "dica": {
           "texto": "O rei anda duas casas para a esquerda: de e1 para c1.",
-          "voz": "05d40aac5707",
+          "voz": "aa62b4009aae",
           "cenas": [
             {
               "em": "O",
@@ -145,7 +145,7 @@
         },
         "acerto": {
           "texto": "Roque grande! A torre já sai no centro do tabuleiro.",
-          "voz": "38ccf992bab3",
+          "voz": "a1a4c3d7a9ad",
           "cenas": [
             {
               "em": "Roque",
@@ -155,7 +155,7 @@
         },
         "porque": {
           "texto": "Porque o roque também vale para o lado da dama: o rei anda duas e a torre salta.",
-          "voz": "cd8887a006d0",
+          "voz": "4a353e59484d",
           "cenas": [
             {
               "em": "Porque",
@@ -177,7 +177,7 @@
         "explica": [
           {
             "texto": "Caminho livre. Só dá para rocar se não houver peça entre o rei e a torre, e se nenhum dos dois tiver andado antes.",
-            "voz": "e102c9c73371",
+            "voz": "b196b692cedc",
             "cenas": [
               {
                 "em": "Caminho",
@@ -203,7 +203,7 @@
         ],
         "vez": {
           "texto": "Tire o bispo do caminho: leve-o de f1 para e2.",
-          "voz": "bb27ff3c76dd",
+          "voz": "e0e69a758969",
           "cenas": [
             {
               "em": "bispo",
@@ -214,7 +214,7 @@
         },
         "dica": {
           "texto": "O bispo está entre o rei e a torre. Um passo na diagonal e ele chega a e2.",
-          "voz": "61db7acc9c7e",
+          "voz": "f2fa3a19634c",
           "cenas": [
             {
               "em": "O",
@@ -226,7 +226,7 @@
         },
         "acerto": {
           "texto": "Caminho aberto! Agora nada separa o rei da torre.",
-          "voz": "31fb0f5973a8",
+          "voz": "36eca57da6b4",
           "cenas": [
             {
               "em": "Caminho",
@@ -236,7 +236,7 @@
         },
         "porque": {
           "texto": "Porque só dá para rocar com as casas entre rei e torre vazias. O bispo precisa sair.",
-          "voz": "663649caea2e",
+          "voz": "c473b88fda71",
           "cenas": [
             {
               "em": "Porque",
@@ -258,7 +258,7 @@
         "explica": [
           {
             "texto": "Agora, roque. As casas f1 e g1 estão vazias, e nem o rei nem a torre andaram ainda.",
-            "voz": "bd9a6b01d7ba",
+            "voz": "7faefe3a84ef",
             "cenas": [
               {
                 "em": "Agora",
@@ -296,12 +296,12 @@
         ],
         "vez": {
           "texto": "Faça o roque pequeno.",
-          "voz": "270b2180c526",
+          "voz": "218237844c36",
           "cenas": []
         },
         "dica": {
           "texto": "Toque no rei e depois em g1, duas casas para a direita.",
-          "voz": "516e729170ed",
+          "voz": "064016393ab2",
           "cenas": [
             {
               "em": "Toque",
@@ -313,7 +313,7 @@
         },
         "acerto": {
           "texto": "Rei guardado! Rocar cedo é um dos melhores hábitos do xadrez.",
-          "voz": "426ff4a78cd6",
+          "voz": "f35df846fb48",
           "cenas": [
             {
               "em": "Rei",
@@ -323,7 +323,7 @@
         },
         "porque": {
           "texto": "Porque o caminho ficou livre e nenhuma casa do rei está atacada.",
-          "voz": "91ebac15979b",
+          "voz": "b020f7840724",
           "cenas": [
             {
               "em": "Porque",
@@ -345,7 +345,7 @@
         "explica": [
           {
             "texto": "Casa atacada não vale. O rei não pode passar por casa atacada, nem rocar estando em xeque. O bispo preto vigia f1.",
-            "voz": "d90d738ef927",
+            "voz": "7c13bd8acd13",
             "cenas": [
               {
                 "em": "Casa",
@@ -379,7 +379,7 @@
         ],
         "vez": {
           "texto": "Feche a diagonal dele: avance o peão de c2 para c4.",
-          "voz": "8cfd18cf241e",
+          "voz": "8886a54f0d71",
           "cenas": [
             {
               "em": "peão",
@@ -390,7 +390,7 @@
         },
         "dica": {
           "texto": "O peão em c4 entra na diagonal do bispo e fecha a visão dele até f1.",
-          "voz": "d03a46eb9319",
+          "voz": "7c84e1e3dcf9",
           "cenas": [
             {
               "em": "O",
@@ -402,7 +402,7 @@
         },
         "acerto": {
           "texto": "Diagonal fechada! A casa f1 voltou a ser segura para o rei.",
-          "voz": "418130ea2fc5",
+          "voz": "18dca849e1d4",
           "cenas": [
             {
               "em": "Diagonal",
@@ -412,7 +412,7 @@
         },
         "porque": {
           "texto": "Porque o rei não pode passar por casa atacada. Fechando a diagonal do bispo, f1 fica segura.",
-          "voz": "d2743168f92f",
+          "voz": "f0547b5b5828",
           "cenas": [
             {
               "em": "Porque",
@@ -434,7 +434,7 @@
         "explica": [
           {
             "texto": "Roque liberado. Com a diagonal fechada, o rei já não passa por casa atacada.",
-            "voz": "b3ecee71de93",
+            "voz": "36fb4b30242b",
             "cenas": [
               {
                 "em": "Roque",
@@ -450,12 +450,12 @@
         ],
         "vez": {
           "texto": "Faça o roque pequeno.",
-          "voz": "270b2180c526",
+          "voz": "218237844c36",
           "cenas": []
         },
         "dica": {
           "texto": "Toque no rei e depois em g1.",
-          "voz": "c6fcb16a74f9",
+          "voz": "f26f9c29ed9e",
           "cenas": [
             {
               "em": "Toque",
@@ -467,7 +467,7 @@
         },
         "acerto": {
           "texto": "Feito! Antes de rocar, confira se o caminho do rei está seguro.",
-          "voz": "fe9f083fed2a",
+          "voz": "d308896c8208",
           "cenas": [
             {
               "em": "Feito",
@@ -477,7 +477,7 @@
         },
         "porque": {
           "texto": "Porque agora nada ataca o caminho do rei. Roque liberado.",
-          "voz": "ecac5b185205",
+          "voz": "2a50245c3a0b",
           "cenas": [
             {
               "em": "Porque",

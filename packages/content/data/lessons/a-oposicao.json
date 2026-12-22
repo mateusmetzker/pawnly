@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Reis frente a frente. Oposição é quando os reis ficam frente a frente, com uma casa entre eles. Quem não tem a vez leva vantagem: o outro precisa ceder passagem.",
-            "voz": "cfe157b75e57",
+            "voz": "9b9b1c5adf7e",
             "cenas": [
               {
                 "em": "Reis",
@@ -31,12 +31,12 @@
         ],
         "vez": {
           "texto": "Tome a oposição em e4.",
-          "voz": "9ff98250d1e0",
+          "voz": "454e26227aeb",
           "cenas": []
         },
         "dica": {
           "texto": "O rei preto está em e6. Para ficar de frente para ele com uma casa no meio, vá para e4.",
-          "voz": "cdfb7129ddfc",
+          "voz": "2d983a9746db",
           "cenas": [
             {
               "em": "O",
@@ -48,7 +48,7 @@
         },
         "acerto": {
           "texto": "Oposição! Agora o rei preto tem que sair da frente.",
-          "voz": "5b39f56e9799",
+          "voz": "74f73a6f203a",
           "cenas": [
             {
               "em": "Oposição",
@@ -58,7 +58,7 @@
         },
         "porque": {
           "texto": "Porque com os reis frente a frente e uma casa no meio, quem tem que andar cede passagem. E quem anda agora é o preto.",
-          "voz": "aa792f16fa25",
+          "voz": "b4f355bc0f41",
           "cenas": [
             {
               "em": "Porque",
@@ -80,7 +80,7 @@
         "explica": [
           {
             "texto": "Contorne pelo outro lado. O rei preto escolheu um lado e liberou o outro.",
-            "voz": "be9bb21349ec",
+            "voz": "37b5355462ca",
             "cenas": [
               {
                 "em": "Contorne",
@@ -101,7 +101,7 @@
         ],
         "vez": {
           "texto": "Avance o rei na diagonal, para f5: ele passa à frente do peão e abre o caminho da promoção.",
-          "voz": "4d72c7716603",
+          "voz": "b3ce6434ca0e",
           "cenas": [
             {
               "em": "rei",
@@ -112,7 +112,7 @@
         },
         "dica": {
           "texto": "O rei preto foi para d6. Entre pelo lado oposto: de e4 para f5.",
-          "voz": "ef60059fde8e",
+          "voz": "4fb34ed25f83",
           "cenas": [
             {
               "em": "O",
@@ -124,7 +124,7 @@
         },
         "acerto": {
           "texto": "Isso! Com o rei na frente, o peão avança protegido.",
-          "voz": "b6aaa0889a29",
+          "voz": "cfe7e39a81a7",
           "cenas": [
             {
               "em": "Isso",
@@ -134,7 +134,7 @@
         },
         "porque": {
           "texto": "Porque o rei preto abriu um lado. Entrando pelo outro, o seu rei abre caminho para o peão.",
-          "voz": "cb769994d73b",
+          "voz": "a4e0cb8986d0",
           "cenas": [
             {
               "em": "Porque",
@@ -156,7 +156,7 @@
         "explica": [
           {
             "texto": "O peão passa a vez. Os reis já estão frente a frente, mas a vez é sua, e quem joga cede a oposição.",
-            "voz": "d599cab359e7",
+            "voz": "bd68de4278c8",
             "cenas": [
               {
                 "em": "O",
@@ -172,7 +172,7 @@
         ],
         "vez": {
           "texto": "Você tem um lance de reserva: avance o peão uma casa e devolva a vez às Pretas.",
-          "voz": "2d5f3ef1d13a",
+          "voz": "75a7443ca7a2",
           "cenas": [
             {
               "em": "peão",
@@ -183,7 +183,7 @@
         },
         "dica": {
           "texto": "Deixe o rei em e4. O peão de e2 anda só uma casa, até e3.",
-          "voz": "52c91cc480eb",
+          "voz": "dd17bc772cf6",
           "cenas": [
             {
               "em": "Deixe",
@@ -195,7 +195,7 @@
         },
         "acerto": {
           "texto": "Lance de espera! A oposição agora é sua e o rei preto precisa recuar.",
-          "voz": "e60289dbf6d6",
+          "voz": "20715a435c40",
           "cenas": [
             {
               "em": "Lance",
@@ -205,7 +205,7 @@
         },
         "porque": {
           "texto": "Porque mover o peão gasta um lance sem mexer o rei: a vez passa para as Pretas, que têm que ceder.",
-          "voz": "71d0ab49e80f",
+          "voz": "0ede2a7c87ed",
           "cenas": [
             {
               "em": "Porque",
@@ -227,7 +227,7 @@
         "explica": [
           {
             "texto": "A oposição também defende. Agora você tem só o rei, contra rei e peão. Se o rei preto passar à frente do peão, ele promove.",
-            "voz": "563ca867c364",
+            "voz": "b6eba362540c",
             "cenas": [
               {
                 "em": "A",
@@ -253,7 +253,7 @@
         ],
         "vez": {
           "texto": "Fique frente a frente com ele: jogue o rei para d2.",
-          "voz": "3617f4651b1b",
+          "voz": "fdb610313f00",
           "cenas": [
             {
               "em": "rei",
@@ -264,7 +264,7 @@
         },
         "dica": {
           "texto": "O rei preto está em d4. Fique na mesma coluna, com uma casa entre os dois: d2.",
-          "voz": "d38202c666f6",
+          "voz": "561d1d6fabd5",
           "cenas": [
             {
               "em": "O",
@@ -276,7 +276,7 @@
         },
         "acerto": {
           "texto": "Empate garantido! Mantendo a oposição, o rei preto não consegue passar.",
-          "voz": "31c5c04458aa",
+          "voz": "17cf8e52cfaa",
           "cenas": [
             {
               "em": "Empate",
@@ -286,7 +286,7 @@
         },
         "porque": {
           "texto": "Porque encarar o rei preto na mesma coluna impede que ele avance. É a oposição defendendo.",
-          "voz": "e81cd597db8e",
+          "voz": "6b973f8ac831",
           "cenas": [
             {
               "em": "Porque",
@@ -308,7 +308,7 @@
         "explica": [
           {
             "texto": "Sétima fila sem xeque. Regra de ouro: se o peão chega à sétima fila sem dar xeque, ele promove. Aqui o rei preto será obrigado a sair da frente.",
-            "voz": "9c3f53fae5ed",
+            "voz": "c22702dd40d8",
             "cenas": [
               {
                 "em": "Sétima",
@@ -340,7 +340,7 @@
         ],
         "vez": {
           "texto": "Avance o peão para e7.",
-          "voz": "81ef6d90d30d",
+          "voz": "7198b96e0209",
           "cenas": [
             {
               "em": "peão",
@@ -351,7 +351,7 @@
         },
         "dica": {
           "texto": "O peão de e6 avança uma casa. Em e7 ele não ataca o rei de e8, então não é xeque.",
-          "voz": "31198067fdb5",
+          "voz": "3fc8ae870e54",
           "cenas": [
             {
               "em": "O",
@@ -363,7 +363,7 @@
         },
         "acerto": {
           "texto": "Isso! O rei preto só tem uma casa, e ela abre o caminho do peão.",
-          "voz": "c283e3bc4964",
+          "voz": "e5d2f763b233",
           "cenas": [
             {
               "em": "Isso",
@@ -373,7 +373,7 @@
         },
         "porque": {
           "texto": "Porque o peão em e7 não dá xeque: o rei preto fica sem lance bom e o seu rei continua apoiando.",
-          "voz": "f8da66531c17",
+          "voz": "a812ac823c70",
           "cenas": [
             {
               "em": "Porque",
@@ -395,7 +395,7 @@
         "explica": [
           {
             "texto": "Proteja a casa de promoção. O rei preto saiu da frente, mas ainda vigia e8.",
-            "voz": "da2ef8f7456b",
+            "voz": "ad8e3ea58263",
             "cenas": [
               {
                 "em": "Proteja",
@@ -418,7 +418,7 @@
         ],
         "vez": {
           "texto": "Leve o seu rei a d7: ele protege o peão e a casa onde a nova dama vai nascer.",
-          "voz": "36029dec5376",
+          "voz": "0b4a065054ad",
           "cenas": [
             {
               "em": "rei",
@@ -429,7 +429,7 @@
         },
         "dica": {
           "texto": "Se promover agora, o rei preto captura a dama. Primeiro o rei vai a d7, ao lado do peão.",
-          "voz": "d8e83c8074d4",
+          "voz": "76950fa2fb91",
           "cenas": [
             {
               "em": "Se",
@@ -441,7 +441,7 @@
         },
         "acerto": {
           "texto": "Perfeito! Com o rei em d7, ninguém impede a promoção.",
-          "voz": "d7ab39601515",
+          "voz": "b7e7860ff981",
           "cenas": [
             {
               "em": "Perfeito",
@@ -451,7 +451,7 @@
         },
         "porque": {
           "texto": "Porque o rei em d7 protege a casa de promoção. Depois o peão vira dama sem ser capturado.",
-          "voz": "be903a953bad",
+          "voz": "0bff469fb50d",
           "cenas": [
             {
               "em": "Porque",
@@ -473,7 +473,7 @@
         "explica": [
           {
             "texto": "Promova o peão. O caminho está livre e a casa e8 tem a proteção do seu rei.",
-            "voz": "4f4136f1ffa8",
+            "voz": "97e1ba118b43",
             "cenas": [
               {
                 "em": "Promova",
@@ -502,7 +502,7 @@
         ],
         "vez": {
           "texto": "Avance o peão e escolha a dama: com dama e rei contra rei, o mate é questão de técnica.",
-          "voz": "c29171f88ab4",
+          "voz": "e2c76e0d156b",
           "cenas": [
             {
               "em": "peão",
@@ -513,7 +513,7 @@
         },
         "dica": {
           "texto": "Leve o peão de e7 para e8 e escolha a dama.",
-          "voz": "ce36d0280f12",
+          "voz": "199c36316d82",
           "cenas": [
             {
               "em": "Leve",
@@ -525,7 +525,7 @@
         },
         "acerto": {
           "texto": "Dama nova! A oposição abriu o caminho e o peão virou a peça mais forte.",
-          "voz": "bc3c76bea521",
+          "voz": "8065451c75c8",
           "cenas": [
             {
               "em": "Dama",
@@ -535,7 +535,7 @@
         },
         "porque": {
           "texto": "Porque agora o seu rei defende e8. A dama nasce protegida.",
-          "voz": "469832ab7144",
+          "voz": "34585f47270c",
           "cenas": [
             {
               "em": "Porque",

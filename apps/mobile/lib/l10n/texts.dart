@@ -102,7 +102,7 @@ abstract final class T {
   static const aulaPular = 'Pular';
   static const aulaMudo = 'Mudo';
   static const aulaComSom = 'Com som';
-  static const aulaVozIa = 'Voz gerada por IA (Speechify).';
+  static const aulaVozIa = 'Voz gerada por IA (ElevenLabs).';
   static const aulaVozAparelho = 'Voz do aparelho.';
   static const offlineNotice = 'Offline. O que já foi baixado continua funcionando.';
   static const noMovesYet = 'Nenhum lance ainda';

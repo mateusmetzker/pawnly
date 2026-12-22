@@ -18,7 +18,7 @@ Funciona sem conta: o progresso de convidado fica no aparelho. Com conta, o mesm
 
 ## Voz das aulas
 
-A voz é do ElevenLabs, com uma voz para as aulas e outra para o Pip, escolhidas em `packages/content/scripts/voz.ts` (sem escolha, o gerador não gera nada). O áudio é pré-gerado e fica fora do git; o app nunca chama o serviço de voz. O áudio de lições que já existe é do Speechify e será refeito.
+A voz é do ElevenLabs, com uma voz para as aulas e outra para o Pip, Will Deep e Nikolas, registradas em `packages/content/scripts/voz.ts`. O áudio é pré-gerado e fica fora do git; o app nunca chama o serviço de voz. O áudio de lições que já existe é do Speechify e será refeito.
 
 ```bash
 echo "$SUA_CHAVE" > ~/.config/pawnly/elevenlabs.key   # ou ELEVENLABS_API_KEY

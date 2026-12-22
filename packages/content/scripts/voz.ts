@@ -10,17 +10,23 @@ export interface Voz {
   aprovada: boolean
 }
 
-/** A voz do áudio das lições que já existe. */
-const ANTIGA: Voz = { id: 'fabio-agent', idioma: 'pt-BR', modelo: 'simba-3.5', aprovada: true }
+const elevenlabs = (id: string): Voz => ({
+  provedor: 'elevenlabs',
+  id,
+  idioma: 'pt',
+  modelo: 'eleven_multilingual_v2',
+  aprovada: true,
+})
 
 /**
- * As duas vozes: a das aulas e a própria do Pip. O usuário vai escolher ambas no ElevenLabs; cada
- * uma entra aqui assim:
- * `{ provedor: 'elevenlabs', id: '<voice_id>', idioma: 'pt', modelo: '<model_id>', aprovada: true }`.
- * Depois: `gerar-aulas.ts`, `gerar-aulas-aberturas.ts` (as chaves mudam) e `gerar-voz.ts`.
- * Uma fala do Pip é a que o roteiro chaveia com `chaveDaFala(texto, VOZES.pip)`.
+ * As duas vozes, escolhidas pelo usuário (AD-009): Will Deep narra as aulas e Nikolas é o Pip.
+ * Uma fala do Pip é a que o roteiro chaveia com `chaveDaFala(texto, VOZES.pip)`. Trocar uma voz
+ * muda as chaves: rode `gerar-aulas.ts`, `gerar-aulas-aberturas.ts` e `gerar-voz.ts`.
  */
-export const VOZES: { aulas: Voz; pip: Voz } = { aulas: ANTIGA, pip: ANTIGA }
+export const VOZES: { aulas: Voz; pip: Voz } = {
+  aulas: elevenlabs('CstacWqMhJQlnfLPxRG4'),
+  pip: elevenlabs('qFUlzR6oDn8rdvk5O5jr'),
+}
 
 /** Se o gerador pode gerar com esta voz. */
 export const podeGerar = (voz: Voz): boolean => voz.provedor === 'elevenlabs' && voz.aprovada

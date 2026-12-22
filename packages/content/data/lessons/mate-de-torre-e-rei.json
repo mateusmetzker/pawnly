@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "A torre faz uma cerca. Sozinha a torre não dá mate, mas ela corta o tabuleiro. Na fila 4, ela impede o rei preto de descer.",
-            "voz": "19529090cf17",
+            "voz": "74b457b43029",
             "cenas": [
               {
                 "em": "A",
@@ -41,7 +41,7 @@
         ],
         "vez": {
           "texto": "Leve a torre a a4.",
-          "voz": "f09087b3ff3d",
+          "voz": "ec0eba84022c",
           "cenas": [
             {
               "em": "torre",
@@ -52,7 +52,7 @@
         },
         "dica": {
           "texto": "O rei preto está na fila 5. A torre fecha a fila logo abaixo dele, a fila 4.",
-          "voz": "7f788a3f8ea8",
+          "voz": "285662ad3cea",
           "cenas": [
             {
               "em": "O",
@@ -64,7 +64,7 @@
         },
         "acerto": {
           "texto": "Boa! O rei preto ficou preso da fila 5 para cima.",
-          "voz": "8d0e73dbdd31",
+          "voz": "6901b0df858b",
           "cenas": [
             {
               "em": "Boa",
@@ -74,7 +74,7 @@
         },
         "porque": {
           "texto": "Porque a torre vira uma cerca: o rei preto não consegue mais cruzar a fileira 4.",
-          "voz": "c960e822e917",
+          "voz": "b560255d0855",
           "cenas": [
             {
               "em": "Porque",
@@ -96,7 +96,7 @@
         "explica": [
           {
             "texto": "Xeque na oposição. Quando os reis ficam frente a frente, o seu rei tira as casas da frente. Um xeque de lado, com a torre, obriga o rei preto a recuar uma fila.",
-            "voz": "8bc5b6573b4b",
+            "voz": "5277e599be2e",
             "cenas": [
               {
                 "em": "Xeque",
@@ -130,12 +130,12 @@
         ],
         "vez": {
           "texto": "Dê xeque em a5.",
-          "voz": "22518a7b6cf8",
+          "voz": "be70d732bbb5",
           "cenas": []
         },
         "dica": {
           "texto": "Os reis estão frente a frente na coluna e. A torre sobe uma casa e dá xeque pela fila 5.",
-          "voz": "bb120948977b",
+          "voz": "d2bab0473a74",
           "cenas": [
             {
               "em": "Os",
@@ -147,7 +147,7 @@
         },
         "acerto": {
           "texto": "Isso! O rei recuou e a cerca subiu para a fila 5.",
-          "voz": "a6d124b5673a",
+          "voz": "ce408b2223ca",
           "cenas": [
             {
               "em": "Isso",
@@ -157,7 +157,7 @@
         },
         "porque": {
           "texto": "Porque com os reis frente a frente, o xeque da torre obriga o rei preto a recuar.",
-          "voz": "5d7dce8851ba",
+          "voz": "ae54808e584d",
           "cenas": [
             {
               "em": "Porque",
@@ -179,7 +179,7 @@
         "explica": [
           {
             "texto": "Traga o rei. A torre segura a cerca, mas quem empurra é o rei. Ele precisa subir para ficar de novo frente a frente com o rei preto.",
-            "voz": "a6d23c0bf42b",
+            "voz": "40fbcfe00c88",
             "cenas": [
               {
                 "em": "Traga",
@@ -205,7 +205,7 @@
         ],
         "vez": {
           "texto": "Avance o rei para a fila 4.",
-          "voz": "cb060ead7427",
+          "voz": "4ce0ea192c21",
           "cenas": [
             {
               "em": "rei",
@@ -216,7 +216,7 @@
         },
         "dica": {
           "texto": "A torre fica onde está. O rei sobe uma fila: e4 ou d4.",
-          "voz": "807b31a3420e",
+          "voz": "15ccc050fa14",
           "cenas": [
             {
               "em": "A",
@@ -228,7 +228,7 @@
         },
         "acerto": {
           "texto": "Boa! Rei e torre trabalham juntos: um cerca, o outro empurra.",
-          "voz": "951edfd15c0d",
+          "voz": "4ce1f7b48df2",
           "cenas": [
             {
               "em": "Boa",
@@ -238,7 +238,7 @@
         },
         "porque": {
           "texto": "Porque o seu rei precisa acompanhar. A torre segura a cerca enquanto ele sobe.",
-          "voz": "6bf4beb79fc2",
+          "voz": "f927808201fc",
           "cenas": [
             {
               "em": "Porque",
@@ -260,7 +260,7 @@
         "explica": [
           {
             "texto": "O lance de espera. Você quer os reis frente a frente com as Pretas na vez, mas agora quem joga é você. Passe a vez: mexa a torre na sétima fila, sem soltar a cerca.",
-            "voz": "68105adc4e86",
+            "voz": "397512ec6e81",
             "cenas": [
               {
                 "em": "O",
@@ -276,12 +276,12 @@
         ],
         "vez": {
           "texto": "Jogue Tb7.",
-          "voz": "6cee9109f818",
+          "voz": "8c946ff49010",
           "cenas": []
         },
         "dica": {
           "texto": "Mantenha a torre na sétima fila e longe do rei. Uma casa para o lado, em b7, já serve.",
-          "voz": "6573c4690778",
+          "voz": "9179b8151579",
           "cenas": [
             {
               "em": "Mantenha",
@@ -293,7 +293,7 @@
         },
         "acerto": {
           "texto": "Lance de espera! Agora as Pretas são obrigadas a jogar, e todo lance ajuda você.",
-          "voz": "e5987d0e76a2",
+          "voz": "7fd7391709c3",
           "cenas": [
             {
               "em": "Lance",
@@ -303,7 +303,7 @@
         },
         "porque": {
           "texto": "Porque um lance de espera passa a vez. O rei preto é obrigado a andar para pior.",
-          "voz": "1e763c684724",
+          "voz": "1ef72d201019",
           "cenas": [
             {
               "em": "Porque",
@@ -325,7 +325,7 @@
         "explica": [
           {
             "texto": "Rei no canto: cuidado. O rei preto foi para h8. Se a torre chegar perto demais, em g7, ele fica sem lance e é empate por afogamento.",
-            "voz": "1d708dcc1379",
+            "voz": "25ba190b5d45",
             "cenas": [
               {
                 "em": "Rei",
@@ -365,7 +365,7 @@
         ],
         "vez": {
           "texto": "Leve o rei a g6: as Pretas terão só um lance, de volta para g8.",
-          "voz": "9214bea496f0",
+          "voz": "19cddefd80d9",
           "cenas": [
             {
               "em": "rei",
@@ -376,7 +376,7 @@
         },
         "dica": {
           "texto": "O rei branco vai para a coluna g, na sexta fila, e deixa a casa g8 livre para o rei preto.",
-          "voz": "b28000738d94",
+          "voz": "38e5ce0321be",
           "cenas": [
             {
               "em": "O",
@@ -388,7 +388,7 @@
         },
         "acerto": {
           "texto": "Certo! O rei preto tem um único lance, e ele entra direto no mate.",
-          "voz": "b13eae47f747",
+          "voz": "bb2625f5287e",
           "cenas": [
             {
               "em": "Certo",
@@ -398,7 +398,7 @@
         },
         "porque": {
           "texto": "Porque o rei em g6 força o rei preto para a casa em frente, onde o mate acontece.",
-          "voz": "ca75e69d9e4a",
+          "voz": "b6ee868bad8d",
           "cenas": [
             {
               "em": "Porque",
@@ -420,7 +420,7 @@
         "explica": [
           {
             "texto": "Mate na última fila. Os reis estão frente a frente: o seu rei vigia f7, g7 e h7. Falta só o xeque na oitava fila.",
-            "voz": "e60eb26409ae",
+            "voz": "b6793ee05e8b",
             "cenas": [
               {
                 "em": "Mate",
@@ -465,7 +465,7 @@
         ],
         "vez": {
           "texto": "Leve a torre a b8 e dê o mate.",
-          "voz": "1ed80ce6b27b",
+          "voz": "242321563088",
           "cenas": [
             {
               "em": "torre",
@@ -476,7 +476,7 @@
         },
         "dica": {
           "texto": "A torre sobe uma casa, de b7 para b8, e dá xeque pela última fila.",
-          "voz": "532b4cfac368",
+          "voz": "3b535e2e5871",
           "cenas": [
             {
               "em": "A",
@@ -488,7 +488,7 @@
         },
         "acerto": {
           "texto": "Xeque-mate! Cerca, oposição, espera e mate: essa é a receita da torre.",
-          "voz": "689ae97a2927",
+          "voz": "5f02cd94654f",
           "cenas": [
             {
               "em": "Xeque",
@@ -498,7 +498,7 @@
         },
         "porque": {
           "texto": "Porque os reis estão frente a frente: o xeque pela última fileira não tem saída. Mate.",
-          "voz": "3b7411dba38e",
+          "voz": "23492c291bfb",
           "cenas": [
             {
               "em": "Porque",

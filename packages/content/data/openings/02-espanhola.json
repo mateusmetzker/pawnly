@@ -21,114 +21,114 @@
         {
           "san": "e4",
           "why": "O peão vai a e4, ocupa o centro e abre caminho para a dama e para o bispo de f1.",
-          "voz": "fc9535b0a9e7"
+          "voz": "7ce5583776fa"
         },
         {
           "san": "e5",
           "why": "As Pretas põem o peão em e5 e disputam o centro de igual para igual. É a resposta que leva às aberturas abertas, como a Espanhola.",
-          "voz": "bda7c0b8a703"
+          "voz": "c52c5f3e2229"
         },
         {
           "san": "Nf3",
           "why": "O cavalo salta para f3 e ataca o peão de e5. Desenvolver atacando é a forma mais eficiente de começar.",
-          "voz": "7c733d64ef51"
+          "voz": "f19a520ed4b4"
         },
         {
           "san": "Nc6",
           "why": "O cavalo de c6 defende e5. É este defensor que o bispo branco vai pressionar na Espanhola.",
-          "voz": "defcd99994e5"
+          "voz": "a3e78ff9b37f"
         },
         {
           "san": "Bb5",
           "why": "O bispo vai a b5 e pressiona o cavalo que defende e5. A ameaça não é imediata, mas vai incomodar as Pretas por muitos lances.",
-          "voz": "fad6d3550c69"
+          "voz": "cd428b5c3dcc"
         },
         {
           "san": "a6",
           "why": "O peão em a6 pergunta ao bispo o que ele quer. É a Defesa Morphy, a mais jogada: as Pretas ganham espaço na ala da dama sem perder o peão de e5.",
-          "voz": "46cc72bb4225"
+          "voz": "f006db79aeb2"
         },
         {
           "san": "Ba4",
           "why": "O bispo recua para a4 e mantém a pressão sobre o cavalo de c6. Trocar agora daria às Pretas o par de bispos sem ganhar o peão de e5.",
-          "voz": "c8db8c4aa28d"
+          "voz": "24873452ef5a"
         },
         {
           "san": "Nf6",
           "why": "O cavalo vai a f6 e ataca o peão de e4. As Pretas desenvolvem com ganho de tempo e preparam o roque.",
-          "voz": "765490ea92a5"
+          "voz": "40a04e1ccc39"
         },
         {
           "san": "O-O",
           "why": "Roque pequeno: o rei fica seguro e a torre fica pronta para defender o centro. O peão de e4 pode ficar solto por um lance, porque as Brancas o recuperam.",
-          "voz": "f1aa143476de"
+          "voz": "85df8c97d5f8"
         },
         {
           "san": "Be7",
           "why": "O bispo vai a e7 e fecha a coluna e, em vez de capturar o peão de e4. É o lance que leva à linha fechada: as Pretas preferem solidez.",
-          "voz": "a9eb1d28a740"
+          "voz": "c14f906c8005"
         },
         {
           "san": "Re1",
           "why": "A torre vai a e1 e defende o peão de e4. Agora a ameaça de trocar em c6 e capturar em e5 passa a ser real.",
-          "voz": "d536f59c32f5"
+          "voz": "186974a41248"
         },
         {
           "san": "b5",
           "why": "O peão avança a b5 e expulsa o bispo, acabando com a pressão sobre o cavalo de c6. Na linha fechada as Pretas resolvem a ameaça a e5 de uma vez.",
-          "voz": "3ccc9e4f4506"
+          "voz": "5e5b020ca786"
         },
         {
           "san": "Bb3",
           "why": "O bispo recua para b3 e ganha uma diagonal nova, apontada para f7. Ele continua sendo uma das melhores peças das Brancas.",
-          "voz": "367bfda60869"
+          "voz": "0755da13f7f5"
         },
         {
           "san": "d6",
           "why": "O peão em d6 defende e5 de forma estável e abre a diagonal do bispo de c8. As Pretas montam a estrutura sólida que dá nome à linha.",
-          "voz": "5f3f89890629"
+          "voz": "b44732a7f275"
         },
         {
           "san": "c3",
           "why": "O peão em c3 prepara o avanço d4 com apoio e abre a casa c2 para o bispo escapar de uma troca com o cavalo.",
-          "voz": "f70b8a9f3ccf"
+          "voz": "6171268716f8"
         },
         {
           "san": "O-O",
           "why": "Roque pequeno das Pretas, que completam o desenvolvimento do lado do rei. A posição fechada dá tempo para as duas partes manobrarem.",
-          "voz": "cbe0d5601b8c"
+          "voz": "9b735157348f"
         },
         {
           "san": "h3",
           "why": "O peão em h3 tira a casa g4 do bispo preto. Sem a cravada no cavalo de f3, o avanço d4 no próximo lance fica muito mais forte.",
-          "voz": "9868c8bf9172"
+          "voz": "9a2a2f4dcf86"
         }
       ],
       "aula": {
         "abre": {
           "texto": "Abertura Espanhola, variação Morphy Fechada: a linha principal dos grandes mestres. Veja a linha.",
-          "voz": "bb990bccf0c0",
+          "voz": "bf5ce5d4a0f7",
           "cenas": []
         },
         "ideias": [
           {
             "texto": "O bispo em b5 pressiona o cavalo que defende e5: a ameaça é de longo prazo.",
-            "voz": "feca8e0bce1a",
+            "voz": "f8be48caf67d",
             "cenas": []
           },
           {
             "texto": "O bispo recua por a4 e b3, troca de diagonal e passa a mirar f7.",
-            "voz": "6d5b4582269a",
+            "voz": "daab5ccf930c",
             "cenas": []
           },
           {
             "texto": "A torre em e1 e c3 preparam o avanço d4 com o centro bem apoiado.",
-            "voz": "49f1fc5288fc",
+            "voz": "854b41694322",
             "cenas": []
           },
           {
             "texto": "H3 impede a cravada do cavalo de f3 antes do avanço d4.",
-            "voz": "aaffc9509aef",
+            "voz": "6c3f270497f1",
             "cenas": []
           }
         ]
@@ -150,114 +150,114 @@
         {
           "san": "e4",
           "why": "O peão vai a e4, ocupa o centro e abre caminho para a dama e para o bispo de f1.",
-          "voz": "fc9535b0a9e7"
+          "voz": "7ce5583776fa"
         },
         {
           "san": "e5",
           "why": "As Pretas põem o peão em e5 e disputam o centro de igual para igual. É a resposta que leva às aberturas abertas, como a Espanhola.",
-          "voz": "bda7c0b8a703"
+          "voz": "c52c5f3e2229"
         },
         {
           "san": "Nf3",
           "why": "O cavalo salta para f3 e ataca o peão de e5. Desenvolver atacando é a forma mais eficiente de começar.",
-          "voz": "7c733d64ef51"
+          "voz": "f19a520ed4b4"
         },
         {
           "san": "Nc6",
           "why": "O cavalo de c6 defende e5. É este defensor que o bispo branco vai pressionar na Espanhola.",
-          "voz": "defcd99994e5"
+          "voz": "a3e78ff9b37f"
         },
         {
           "san": "Bb5",
           "why": "O bispo vai a b5 e pressiona o cavalo que defende e5. A ameaça não é imediata, mas vai incomodar as Pretas por muitos lances.",
-          "voz": "fad6d3550c69"
+          "voz": "cd428b5c3dcc"
         },
         {
           "san": "a6",
           "why": "O peão em a6 pergunta ao bispo o que ele quer. É a Defesa Morphy, a mais jogada: as Pretas ganham espaço na ala da dama sem perder o peão de e5.",
-          "voz": "46cc72bb4225"
+          "voz": "f006db79aeb2"
         },
         {
           "san": "Ba4",
           "why": "O bispo recua para a4 e mantém a pressão sobre o cavalo de c6. Trocar agora daria às Pretas o par de bispos sem ganhar o peão de e5.",
-          "voz": "c8db8c4aa28d"
+          "voz": "24873452ef5a"
         },
         {
           "san": "Nf6",
           "why": "O cavalo vai a f6 e ataca o peão de e4. As Pretas desenvolvem com ganho de tempo e preparam o roque.",
-          "voz": "765490ea92a5"
+          "voz": "40a04e1ccc39"
         },
         {
           "san": "O-O",
           "why": "Roque pequeno: o rei fica seguro e a torre fica pronta para defender o centro. O peão de e4 pode ficar solto por um lance, porque as Brancas o recuperam.",
-          "voz": "f1aa143476de"
+          "voz": "85df8c97d5f8"
         },
         {
           "san": "Nxe4",
           "why": "O cavalo captura o peão de e4. É o lance que abre o jogo e dá nome à linha: as Pretas trocam solidez por atividade imediata das peças.",
-          "voz": "7a222444198e"
+          "voz": "99b820462c38"
         },
         {
           "san": "d4",
           "why": "O peão avança a d4 e abre o centro enquanto o rei preto ainda não rocou. As Brancas não têm pressa de recuperar o peão.",
-          "voz": "6f196054c424"
+          "voz": "353dfa9dc5e2"
         },
         {
           "san": "b5",
           "why": "O peão avança a b5 e expulsa o bispo de a4. Sem isso, o cavalo de c6 ficaria cravado quando o peão de d7 avançasse para apoiar o cavalo de e4.",
-          "voz": "6cd2f66368fa"
+          "voz": "2cda1583ba1a"
         },
         {
           "san": "Bb3",
           "why": "O bispo recua para b3 e passa a mirar d5 e f7. Dali ele pressiona o centro que as Pretas vão montar.",
-          "voz": "8b7448516586"
+          "voz": "754b88e35844"
         },
         {
           "san": "d5",
           "why": "O peão vai a d5 para sustentar o cavalo de e4 e fechar a diagonal do bispo de b3. Assim as Pretas mantêm a peça ativa no centro, como pede a linha aberta.",
-          "voz": "c9c7aa0058ff"
+          "voz": "d2b019c2ec23"
         },
         {
           "san": "dxe5",
           "why": "O peão captura em e5 e recupera o material. O peão avançado em e5 ganha espaço e tira a casa f6 das peças pretas.",
-          "voz": "4b2c4065fae4"
+          "voz": "2d2cf58c6f5a"
         },
         {
           "san": "Be6",
           "why": "O bispo vai a e6 e defende o peão de d5, o ponto sensível da posição. As Pretas completam a estrutura típica da linha aberta.",
-          "voz": "b1f8c7082bf8"
+          "voz": "263d0fa6b569"
         },
         {
           "san": "c3",
           "why": "O peão em c3 dá ao bispo a casa c2 e controla d4. As Brancas preparam a luta contra o cavalo de e4 e o peão de d5.",
-          "voz": "764878481b71"
+          "voz": "d4f3c7f1d624"
         }
       ],
       "aula": {
         "abre": {
           "texto": "Abertura Espanhola, variação Morphy Aberta: as Pretas capturam em e4 e abrem o jogo. Veja a linha.",
-          "voz": "443a2de17586",
+          "voz": "d7895f8189e0",
           "cenas": []
         },
         "ideias": [
           {
             "texto": "Depois do roque, o peão de e4 pode ser capturado: as Brancas o recuperam abrindo o centro.",
-            "voz": "4d7866ddec43",
+            "voz": "d4b03f3c9daf",
             "cenas": []
           },
           {
             "texto": "D4 abre linhas antes de o rei preto rocar.",
-            "voz": "a925672d4e78",
+            "voz": "21b775ba117b",
             "cenas": []
           },
           {
             "texto": "O peão em e5 ganha espaço na ala do rei.",
-            "voz": "485a097e848d",
+            "voz": "3e8dde34f538",
             "cenas": []
           },
           {
             "texto": "O plano é pressionar o cavalo de e4 e o peão de d5.",
-            "voz": "882c2571d5be",
+            "voz": "103c86e36d96",
             "cenas": []
           }
         ]
@@ -279,114 +279,114 @@
         {
           "san": "e4",
           "why": "O peão vai a e4, ocupa o centro e abre caminho para a dama e para o bispo de f1.",
-          "voz": "fc9535b0a9e7"
+          "voz": "7ce5583776fa"
         },
         {
           "san": "e5",
           "why": "As Pretas põem o peão em e5 e disputam o centro de igual para igual. É a resposta que leva às aberturas abertas, como a Espanhola.",
-          "voz": "bda7c0b8a703"
+          "voz": "c52c5f3e2229"
         },
         {
           "san": "Nf3",
           "why": "O cavalo salta para f3 e ataca o peão de e5. Desenvolver atacando é a forma mais eficiente de começar.",
-          "voz": "7c733d64ef51"
+          "voz": "f19a520ed4b4"
         },
         {
           "san": "Nc6",
           "why": "O cavalo de c6 defende e5. É este defensor que o bispo branco vai pressionar na Espanhola.",
-          "voz": "defcd99994e5"
+          "voz": "a3e78ff9b37f"
         },
         {
           "san": "Bb5",
           "why": "O bispo vai a b5 e pressiona o cavalo que defende e5. A ameaça não é imediata, mas vai incomodar as Pretas por muitos lances.",
-          "voz": "fad6d3550c69"
+          "voz": "cd428b5c3dcc"
         },
         {
           "san": "Nf6",
           "why": "O cavalo vai a f6 e contra-ataca e4 em vez de se preocupar com o bispo. É o lance da Defesa Berlinense, famosa pela solidez.",
-          "voz": "9a37435ba123"
+          "voz": "683b17257bcf"
         },
         {
           "san": "O-O",
           "why": "Roque pequeno: as Brancas deixam o peão de e4 solto de propósito. Com o rei seguro, abrir a coluna e passa a ser uma arma.",
-          "voz": "2e2960818ab3"
+          "voz": "117a2e35d8d0"
         },
         {
           "san": "Nxe4",
           "why": "O cavalo captura em e4. Na Berlinense as Pretas aceitam o peão, sabendo que vão devolvê-lo para trocar as damas.",
-          "voz": "75ef5be34f9a"
+          "voz": "5fbaba4964dc"
         },
         {
           "san": "d4",
           "why": "O peão avança a d4 e abre o centro. As Brancas querem linhas abertas contra o rei preto, que ainda está em e8.",
-          "voz": "9a712a808c1c"
+          "voz": "fd8ceb62d76b"
         },
         {
           "san": "Nd6",
           "why": "O cavalo recua para d6 e ataca o bispo de b5. É a manobra característica da Berlinense: força as Brancas a decidir o destino do bispo.",
-          "voz": "b911c8e88838"
+          "voz": "a37f858fe804"
         },
         {
           "san": "Bxc6",
           "why": "O bispo captura o cavalo de c6 e dobra os peões pretos. Assim as Brancas não perdem tempo recuando o bispo atacado.",
-          "voz": "73a4db0bb68e"
+          "voz": "f9b1b5ed38b6"
         },
         {
           "san": "dxc6",
           "why": "O peão de d7 retoma em c6 e abre a coluna d e a diagonal do bispo de c8. Retomar com o outro peão deixaria o cavalo de d6 sem boa casa.",
-          "voz": "318df66bdd5b"
+          "voz": "28a751dcf22c"
         },
         {
           "san": "dxe5",
           "why": "O peão captura em e5, recupera o material e ataca o cavalo de d6. As Brancas ficam com maioria de peões na ala do rei.",
-          "voz": "970fee2abddc"
+          "voz": "c1cfa2f0f9e9"
         },
         {
           "san": "Nf5",
           "why": "O cavalo vai a f5, a casa mais ativa, e as Pretas oferecem a troca das damas. É a porta de entrada do famoso final berlinense.",
-          "voz": "e8fb6c2c6671"
+          "voz": "70f621620a1e"
         },
         {
           "san": "Qxd8+",
           "why": "A dama captura em d8 com xeque. As Brancas trocam as damas para tirar o roque do rei preto, que terá de recapturar.",
-          "voz": "10b3fa33df2f"
+          "voz": "8cbe7bcacbba"
         },
         {
           "san": "Kxd8",
           "why": "O rei retoma em d8 e perde o direito ao roque. Em troca, as Pretas ficam com o par de bispos e uma posição sem fraquezas: é a Muralha de Berlim.",
-          "voz": "a69019c30527"
+          "voz": "ebf49bf8450d"
         },
         {
           "san": "Nc3",
           "why": "O cavalo vai a c3 e completa o desenvolvimento. O plano das Brancas é usar a maioria de peões na ala do rei, com o apoio do peão de e5.",
-          "voz": "bdc1958df015"
+          "voz": "38b0ca036cd8"
         }
       ],
       "aula": {
         "abre": {
           "texto": "Abertura Espanhola, variação Berlinense: leva direto a um final sem damas. Veja a linha.",
-          "voz": "65ba90564614",
+          "voz": "0d3a69ed54e9",
           "cenas": []
         },
         "ideias": [
           {
             "texto": "Depois do roque, o peão de e4 pode ser capturado: d4 abre o centro e recupera o material.",
-            "voz": "95ac99c0da9e",
+            "voz": "0e5f75f796e9",
             "cenas": []
           },
           {
             "texto": "Trocar em c6 dobra os peões pretos.",
-            "voz": "8eb1d6be2e81",
+            "voz": "c445b4b82091",
             "cenas": []
           },
           {
             "texto": "Sem damas, o rei preto no centro corre menos perigo, mas fica sem roque.",
-            "voz": "c9ae63b18433",
+            "voz": "1ff897566936",
             "cenas": []
           },
           {
             "texto": "As Brancas jogam com a maioria de peões na ala do rei.",
-            "voz": "ca4b1c61645a",
+            "voz": "660c4bd7fd67",
             "cenas": []
           }
         ]
@@ -408,104 +408,104 @@
         {
           "san": "e4",
           "why": "O peão vai a e4, ocupa o centro e abre caminho para a dama e para o bispo de f1.",
-          "voz": "fc9535b0a9e7"
+          "voz": "7ce5583776fa"
         },
         {
           "san": "e5",
           "why": "As Pretas põem o peão em e5 e disputam o centro de igual para igual. É a resposta que leva às aberturas abertas, como a Espanhola.",
-          "voz": "bda7c0b8a703"
+          "voz": "c52c5f3e2229"
         },
         {
           "san": "Nf3",
           "why": "O cavalo salta para f3 e ataca o peão de e5. Desenvolver atacando é a forma mais eficiente de começar.",
-          "voz": "7c733d64ef51"
+          "voz": "f19a520ed4b4"
         },
         {
           "san": "Nc6",
           "why": "O cavalo de c6 defende e5. É este defensor que o bispo branco vai pressionar na Espanhola.",
-          "voz": "defcd99994e5"
+          "voz": "a3e78ff9b37f"
         },
         {
           "san": "Bb5",
           "why": "O bispo vai a b5 e pressiona o cavalo que defende e5. A ameaça não é imediata, mas vai incomodar as Pretas por muitos lances.",
-          "voz": "fad6d3550c69"
+          "voz": "cd428b5c3dcc"
         },
         {
           "san": "d6",
           "why": "O peão em d6 defende e5 na hora, sem expulsar o bispo antes. É o lance da Defesa Steinitz: sólida, mas as peças pretas ficam com menos espaço.",
-          "voz": "7dcb17344aa4"
+          "voz": "417162a385f5"
         },
         {
           "san": "d4",
           "why": "O peão avança a d4 e ataca e5 pela segunda vez. Com o cavalo de c6 cravado pelo bispo de b5, a pressão no centro é imediata.",
-          "voz": "a6f4cab88465"
+          "voz": "e515418f80e2"
         },
         {
           "san": "Bd7",
           "why": "O bispo vai a d7 e desfaz a cravada do cavalo de c6. Na Steinitz as Pretas respondem a cada ameaça com um lance de defesa.",
-          "voz": "572471afbb07"
+          "voz": "fc2d252c28f9"
         },
         {
           "san": "Nc3",
           "why": "O cavalo vai a c3: mais uma peça em jogo e mais controle sobre d5. As Brancas desenvolvem com naturalidade porque têm mais espaço.",
-          "voz": "b4440cf6619b"
+          "voz": "286dcc164abf"
         },
         {
           "san": "Nf6",
           "why": "O cavalo vai a f6 e ataca e4. As Pretas seguem o desenvolvimento do lado do rei para poder rocar logo.",
-          "voz": "c94c0c1ea9db"
+          "voz": "e8aa1e48ccec"
         },
         {
           "san": "O-O",
           "why": "Roque pequeno: o rei sai do centro e a torre se prepara para apoiar o peão de e4.",
-          "voz": "9cf52b2f6ff4"
+          "voz": "513a56fbf2ac"
         },
         {
           "san": "Be7",
           "why": "O bispo vai a e7 e prepara o roque. É o posto modesto típico da Steinitz, onde o bispo ajuda na defesa do rei.",
-          "voz": "a3ec76ed4fa0"
+          "voz": "f26245da62d9"
         },
         {
           "san": "Re1",
           "why": "A torre vai a e1 e defende e4. Agora as Brancas ameaçam ganhar o peão de e5, e as Pretas precisam decidir o que fazer com o centro.",
-          "voz": "e0946e19ea76"
+          "voz": "2992121d1556"
         },
         {
           "san": "exd4",
           "why": "O peão captura em d4 e solta a tensão no centro. Rocar antes disso perderia material, por isso a variação pede esta troca agora.",
-          "voz": "5a84815b155e"
+          "voz": "19b7427a9c81"
         },
         {
           "san": "Nxd4",
           "why": "O cavalo retoma em d4 e fica no centro. As Brancas têm mais espaço e peças livres: é a vantagem pequena e duradoura que se busca contra esta defesa.",
-          "voz": "e831e34e0442"
+          "voz": "7905e62d0dfc"
         }
       ],
       "aula": {
         "abre": {
           "texto": "Abertura Espanhola, variação Steinitz: sólida, mas com pouco espaço. Veja a linha.",
-          "voz": "d5d76ebf8757",
+          "voz": "66357878c038",
           "cenas": []
         },
         "ideias": [
           {
             "texto": "Contra uma defesa passiva, d4 ganha espaço no centro.",
-            "voz": "2f2ed0df63cd",
+            "voz": "6fa74ce84cef",
             "cenas": []
           },
           {
             "texto": "O bispo em b5 crava o cavalo de c6 enquanto o rei preto está em e8.",
-            "voz": "a32ef1e48f0d",
+            "voz": "70ffb4a99282",
             "cenas": []
           },
           {
             "texto": "O roque e a torre em e1 aumentam a pressão sobre e5 até as Pretas cederem o centro.",
-            "voz": "3b26f07442ed",
+            "voz": "2d8519daa9b3",
             "cenas": []
           },
           {
             "texto": "Com mais espaço, evite trocas sem necessidade.",
-            "voz": "95dfdd8027f0",
+            "voz": "24e9d05a46aa",
             "cenas": []
           }
         ]

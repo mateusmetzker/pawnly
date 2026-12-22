@@ -14,7 +14,7 @@
         "explica": [
           {
             "texto": "Afaste o rei preto. No final de Lucena, seu rei sai da frente do peão.",
-            "voz": "7401ae59cf34",
+            "voz": "e00edc1d4bdd",
             "cenas": [
               {
                 "em": "Afaste",
@@ -41,12 +41,12 @@
         ],
         "vez": {
           "texto": "Primeiro, dê xeque pela coluna d.",
-          "voz": "b0577f2f8a54",
+          "voz": "4703bb1f0879",
           "cenas": []
         },
         "dica": {
           "texto": "A torre de c1 vai para a coluna do rei preto.",
-          "voz": "365d9ff2d245",
+          "voz": "13ac8711d6ce",
           "cenas": [
             {
               "em": "A",
@@ -58,7 +58,7 @@
         },
         "acerto": {
           "texto": "O rei preto se afasta mais uma coluna.",
-          "voz": "f4224b6b7581",
+          "voz": "a0c260cbcd49",
           "cenas": [
             {
               "em": "O",
@@ -68,7 +68,7 @@
         },
         "porque": {
           "texto": "Porque a torre afasta o rei preto uma coluna, abrindo espaço para o seu rei sair.",
-          "voz": "a2088bf33c8f",
+          "voz": "4d9867c9c8b4",
           "cenas": [
             {
               "em": "Porque",
@@ -90,7 +90,7 @@
         "explica": [
           {
             "texto": "Prepare a ponte. Leve a torre à quarta fila.",
-            "voz": "3c65f5db7489",
+            "voz": "2f003044786c",
             "cenas": [
               {
                 "em": "Prepare",
@@ -106,12 +106,12 @@
         ],
         "vez": {
           "texto": "Ela vai servir de escudo contra os xeques.",
-          "voz": "325d93009146",
+          "voz": "de5c987a6a57",
           "cenas": []
         },
         "dica": {
           "texto": "A torre sobe pela coluna d até a quarta fila.",
-          "voz": "1075526f2ac1",
+          "voz": "985417213123",
           "cenas": [
             {
               "em": "A",
@@ -123,7 +123,7 @@
         },
         "acerto": {
           "texto": "A ponte está pronta para ser usada.",
-          "voz": "88c25709e368",
+          "voz": "d8d68e4d8776",
           "cenas": [
             {
               "em": "A",
@@ -133,7 +133,7 @@
         },
         "porque": {
           "texto": "Porque a torre na quarta fileira vai servir de escudo: é a ponte.",
-          "voz": "87ac15d4fb80",
+          "voz": "a736a70ff101",
           "cenas": [
             {
               "em": "Porque",
@@ -155,7 +155,7 @@
         "explica": [
           {
             "texto": "Saia da casa de promoção. Agora o rei pode sair da frente do peão.",
-            "voz": "08792bc2b503",
+            "voz": "d18e1c117951",
             "cenas": [
               {
                 "em": "Saia",
@@ -177,12 +177,12 @@
         ],
         "vez": {
           "texto": "Vá para c7.",
-          "voz": "357032b768e1",
+          "voz": "e6856bbd07a7",
           "cenas": []
         },
         "dica": {
           "texto": "O rei anda na diagonal, ao lado do peão.",
-          "voz": "38c0d0a6657e",
+          "voz": "22373a177984",
           "cenas": [
             {
               "em": "O",
@@ -194,7 +194,7 @@
         },
         "acerto": {
           "texto": "O rei saiu. Virão xeques por trás.",
-          "voz": "da79ba9a57aa",
+          "voz": "75cb7b97d63b",
           "cenas": [
             {
               "em": "O",
@@ -204,7 +204,7 @@
         },
         "porque": {
           "texto": "Porque o rei sai da frente do peão para ele poder promover.",
-          "voz": "0232c43bd796",
+          "voz": "6568336b78dd",
           "cenas": [
             {
               "em": "Porque",
@@ -226,7 +226,7 @@
         "explica": [
           {
             "texto": "Fuja do xeque.",
-            "voz": "2fc0317212ae",
+            "voz": "d4231dadce83",
             "cenas": [
               {
                 "em": "Fuja",
@@ -243,7 +243,7 @@
         ],
         "vez": {
           "texto": "Desça com o rei na direção da torre preta, sem largar o peão.",
-          "voz": "80cd80b9366b",
+          "voz": "8934cbfcf88b",
           "cenas": [
             {
               "em": "rei",
@@ -254,7 +254,7 @@
         },
         "dica": {
           "texto": "A casa b6 mantém o peão protegido.",
-          "voz": "df83ba0c2bd4",
+          "voz": "511c75f26ba1",
           "cenas": [
             {
               "em": "A",
@@ -266,7 +266,7 @@
         },
         "acerto": {
           "texto": "Bem jogado. O rei vem descendo.",
-          "voz": "0dad64d6b634",
+          "voz": "49d6ecf1fcb2",
           "cenas": [
             {
               "em": "Bem",
@@ -276,7 +276,7 @@
         },
         "porque": {
           "texto": "Porque o rei desce protegendo o peão enquanto foge dos xeques.",
-          "voz": "4011bba6188d",
+          "voz": "54e40d5b9412",
           "cenas": [
             {
               "em": "Porque",
@@ -298,7 +298,7 @@
         "explica": [
           {
             "texto": "Continue a descida. Há outro xeque.",
-            "voz": "0ee225867ae9",
+            "voz": "85b2fea1caf1",
             "cenas": [
               {
                 "em": "Continue",
@@ -315,12 +315,12 @@
         ],
         "vez": {
           "texto": "Volte à coluna c, ainda perto do peão.",
-          "voz": "6b807792fad3",
+          "voz": "f4d64ea65828",
           "cenas": []
         },
         "dica": {
           "texto": "O rei vai para c6.",
-          "voz": "f5dff8285a23",
+          "voz": "931810aebeed",
           "cenas": [
             {
               "em": "O",
@@ -332,7 +332,7 @@
         },
         "acerto": {
           "texto": "Os xeques estão acabando.",
-          "voz": "bc83d2e235b1",
+          "voz": "2bee9dd4da6c",
           "cenas": [
             {
               "em": "Os",
@@ -342,7 +342,7 @@
         },
         "porque": {
           "texto": "Porque o rei se aproxima da torre preta, onde os xeques vão acabar.",
-          "voz": "98b2babdcb39",
+          "voz": "dee3a11ccdef",
           "cenas": [
             {
               "em": "Porque",
@@ -364,7 +364,7 @@
         "explica": [
           {
             "texto": "Aproxime-se da torre.",
-            "voz": "35962bf3be85",
+            "voz": "5a203f95e3ee",
             "cenas": [
               {
                 "em": "Aproxime",
@@ -380,7 +380,7 @@
         ],
         "vez": {
           "texto": "Leve o rei à quinta fila, encostado na sua torre.",
-          "voz": "adffb96b4747",
+          "voz": "4cc389c12ad5",
           "cenas": [
             {
               "em": "rei",
@@ -391,7 +391,7 @@
         },
         "dica": {
           "texto": "A casa b5 deixa o rei pronto para apoiar a ponte.",
-          "voz": "c978057ad868",
+          "voz": "70cda85e7713",
           "cenas": [
             {
               "em": "A",
@@ -403,7 +403,7 @@
         },
         "acerto": {
           "texto": "Posição ideal. Só falta a ponte.",
-          "voz": "fecf64ab8038",
+          "voz": "8c74d29ba70e",
           "cenas": [
             {
               "em": "Posição",
@@ -413,7 +413,7 @@
         },
         "porque": {
           "texto": "Porque em b5 o rei fica ao alcance da sua torre, pronta para tapar o xeque.",
-          "voz": "710d8d587830",
+          "voz": "857317f93e3f",
           "cenas": [
             {
               "em": "Porque",
@@ -435,7 +435,7 @@
         "explica": [
           {
             "texto": "Faça a ponte. Coloque a torre entre o xeque e o seu rei.",
-            "voz": "e9496f401a52",
+            "voz": "4762aff46230",
             "cenas": [
               {
                 "em": "Faça",
@@ -462,12 +462,12 @@
         ],
         "vez": {
           "texto": "O peão não pode mais ser parado.",
-          "voz": "d4899719d5e0",
+          "voz": "6a1f9fcdc8b8",
           "cenas": []
         },
         "dica": {
           "texto": "A torre anda pela quarta fila até a coluna b.",
-          "voz": "5498deda8210",
+          "voz": "912a0894de8e",
           "cenas": [
             {
               "em": "A",
@@ -479,7 +479,7 @@
         },
         "acerto": {
           "texto": "Ponte de Lucena completa! O peão vai virar dama.",
-          "voz": "bf5fe45d4d05",
+          "voz": "4f163b282911",
           "cenas": [
             {
               "em": "Ponte",
@@ -489,7 +489,7 @@
         },
         "porque": {
           "texto": "Porque a torre bloqueia o xeque. A ponte está feita e o peão promove.",
-          "voz": "dd5e32d81dc4",
+          "voz": "64d1aa4ba5ab",
           "cenas": [
             {
               "em": "Porque",
