@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { allTexts } from '../../lib/i18n'
 import { renderApp } from '../../test/harness'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..', '..')
@@ -102,5 +103,23 @@ describe('página de licenças', () => {
       if (!link.getAttribute('href')?.startsWith('http')) continue
       expect(link).toHaveAttribute('rel', 'noopener noreferrer')
     }
+  })
+})
+
+describe('marcas de serviço fora das telas do produto', () => {
+  it('AB-42 nenhum texto da web cita o motor ou a voz gerada, e o aviso da GPL fica em /licencas', async () => {
+    const produto = Object.entries(allTexts()).filter(([key]) => !key.startsWith('licencas.'))
+    expect(produto.length).toBeGreaterThan(500)
+    const marcas = /stockfish|elevenlabs|speechify|voz gerada|voz de ia|voz sintética|inteligência artificial/i
+    expect(produto.filter(([, text]) => marcas.test(text))).toEqual([])
+
+    await renderApp('/licencas')
+    const aviso = screen.getByRole('heading', { level: 2, name: 'Stockfish' }).closest('section') as HTMLElement
+    expect(aviso).toHaveTextContent('GNU General Public License versão 3')
+    expect(
+      within(aviso)
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(expect.arrayContaining(['https://github.com/official-stockfish/Stockfish', '/engine/Copying.txt']))
   })
 })
