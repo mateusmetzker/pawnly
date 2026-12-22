@@ -4,6 +4,7 @@ import 'package:pawnly/pip/characters.dart';
 import 'package:pawnly/pip/pip.dart';
 import 'package:pawnly/theme/tokens.dart';
 import 'package:pawnly/ui/theme.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/harness.dart';
 
@@ -28,12 +29,16 @@ void main() {
     await pumpApp(tester, brightness: Brightness.dark);
     expect(_brilho(tester), Brightness.dark);
     await _progresso(tester);
+    final prefs = await SharedPreferences.getInstance();
     await _escolher(tester, 'Claro');
+    expect(prefs.getString('pawnly.tema'), 'light');
     expect(_brilho(tester), Brightness.light);
     expect(_chao(tester), PawnlyTokens.light.appBg);
     await _escolher(tester, 'Automático');
+    expect(prefs.containsKey('pawnly.tema'), isFalse);
     expect(_brilho(tester), Brightness.dark);
     await _escolher(tester, 'Escuro');
+    expect(prefs.getString('pawnly.tema'), 'dark');
     expect(_chao(tester), PawnlyTokens.darkTheme.appBg);
   });
 
