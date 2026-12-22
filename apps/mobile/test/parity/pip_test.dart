@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pawnly/aula/controlador.dart';
+import 'package:pawnly/aula/palco.dart';
 import 'package:pawnly/board/piece_shapes.dart';
 import 'package:pawnly/pip/pip.dart';
 import 'package:pawnly/theme/tokens.dart';
 import 'package:pawnly/ui/theme.dart';
 
+import '../support/fake_voz.dart';
 import '../support/repo.dart';
 
 void main() {
@@ -41,6 +44,39 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(Pip), findsNWidgets(6));
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('AB-36 a boca da aula desenhada no app está na altura da arte nova', (tester) async {
+    final aula = ControladorDaAula(FakeVoz(semVoz: true));
+    addTearDown(aula.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: materialThemeFor(PawnlyTokens.light),
+        builder: (context, child) => PawnlyScope(child: child!),
+        home: Center(
+          child: SizedBox(
+            width: 320,
+            height: 320,
+            child: PalcoDaAula(aula: aula, pieces: const {}, orientation: 'white'),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    final rosto = find.byWidgetPredicate((w) => w is CustomPaint && '${w.painter.runtimeType}' == '_RostoPainter');
+    // no quadro de 120 x 132 do Pip, o mesmo `cy` 40.8 da web
+    Rect? boca;
+    expect(
+      rosto,
+      paints
+        ..something((method, arguments) {
+          if (method != #drawOval) return false;
+          boca = arguments.first as Rect;
+          return true;
+        }),
+    );
+    expect(boca!.center.dx, closeTo(60, .01));
+    expect(boca!.center.dy, closeTo(40.8, .01));
   });
 
   test('MOB-03 as peças do tabuleiro têm as mesmas formas das da web', () {
