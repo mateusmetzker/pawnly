@@ -64,33 +64,23 @@ test.describe('S8: apresentação, privacidade e licenças', () => {
     expect(fora).toEqual([])
   })
 
-  test('UI-01 a apresentação abre em /, joga a lição ao vivo e leva ao app sem conta', async ({ page, diario }) => {
+  test('UI-01 a apresentação abre em /, joga no tabuleiro do topo e leva ao app sem conta', async ({
+    page,
+    diario,
+  }) => {
     await page.goto('/')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Aprenda xadrez')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('O clube está aberto')
     await expect(page.locator('body')).not.toContainText(/prot[oó]tipo/i)
 
-    const licao = page.locator('#licao')
-    await licao.scrollIntoViewIfNeeded()
-    await licao.locator('[role="grid"] [data-sq="g1"]').click()
-    await licao.locator('[role="grid"] [data-sq="f3"]').click()
-    await expect(licao.getByText('Passo 3 de 6')).toBeVisible()
+    const topo = page.locator('#inicio')
+    await topo.locator('[role="grid"] [data-sq="e2"]').click()
+    await topo.locator('[role="grid"] [data-sq="e4"]').click()
+    await expect(topo.locator('[data-p="e4"]')).toHaveCount(1)
 
     await page.getByRole('link', { name: 'Começar sem conta' }).click()
     await expect(page).toHaveURL(`${ORIGEM}/app`)
     await expect(page.getByTestId('streak-count').first()).toBeAttached()
     expect(diario.errosDePagina).toEqual([])
-  })
-
-  test('UI-01 os botões das telas de exemplo têm o texto visível, como no protótipo', async ({ page }) => {
-    await page.goto('/')
-    const botoes = page.locator('.lp .scr a.pbtn')
-    await expect(botoes.first()).toBeAttached()
-    const apagados = await botoes.evaluateAll((nodes) =>
-      nodes
-        .filter((node) => getComputedStyle(node).color === getComputedStyle(node).backgroundColor)
-        .map((node) => node.textContent),
-    )
-    expect(apagados).toEqual([])
   })
 
   test('UI-06 apresentação, privacidade e licenças não têm rolagem horizontal em 320 px', async ({ page }) => {

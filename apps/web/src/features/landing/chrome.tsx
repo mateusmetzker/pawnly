@@ -1,9 +1,8 @@
-import { createContext, type ReactNode, useContext, useEffect, useState } from 'react'
+import { createContext, type ReactNode, useContext, useEffect } from 'react'
 import { t } from '../../lib/i18n'
 import { effectiveTheme, updateSettings, useSettings } from '../../lib/settings'
 import {
   CtaButton,
-  cx,
   Icon,
   type IconName,
   type LinkComponent,
@@ -85,7 +84,7 @@ function ThemeToggle() {
   )
 }
 
-const SECTIONS = ['licao', 'telas', 'desktop', 'mascote', 'duvidas'] as const
+const SECTIONS = ['demo', 'tem', 'ajudar', 'rodar', 'roadmap', 'licenca'] as const
 const PAGES = [
   { to: '/', key: 'landing.footer.home' },
   { to: '/privacidade', key: 'landing.footer.privacy' },
@@ -94,18 +93,10 @@ const PAGES = [
 
 /** A navegação do topo. Na apresentação leva às seções; nas outras páginas, às páginas. */
 export function SiteNav({ sections }: { sections?: boolean }) {
-  const [raised, setRaised] = useState(false)
-  useEffect(() => {
-    const onScroll = () => setRaised(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   return (
     <header className="navw">
       <div className="wrap">
-        <nav className={cx('nav', raised && 'up')} aria-label={t('landing.nav.label')}>
+        <nav className="nav" aria-label={t('landing.nav.label')}>
           <Brand to={sections ? '#inicio' : '/'} />
           <div className="links">
             {sections
@@ -122,8 +113,8 @@ export function SiteNav({ sections }: { sections?: boolean }) {
           </div>
           <div className="right">
             <ThemeToggle />
-            <CtaButton small arrow to={APP.home}>
-              {t(sections ? 'landing.nav.start' : 'landing.nav.openApp')}
+            <CtaButton small to={sections ? '#ajudar' : APP.home}>
+              {t(sections ? 'landing.nav.contribute' : 'landing.nav.openApp')}
             </CtaButton>
           </div>
         </nav>
@@ -141,13 +132,13 @@ const PRODUCT = [
   { id: 'install', icon: 'download', to: APP.install },
 ] as const satisfies readonly { id: string; icon: IconName; to: string }[]
 
-const ON_PAGE = [
-  { id: 'mascot', icon: 'smile', hash: '#mascote' },
-  { id: 'desktop', icon: 'monitor', hash: '#desktop' },
-  { id: 'empty', icon: 'zzz', hash: '#vazios' },
+const PROJECT = [
+  { id: 'contribute', icon: 'smile', hash: '#ajudar' },
+  { id: 'run', icon: 'code', hash: '#rodar' },
+  { id: 'roadmap', icon: 'pawn', hash: '#roadmap' },
 ] as const satisfies readonly { id: string; icon: IconName; hash: string }[]
 
-/** O rodapé: as áreas do app, as seções da apresentação e as páginas do projeto. */
+/** O rodapé: as áreas do app e as páginas do projeto. */
 export function SiteFooter({ sections }: { sections?: boolean }) {
   const appPath = useAppPath()
   return (
@@ -170,10 +161,10 @@ export function SiteFooter({ sections }: { sections?: boolean }) {
             ))}
           </ul>
         </nav>
-        <nav aria-label={t('landing.footer.page')}>
-          <h3>{t('landing.footer.page')}</h3>
+        <nav aria-label={t('landing.footer.project')}>
+          <h3>{t('landing.footer.project')}</h3>
           <ul>
-            {ON_PAGE.map((item) => (
+            {PROJECT.map((item) => (
               <li key={item.id}>
                 <UiLink to={sections ? item.hash : `/${item.hash}`}>
                   <Icon name={item.icon} />
@@ -181,11 +172,6 @@ export function SiteFooter({ sections }: { sections?: boolean }) {
                 </UiLink>
               </li>
             ))}
-          </ul>
-        </nav>
-        <nav aria-label={t('landing.footer.project')}>
-          <h3>{t('landing.footer.project')}</h3>
-          <ul>
             <li>
               <UiLink to="/privacidade">
                 <Icon name="shield" />
@@ -198,25 +184,10 @@ export function SiteFooter({ sections }: { sections?: boolean }) {
                 {t('landing.footer.licenses')}
               </UiLink>
             </li>
-            <li>
-              <span>
-                <Icon name="pawn" />
-                {t('landing.footer.art')}
-              </span>
-            </li>
-            <li>
-              <span>
-                <Icon name="code" />
-                {t('landing.footer.font')}
-              </span>
-            </li>
           </ul>
         </nav>
         <div className="legal">
-          <span>
-            {sections ? `${t('landing.footer.sample')} ` : null}
-            {t('landing.footer.noThird')}
-          </span>
+          <span>{t('landing.footer.noThird')}</span>
           <span>{t('landing.footer.license')}</span>
         </div>
       </div>

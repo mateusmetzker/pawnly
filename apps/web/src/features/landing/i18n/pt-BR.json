@@ -1,785 +1,60 @@
 {
   "landing": {
-    "title": "Pawnly: aprenda xadrez, um lance de cada vez",
+    "title": "Pawnly: um clube de xadrez de código aberto",
+    "docTitle": "{title} · Pawnly",
     "nav": {
       "label": "Principal",
       "sub": "xadrez",
-      "licao": "Demo",
-      "mascote": "Pip",
-      "telas": "Telas",
-      "desktop": "Desktop",
-      "duvidas": "Dúvidas",
-      "start": "Começar",
+      "demo": "Demo",
+      "tem": "O que tem",
+      "ajudar": "Como ajudar",
+      "rodar": "Rodar",
+      "roadmap": "Roadmap",
+      "licenca": "Licença",
+      "contribute": "Contribuir",
       "openApp": "Abrir o app",
       "toDark": "Mudar para tema escuro",
       "toLight": "Mudar para tema claro"
     },
+    "repo": {
+      "soon": "Repositório público em breve",
+      "open": "Abrir o repositório",
+      "issues": "Ver as issues"
+    },
     "hero": {
-      "title": "Aprenda xadrez, um lance **de cada vez.**",
-      "lead": "36 lições, 600 quebra-cabeças do Lichess, 12 aberturas com 38 variações e 8 adversários de ~800 a 3000+. Grátis, sem anúncios, funciona sem internet.",
+      "kicker": "Código aberto, licença MIT",
+      "title": "O clube está aberto. **Falta você.**",
+      "lead": "Pawnly é um app para aprender xadrez do zero, com um peão de pelúcia que explica cada lance. Procuramos quem programa, quem joga e quem traduz.",
+      "contribute": "Quero contribuir",
       "start": "Começar sem conta",
-      "screens": "Ver as telas",
-      "fine": "Código aberto (MIT), em português do Brasil."
+      "castLabel": "Os colegas do clube"
+    },
+    "oque": {
+      "title": "Xadrez para aprender, **sem vitrine.**",
+      "lead": "Lições em que cada passo é um lance, quebra-cabeças, aberturas e defesas, e partidas contra o computador. Tudo conta para a mesma sequência de dias.",
+      "free": {
+        "title": "Sem anúncios",
+        "text": "Não há cobrança nem assinatura."
+      },
+      "quiet": {
+        "title": "Sem rastreio",
+        "text": "Nenhum dado vai para terceiros; fontes e imagens saem do próprio servidor."
+      },
+      "guest": {
+        "title": "Sem cadastro",
+        "text": "Dá para usar sem conta: o progresso fica no aparelho."
+      },
+      "open": {
+        "title": "Sem segredo",
+        "text": "Regras, telas, lições e o Pip estão no mesmo repositório."
+      }
     },
     "demo": {
-      "title": "Leve o cavalo a f3. **É a sua primeira lição.**",
-      "lead": "Toque na peça e depois na casa, ou digite o lance. Se errar, a peça volta e vem uma dica.",
-      "play": "Toque no cavalo e depois em f3",
-      "puzzle": "Tentar um quebra-cabeça",
-      "screens": "Ver todas as telas",
-      "notes": {
-        "board": {
-          "title": "Tabuleiro e instrução",
-          "text": "A lição mostra o tabuleiro, a instrução em português e o contador \"Passo 2 de 6\"."
-        },
-        "tap": {
-          "title": "Toque e avance",
-          "text": "Lance certo avança o passo em até 500 ms. Toque no cavalo e depois na casa."
-        },
-        "typed": {
-          "title": "Ou digite o lance",
-          "text": "Campo para digitar e anúncio de cada lance para leitores de tela."
-        },
-        "hint": {
-          "title": "Errou? Vem uma dica",
-          "text": "A peça volta, aparece uma dica curta e nada é descontado. O botão Dica mostra a casa."
-        },
-        "mascot": {
-          "title": "O Pip comenta",
-          "text": "Ele comemora o acerto e pensa junto no erro, sempre com uma frase só."
-        },
-        "day": {
-          "title": "Lição feita conta o dia",
-          "text": "O último passo conclui a lição, libera a próxima e soma na sequência."
-        }
-      }
-    },
-    "lesson": {
-      "title": "O cavalo",
-      "step": "Passo {step} de {total}",
-      "position": "Lição 7 · Iniciante",
-      "close": "Fechar lição",
-      "board": "Lição: cavalo branco em g1 e peão preto em e5",
-      "progress": "Passos concluídos",
-      "instruction": "**Salte em L.** Leve o cavalo de g1 para f3 e ataque o peão preto.",
-      "instructionWide": "**Salte em L.** Leve o cavalo de g1 para f3 e ataque o peão preto. Toque na peça e depois na casa de destino, ou digite o lance.",
-      "hint": "Dica",
-      "redo": "Refazer",
-      "list": "Nesta lição",
-      "minutes": "4 min",
-      "pip": {
-        "ok": "Muito bem, o cavalo ataca o peão em e5!",
-        "no": "Quase lá, pense em dois passos para frente e um para o lado."
-      },
-      "steps": {
-        "1": {
-          "title": "Ver a peça",
-          "text": "Cavalo em g1"
-        },
-        "2": {
-          "title": "Saltar em L",
-          "text": "Leve o cavalo para f3"
-        },
-        "3": {
-          "title": "Capturar com o cavalo",
-          "text": "Atacar o peão em e5"
-        },
-        "4": {
-          "title": "Cavalo na borda",
-          "text": "Menos casas, menos poder"
-        },
-        "5": {
-          "title": "Garfo",
-          "text": "Duas peças de uma vez"
-        },
-        "6": {
-          "title": "Revisão",
-          "text": "Três posições rápidas"
-        }
-      }
-    },
-    "mascot": {
-      "title": "O Pip comenta. **Uma frase por vez.**",
-      "lead": "Ele comemora o acerto e explica o erro. Se você some um dia, ele cochila e não cobra.",
-      "moods": {
-        "feliz": {
-          "title": "Feliz",
-          "text": "Acerto na lição e no quebra-cabeça.",
-          "pip": "Muito bem, o cavalo ataca o peão em e5!"
-        },
-        "pensando": {
-          "title": "Pensando",
-          "text": "Dica na lição e comentário da CPU na abertura.",
-          "pip": "Quase lá, pense em dois passos para frente e um para o lado."
-        },
-        "errou": {
-          "title": "Errou, com incentivo",
-          "text": "Lance errado no quebra-cabeça. Sem bronca e sem penalidade.",
-          "pip": "Não foi dessa vez, tente de novo."
-        },
-        "vitoria": {
-          "title": "Vitória",
-          "text": "Subiu de nível ou fechou um nível da trilha: o Pip ganha a coroa.",
-          "pip": "Você virou rei do Iniciante, que conquista!"
-        },
-        "sono": {
-          "title": "Sono",
-          "text": "Sem atividade hoje. Convida, não cobra.",
-          "pip": "Hoje ainda não teve lance, um quebra-cabeça rápido segue a sequência."
-        },
-        "piscando": {
-          "title": "Piscando",
-          "text": "Estados vazios e boas-vindas.",
-          "pip": "Nenhuma partida por aqui ainda, vamos jogar a primeira?"
-        }
-      },
-      "speech": {
-        "one": "Uma frase por vez, curta, em português do Brasil.",
-        "calm": "Amigo calmo: incentiva e convida, nunca cobra nem apressa.",
-        "text": "A fala sempre está em texto na tela. O desenho é só enfeite e fica escondido dos leitores de tela.",
-        "toggle": "Mostrar o Pip",
-        "toggleHint": "o texto das mensagens continua"
-      },
-      "label": "Expressões do Pip"
-    },
-    "trail": {
-      "heading": "36 lições, em ordem. **Uma abre a outra.**",
-      "text": "Três níveis, do primeiro movimento da peça às ideias avançadas. Cada lição é curta e se aprende mexendo no tabuleiro.",
-      "notes": {
-        "levels": {
-          "title": "Três níveis",
-          "text": "Cada lição mostra título, minutos e estado: concluída, disponível ou bloqueada."
-        },
-        "lock": {
-          "title": "Bloqueio que explica",
-          "text": "Tocar numa lição bloqueada diz qual lição vem antes, sem erro seco."
-        },
-        "resume": {
-          "title": "Volta de onde parou",
-          "text": "Reabrir uma lição em andamento retoma no mesmo passo."
-        }
-      },
-      "screen": {
-        "title": "Sua trilha",
-        "count": "6 de 36 lições",
-        "level": "Iniciante",
-        "progress": "Progresso da trilha",
-        "percent": "17%",
-        "levelCount": "6 de 12",
-        "next": "Intermediário",
-        "locked": "Bloqueado",
-        "lessons": {
-          "pieces": {
-            "title": "Como as peças se movem",
-            "text": "6 min · concluída"
-          },
-          "capture": {
-            "title": "Capturar e proteger",
-            "text": "5 min · concluída"
-          },
-          "knight": {
-            "title": "O cavalo",
-            "text": "4 min · passo 2 de 6"
-          },
-          "check": {
-            "title": "O xeque",
-            "text": "5 min · disponível"
-          },
-          "mate": {
-            "title": "O xeque-mate",
-            "text": "Conclua \"O xeque\" antes"
-          },
-          "mate1": {
-            "title": "Xeque-mate em 1",
-            "text": "Conclua \"O xeque-mate\" antes"
-          },
-          "fork": {
-            "title": "Garfo de cavalo",
-            "text": "Conclua o Iniciante antes"
-          },
-          "pin": {
-            "title": "Cravada",
-            "text": "Conclua o Iniciante antes"
-          }
-        }
-      }
-    },
-    "puzzle": {
-      "heading": "600 problemas do Lichess, **no seu nível.**",
-      "text": "Encontre o melhor lance. A dificuldade acompanha o seu nível. Experimente: toque na torre e depois em a8.",
-      "notes": {
-        "turn": {
-          "title": "De quem é a vez",
-          "text": "Mostra o lado que joga e o objetivo (\"Mate em 1\")."
-        },
-        "retry": {
-          "title": "Errou, tenta de novo",
-          "text": "\"Não foi dessa vez, tente de novo\" e conta um erro."
-        },
-        "rating": {
-          "title": "O rating acompanha",
-          "text": "Acertar sem ajuda sobe o rating (640 vira 652) e conta a atividade do dia."
-        },
-        "source": {
-          "title": "Fonte e licença",
-          "text": "Cada quebra-cabeça guarda fonte e licença (Lichess, CC0)."
-        }
-      },
-      "screen": {
-        "title": "Quebra-cabeça",
-        "goal": "Brancas jogam · Mate em 1",
-        "rating": "Rating",
-        "gain": "+12",
-        "task": "Encontre o melhor lance para as Brancas.",
-        "taskWide": "Encontre o melhor lance. Toque na torre e depois em a8.",
-        "board": "Quebra-cabeça: torre branca em a1, rei preto em g8 com peões f7, g7 e h7",
-        "misses": "Erros: {count}",
-        "source": "Fonte: Lichess · CC0",
-        "hint": "Dica",
-        "hintSpoken": "Dica: mova a torre em a1.",
-        "next": "Próximo",
-        "recent": "Recentes",
-        "recentCount": "3 de 10",
-        "chart": "Seu rating",
-        "chartRange": "últimos 10",
-        "chartLabel": "Rating dos últimos 10 quebra-cabeças: de 590 para 640",
-        "pip": {
-          "ok": "Xeque-mate, resolvido sem ajuda!",
-          "no": "Não foi dessa vez, tente de novo."
-        },
-        "items": {
-          "mate": {
-            "title": "Mate em 1",
-            "text": "+10 · há 1 dia"
-          },
-          "fork": {
-            "title": "Garfo de cavalo",
-            "text": "+0 · há 1 dia"
-          },
-          "pin": {
-            "title": "Cravada",
-            "text": "+11 · há 2 dias"
-          }
-        }
-      }
-    },
-    "opening": {
-      "heading": "A CPU responde diferente **a cada treino.**",
-      "text": "A cada treino a CPU escolhe outra variação dentro do repertório e explica o porquê de cada lance.",
-      "notes": {
-        "shuffle": {
-          "title": "Nunca a mesma",
-          "text": "A CPU sorteia uma variação diferente da anterior. Toque em \"Treinar outra variação\"."
-        },
-        "name": {
-          "title": "Variação à vista",
-          "text": "O nome da variação escolhida fica visível durante o treino."
-        },
-        "why": {
-          "title": "Cada lance explicado",
-          "text": "O seu lance e o da CPU vêm com a ideia por trás."
-        },
-        "book": {
-          "title": "Saiu do livro?",
-          "text": "O app avisa, mostra o lance do livro e oferece Desfazer. Toque em \"Sair do livro\"."
-        },
-        "seen": {
-          "title": "Quantas você já viu",
-          "text": "O contador mostra as variações vistas de cada abertura."
-        },
-        "lesson": {
-          "title": "Aula antes do treino",
-          "text": "O Pip joga a linha falando e explica as ideias. Depois é a sua vez."
-        }
-      },
-      "screen": {
-        "title": "Abertura Italiana",
-        "side": "Você joga de Brancas",
-        "seen": "{seen} de {total} variações",
-        "board": "Posição da abertura Italiana",
-        "you": {
-          "title": "Seu lance, Bc4.",
-          "text": "O bispo mira f7, o ponto mais fraco das Pretas, e prepara o roque."
-        },
-        "cpu": "CPU",
-        "cpuPlayed": "CPU jogou {san} ({name})",
-        "offBook": {
-          "title": "Esse lance sai do livro.",
-          "text": "No livro: 3.Bc4, que mira f7 e prepara o roque."
-        },
-        "offBookSpoken": "Esse lance sai do livro.",
-        "chosen": "A CPU escolheu a variação {name}.",
-        "undo": "Desfazer",
-        "goOn": "Continuar mesmo assim",
-        "other": "Treinar outra variação",
-        "leave": "Sair do livro",
-        "list": "Variações do repertório",
-        "listHint": "a CPU não repete a anterior",
-        "state": {
-          "current": "em treino",
-          "seen": "vista",
-          "new": "nova"
-        },
-        "pip": {
-          "drawn": "Variação sorteada: {name}, {tip}."
-        }
-      },
-      "variations": {
-        "giuoco": {
-          "name": "Giuoco Piano",
-          "tip": "o caminho mais clássico",
-          "why": "O bispo vai para c5 e mira f2, o ponto mais fraco das Brancas. É a resposta mais clássica: desenvolve rápido e disputa o centro."
-        },
-        "dois-cavalos": {
-          "name": "Dois Cavalos",
-          "tip": "um jogo mais agudo",
-          "why": "O cavalo ataca o peão e4 e desenvolve mais uma peça. As Pretas aceitam um jogo mais agudo e deixam o centro em disputa."
-        },
-        "hungara": {
-          "name": "Húngara",
-          "tip": "uma posição calma e sólida",
-          "why": "O bispo vai para e7: posição sólida e segura, menos ativa. As Pretas evitam complicações e preparam o roque."
-        }
-      }
-    },
-    "play": {
-      "heading": "Oito adversários, **de ~800 a 3000+.**",
-      "text": "Escolha o rating do adversário, com dica, voltar lance e retomada da partida pausada.",
-      "notes": {
-        "levels": {
-          "title": "Escolha pelo rating",
-          "text": "Ratings aproximados."
-        },
-        "takeback": {
-          "title": "Voltar e desistir",
-          "text": "\"Voltar\" desfaz o último par de lances; \"Desistir\" pede confirmação."
-        },
-        "hint": {
-          "title": "Dica com seta",
-          "text": "\"Dica\" desenha a seta do melhor lance."
-        },
-        "engine": {
-          "title": "Se o motor travar",
-          "text": "Em 15 s sem resposta: \"O computador não respondeu\" e \"Tentar de novo\"."
-        }
-      },
-      "screen": {
-        "title": "Contra o computador",
-        "level": "Computador {rating}",
-        "turn": "Sua vez",
-        "levels": "Rating do computador",
-        "levelButton": "Rating {rating}",
-        "board": "Partida em andamento, Brancas jogam",
-        "start": "Computador com rating {rating}. Boa sorte!",
-        "hintFirst": "Dica: Te1 protege o peão e4.",
-        "hintMove": "Dica: {move}.",
-        "undone": "Lance desfeito. Sua vez.",
-        "resigned": "Partida encerrada: derrota por desistência.",
-        "confirm": "Desistir desta partida?",
-        "no": "Não",
-        "yes": "Sim",
-        "hint": "Dica",
-        "undo": "Voltar",
-        "resign": "Desistir",
-        "cpu": "Computador",
-        "cpuSide": "Pretas",
-        "cpuClock": "04:12",
-        "you": "Ana",
-        "youSide": "Brancas",
-        "youClock": "05:48",
-        "moves": "Lances",
-        "moveCount": {
-          "one": "{count} jogada",
-          "other": "{count} jogadas"
-        }
-      }
-    },
-    "progress": {
-      "heading": "A sequência conta dias, **não pontos.**",
-      "text": "Qualquer atividade concluída conta o dia. A sequência cresce 1 por dia.",
-      "notes": {
-        "all": {
-          "title": "Tudo numa tela",
-          "text": "Sequência, semana, lições, rating de quebra-cabeças e aberturas vistas."
-        },
-        "day": {
-          "title": "Mais 1 por dia",
-          "text": "A sequência soma 1 por dia, na primeira atividade concluída."
-        },
-        "account": {
-          "title": "Mesma conta, mesmo progresso",
-          "text": "Na web, no PWA e no app."
-        },
-        "offline": {
-          "title": "Sem rede, nada se perde",
-          "text": "A atividade espera no aparelho e é enviada depois, sem contar duas vezes."
-        }
-      },
-      "screen": {
-        "title": "Seu progresso",
-        "synced": "Sincronizado agora",
-        "upToDate": "Em dia",
-        "streak": "12",
-        "streakLabel": "dias seguidos · recorde 19",
-        "lessons": "Lições",
-        "lessonsCount": "6 de 36",
-        "puzzles": "Quebra-cabeças",
-        "rating": "640",
-        "weekGain": "+12 na semana",
-        "openings": "Aberturas",
-        "openingsSeen": "4",
-        "openingsTotal": "/ 38",
-        "openingsLabel": "variações vistas",
-        "openingsCount": "4 de 38 variações",
-        "weeks": "Últimas 4 semanas",
-        "weeksCount": "25 dias",
-        "weeksLabel": "Calendário de atividade: 25 dos últimos 28 dias com atividade",
-        "days": "Últimos 35 dias",
-        "daysHint": "qualquer atividade conta o dia",
-        "daysLabel": "Calendário de atividade: 31 dos últimos 35 dias com atividade",
-        "games": "Partidas",
-        "gamesCount": "7 jogadas",
-        "wins": "vitórias",
-        "draws": "empate",
-        "losses": "derrotas",
-        "winsCount": "3",
-        "drawsCount": "1",
-        "lossesCount": "3",
-        "levels": {
-          "iniciante": {
-            "title": "Iniciante",
-            "text": "6 de 12"
-          },
-          "intermediario": {
-            "title": "Intermediário",
-            "text": "0 de 12"
-          },
-          "avancado": {
-            "title": "Avançado",
-            "text": "0 de 12"
-          }
-        },
-        "lines": {
-          "italiana": {
-            "title": "Italiana",
-            "text": "3 de 3"
-          },
-          "espanhola": {
-            "title": "Espanhola",
-            "text": "1 de 4"
-          },
-          "siciliana": {
-            "title": "Siciliana",
-            "text": "0 de 3"
-          }
-        },
-        "pip": {
-          "sleepy": "Hoje ainda não teve lance, um quebra-cabeça rápido segue a sequência.",
-          "win": "Seu rating nos quebra-cabeças chegou a 640, você virou rei do Iniciante!"
-        }
-      }
-    },
-    "install": {
-      "heading": "Instale sem loja. **Funciona sem internet.**",
-      "text": "O Pawnly vira app na tela inicial, sem loja. No app para celular, a mesma conta e o mesmo progresso.",
-      "notes": {
-        "steps": {
-          "title": "Passo a passo",
-          "text": "Para Android, iPhone e computador, e botão Instalar onde o navegador permite."
-        },
-        "offline": {
-          "title": "Segue sem rede",
-          "text": "Lições abertas e partida contra o computador continuam. Ligue \"Simular offline\"."
-        },
-        "notice": {
-          "title": "Aviso claro",
-          "text": "Mostra \"Offline\" e só o que depende de rede fica desligado."
-        },
-        "update": {
-          "title": "Versão nova",
-          "text": "Oferece \"Atualizar\" sem interromper a partida."
-        }
-      },
-      "screen": {
-        "title": "Instalar o Pawnly",
-        "text": "Abre rápido, em tela cheia e funciona offline.",
-        "platform": "Plataforma",
-        "install": "Instalar",
-        "later": "Agora não",
-        "offlineTitle": "Funciona sem internet",
-        "lessons": "Lições já abertas",
-        "puzzles": "Quebra-cabeças baixados",
-        "game": "Partida contra o computador",
-        "simulate": "Simular offline",
-        "simulateHint": "quebra-cabeças novos pedem internet",
-        "desktop": "Computador",
-        "steps": {
-          "android": {
-            "1": "Toque no menu **⋮** do Chrome.",
-            "2": "Escolha **Instalar app**.",
-            "3": "Abra o Pawnly pela tela inicial."
-          },
-          "ios": {
-            "1": "Toque em **Compartilhar** no Safari.",
-            "2": "Escolha **Adicionar à Tela de Início**.",
-            "3": "Abra o Pawnly pela tela inicial."
-          },
-          "desktop": {
-            "1": "Clique no ícone de instalar na barra de endereço.",
-            "2": "Confirme em **Instalar**.",
-            "3": "Abra o Pawnly pelo menu de aplicativos."
-          }
-        },
-        "pip": {
-          "online": "Instale e eu fico na sua tela inicial, até sem internet.",
-          "offline": "Sem internet, mas o que você baixou continua comigo.",
-          "desktop": "Instale e eu fico no seu menu de aplicativos, até sem internet."
-        }
-      },
-      "points": {
-        "android": "Android",
-        "ios": "iPhone",
-        "desktop": "Computador"
-      }
-    },
-    "desktop": {
-      "title": "No computador, **o tabuleiro fica grande.**",
-      "lead": "A partir de 1024px entra a barra lateral. O botão no canto de cada janela troca o tema.",
-      "toDark": "Tema escuro nesta janela",
-      "toLight": "Tema claro nesta janela",
-      "windows": {
-        "home": {
-          "title": "Início e trilha",
-          "text": "Atalhos à direita, trilha de lições ao centro.",
-          "url": "pawnly / início"
-        },
-        "lesson": {
-          "title": "Lição",
-          "text": "Tabuleiro grande ao lado da instrução. Toque na peça e depois na casa, ou digite o lance.",
-          "url": "pawnly / trilha / o cavalo"
-        },
-        "opening": {
-          "title": "Treino de abertura",
-          "text": "Variação escolhida e explicação da CPU no painel lateral. Toque em \"Treinar outra variação\".",
-          "url": "pawnly / aberturas / italiana"
-        },
-        "puzzle": {
-          "title": "Quebra-cabeça",
-          "text": "Toque na torre e depois em a8. O rating sobe de 640 para 652.",
-          "url": "pawnly / quebra-cabeças"
-        },
-        "play": {
-          "title": "Partida contra a CPU",
-          "text": "Rating de ~800 a 3000+, lances anotados, dica, voltar e desistir.",
-          "url": "pawnly / jogar"
-        },
-        "progress": {
-          "title": "Progresso",
-          "text": "Sequência, lições, rating, aberturas, partidas e calendário numa só janela.",
-          "url": "pawnly / progresso"
-        },
-        "empty": {
-          "title": "Estado vazio",
-          "text": "Conta nova no computador: o Pip e uma ação.",
-          "url": "pawnly / progresso"
-        },
-        "install": {
-          "title": "Instalar o PWA",
-          "text": "Convite para instalar no computador, com o passo a passo.",
-          "url": "pawnly / instalar"
-        }
-      },
-      "label": "Telas de desktop"
-    },
-    "empty": {
-      "title": "Sem nada para mostrar, **uma frase e um botão.**",
-      "new": {
-        "caption": "Conta nova: sequência zerada e o primeiro passo.",
-        "subtitle": "Conta nova",
-        "guest": "Convidado",
-        "streak": "0",
-        "streakLabel": "dias seguidos",
-        "action": "Fazer a primeira lição",
-        "trail": "Ver a trilha",
-        "rating": "600",
-        "ratingLabel": "rating inicial",
-        "streakTitle": "Sequência",
-        "lessons": "0",
-        "lessonsTotal": "/ 36",
-        "lessonsLabel": "concluídas",
-        "pip": "Ainda não tem nada por aqui, e o primeiro lance é sempre o mais fácil."
-      },
-      "offline": {
-        "caption": "Offline e sem quebra-cabeças baixados.",
-        "subtitle": "Nenhum baixado",
-        "action": "Tentar de novo",
-        "pip": "Sem internet e sem quebra-cabeças baixados, conecte-se para baixar 20."
-      },
-      "games": {
-        "caption": "Nenhuma partida ainda.",
-        "subtitle": "Nenhuma partida salva",
-        "action": "Jogar contra o computador",
-        "pip": "Nenhuma partida por aqui ainda, vamos jogar a primeira?"
-      },
-      "notes": {
-        "mascot": {
-          "title": "Pip, frase e botão",
-          "text": "Estado vazio: o Pip, uma frase que diz o porquê e um botão de ação."
-        },
-        "error": {
-          "title": "Falhou ao carregar",
-          "text": "Mensagem de erro e \"Tentar de novo\"."
-        }
-      }
-    },
-    "how": {
-      "title": "Comece sem conta. **Crie quando quiser.**",
-      "lead": "A conta, com e-mail ou Google, serve para levar o progresso para outro aparelho.",
-      "feature": "Recurso",
-      "guest": "Convidado",
-      "account": "Com conta",
-      "yes": "sim",
-      "no": "não",
-      "rows": {
-        "all": "Lições, quebra-cabeças, aberturas e partidas",
-        "streak": "Sequência de dias",
-        "offline": "Funciona sem internet",
-        "devices": "Progresso em outro aparelho",
-        "merge": "O que você fez como convidado vem junto",
-        "delete": "Excluir a conta apaga tudo em até 30 dias"
-      }
-    },
-    "faq": {
-      "title": "Antes de começar",
-      "paid": {
-        "q": "O Pawnly é pago?",
-        "a": "Não. O projeto é open source sob licença MIT, sem anúncios e sem mensalidade."
-      },
-      "account": {
-        "q": "Preciso criar conta?",
-        "a": "Não para começar. No modo convidado o progresso fica no aparelho. Ao criar a conta com e-mail ou Google, ele é juntado a ela. A conta é para quem tem 13 anos ou mais."
-      },
-      "offline": {
-        "q": "Funciona sem internet?",
-        "a": "Lições já abertas, quebra-cabeças baixados e a partida contra o computador funcionam offline. O que você fizer sem rede é enviado quando a conexão voltar, sem contar duas vezes."
-      },
-      "variation": {
-        "q": "Como a CPU escolhe a variação da abertura?",
-        "a": "Ela sorteia uma variação do repertório, sempre diferente da do treino anterior. As explicações de cada lance são textos escritos de antemão, não gerados na hora."
-      },
-      "streak": {
-        "q": "O que acontece se eu perder um dia?",
-        "a": "A sequência volta para zero e você recomeça. O Pip não cobra: ele convida para uma atividade rápida."
-      },
-      "mobile": {
-        "q": "Tem app para celular?",
-        "a": "O site instala como PWA no Android, no iPhone e no computador. O app em Flutter vem depois da versão web, com as mesmas cinco áreas e a mesma conta."
-      },
-      "license": {
-        "q": "Qual é a licença do código?",
-        "a": "O código e o conteúdo autoral do Pawnly são MIT. Os quebra-cabeças vêm do banco do Lichess, em CC0."
-      }
-    },
-    "final": {
-      "title": "Jogue Cf3. **O resto vem depois.**",
-      "cta": "Fazer a primeira lição"
-    },
-    "footer": {
-      "about": "Xadrez para aprender, do primeiro lance ao nível avançado. Open source (MIT), em português do Brasil.",
-      "product": "Produto",
-      "lessons": "Lições",
-      "puzzles": "Quebra-cabeças",
-      "openings": "Aberturas",
-      "play": "Jogar",
-      "progress": "Progresso",
-      "install": "Instalar",
-      "page": "Nesta página",
-      "home": "Apresentação",
-      "mascot": "Pip",
-      "desktop": "Desktop",
-      "empty": "Estados vazios",
-      "project": "Projeto",
-      "privacy": "Privacidade",
-      "licenses": "Licenças",
-      "art": "Peças e ícones em SVG próprio",
-      "font": "Fontes Bricolage Grotesque e Figtree, licença OFL",
-      "sample": "As telas desta página usam dados de exemplo.",
-      "license": "Pawnly, licença MIT.",
-      "noThird": "Nada aqui envia informação a terceiros."
-    },
-    "mock": {
-      "clock": "9:41",
-      "tabs": {
-        "label": "Navegação do app",
-        "home": "Início",
-        "trail": "Trilha",
-        "train": "Treinar",
-        "progress": "Progresso"
-      },
-      "side": {
-        "label": "Barra lateral",
-        "nav": "Navegação do desktop",
-        "home": "Início",
-        "trail": "Trilha",
-        "puzzles": "Quebra-cabeças",
-        "openings": "Aberturas",
-        "play": "Jogar",
-        "progress": "Progresso",
-        "streak": "12 dias",
-        "goal": "Meta de hoje: 1 atividade",
-        "initial": "A",
-        "name": "Ana",
-        "level": "Nível 3"
-      },
-      "weekday": {
-        "0": "S",
-        "1": "T",
-        "2": "Q",
-        "3": "Q",
-        "4": "S",
-        "5": "S",
-        "6": "D"
-      },
-      "home": {
-        "greeting": "Bom dia, Ana",
-        "date": "Terça, 20 de dezembro",
-        "streak": "12",
-        "streakLabel": "dias seguidos",
-        "goal": "Meta de hoje: 1 atividade",
-        "lesson": "Continuar a lição 7",
-        "lessonText": "O cavalo · passo 2 de 6 · 4 min",
-        "puzzle": "Quebra-cabeça do dia",
-        "puzzleText": "Seu rating: 640",
-        "opening": "Treinar abertura",
-        "openingText": "Italiana · 2 de 3 variações",
-        "play": "Jogar contra o computador",
-        "playText": "Computador ~1350",
-        "trail": "Sua trilha",
-        "trailLevel": "Iniciante · 6 de 12",
-        "trailCount": "6 de 36 lições",
-        "pip": "Quando quiser, o cavalo espera você no passo 2."
-      }
-    },
-    "docTitle": "{title} · Pawnly",
-    "screens": {
-      "title": "Trilha, tática, aberturas e partida. **Toque e jogue aqui mesmo.**",
-      "label": "Telas do app",
-      "tabs": {
-        "trilha": "Trilha",
-        "puzzle-s": "Quebra-cabeças",
-        "abertura": "Aberturas",
-        "partida": "Contra o computador",
-        "progresso": "Progresso",
-        "instalar": "Instalar",
-        "vazios": "Telas vazias"
-      },
-      "meta": {
-        "trilha": "36 lições",
-        "puzzle-s": "600",
-        "abertura": "12",
-        "partida": "8 ratings",
-        "instalar": "PWA"
-      }
+      "title": "Puxe uma cadeira e **jogue.**",
+      "lead": "Os tabuleiros desta página são os do app, com as mesmas regras.",
+      "daily": "Mate em um: o lance de hoje",
+      "dailyCta": "Ver no app",
+      "aula": "A primeira aula, falada"
     },
     "clube": {
       "hero": {
@@ -801,31 +76,17 @@
         }
       },
       "aula": {
-        "title": "O Pip ensina **falando.**",
-        "lead": "Ele explica, aponta a casa, mostra o lance e passa a vez. Se errar, o tabuleiro mostra o que custaria.",
-        "board": "Tabuleiro da primeira aula",
-        "listen": "Ouvir a aula"
+        "listen": "Ouvir a aula",
+        "board": "Tabuleiro da primeira aula"
       },
       "lance": {
-        "title": "Um mate **por dia.**",
-        "lead": "Todo dia um mate em 1, com um minuto no relógio. Este é o de hoje.",
-        "board": "Tabuleiro do lance de hoje",
         "white": "Brancas jogam e dão mate. Qual é?",
         "black": "Pretas jogam e dão mate. Qual é?",
         "wrong": "Esse não dá mate. Olhe por onde o rei foge.",
         "solved": "Mate! Amanhã tem outro.",
-        "cta": "Resolver valendo no app"
-      },
-      "colegas": {
-        "title": "Cada peça é um **colega.**",
-        "lead": "Quem abre a lição é o personagem da peça que você vai aprender.",
-        "stagesTitle": "O Pip sobe junto com você",
-        "stagesText": "Cada lição concluída cola uma figurinha no caderno, e o Pip ganha um acessório novo até virar dama.",
-        "cta": "Abrir o caderno do clube"
+        "board": "Tabuleiro do lance de hoje"
       },
       "codigo": {
-        "title": "Tudo **aberto.**",
-        "lead": "Dá para ler, mudar e hospedar o seu próprio clube.",
         "code": {
           "what": "O código e o conteúdo autoral",
           "license": "Licença MIT"
@@ -841,30 +102,168 @@
         "cta": "Ver todas as licenças"
       }
     },
-    "aberturas": {
-      "title": "Aberturas e defesas, **com aula falada.**",
-      "lead": "Antes de treinar, o Pip mostra a linha no tabuleiro, um lance por fala, com o porquê de cada um. Dá para pausar, repetir, voltar e pular para o treino.",
-      "e4": {
-        "title": "De Pretas contra 1.e4",
-        "text": "Defesa Siciliana, Defesa Francesa e Caro-Kann."
+    "tem": {
+      "title": "O que já está **na mesa.**",
+      "lead": "Funciona hoje. É daqui que a sua contribuição parte.",
+      "lessons": {
+        "title": "Lições com aula falada",
+        "text": "Trilha em três níveis. O Pip fala e mostra no tabuleiro, você joga o lance, e o erro volta como revisão dias depois.",
+        "unit": "lições",
+        "cta": "Abrir a trilha"
       },
-      "d4": {
-        "title": "De Pretas contra 1.d4",
-        "text": "Gambito da Dama Recusado, Defesa Eslava e Índia do Rei."
+      "openings": {
+        "title": "Aberturas e defesas",
+        "text": "Com aula falada e {variations} variações: o Pip mostra a linha e depois você treina. Na partida, o app diz qual abertura está na mesa.",
+        "unit": "aberturas",
+        "cta": "Ver as aberturas"
       },
-      "white": {
-        "title": "De Brancas",
-        "text": "Italiana, Espanhola e Gambito da Dama, escolhendo a resposta do rival."
+      "puzzles": {
+        "title": "Quebra-cabeças",
+        "text": "Posições do banco aberto do Lichess, na faixa do seu rating, e um lance do dia.",
+        "unit": "posições",
+        "cta": "Resolver um"
       },
-      "against": {
-        "title": "Quando o rival se defende",
-        "text": "Contra a Siciliana, contra a Francesa e contra a Caro-Kann."
+      "play": {
+        "title": "Contra o computador",
+        "text": "Adversários escolhidos por rating, com dica e voltar lance.",
+        "unit": "níveis",
+        "cta": "Jogar"
       },
-      "game": {
-        "title": "O nome na partida",
-        "text": "Jogando contra o computador, o app diz qual abertura está na mesa. Toque no nome para ver a aula."
+      "progress": {
+        "title": "Progresso e roteiro",
+        "text": "Sequência de dias, caderno de figurinhas, o Pip que muda de roupa e um roteiro de estudo até Grande Mestre. O app não promete título.",
+        "unit": "fases no roteiro",
+        "cta": "Ver o progresso"
       },
-      "cta": "Ver as aberturas"
+      "devices": {
+        "title": "Navegador, instalado e Android",
+        "text": "Abre na web, instala como app e funciona sem internet. Há também um app Android em Flutter, sobre a mesma API. Tema claro, escuro ou automático.",
+        "unit": "jeitos de usar",
+        "cta": "Como instalar",
+        "mark": "3"
+      }
+    },
+    "ajudar": {
+      "title": "Três cadeiras **vazias.**",
+      "lead": "Escolha a sua. Correção pequena também conta.",
+      "chess": {
+        "title": "Você joga xadrez",
+        "text": "É a ajuda que mais falta: nenhuma lição ou variação passou ainda por um enxadrista. Os validadores pegam lance ilegal, não explicação errada.",
+        "one": "Confira se a ideia de cada lance está certa.",
+        "two": "Veja se um iniciante entenderia a frase.",
+        "three": "Corrija e assine a variação com seu nome ou apelido.",
+        "cta": "Ver a folha de revisão"
+      },
+      "dev": {
+        "title": "Você programa",
+        "text": "TypeScript na web e na API, Flutter no celular. Escolha a pasta:",
+        "cta": "Rodar no seu computador",
+        "areas": {
+          "core": "Regras puras: xadrez, progresso e o contrato da API.",
+          "content": "Lições, aberturas e quebra-cabeças em JSON, com validadores.",
+          "web": "Web e app instalável, em React e Vite.",
+          "api": "API REST em Fastify e Postgres.",
+          "mobile": "App Android em Flutter.",
+          "e2e": "Testes de ponta a ponta em Playwright."
+        }
+      },
+      "i18n": {
+        "title": "Você traduz",
+        "text": "Hoje o Pawnly só fala português do Brasil. Os textos das telas já estão fora do código, mas o app ainda carrega um idioma só.",
+        "one": "Primeiro passo de código: ensinar o app a carregar outro idioma.",
+        "two": "Primeiro passo de texto: revisar o português e combinar um glossário."
+      },
+      "also": "Também servem: relatar um defeito, melhorar a acessibilidade, escrever uma lição nova."
+    },
+    "revisao": {
+      "title": "A folha que espera **a sua assinatura.**",
+      "lead": "Cada casa é uma variação de abertura. Casa vazia quer dizer que nenhum enxadrista conferiu o texto.",
+      "count": "{done} de {total}",
+      "countLabel": "variações revisadas por um enxadrista. As {lessons} lições também esperam.",
+      "row": "{done} de {total} variações revisadas",
+      "how": "Uma variação conferida já vale. Se preferir só apontar o erro, abra uma issue com o arquivo e o lance.",
+      "names": {
+        "italiana": "Italiana",
+        "espanhola": "Espanhola",
+        "gambito-da-dama": "Gambito da Dama",
+        "siciliana": "Siciliana",
+        "francesa": "Francesa",
+        "caro-kann": "Caro-Kann",
+        "gambito-recusado": "Gambito da Dama Recusado",
+        "eslava": "Eslava",
+        "india-do-rei": "Índia do Rei",
+        "contra-siciliana": "Contra a Siciliana",
+        "contra-francesa": "Contra a Francesa",
+        "contra-caro-kann": "Contra a Caro-Kann"
+      }
+    },
+    "rodar": {
+      "title": "No seu computador **em cinco lances.**",
+      "lead": "Precisa de Node 22 e npm 9. O modo de desenvolvimento não pede Docker.",
+      "placeholder": "<endereco-do-repositorio>",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "steps": {
+        "clone": "Traga o código.",
+        "install": "Instale as dependências.",
+        "api": "Num terminal, suba a API com banco em memória.",
+        "web": "Em outro, suba a web e abra localhost:5173.",
+        "gate": "Antes de enviar, rode o lint, os tipos e os testes."
+      },
+      "voice": "Os arquivos de áudio das aulas não vêm no repositório. Sem eles o app usa a voz do aparelho ou só a legenda.",
+      "rules": {
+        "id": "Cada teste começa pelo ID do requisito que prova.",
+        "texts": "Texto de tela vai no arquivo de tradução, não no código.",
+        "commits": "Conventional Commits em português, um assunto por pull request.",
+        "third": "Só entra conteúdo de terceiro que a licença deixe redistribuir."
+      }
+    },
+    "roadmap": {
+      "title": "Os próximos **lances.**",
+      "lead": "O que ainda não existe. Quer pegar um? Abra uma issue para combinar o caminho.",
+      "open": "em aberto",
+      "review": {
+        "title": "Revisão de xadrez",
+        "text": "Lições e variações conferidas e assinadas por enxadristas."
+      },
+      "i18n": {
+        "title": "Outros idiomas",
+        "text": "Carregar mais de um idioma e traduzir telas e lições."
+      },
+      "analysis": {
+        "title": "Análise da partida",
+        "text": "Rever o jogo com um gráfico de avaliação. Ficou para depois da primeira versão."
+      },
+      "not": "Fora dos planos da primeira versão: anúncios e assinatura, partida online entre pessoas, chat e placar."
+    },
+    "licenca": {
+      "title": "É seu também. **Licença MIT.**",
+      "lead": "Use, mude e redistribua, mantendo o aviso de licença. Ao contribuir, você publica a sua parte sob a mesma licença. O que é de terceiro tem licença própria."
+    },
+    "comecar": {
+      "title": "Sua figurinha **ainda está vazia.**",
+      "lead": "Cole a primeira: uma variação revisada, um texto corrigido, um pull request.",
+      "you": "Você",
+      "lesson": "Fazer a primeira lição"
+    },
+    "footer": {
+      "about": "Um clube de xadrez de código aberto.",
+      "product": "No app",
+      "project": "Projeto",
+      "lessons": "Lições",
+      "puzzles": "Quebra-cabeças",
+      "openings": "Aberturas",
+      "play": "Jogar",
+      "progress": "Progresso",
+      "install": "Instalar",
+      "contribute": "Como contribuir",
+      "run": "Rodar local",
+      "roadmap": "Roadmap",
+      "home": "Apresentação",
+      "privacy": "Privacidade",
+      "licenses": "Licenças",
+      "noThird": "Nada aqui envia informação a terceiros.",
+      "license": "Pawnly, licença MIT."
     }
   }
 }
