@@ -348,7 +348,7 @@
       "notes": {
         "levels": {
           "title": "Escolha pelo rating",
-          "text": "Ratings aproximados, com o motor Stockfish."
+          "text": "Ratings aproximados."
         },
         "takeback": {
           "title": "Voltar e desistir",
@@ -382,7 +382,7 @@
         "undo": "Voltar",
         "resign": "Desistir",
         "cpu": "Computador",
-        "cpuSide": "Pretas · Stockfish",
+        "cpuSide": "Pretas",
         "cpuClock": "04:12",
         "you": "Ana",
         "youSide": "Brancas",
@@ -676,8 +676,8 @@
         "a": "O site instala como PWA no Android, no iPhone e no computador. O app em Flutter vem depois da versão web, com as mesmas cinco áreas e a mesma conta."
       },
       "license": {
-        "q": "Qual é a licença do código e do motor?",
-        "a": "O código e o conteúdo autoral do Pawnly são MIT. O motor Stockfish é GPL-3.0 e entra como componente separado. Os quebra-cabeças vêm do banco do Lichess, em CC0."
+        "q": "Qual é a licença do código?",
+        "a": "O código e o conteúdo autoral do Pawnly são MIT. Os quebra-cabeças vêm do banco do Lichess, em CC0."
       }
     },
     "final": {
@@ -804,8 +804,7 @@
         "title": "O Pip ensina **falando.**",
         "lead": "Ele explica, aponta a casa, mostra o lance e passa a vez. Se errar, o tabuleiro mostra o que custaria.",
         "board": "Tabuleiro da primeira aula",
-        "listen": "Ouvir a aula",
-        "voice": "Voz gerada por IA (ElevenLabs)."
+        "listen": "Ouvir a aula"
       },
       "lance": {
         "title": "Um mate **por dia.**",
@@ -838,10 +837,6 @@
         "pieces": {
           "what": "As peças do tabuleiro",
           "license": "cburnett, BSD de 3 cláusulas"
-        },
-        "engine": {
-          "what": "O computador adversário",
-          "license": "Stockfish, GPL, como componente separado"
         },
         "cta": "Ver todas as licenças"
       }

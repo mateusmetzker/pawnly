@@ -75,11 +75,8 @@ class Narracao extends StatelessWidget {
                 PButton(aula.mudo ? T.aulaComSom : T.aulaMudo, ghost: true, compact: true, onPressed: aula.alternarMudo),
               ],
             ),
-            if (aula.modo != ModoDeVoz.legenda)
-              Text(
-                aula.modo == ModoDeVoz.audio ? T.aulaVozIa : T.aulaVozAparelho,
-                style: ts(context, size: .78, color: tk.ink2),
-              ),
+            if (aula.modo == ModoDeVoz.aparelho)
+              Text(T.aulaVozAparelho, style: ts(context, size: .78, color: tk.ink2)),
           ],
         ),
       ),

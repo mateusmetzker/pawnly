@@ -4,7 +4,7 @@ import { t } from '../../lib/i18n'
 import { type ThemeChoice, updateSettings, useSettings } from '../../lib/settings'
 import { Card, IconSquare, ListRow, PageHeader, PipSay, Segmented, type SegmentedOption, Switch } from '../../ui'
 
-const THEMES: ThemeChoice[] = ['system', 'light', 'dark']
+const THEMES: ThemeChoice[] = ['light', 'dark', 'system']
 const THEME_ICON = { system: 'monitor', light: 'sun', dark: 'moon' } as const
 
 /** Os ajustes do aparelho: tema, "Mostrar o Pip" e "Permitir voltar lance", mais os links que as features registram. */

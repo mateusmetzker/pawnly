@@ -62,11 +62,7 @@ export function Narracao({ aula: { aula, controlador, estado } }: { aula: Aula }
         onChange={(value) => updateSettings({ voiceRate: Number(value) as VoiceRate })}
         label={t('trilha.aula.velocidade')}
       />
-      {estado.modo === 'legenda' ? null : (
-        <small className="aula-voz">
-          {t(estado.modo === 'audio' ? 'trilha.aula.vozIa' : 'trilha.aula.vozAparelho')}
-        </small>
-      )}
+      {estado.modo === 'aparelho' ? <small className="aula-voz">{t('trilha.aula.vozAparelho')}</small> : null}
     </section>
   )
 }

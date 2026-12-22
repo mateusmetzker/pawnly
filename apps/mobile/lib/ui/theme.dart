@@ -68,7 +68,7 @@ class PawnlyScope extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    final tokens = tokensFor(media.platformBrightness);
+    final tokens = tokensFor(Theme.of(context).brightness);
     final em = (media.size.width * 14 / 390).clamp(14.0, 16.0);
     return Pawnly(
       tokens: tokens,

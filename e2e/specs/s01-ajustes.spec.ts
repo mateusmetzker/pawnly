@@ -18,7 +18,7 @@ test.describe('S1: tema e Pip', () => {
     const html = page.locator('html')
 
     await page.goto('/app/ajustes')
-    await expect(page.getByRole('button', { name: 'Sistema' })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByRole('button', { name: 'Automático' })).toHaveAttribute('aria-pressed', 'true')
     expect(await html.getAttribute('data-theme')).toBeNull()
     expect(await chao()).toBe(CHAO[doSistema])
 
@@ -32,7 +32,7 @@ test.describe('S1: tema e Pip', () => {
     await expect(html).toHaveAttribute('data-theme', oOutro)
     expect(await chao()).toBe(CHAO[oOutro])
 
-    await page.getByRole('button', { name: 'Sistema' }).click()
+    await page.getByRole('button', { name: 'Automático' }).click()
     expect(await html.getAttribute('data-theme')).toBeNull()
     expect(await chao()).toBe(CHAO[doSistema])
   })

@@ -11,7 +11,7 @@ O Pip, um peão vivo, acompanha cada tela: comemora o acerto, explica o erro com
 | Lições | Trilha em três níveis; cada passo é um lance no tabuleiro, com dica quando o lance não é o esperado |
 | Quebra-cabeças | Posições do banco aberto do Lichess, na faixa do seu rating |
 | Aberturas | A CPU sorteia a variação e cada lance vem com a explicação |
-| Jogar | Partida contra o Stockfish em oito níveis, com dica e voltar lance |
+| Jogar | Partida contra o computador em oito níveis, com dica e voltar lance |
 | Progresso | Sequência de dias, semana, lições, rating e aberturas vistas |
 
 Funciona sem conta: o progresso de convidado fica no aparelho. Com conta, o mesmo progresso aparece na web, no PWA e no app Flutter.

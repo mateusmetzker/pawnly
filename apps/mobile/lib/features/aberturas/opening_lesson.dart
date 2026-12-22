@@ -204,11 +204,8 @@ class _OpeningLessonState extends State<OpeningLesson> {
               ),
               SizedBox(height: em * .5),
               PButton(_aula.mudo ? T.aulaComSom : T.aulaMudo, ghost: true, compact: true, onPressed: _aula.alternarMudo),
-              if (_aula.modo != ModoDeVoz.legenda)
-                Text(
-                  _aula.modo == ModoDeVoz.audio ? T.aulaVozIa : T.aulaVozAparelho,
-                  style: ts(context, size: .78, color: tk.ink2),
-                ),
+              if (_aula.modo == ModoDeVoz.aparelho)
+              Text(T.aulaVozAparelho, style: ts(context, size: .78, color: tk.ink2)),
             ],
           ),
         ),

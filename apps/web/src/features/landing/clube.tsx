@@ -147,19 +147,16 @@ function LessonVoice() {
             : step.instruction}
         </p>
         {falas.length > 0 ? (
-          <>
-            <div className="btns">
-              <Button fit icon="play" onClick={() => controlador.dizer(falas)}>
-                {t('landing.clube.aula.listen')}
+          <div className="btns">
+            <Button fit icon="play" onClick={() => controlador.dizer(falas)}>
+              {t('landing.clube.aula.listen')}
+            </Button>
+            {estado.falando ? (
+              <Button variant="ghost" fit onClick={() => controlador.pausar()}>
+                {t(estado.pausado ? 'trilha.aula.continuar' : 'trilha.aula.pausar')}
               </Button>
-              {estado.falando ? (
-                <Button variant="ghost" fit onClick={() => controlador.pausar()}>
-                  {t(estado.pausado ? 'trilha.aula.continuar' : 'trilha.aula.pausar')}
-                </Button>
-              ) : null}
-            </div>
-            <small>{t('landing.clube.aula.voice')}</small>
-          </>
+            ) : null}
+          </div>
         ) : null}
       </div>
     </div>
@@ -284,7 +281,7 @@ export function CodigoSection() {
       <div className="wrap">
         <SectionHead title={t('landing.clube.codigo.title')} lead={t('landing.clube.codigo.lead')} />
         <dl className="cabertos rv">
-          {(['code', 'content', 'pieces', 'engine'] as const).map((key) => (
+          {(['code', 'content', 'pieces'] as const).map((key) => (
             <div key={key}>
               <dt>{t(`landing.clube.codigo.${key}.what`)}</dt>
               <dd>{t(`landing.clube.codigo.${key}.license`)}</dd>

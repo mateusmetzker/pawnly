@@ -414,6 +414,17 @@ describe('apresentação: as aberturas', () => {
   })
 })
 
+describe('apresentação: sem marcas de serviço', () => {
+  it('AB-42 a página não cita o motor nem o serviço de voz, e leva às licenças', async () => {
+    await renderApp('/')
+    expect(document.body.textContent).not.toMatch(/stockfish|elevenlabs|speechify|voz gerada|voz de ia/i)
+    expect(within(screen.getByRole('contentinfo')).getByRole('link', { name: 'Licenças' })).toHaveAttribute(
+      'href',
+      '/licencas',
+    )
+  })
+})
+
 describe('apresentação: Pip e movimento', () => {
   it('MAS-10 todo desenho do Pip da apresentação é decorativo e a fala dele está em texto', async () => {
     await renderApp('/')

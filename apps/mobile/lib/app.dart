@@ -18,11 +18,20 @@ import 'ui/theme.dart';
 
 /// O que toda tela alcança: o estado do app, o motor e a aba em uso.
 class AppScope extends InheritedNotifier<AppState> {
-  const AppScope({super.key, required AppState state, required this.engine, required this.tab, required super.child})
-    : super(notifier: state);
+  const AppScope({
+    super.key,
+    required AppState state,
+    required this.engine,
+    required this.tab,
+    required this.theme,
+    required super.child,
+  }) : super(notifier: state);
 
   final ChessEngine engine;
   final ValueNotifier<AppTab> tab;
+
+  /// Claro, escuro ou automático (o do aparelho), a escolha da pessoa.
+  final ValueNotifier<ThemeMode> theme;
 
   /// O estado do app; quem chama é redesenhado quando ele muda.
   static AppState of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
@@ -31,6 +40,16 @@ class AppScope extends InheritedNotifier<AppState> {
 
   /// O estado do app, sem pedir redesenho.
   static AppState read(BuildContext context) => scopeOf(context).notifier!;
+}
+
+const _themeKey = 'pawnly.tema';
+
+/// Guarda a escolha do tema no aparelho; o automático não grava nada.
+void chooseTheme(BuildContext context, ThemeMode mode) {
+  final scope = AppScope.scopeOf(context);
+  scope.theme.value = mode;
+  final prefs = scope.notifier!.prefs;
+  unawaited(mode == ThemeMode.system ? prefs.remove(_themeKey) : prefs.setString(_themeKey, mode.name));
 }
 
 /// Vai para uma aba, fechando o que estiver aberto por cima.
@@ -57,6 +76,11 @@ class PawnlyApp extends StatefulWidget {
 class _PawnlyAppState extends State<PawnlyApp> with WidgetsBindingObserver {
   final _navigator = GlobalKey<NavigatorState>();
   final _tab = ValueNotifier<AppTab>(AppTab.inicio);
+  late final _theme = ValueNotifier<ThemeMode>(switch (widget.state.prefs.getString(_themeKey)) {
+    'light' => ThemeMode.light,
+    'dark' => ThemeMode.dark,
+    _ => ThemeMode.system,
+  });
   late SessionStatus _status = widget.state.status;
   Timer? _retry;
 
@@ -93,6 +117,7 @@ class _PawnlyAppState extends State<PawnlyApp> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     widget.state.removeListener(_onState);
     _tab.dispose();
+    _theme.dispose();
     widget.engine.dispose();
     super.dispose();
   }
@@ -102,20 +127,24 @@ class _PawnlyAppState extends State<PawnlyApp> with WidgetsBindingObserver {
     state: widget.state,
     engine: widget.engine,
     tab: _tab,
-    child: MaterialApp(
+    theme: _theme,
+    child: ValueListenableBuilder<ThemeMode>(
+      valueListenable: _theme,
+      builder: (context, mode, _) => MaterialApp(
       title: T.appName,
       debugShowCheckedModeBanner: false,
       navigatorKey: _navigator,
-      // Claro e escuro, seguindo o sistema (MOB-03).
+      // Claro e escuro, seguindo o sistema (MOB-03) ou a escolha da pessoa.
       theme: materialThemeFor(PawnlyTokens.light),
       darkTheme: materialThemeFor(PawnlyTokens.darkTheme),
-      themeMode: ThemeMode.system,
+      themeMode: mode,
       builder: (context, child) => PawnlyScope(
         child: Builder(
           builder: (context) => PipStage(stage: pipStageOf(AppScope.of(context).snapshot?.lessonsDone ?? 0), child: child!),
         ),
       ),
       home: const RootScreen(),
+      ),
     ),
   );
 }

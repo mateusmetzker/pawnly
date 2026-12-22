@@ -17,6 +17,20 @@ abstract final class T {
   static const loadError = 'Não deu para carregar agora.';
   static const retry = 'Tentar de novo';
   static const cancel = 'Cancelar';
+  static const licenses = 'Licenças';
+  static const licensesSubtitle = 'Código aberto';
+  static const close = 'Fechar';
+  static const licensesEngine =
+      'O Pawnly é livre, sob a licença MIT.\n\n'
+      'O computador adversário é o Stockfish, pelo plugin stockfish 1.8.1, sob a GNU General Public License '
+      'versão 3, como componente separado. Você tem o direito de receber o código-fonte, estudá-lo, mudá-lo e '
+      'redistribuí-lo.\n\n'
+      'Código-fonte:\nhttps://github.com/ArjanAswal/stockfish\nhttps://github.com/official-stockfish/Stockfish\n\n'
+      'Texto da licença:\nhttps://www.gnu.org/licenses/gpl-3.0.html';
+  static const themeTitle = 'Tema';
+  static const themeLight = 'Claro';
+  static const themeDark = 'Escuro';
+  static const themeAuto = 'Automático';
   static const aulaPausar = 'Pausar';
   static const aberturaRepetir = 'Repetir';
   static const aberturaVoltar = 'Voltar um lance';
@@ -111,7 +125,6 @@ abstract final class T {
   static const aulaPular = 'Pular';
   static const aulaMudo = 'Mudo';
   static const aulaComSom = 'Com som';
-  static const aulaVozIa = 'Voz gerada por IA (ElevenLabs).';
   static const aulaVozAparelho = 'Voz do aparelho.';
   static const offlineNotice = 'Offline. O que já foi baixado continua funcionando.';
   static const noMovesYet = 'Nenhum lance ainda';

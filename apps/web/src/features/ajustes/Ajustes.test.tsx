@@ -13,7 +13,7 @@ const SAMPLE = 'Oi, eu sou o Pip! Com ou sem o meu desenho, as dicas chegam do m
 describe('tela de ajustes: tema', () => {
   it('UI-02 por padrão o tema é o do sistema', async () => {
     await renderApp('/app/ajustes')
-    expect(await screen.findByRole('button', { name: 'Sistema' })).toHaveAttribute('aria-pressed', 'true')
+    expect(await screen.findByRole('button', { name: 'Automático' })).toHaveAttribute('aria-pressed', 'true')
     expect(root.hasAttribute('data-theme')).toBe(false)
   })
 
@@ -22,7 +22,7 @@ describe('tela de ajustes: tema', () => {
     await app.user.click(await screen.findByRole('button', { name: 'Escuro' }))
     expect(root.getAttribute('data-theme')).toBe('dark')
     expect(screen.getByRole('button', { name: 'Escuro' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('button', { name: 'Sistema' })).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByRole('button', { name: 'Automático' })).toHaveAttribute('aria-pressed', 'false')
 
     await app.user.click(screen.getByRole('button', { name: 'Claro' }))
     expect(root.getAttribute('data-theme')).toBe('light')
@@ -40,10 +40,18 @@ describe('tela de ajustes: tema', () => {
     expect(root.getAttribute('data-theme')).toBe('light')
   })
 
-  it('UI-02 voltar para "Sistema" devolve o tema ao aparelho', async () => {
+  it('AB-40 o tema oferece Claro, Escuro e Automático, com o Automático de padrão', async () => {
+    await renderApp('/app/ajustes')
+    const auto = await screen.findByRole('button', { name: 'Automático' })
+    expect(auto).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Claro' })).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByRole('button', { name: 'Escuro' })).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('UI-02 voltar para "Automático" devolve o tema ao aparelho', async () => {
     const app = await renderApp('/app/ajustes')
     await app.user.click(await screen.findByRole('button', { name: 'Escuro' }))
-    await app.user.click(screen.getByRole('button', { name: 'Sistema' }))
+    await app.user.click(screen.getByRole('button', { name: 'Automático' }))
     expect(root.hasAttribute('data-theme')).toBe(false)
   })
 })

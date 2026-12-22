@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'licenses_screen.dart';
 import '../../api/models.dart';
 import '../../app.dart';
 import '../../l10n/texts.dart';
@@ -64,6 +65,14 @@ class _ProgressScreenState extends State<ProgressScreen> {
             setState(() => pieceSounds = value);
             AppScope.read(context).prefs.setBool('pawnly.sons', value);
           },
+        ),
+        const _ThemeCard(),
+        PButton(
+          T.licenses,
+          key: const ValueKey('licenses'),
+          ghost: true,
+          compact: true,
+          onPressed: () => openScreen(context, const LicensesScreen()),
         ),
       ],
     );
@@ -252,4 +261,33 @@ class _ProgressScreenState extends State<ProgressScreen> {
       ),
     );
   }
+}
+
+/// Claro, escuro ou automático (o do aparelho).
+class _ThemeCard extends StatelessWidget {
+  const _ThemeCard();
+
+  @override
+  Widget build(BuildContext context) => GlassCard(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(T.themeTitle, style: ts(context, weight: FontWeight.w500)),
+        SizedBox(height: context.em * .5),
+        ValueListenableBuilder<ThemeMode>(
+          valueListenable: AppScope.scopeOf(context).theme,
+          builder: (context, mode, _) => Segmented<ThemeMode>(
+            label: T.themeTitle,
+            options: const [
+              (ThemeMode.light, T.themeLight),
+              (ThemeMode.dark, T.themeDark),
+              (ThemeMode.system, T.themeAuto),
+            ],
+            value: mode,
+            onChanged: (value) => chooseTheme(context, value),
+          ),
+        ),
+      ],
+    ),
+  );
 }
