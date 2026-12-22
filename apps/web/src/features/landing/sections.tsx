@@ -1,6 +1,6 @@
 import { t } from '../../lib/i18n'
 import { updateSettings, useSettings } from '../../lib/settings'
-import { CtaButton, Icon, PIP_MOODS, Pip, Switch } from '../../ui'
+import { Card, CtaButton, Icon, PIP_MOODS, Pip, Switch } from '../../ui'
 import { Deck } from './Deck'
 import { LessonDemo } from './demos'
 import { APP, useAppPath } from './links'
@@ -58,6 +58,30 @@ export function LessonSection() {
           </CtaButton>
           <CtaButton variant="ghost" icon="phone" to="#telas">
             {t('landing.demo.screens')}
+          </CtaButton>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** As aberturas que o app ensina: a aula falada, o que há de cada lado e o nome na partida. */
+export function OpeningsSection() {
+  const appPath = useAppPath()
+  return (
+    <section id="aberturas" className="sec">
+      <div className="wrap">
+        <SectionHead title={t('landing.aberturas.title')} lead={t('landing.aberturas.lead')} />
+        <div className="abre">
+          {(['e4', 'd4', 'white', 'against', 'game'] as const).map((item) => (
+            <Card key={item}>
+              <Note base={`landing.aberturas.${item}`} />
+            </Card>
+          ))}
+        </div>
+        <div className="dcta">
+          <CtaButton arrow to={appPath(APP.openings)}>
+            {t('landing.aberturas.cta')}
           </CtaButton>
         </div>
       </div>

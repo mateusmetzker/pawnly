@@ -16,7 +16,7 @@
     },
     "hero": {
       "title": "Aprenda xadrez, um lance **de cada vez.**",
-      "lead": "36 lições, 600 quebra-cabeças do Lichess, 6 aberturas com 20 variações e 8 adversários de ~800 a 3000+. Grátis, sem anúncios, funciona sem internet.",
+      "lead": "36 lições, 600 quebra-cabeças do Lichess, 12 aberturas com 38 variações e 8 adversários de ~800 a 3000+. Grátis, sem anúncios, funciona sem internet.",
       "start": "Começar sem conta",
       "screens": "Ver as telas",
       "fine": "Código aberto (MIT), em português do Brasil."
@@ -286,6 +286,10 @@
         "seen": {
           "title": "Quantas você já viu",
           "text": "O contador mostra as variações vistas de cada abertura."
+        },
+        "lesson": {
+          "title": "Aula antes do treino",
+          "text": "O Pip joga a linha falando e explica as ideias. Depois é a sua vez."
         }
       },
       "screen": {
@@ -424,9 +428,9 @@
         "weekGain": "+12 na semana",
         "openings": "Aberturas",
         "openingsSeen": "4",
-        "openingsTotal": "/ 18",
+        "openingsTotal": "/ 38",
         "openingsLabel": "variações vistas",
-        "openingsCount": "4 de 18 variações",
+        "openingsCount": "4 de 38 variações",
         "weeks": "Últimas 4 semanas",
         "weeksCount": "25 dias",
         "weeksLabel": "Calendário de atividade: 25 dos últimos 28 dias com atividade",
@@ -466,7 +470,7 @@
           },
           "siciliana": {
             "title": "Siciliana",
-            "text": "0 de 5"
+            "text": "0 de 3"
           }
         },
         "pip": {
@@ -772,7 +776,7 @@
       "meta": {
         "trilha": "36 lições",
         "puzzle-s": "600",
-        "abertura": "6",
+        "abertura": "12",
         "partida": "8 ratings",
         "instalar": "PWA"
       }
@@ -841,6 +845,31 @@
         },
         "cta": "Ver todas as licenças"
       }
+    },
+    "aberturas": {
+      "title": "Aberturas e defesas, **com aula falada.**",
+      "lead": "Antes de treinar, o Pip mostra a linha no tabuleiro, um lance por fala, com o porquê de cada um. Dá para pausar, repetir, voltar e pular para o treino.",
+      "e4": {
+        "title": "De Pretas contra 1.e4",
+        "text": "Defesa Siciliana, Defesa Francesa e Caro-Kann."
+      },
+      "d4": {
+        "title": "De Pretas contra 1.d4",
+        "text": "Gambito da Dama Recusado, Defesa Eslava e Índia do Rei."
+      },
+      "white": {
+        "title": "De Brancas",
+        "text": "Italiana, Espanhola e Gambito da Dama, escolhendo a resposta do rival."
+      },
+      "against": {
+        "title": "Quando o rival se defende",
+        "text": "Contra a Siciliana, contra a Francesa e contra a Caro-Kann."
+      },
+      "game": {
+        "title": "O nome na partida",
+        "text": "Jogando contra o computador, o app diz qual abertura está na mesa. Toque no nome para ver a aula."
+      },
+      "cta": "Ver as aberturas"
     }
   }
 }

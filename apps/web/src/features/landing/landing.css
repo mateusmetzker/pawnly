@@ -132,6 +132,8 @@
 /* ---------- Pip ---------- */
 .lp .pipw{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
 .lp .pipt{display:grid;gap:16px;align-content:start;justify-items:start}
+.lp .abre{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.lp .abre .it p{margin:6px 0 0;color:var(--ink2)}
 .lp .rules{display:grid;gap:10px;color:var(--ink2)}
 .lp .rules li{display:flex;gap:10px;align-items:flex-start}
 .lp .rules .i{margin-top:4px;color:var(--ink)}

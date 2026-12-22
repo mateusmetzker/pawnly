@@ -127,7 +127,7 @@ function PuzzleStep() {
 
 function OpeningStep() {
   return (
-    <Step base="landing.opening" notes={['shuffle', 'name', 'why', 'book', 'seen']}>
+    <Step base="landing.opening" notes={['lesson', 'shuffle', 'name', 'why', 'book', 'seen']}>
       <Phone>
         <OpeningDemo />
       </Phone>

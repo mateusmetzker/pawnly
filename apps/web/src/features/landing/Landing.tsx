@@ -7,7 +7,7 @@ import { AulaSection, CodigoSection, ColegasSection, Hero, LanceSection } from '
 import { Desktop } from './desktop'
 import { usePageEffects } from './effects'
 import { Screens } from './screens'
-import { LessonSection, Mascot } from './sections'
+import { LessonSection, Mascot, OpeningsSection } from './sections'
 
 /**
  * A página de apresentação (`/`): a página do protótipo, com as telas de exemplo feitas
@@ -26,6 +26,7 @@ export function Landing() {
           <Hero />
           <LessonSection />
           <AulaSection />
+          <OpeningsSection />
           <Screens />
           <LanceSection />
           <Desktop />

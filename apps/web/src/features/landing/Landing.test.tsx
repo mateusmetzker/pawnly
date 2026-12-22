@@ -5,7 +5,7 @@ import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { allTexts, hasText } from '../../lib/i18n'
-import { renderApp } from '../../test/harness'
+import { realContent, renderApp } from '../../test/harness'
 import { mockMatchMedia } from '../../test/setup'
 import { NO_PREFERENCE, parseCss } from '../../ui/testing/css'
 import { FreeBoard } from './clube'
@@ -59,6 +59,7 @@ describe('página de apresentação', () => {
       'inicio',
       'licao',
       'aula',
+      'aberturas',
       'trilha-s',
       'lance',
       'desktop',
@@ -392,6 +393,24 @@ describe('apresentação: demonstrações ao vivo, com as regras do core', () =>
     // os passos mudam com a plataforma
     await app.user.click(within(install).getByRole('button', { name: 'iPhone' }))
     expect(within(install).getByText(/Adicionar à Tela de Início/)).toBeInTheDocument()
+  })
+})
+
+describe('apresentação: as aberturas', () => {
+  it('AB-38 a página mostra a aula falada, as defesas de cada lado, o nome na partida e os totais do conteúdo', async () => {
+    await renderApp('/')
+    const area = section('aberturas')
+    expect(area).toHaveTextContent('com aula falada')
+    const { openings } = realContent()
+    for (const opening of openings) {
+      const nome = opening.name.replace(/^(Abertura|Defesa|Contra a) /, '')
+      expect(area, opening.name).toHaveTextContent(nome)
+    }
+    expect(area).toHaveTextContent('o app diz qual abertura está na mesa')
+    const variations = openings.reduce((sum, opening) => sum + opening.variations.length, 0)
+    expect(screen.getByRole('tab', { name: /^Aberturas/ })).toHaveTextContent(`Aberturas${openings.length}`)
+    expect(section('progresso')).toHaveTextContent(`4 / ${variations}`)
+    expect(within(area).getByRole('link', { name: 'Ver as aberturas' })).toHaveAttribute('href', '/app/aberturas')
   })
 })
 
