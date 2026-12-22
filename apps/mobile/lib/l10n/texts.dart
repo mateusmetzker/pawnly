@@ -349,7 +349,8 @@ abstract final class T {
   static const ratingNote = 'Ratings aproximados, na escala dos motores, não o FIDE. ~800 e ~1100 são estimativas.';
   static const startGame = 'Começar a partida';
   static const yourTurn = 'Sua vez';
-  static const cpuTurn = 'Computador pensando';
+  static const cpuTurn = 'Pensando';
+  static const computerThinking = 'O computador está pensando…';
   static String gameBoard(String turn) => 'Partida em andamento, $turn';
   static String cpuAtRating(String rating) => 'Computador com rating $rating. Boa sorte!';
   static const takeBack = 'Voltar';

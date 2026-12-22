@@ -79,7 +79,7 @@ void main() {
     expect(boardPieces(tester)['e4'], 'wp');
     expect(boardPieces(tester)['e5'], isNull);
     expect(tester.widget<Pill>(find.byKey(const ValueKey('turn'))).text, T.cpuTurn);
-    expect(find.text(T.cpuThinking), findsOneWidget);
+    expect(find.text(T.computerThinking), findsOneWidget);
     expect(tester.widget<PButton>(find.byKey(const ValueKey('game-hint'))).onPressed, isNotNull);
     await tester.pump(const Duration(milliseconds: 200));
     await settle(tester);

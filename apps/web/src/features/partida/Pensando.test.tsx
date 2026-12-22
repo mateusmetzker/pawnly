@@ -25,7 +25,7 @@ describe('partida: o computador pensa', () => {
     await advance(500)
     expect(pieceOn('e4')).toBe('wp')
     expect(pieceOn('e5')).toBeNull()
-    expect(screen.getByTestId('game-turn')).toHaveTextContent('Computador pensando')
+    expect(screen.getByTestId('game-turn')).toHaveTextContent('Pensando')
     expect(screen.getByTestId('game-notice')).toHaveTextContent('O computador está pensando…')
     expect(screen.getByRole('button', { name: 'Dica' })).toBeEnabled()
 

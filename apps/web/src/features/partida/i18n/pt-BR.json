@@ -24,7 +24,7 @@
     },
     "turn": {
       "you": "Sua vez",
-      "cpu": "Computador pensando"
+      "cpu": "Pensando"
     },
     "board": "Partida em andamento, {toMove}",
     "boardOver": "Posição final da partida",

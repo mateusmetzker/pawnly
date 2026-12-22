@@ -292,7 +292,16 @@ function Playing({ control, game }: { control: GameController; game: Game }) {
         onIllegalAttempt={control.refuse}
       />
       <div className="panel">
-        <Header pre subtitle={levelLabel(doc.level)} trailing={<span data-testid="game-turn">{turnPill}</span>} />
+        <Header
+          pre
+          subtitle={levelLabel(doc.level)}
+          // o lugar do selo tem sempre a largura do maior: o título não quebra diferente a cada lance
+          trailing={
+            <span className="turn-slot" data-reserve={t('partida.turn.cpu')} data-testid="game-turn">
+              {turnPill}
+            </span>
+          }
+        />
         <LevelPicker className="pre" value={doc.level} onChange={control.changeLevel} disabled={game.finish !== null} />
         {wide ? (
           <Card>
@@ -314,7 +323,6 @@ function Playing({ control, game }: { control: GameController; game: Game }) {
             />
           </Card>
         ) : null}
-        <OpeningName moves={game.moves} color={doc.humanColor} />
         <MoveList moves={game.moves} wide={wide} />
         {control.engineFailed ? (
           // O aviso da falha fica no lugar do recado: "pensando" já não é verdade (PLY-09).
@@ -328,7 +336,13 @@ function Playing({ control, game }: { control: GameController; game: Game }) {
           </Feedback>
         ) : (
           <Feedback tone="info" icon="cpu" role="status">
-            <span data-testid="game-notice">{noticeText(control.notice, game)}</span>
+            <span
+              className="game-notice"
+              data-reserve={t('partida.notice.start', { rating: levelInfo(doc.level).label })}
+              data-testid="game-notice"
+            >
+              <span>{noticeText(control.notice, game)}</span>
+            </span>
           </Feedback>
         )}
         {control.confirmingResign ? (
@@ -364,6 +378,8 @@ function Playing({ control, game }: { control: GameController; game: Game }) {
             {t('partida.resign')}
           </Button>
         </div>
+        {/* depois dos botões: o nome aparece no meio da partida e não pode empurrar o que se usa a cada lance */}
+        <OpeningName moves={game.moves} color={doc.humanColor} />
       </div>
     </div>
   )

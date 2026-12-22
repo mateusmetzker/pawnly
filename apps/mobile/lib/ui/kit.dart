@@ -324,6 +324,20 @@ class GlassCard extends StatelessWidget {
   }
 }
 
+/// Ocupa sempre o tamanho do maior entre [child] e [others] e mostra só [child]: o que está em volta
+/// não se mexe quando o texto troca. Os [others] não aparecem, nem para o leitor de tela.
+class ReserveSize extends StatelessWidget {
+  const ReserveSize({super.key, required this.child, required this.others, this.alignment = AlignmentDirectional.topStart, this.sizing = StackFit.loose});
+
+  final Widget child;
+  final List<Widget> others;
+  final AlignmentGeometry alignment;
+  final StackFit sizing;
+
+  @override
+  Widget build(BuildContext context) => IndexedStack(index: 0, alignment: alignment, sizing: sizing, children: [child, ...others]);
+}
+
 /// Cabeçalho de tela (`.ah`): ícone ou marca, título, subtítulo e algo no fim.
 class AppHeader extends StatelessWidget {
   const AppHeader({super.key, required this.title, this.subtitle, this.leading, this.trailing});

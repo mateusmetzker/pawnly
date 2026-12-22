@@ -381,10 +381,14 @@ class _GameScreenState extends State<GameScreen> {
     return [
       _header(
         T.cpuRating(levelInfo(doc.level).label),
-        trailing: Pill(yourTurn ? T.yourTurn : T.cpuTurn, key: const ValueKey('turn'), accent: yourTurn),
+        // O selo reserva o tamanho do maior texto: o título não quebra diferente de um lance para outro.
+        trailing: ReserveSize(
+          alignment: AlignmentDirectional.centerEnd,
+          others: const [Pill(T.yourTurn), Pill(T.cpuTurn)],
+          child: Pill(yourTurn ? T.yourTurn : T.cpuTurn, key: const ValueKey('turn'), accent: yourTurn),
+        ),
       ),
       _board(doc, movable: canAct),
-      ..._openingName(doc),
       MoveList([for (final san in _sans) sanPtBr(san)]),
       if (_engineFailed)
         FeedbackBar(
@@ -397,7 +401,14 @@ class _GameScreenState extends State<GameScreen> {
       else if (_refused)
         const FeedbackBar(T.illegalMove, key: ValueKey('illegal'), tone: FeedbackTone.no, icon: 'undo')
       else
-        FeedbackBar(_thinking ? T.cpuThinking : T.cpuAtRating(levelInfo(doc.level).label), icon: 'cpu'),
+        ReserveSize(
+          sizing: StackFit.passthrough,
+          others: [
+            const FeedbackBar(T.computerThinking, icon: 'cpu'),
+            FeedbackBar(T.cpuAtRating(levelInfo(doc.level).label), icon: 'cpu'),
+          ],
+          child: FeedbackBar(_thinking ? T.computerThinking : T.cpuAtRating(levelInfo(doc.level).label), icon: 'cpu'),
+        ),
       if (_confirmResign)
         // PLY-05: desistir pede confirmação.
         FeedbackBar(
@@ -454,6 +465,8 @@ class _GameScreenState extends State<GameScreen> {
           ),
         ],
       ),
+      // Depois dos botões: o nome aparece no meio da partida e não pode empurrar o que se usa a cada lance.
+      ..._openingName(doc),
     ];
   }
 

@@ -15,3 +15,11 @@ fieldset.lvl{border:0;margin:0;padding:0;min-inline-size:0}
 /* no celular o botão desce de linha: o ícone continua na altura do texto, não no meio do cartão */
 .game-failed>.i{align-self:flex-start;margin-top:calc((var(--tap) - 1em)/2)}
 .game-ask-text{display:flex;align-items:center;min-height:var(--tap)}
+/* o selo da vez: a cópia invisível do maior texto (com o ícone) segura a largura */
+.turn-slot{display:grid;justify-items:end;align-items:center}
+.turn-slot>*,.turn-slot::before{grid-area:1/1}
+.turn-slot::before{content:attr(data-reserve);visibility:hidden;white-space:nowrap;font-size:.82em;font-weight:800;line-height:inherit;padding:.3em .8em .3em 2.3em;border:2px solid transparent}
+/* o recado tem pelo menos a altura do de começo: os botões não sobem depois do primeiro lance */
+.game-notice{display:grid;grid-template-areas:"recado";align-items:center}
+.game-notice::before{content:attr(data-reserve);grid-area:recado;visibility:hidden}
+.game-notice>*{grid-area:recado}

@@ -274,10 +274,15 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
       _header(
         context,
         mate == null ? T.toMove[side]! : '${T.toMove[side]!} · ${T.mateIn(mate)}',
-        trailing: Pill(
-          gain == null ? T.ratingPill(rating) : '${T.ratingPill(rating)} ${T.ratingGain(gain)}',
-          key: const ValueKey('puzzle-rating'),
-          icon: 'chart',
+        // O ganho do rating aparece ao resolver: o lugar dele já fica reservado, e o tabuleiro não desce.
+        trailing: ReserveSize(
+          alignment: AlignmentDirectional.centerEnd,
+          others: [Pill('${T.ratingPill(8888)} ${T.ratingGain(88)}', icon: 'chart')],
+          child: Pill(
+            gain == null ? T.ratingPill(rating) : '${T.ratingPill(rating)} ${T.ratingGain(gain)}',
+            key: const ValueKey('puzzle-rating'),
+            icon: 'chart',
+          ),
         ),
       ),
       FeedbackBar(T.findBest(T.colorNames[side]!), icon: 'target'),

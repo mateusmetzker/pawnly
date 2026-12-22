@@ -312,7 +312,7 @@ describe('lance ilegal', () => {
     const app = await startGame()
     const user = freezeTimers()
     await playMove(user, 'e2', 'e4')
-    expect(screen.getByTestId('game-turn')).toHaveTextContent('Computador pensando')
+    expect(screen.getByTestId('game-turn')).toHaveTextContent('Pensando')
 
     await playMove(user, 'd2', 'd4')
     await playMove(user, 'e7', 'e5')
@@ -370,7 +370,7 @@ describe('resposta da CPU', () => {
     const app = await startGame({ level: 1 })
     const user = freezeTimers()
     await playMove(user, 'e2', 'e4')
-    expect(screen.getByTestId('game-turn')).toHaveTextContent('Computador pensando')
+    expect(screen.getByTestId('game-turn')).toHaveTextContent('Pensando')
     expect(notice()).toBe('O computador está pensando…')
 
     // o motor respondeu aos 150 ms; o lance só sai depois do tempo mínimo de "pensar"
@@ -541,7 +541,7 @@ describe('voltar lance', () => {
     const user = freezeTimers()
     await playMove(user, 'e2', 'e4')
     await advance(500)
-    expect(screen.getByTestId('game-turn')).toHaveTextContent('Computador pensando')
+    expect(screen.getByTestId('game-turn')).toHaveTextContent('Pensando')
 
     await user.click(screen.getByRole('button', { name: 'Voltar' }))
     expect(pieceOn('e2')).toBe('wp')
