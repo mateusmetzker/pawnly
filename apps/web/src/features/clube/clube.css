@@ -13,7 +13,7 @@
 .seg2 button[aria-pressed=true]{border-color:var(--traco);background:var(--latao-w)}
 .colegas{list-style:none;margin:.5em 0 0;padding:0;display:grid}
 .colegas li{display:flex;gap:.8em;align-items:center;padding:.4em 0;border-bottom:2px solid var(--line)}
-.colegas svg{width:3.4em;height:3.75em;flex:none}
+.colegas svg{width:3.4em;height:4.42em;flex:none}
 .colegas b,.colegas small{display:block}
 .colegas small{color:var(--ink3)}
 @media (prefers-reduced-motion:no-preference){

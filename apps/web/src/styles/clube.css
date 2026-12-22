@@ -96,9 +96,6 @@ svg.board{border-radius:4px;box-shadow:0 0 0 2px #2b1408,0 0 0 4px #e9b23c}
 
 /* Pip: peão de ameixa com colar de latão */
 .pip{--pip-body:var(--pip-fill);--pip-face:var(--pip-line);--pip-shadow:transparent}
-.pb{stroke-width:3.6}
-.pv{fill:var(--pip-col)}
-.pvs,.pfs{stroke-width:3.6}
 .say{font-weight:700;border:2px solid var(--line);box-shadow:none}
 .say::before{box-shadow:none;border-left:2px solid var(--line);border-bottom:2px solid var(--line);width:.75em;height:.75em;left:-.46em;clip-path:none;background:var(--surf)}
 .say.up::before{border-bottom:0;border-top:2px solid var(--line);left:50%;top:-.46em}

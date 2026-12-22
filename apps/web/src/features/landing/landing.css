@@ -274,7 +274,7 @@
 .lp .aula-legenda{font-size:1.35em}
 .lp .celenco{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px 8px;border-bottom:2px solid var(--line)}
 .lp .celenco li{display:grid;justify-items:center;align-content:start;gap:4px;padding-bottom:16px;text-align:center}
-.lp .celenco svg{width:96px;height:106px;overflow:visible}
+.lp .celenco svg{width:96px;height:125px;overflow:visible}
 .lp .celenco small{color:var(--ink3)}
 .lp .cprovador{margin:0;display:grid;justify-items:center;gap:8px;padding:16px;border:2px solid var(--traco);border-radius:22px;background:var(--latao-w)}
 .lp .cprovador figcaption{font:800 1.4em var(--display)}

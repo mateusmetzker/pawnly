@@ -1,9 +1,6 @@
-/* Pip, o mascote (MAS-01..MAS-13): o peão de pelúcia em camadas de imagem. As classes de traço
-   são dos colegas. A respiração e a piscada só existem com prefers-reduced-motion: no-preference. */
+/* Pip, o mascote (MAS-01..MAS-13): o peão de pelúcia em camadas de imagem, como os colegas.
+   A respiração e a piscada só existem com prefers-reduced-motion: no-preference. */
 /* pip:start */
-.pb{fill:var(--pip-body);stroke:var(--pip-face);stroke-width:2.4;stroke-linejoin:round}.pf{fill:var(--pip-face)}.pv{fill:var(--brd2)}
-.pvs{stroke:var(--pip-face);stroke-width:2.4;stroke-linejoin:round}
-.pfs{fill:none;stroke:var(--pip-face);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .pzs{fill:none;stroke:var(--pip-face);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .pip-sh{fill:var(--pip-shadow)}
 @media (prefers-reduced-motion:no-preference){
