@@ -78,6 +78,9 @@
       "title": "Jogar contra o computador",
       "resume": "Partida em andamento · rating {rating}"
     },
-    "ratingNote": "Ratings aproximados, na escala dos motores, não o FIDE. ~800 e ~1100 são estimativas."
+    "ratingNote": "Ratings aproximados, na escala dos motores, não o FIDE. ~800 e ~1100 são estimativas.",
+    "opening": {
+      "variation": "{name}: {variation}"
+    }
   }
 }

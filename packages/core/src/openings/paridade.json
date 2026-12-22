@@ -88,5 +88,435 @@
         "pip": "b3"
       }
     ]
+  },
+  "nome": {
+    "aberturas": [
+      {
+        "id": "italiana",
+        "name": "Abertura Italiana",
+        "color": "white",
+        "level": "x",
+        "summary": "x",
+        "variations": [
+          {
+            "id": "giuoco",
+            "name": "Giuoco Piano",
+            "weight": 1,
+            "tip": "t",
+            "keyIdeas": ["a", "b"],
+            "reviewedBy": "t",
+            "line": [
+              {
+                "san": "e4",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "e5",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "Nf3",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "Nc6",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "Bc4",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "Bc5",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "c3",
+                "why": "x",
+                "voz": "000000000000"
+              }
+            ],
+            "aula": {
+              "abre": {
+                "texto": "x",
+                "voz": "000000000000",
+                "cenas": []
+              },
+              "ideias": [
+                {
+                  "texto": "x",
+                  "voz": "000000000000",
+                  "cenas": []
+                }
+              ]
+            }
+          },
+          {
+            "id": "cavalos",
+            "name": "Dois Cavalos",
+            "weight": 1,
+            "tip": "t",
+            "keyIdeas": ["a", "b"],
+            "reviewedBy": "t",
+            "line": [
+              {
+                "san": "e4",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "e5",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "Nf3",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "Nc6",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "Bc4",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "Nf6",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "d3",
+                "why": "x",
+                "voz": "000000000000"
+              }
+            ],
+            "aula": {
+              "abre": {
+                "texto": "x",
+                "voz": "000000000000",
+                "cenas": []
+              },
+              "ideias": [
+                {
+                  "texto": "x",
+                  "voz": "000000000000",
+                  "cenas": []
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "espanhola",
+        "name": "Abertura Espanhola",
+        "color": "white",
+        "level": "x",
+        "summary": "x",
+        "variations": [
+          {
+            "id": "morphy",
+            "name": "Morphy",
+            "weight": 1,
+            "tip": "t",
+            "keyIdeas": ["a", "b"],
+            "reviewedBy": "t",
+            "line": [
+              {
+                "san": "e4",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "e5",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "Nf3",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "Nc6",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "Bb5",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "a6",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "Ba4",
+                "why": "x",
+                "voz": "000000000000"
+              }
+            ],
+            "aula": {
+              "abre": {
+                "texto": "x",
+                "voz": "000000000000",
+                "cenas": []
+              },
+              "ideias": [
+                {
+                  "texto": "x",
+                  "voz": "000000000000",
+                  "cenas": []
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "siciliana",
+        "name": "Defesa Siciliana",
+        "color": "black",
+        "level": "x",
+        "summary": "x",
+        "variations": [
+          {
+            "id": "aberta",
+            "name": "Aberta",
+            "weight": 1,
+            "tip": "t",
+            "keyIdeas": ["a", "b"],
+            "reviewedBy": "t",
+            "line": [
+              {
+                "san": "e4",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "c5",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "Nf3",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "d6",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "d4",
+                "why": "x",
+                "voz": "000000000000"
+              }
+            ],
+            "aula": {
+              "abre": {
+                "texto": "x",
+                "voz": "000000000000",
+                "cenas": []
+              },
+              "ideias": [
+                {
+                  "texto": "x",
+                  "voz": "000000000000",
+                  "cenas": []
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "francesa",
+        "name": "Defesa Francesa",
+        "color": "black",
+        "level": "x",
+        "summary": "x",
+        "variations": [
+          {
+            "id": "avanco",
+            "name": "Avanço",
+            "weight": 1,
+            "tip": "t",
+            "keyIdeas": ["a", "b"],
+            "reviewedBy": "t",
+            "line": [
+              {
+                "san": "e4",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "e6",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "d4",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "d5",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "e5",
+                "why": "x",
+                "voz": "000000000000"
+              }
+            ],
+            "aula": {
+              "abre": {
+                "texto": "x",
+                "voz": "000000000000",
+                "cenas": []
+              },
+              "ideias": [
+                {
+                  "texto": "x",
+                  "voz": "000000000000",
+                  "cenas": []
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "contra-siciliana",
+        "name": "Contra a Siciliana",
+        "color": "white",
+        "level": "x",
+        "summary": "x",
+        "variations": [
+          {
+            "id": "d5",
+            "name": "Resposta d5",
+            "weight": 1,
+            "tip": "t",
+            "keyIdeas": ["a", "b"],
+            "reviewedBy": "t",
+            "line": [
+              {
+                "san": "e4",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "c5",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "c3",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "d5",
+                "why": "x",
+                "voz": "000000000000"
+              },
+              {
+                "san": "exd5",
+                "why": "x",
+                "voz": "000000000000"
+              }
+            ],
+            "aula": {
+              "abre": {
+                "texto": "x",
+                "voz": "000000000000",
+                "cenas": []
+              },
+              "ideias": [
+                {
+                  "texto": "x",
+                  "voz": "000000000000",
+                  "cenas": []
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "casos": [
+      {
+        "cor": "white",
+        "lances": "e4 c5",
+        "nome": ["Contra a Siciliana", "Resposta d5"]
+      },
+      {
+        "cor": "black",
+        "lances": "e4 c5",
+        "nome": ["Defesa Siciliana", "Aberta"]
+      },
+      {
+        "cor": "white",
+        "lances": "e4 e5 Nf3",
+        "nome": null
+      },
+      {
+        "cor": "white",
+        "lances": "e4",
+        "nome": null
+      },
+      {
+        "cor": "white",
+        "lances": "",
+        "nome": null
+      },
+      {
+        "cor": "white",
+        "lances": "e4 e5 Nf3 Nc6 Bc4",
+        "nome": ["Abertura Italiana", null]
+      },
+      {
+        "cor": "white",
+        "lances": "e4 e5 Nf3 Nc6 Bc4 Bc5",
+        "nome": ["Abertura Italiana", "Giuoco Piano"]
+      },
+      {
+        "cor": "black",
+        "lances": "e4 e5 Nf3 Nc6 Bc4",
+        "nome": ["Abertura Italiana", null]
+      },
+      {
+        "cor": "white",
+        "lances": "Nf3 Nc6 e4 e5 Bc4 Bc5",
+        "nome": ["Abertura Italiana", "Giuoco Piano"]
+      },
+      {
+        "cor": "white",
+        "lances": "e4 e5 Nf3 Nc6 Bc4 Bc5 a3 a6 h3",
+        "nome": ["Abertura Italiana", "Giuoco Piano"]
+      },
+      {
+        "cor": "white",
+        "lances": "e4 e5 Nf3 Nc6 Bb5",
+        "nome": ["Abertura Espanhola", "Morphy"]
+      }
+    ]
   }
 }

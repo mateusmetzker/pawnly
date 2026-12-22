@@ -37,6 +37,8 @@ import {
   WIDE_QUERY,
 } from '../../ui'
 import { PieceShape } from '../../ui/Board/pieces'
+import { openingPath } from '../aberturas/paths'
+import { useOpeningName } from './openingName'
 import { type ColorChoice, type GameController, type Notice, useGame } from './useGame'
 
 function subscribeWide(notify: () => void): () => void {
@@ -93,6 +95,27 @@ function LevelPicker({ value, onChange, disabled, className }: LevelPickerProps)
         </button>
       ))}
     </fieldset>
+  )
+}
+
+/** O nome da abertura que está na mesa; tocar abre a aula dela, e a partida fica salva. */
+function OpeningName({ moves, color }: { moves: readonly Move[]; color: Color }) {
+  const opening = useOpeningName(moves, color)
+  if (!opening) return null
+  const to = openingPath(opening.openingId)
+  return (
+    <div className="btns" data-testid="game-opening">
+      <Button
+        variant="ghost"
+        fit
+        icon="book"
+        to={opening.variation ? `${to}?variacao=${encodeURIComponent(opening.variation.id)}` : to}
+      >
+        {opening.variation
+          ? t('partida.opening.variation', { name: opening.name, variation: opening.variation.name })
+          : opening.name}
+      </Button>
+    </div>
   )
 }
 
@@ -291,6 +314,7 @@ function Playing({ control, game }: { control: GameController; game: Game }) {
             />
           </Card>
         ) : null}
+        <OpeningName moves={game.moves} color={doc.humanColor} />
         <MoveList moves={game.moves} wide={wide} />
         {control.engineFailed ? (
           // O aviso da falha fica no lugar do recado: "pensando" já não é verdade (PLY-09).
@@ -392,6 +416,7 @@ function Result({ game, streak, onAgain }: ResultProps) {
             </div>
           </Card>
         )}
+        <OpeningName moves={game.moves} color={doc.humanColor} />
         <MoveList moves={game.moves} wide={wide} />
         <div className="btns">
           <Button arrow onClick={onAgain}>
