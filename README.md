@@ -1,111 +1,150 @@
+<div align="center">
+
+<img src="apps/web/public/icons/pawnly-512.png" width="140" alt="Pip, o peão roxo de pelúcia que é o mascote do Pawnly">
+
 # Pawnly
 
-Aprenda xadrez do zero ao avançado: lições interativas, quebra-cabeças táticos, treino de aberturas com a CPU variando as respostas e partidas contra o computador. Tudo conta para a mesma sequência de dias. Código aberto (MIT), interface em português do Brasil, sem anúncios e sem enviar dado a terceiros.
+**Aprenda xadrez, um lance de cada vez.**<br>Lições, quebra-cabeças, aberturas e partidas contra o computador, em português do Brasil.
 
-O Pip, um peão vivo, acompanha cada tela: comemora o acerto, explica o erro com calma e nunca cobra.
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-6B3FA0)](LICENSE) [![React 19](https://img.shields.io/badge/React-19-20232A?logo=react)](apps/web) [![Fastify 5](https://img.shields.io/badge/Fastify-5-20232A?logo=fastify)](apps/api) [![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-20232A?logo=postgresql)](compose.yaml) [![Flutter](https://img.shields.io/badge/Flutter-Android-20232A?logo=flutter)](apps/mobile)
 
-## O que tem
+[O que já faz](#o-que-já-faz) · [Como rodar](#como-rodar) · [App Android](#app-android) · [Como contribuir](#como-contribuir) · [Licenças](#licenças)
 
-| Área | O que faz |
+<img src="docs/img/apresentacao.webp" width="100%" alt="Página de apresentação do Pawnly, com o título Aprenda xadrez, um lance de cada vez, e um tabuleiro que já dá para jogar">
+
+</div>
+
+<br>
+
+O **Pip**, um peão vivo, acompanha cada tela: comemora o acerto, explica o erro com calma e nunca cobra. Tudo o que você faz conta para a mesma sequência de dias. O código é aberto, não há anúncio e nenhum dado vai a terceiros.
+
+O Pawnly tem versão web, que se instala como PWA e funciona offline, e app Android em Flutter, sobre a mesma API.
+
+## O que já faz
+
+<p align="center">
+  <img src="docs/img/aula-de-abertura.webp" width="31%" alt="Aula da Defesa Eslava: o Pip mostra o lance no tabuleiro e explica a ideia">
+  <img src="docs/img/lista-de-aberturas.webp" width="31%" alt="Lista de aberturas, com a cor, o nível e as variações vistas de cada uma">
+  <img src="docs/img/partida.webp" width="31%" alt="Partida contra o computador, com oito níveis de força e o nome da abertura jogada">
+</p>
+
+| Área | O que tem |
 | --- | --- |
-| Lições | Trilha em três níveis; cada passo é um lance no tabuleiro, com dica quando o lance não é o esperado |
-| Quebra-cabeças | Posições do banco aberto do Lichess, na faixa do seu rating |
-| Aberturas | A CPU sorteia a variação e cada lance vem com a explicação |
+| Lições | 36 lições em três níveis; cada passo é um lance no tabuleiro, com dica quando o lance não é o esperado |
+| Quebra-cabeças | 600 posições do banco aberto do Lichess, na faixa do seu rating |
+| Aberturas | 12 aberturas, com aula e treino: a CPU varia as respostas e cada lance vem com a explicação |
 | Jogar | Partida contra o computador em oito níveis, com dica e voltar lance |
-| Progresso | Sequência de dias, semana, lições, rating e aberturas vistas |
+| Todo dia | Lance do dia, revisão dos erros e o caderno de figurinhas |
+| Progresso | Sequência de dias, lições, rating e o roteiro até Grande Mestre |
 
-Funciona sem conta: o progresso de convidado fica no aparelho. Com conta, o mesmo progresso aparece na web, no PWA e no app Flutter.
-
-## Voz das aulas
-
-A voz é do ElevenLabs, com uma voz para as aulas e outra para o Pip, Will Deep e Nikolas, registradas em `packages/content/scripts/voz.ts`. O áudio é pré-gerado e fica fora do git; o app nunca chama o serviço de voz. O áudio de lições que já existe é do Speechify e será refeito.
-
-```bash
-echo "$SUA_CHAVE" > ~/.config/pawnly/elevenlabs.key   # ou ELEVENLABS_API_KEY
-node --import tsx packages/content/scripts/gerar-voz.ts --contar    # quantos caracteres faltam
-node --import tsx packages/content/scripts/gerar-voz.ts             # grava em apps/web/public/voz e apps/mobile/assets/voz
-node --import tsx packages/content/scripts/gerar-voz.ts --conferir  # exigido por live-up.sh e mobile.sh release
-```
-
-Gere antes de `scripts/live-up.sh` e de `scripts/mobile.sh apk`, que levam os arquivos junto. Sem eles o app usa a voz do aparelho ou só a legenda. O roteiro das falas está em cada lição de `packages/content/data/lessons/` (`gerar-aulas.ts` o reescreve a partir do texto da lição).
+Na web dá para usar sem conta: o progresso de convidado fica no aparelho. Com conta, o mesmo progresso aparece na web e no app Android, que exige conta.
 
 ## Como rodar
 
-Precisa de Node 22 e npm 9. Docker só para a stack inteira e para o e2e.
+```bash
+git clone https://github.com/mateusmetzker/pawnly && cd pawnly
+```
+
+### Com Docker, a stack inteira
+
+Sobe o Postgres, a API e a web, só em `127.0.0.1:8480`:
+
+```bash
+docker compose -f compose.yaml -f compose.live.yaml up -d --build   # sobe ou atualiza
+docker compose -f compose.yaml -f compose.live.yaml down            # derruba (com -v, apaga também o banco)
+```
+
+Abra `http://localhost:8480`. Fora de `localhost` e sem HTTPS o navegador não registra service worker: o app abre, mas não instala nem funciona offline.
+
+Antes de expor a stack, defina `POSTGRES_PASSWORD` e `PUBLIC_ORIGIN` num `.env` na raiz: a senha padrão do banco serve só para uso local. O login com o Google é opcional: veja [docs/google-login.md](docs/google-login.md).
+
+### Para desenvolver, sem Docker
+
+Precisa de Node 22 e npm 9.
 
 ```bash
 npm ci
+DATABASE_URL=pglite: npm run dev:api   # API com Postgres em memória, em http://127.0.0.1:3000/v1/health
+npm run dev:web                        # em outro terminal: http://localhost:5173, com proxy de /v1 para a API
 ```
 
-### No Docker (a stack inteira)
-
-Sobe o Postgres, a api e a web atrás do nginx, e publica só em `127.0.0.1:8480`:
-
-```bash
-docker compose -f compose.yaml -f compose.live.yaml up -d --build   # sobe (ou atualiza)
-docker compose -f compose.yaml -f compose.live.yaml down            # derruba (com -v apaga também o banco)
-```
-
-Abra `http://localhost:8480`. O `compose.live.yaml` publica também num endereço de rede privada, que vem de `LIVE_TAILSCALE_IP`; fora de `localhost` e sem HTTPS o navegador não registra service worker, então instalar e usar offline só funcionam por `http://localhost:8480` (por túnel SSH, se a stack estiver em outra máquina).
-
-`scripts/live-up.sh` é a publicação da VPS do autor, num Easypanel; `scripts/live-up.sh --check` confere a página e `/v1/health`.
-
-### No modo de desenvolvimento
-
-Dois terminais. A api sobe com um Postgres em memória (PGlite), sem Docker:
-
-```bash
-DATABASE_URL=pglite: npm run dev:api   # http://127.0.0.1:3000/v1/health
-npm run dev:web                        # http://localhost:5173, com proxy de /v1 para a api
-```
-
-Com um Postgres de verdade, troque por `DATABASE_URL=postgres://usuario:senha@host:5432/banco`. A api aplica as migrações no boot.
-
-## Páginas
-
-| Endereço | O que é |
-| --- | --- |
-| `/` | Apresentação do projeto para quem quer usar e contribuir. O endereço do repositório se preenche em `apps/web/src/features/landing/links.ts` |
-| `/app` | O app: início, trilha, treinar, progresso e ajustes |
-| `/privacidade` | O que é coletado, em português, conforme a LGPD |
-| `/licencas` | As licenças do Pawnly e de cada peça de terceiro |
+Com um Postgres de verdade, use `DATABASE_URL=postgres://usuario:senha@host:5432/banco`. A API aplica as migrações ao subir.
 
 ## Testes
 
 ```bash
-npm run gate                 # lint, typecheck e todos os testes de unidade, com o nome de cada um
-scripts/e2e-docker.sh        # e2e no Docker: Playwright contra a stack inteira
+npm run gate            # lint, tipos e todos os testes de unidade
+scripts/e2e-docker.sh   # ponta a ponta no Docker: Playwright contra a stack inteira
+scripts/mobile.sh test  # app Flutter no Docker: análise, testes e contrato contra a API real
 ```
 
-Cada camada tem o seu projeto no vitest: `npx vitest run --project core`, `content`, `api` ou `web`. O nome de todo teste começa pelo ID do requisito que ele prova (`LES-03 ...`).
+Para uma camada só: `npx vitest run --project core` (ou `content`, `api`, `web`).
+
+## App Android
+
+Compila no Docker, sem instalar o SDK:
+
+```bash
+scripts/mobile.sh apk      # APK de debug em apps/mobile/build/app/outputs/flutter-apk/app-debug.apk
+scripts/mobile.sh release  # APK assinado, copiado para ~/.local/share/pawnly/apk/pawnly.apk
+```
+
+O APK de debug fala com `http://10.0.2.2:8480`, que é a sua máquina vista do emulador. Para um aparelho, e sempre no `release`, defina `MOBILE_API_BASE` com o endereço da API.
+
+O `release` cria a chave de assinatura na primeira vez, em `~/.local/share/pawnly/keystore`. Guarde uma cópia: sem ela não dá para atualizar o app instalado. Ele também exige o áudio das aulas de abertura (veja abaixo).
+
+## Configuração local
+
+`cp live.local.example live.local` e troque os valores. O arquivo fica fora do git e guarda o endereço da sua instalação, a base da API do APK e o seu script de publicação, usado por `scripts/live-up.sh`. Nada disso é preciso para desenvolver.
+
+## Voz das aulas
+
+O áudio não vem no repositório. Sem ele, o app usa a voz do aparelho ou só a legenda. Para gerar, é preciso uma chave do ElevenLabs, e a geração gasta créditos da sua conta:
+
+```bash
+export ELEVENLABS_API_KEY=<SUA_CHAVE>
+node --import tsx packages/content/scripts/gerar-voz.ts --contar    # quantos caracteres faltam
+node --import tsx packages/content/scripts/gerar-voz.ts             # gera para a web e para o app
+node --import tsx packages/content/scripts/gerar-voz.ts --conferir  # diz o que falta das aberturas
+```
 
 ## Estrutura
 
 | Pasta | O que é |
 | --- | --- |
-| `packages/core` | As regras, puras e sem I/O: xadrez, progresso, sequência de dias, e o contrato da API |
+| `packages/core` | As regras, puras e sem I/O: xadrez, progresso, sequência de dias e o contrato da API |
 | `packages/content` | Lições, aberturas e quebra-cabeças em JSON, com validadores |
-| `apps/api` | API REST `/v1` (Fastify e Postgres) |
+| `apps/api` | API REST `/v1` (Fastify e Postgres); contrato em `openapi/pawnly-v1.json` |
 | `apps/web` | Web e PWA (Vite e React) |
-| `apps/mobile` | App Flutter, sobre a mesma API |
+| `apps/mobile` | App Android (Flutter) |
 | `e2e` | Testes de ponta a ponta (Playwright) |
-| `docker`, `compose.yaml` | Imagens e a stack |
-| `prototype` | O protótipo de telas aprovado: abra `prototype/index.html` no navegador (sem build, sem rede) |
+| `docker`, `scripts` | Imagens, testes no Docker e publicação |
 
-Documentos:
+## Como contribuir
 
-- Especificação: `.specs/features/pawnly-v1/spec.md`
-- Design técnico e decisões: `.specs/features/pawnly-v1/design.md`
-- Contrato da API: `openapi/pawnly-v1.json`
-- Para quem desenvolve: `docs/desenvolvimento.md`
-- Para quem quer contribuir: `CONTRIBUTING.md`
+Comece pelo [`CONTRIBUTING.md`](CONTRIBUTING.md); [docs/desenvolvimento.md](docs/desenvolvimento.md) mostra onde cada coisa mora.
+
+O que mais falta é **revisão de quem joga xadrez**: as lições e as explicações passaram só por validadores automáticos, que pegam lance ilegal, mas não explicação errada.
 
 ## Privacidade
 
-O Pawnly coleta só e-mail, o hash da senha, o progresso e os ajustes, e não faz pedido a nenhum outro site: fontes, imagens e scripts saem da própria origem. O detalhe está em `/privacidade`, e os testes de `PRV-01` falham se o build ganhar um endereço de fora.
+O Pawnly guarda só e-mail, hash da senha, progresso e ajustes, e as páginas não pedem nada a outros sites. O detalhe está em `/privacidade`, no próprio app.
 
-## Licença
+## Licenças
 
-O código e o conteúdo autoral (lições, explicações, peças, ícones e o Pip) são MIT: veja `LICENSE`.
+O código e os textos do projeto são [MIT](LICENSE). Estas partes têm licença própria:
 
-O motor Stockfish é GPL-3.0 e entra como componente separado; os quebra-cabeças vêm do banco do Lichess (CC0); as fontes Inter e Inter Tight são OFL 1.1. A lista completa, com o caminho até o código-fonte de cada um, está em `THIRD_PARTY.md` e na página `/licencas`.
+- **Stockfish**, o motor: GPL-3.0. Quem distribuir o APK ou hospedar a web com o motor segue a GPL-3.0 para ele.
+- **Peças do tabuleiro**, de Colin M.L. Burnett: BSD de 3 cláusulas.
+- **Fontes** Bricolage Grotesque e Figtree: SIL Open Font License 1.1.
+- **Quebra-cabeças** do Lichess: CC0 1.0.
+
+A lista completa, com o código-fonte de cada um, está em [`THIRD_PARTY.md`](THIRD_PARTY.md).
+
+<div align="center">
+
+<img src="docs/img/turma.webp" width="640" alt="O Pip à frente dos colegas de pelúcia: o cavalo, o bispo, a torre, a dama e o rei, sobre um tabuleiro de madeira">
+
+**O tabuleiro está montado. Sua vez.**
+
+</div>

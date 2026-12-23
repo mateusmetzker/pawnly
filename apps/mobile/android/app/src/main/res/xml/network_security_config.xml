@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- HTTP em claro só para o servidor do Pawnly na rede Tailscale, que já cifra o tráfego (APK-02). -->
+<!-- Só HTTPS. O debug troca este arquivo pelo dele; no release, scripts/mobile.sh gera uma versão
+     que libera HTTP só para o host de MOBILE_API_BASE, quando a base é http (APK-02). -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false"/>
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="false">192.0.2.10</domain>
-    </domain-config>
 </network-security-config>

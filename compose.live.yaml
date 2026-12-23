@@ -1,9 +1,9 @@
-# A stack no ar passou para o Easypanel (scripts/live-up.sh). Este arquivo ficou para voltar ao
-# Compose, somado a compose.yaml: `docker compose -p pawnly-live -f compose.yaml -f compose.live.yaml up -d`.
-# É o único arquivo que publica porta: a web em 127.0.0.1:8480 e no endereço do Tailscale.
+# Publica a stack no Compose, somado a compose.yaml:
+#   docker compose -f compose.yaml -f compose.live.yaml up -d --build
+# É o único arquivo que publica porta: a web em 127.0.0.1:8480 e, se LIVE_HOST estiver definido,
+# também nesse endereço (some `--env-file live.local`; ver live.local.example).
 #
-# Pelo endereço do Tailscale (http fora de localhost) não há service worker; para ver o PWA
-# use http://localhost:8480 por túnel SSH.
+# Fora de localhost e sem HTTPS não há service worker; para ver o PWA use http://localhost:8480.
 
 services:
   db:
@@ -16,7 +16,7 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:8480:80"
-      - "${LIVE_TAILSCALE_IP:-192.0.2.10}:8480:80"
+      - "${LIVE_HOST:-127.0.0.1}:8480:80"
     # O APK fica numa pasta do host, fora do repositório e da imagem: sobrevive a um novo live-up.
     volumes:
       - ${PAWNLY_APK_DIR:-${HOME}/.local/share/pawnly/apk}:/srv/apk:ro

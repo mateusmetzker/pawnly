@@ -15,7 +15,7 @@
     "pawnly": {
       "title": "Pawnly",
       "license": "MIT",
-      "text": "O código, as lições e as explicações de abertura, as peças do tabuleiro, os ícones e o Pip são do projeto e saem sob a licença MIT: pode usar, copiar, mudar e distribuir, mantendo o aviso de direitos autorais. O texto completo está no arquivo LICENSE do repositório.",
+      "text": "O código, as lições e as explicações de abertura, os ícones e o Pip são do projeto e saem sob a licença MIT: pode usar, copiar, mudar e distribuir, mantendo o aviso de direitos autorais. O texto completo está no arquivo LICENSE do repositório.",
       "copyright": "Copyright (c) 2026 Pawnly contributors"
     },
     "stockfish": {

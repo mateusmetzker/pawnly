@@ -2,10 +2,10 @@ import { routeBase } from '../../app/feature'
 import { useRegistry } from '../../app/useRegistry'
 
 /**
- * O endereço do repositório público. Vazio enquanto o repositório não existe: este é o único
- * lugar a preencher. Com o endereço, os botões viram links e o comando de clonar fica completo.
+ * O endereço do repositório público, usado pelos botões e pelo comando de clonar. Este é o único
+ * lugar a trocar num fork; vazio, os botões avisam que o repositório ainda vem.
  */
-export const REPO = { url: '' }
+export const REPO = { url: 'https://github.com/mateusmetzker/pawnly' }
 
 /** As telas do app para onde a apresentação leva. */
 export const APP = {

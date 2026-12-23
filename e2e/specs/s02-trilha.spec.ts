@@ -168,7 +168,7 @@ test.describe('S2: a trilha completa', () => {
   })
 
   test('MAS-06 ao concluir um nível da trilha aparece o Pip vitória, de coroa', async ({ page, diario }, info) => {
-    // doze lições jogadas lance a lance, numa VPS carregada
+    // doze lições jogadas lance a lance, numa máquina carregada
     test.setTimeout(8 * 60_000)
     const nivel = niveis[0] as (typeof niveis)[number]
     const ultima = nivel.licoes.at(-1) as Licao

@@ -4,7 +4,6 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
-    <!-- Só no build de debug: libera HTTP sem TLS, para o APK de teste falar com a stack no ar
-         pelo endereço do Tailscale. O build de release continua exigindo HTTPS. -->
-    <application android:usesCleartextTraffic="true"/>
+    <!-- O HTTP sem TLS do build de debug é liberado em res/xml/network_security_config.xml, desta
+         pasta: com networkSecurityConfig no manifesto, o Android ignora usesCleartextTraffic. -->
 </manifest>

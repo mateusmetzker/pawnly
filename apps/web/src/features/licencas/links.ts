@@ -1,7 +1,7 @@
 /**
  * Os endereços de fora para onde a página de licenças aponta: o código-fonte e o texto da licença
  * de cada peça de terceiro. São links que a pessoa clica, nunca pedidos que a página faz. A prova
- * de PRV-01 lê esta lista: qualquer outro endereço de fora no build derruba o teste.
+ * de PRV-01 lê esta lista e o endereço do repositório: qualquer outro de fora no build derruba o teste.
  */
 export const EXTERNAL_LINKS = {
   stockfishSource: 'https://github.com/official-stockfish/Stockfish',

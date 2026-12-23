@@ -7,10 +7,10 @@ O login com o Google é opcional. Sem `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET
 1. No [Google Cloud Console](https://console.cloud.google.com/), crie ou escolha um projeto.
 2. Em **APIs e serviços**, **Tela de consentimento OAuth**, escolha o público externo e preencha o nome do app e o e-mail de contato. Os escopos usados são só `openid` e `email`.
 3. Em **Credenciais**, **Criar credenciais**, **ID do cliente OAuth**, escolha **Aplicativo da Web**.
-4. Em **URIs de redirecionamento autorizados**, cadastre `<PUBLIC_ORIGIN>/v1/auth/google/callback`. Para a stack no ar desta máquina: `http://localhost:8480/v1/auth/google/callback`.
+4. Em **URIs de redirecionamento autorizados**, cadastre `<PUBLIC_ORIGIN>/v1/auth/google/callback`. Para a stack local: `http://localhost:8480/v1/auth/google/callback`.
 5. Guarde o ID e o segredo do cliente.
 
-O Google só aceita `http` em `localhost`. Em qualquer outro endereço (um IP, inclusive o do Tailscale) é preciso HTTPS.
+O Google só aceita `http` em `localhost`. Em qualquer outro endereço (um IP, inclusive o de uma rede privada) é preciso HTTPS.
 
 ## Ligar na stack
 
@@ -22,7 +22,7 @@ GOOGLE_CLIENT_ID=<SEU_CLIENT_ID>
 GOOGLE_CLIENT_SECRET=<SEU_CLIENT_SECRET>
 ```
 
-E suba de novo com `docker compose -f compose.yaml -f compose.live.yaml up -d`. Na VPS do autor, que publica no Easypanel por `scripts/live-up.sh`, as variáveis vão no ambiente do serviço `pawnly-api`.
+E suba de novo com `docker compose -f compose.yaml -f compose.live.yaml up -d`. Se a api roda em outro orquestrador, as variáveis vão no ambiente do serviço dela.
 
 | Variável | Para que serve |
 | --- | --- |

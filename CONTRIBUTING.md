@@ -7,8 +7,8 @@ Ao contribuir você concorda em publicar a sua contribuição sob a licença MIT
 ## Antes de começar
 
 - Leia `README.md` para rodar o projeto e `docs/desenvolvimento.md` para saber onde cada coisa mora.
-- A especificação da v1 está em `.specs/features/pawnly-v1/spec.md`. Cada requisito tem um ID (`LES-03`, `PUZ-05`).
-- Mudança grande: abra uma issue antes, para combinar o caminho.
+- Cada requisito tem um ID (`LES-03`, `PUZ-05`), que aparece no nome dos testes que o provam: busque o ID no código para ver o que já está coberto. Requisito novo ganha o próximo número da mesma área.
+- Mudança grande: abra uma [issue](https://github.com/mateusmetzker/pawnly/issues) antes, para combinar o caminho.
 
 ## Preparar o ambiente
 

@@ -1,5 +1,5 @@
 /* Pawnly - tokens do clube de xadrez: marfim, ébano, ameixa (de dia) e latão (à noite), tabuleiro de
-   madeira. Os mesmos valores do protótipo aprovado (prototype-duolingo/clube.css).
+   madeira.
    Tema: segue prefers-color-scheme e aceita data-theme="light|dark" na raiz (ou em qualquer bloco). */
 :root{
   --bg:#f7f1e5;

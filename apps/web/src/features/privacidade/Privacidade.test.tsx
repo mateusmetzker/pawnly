@@ -6,6 +6,7 @@ import { screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { allTexts } from '../../lib/i18n'
 import { renderApp } from '../../test/harness'
+import { REPO } from '../landing/links'
 import { EXTERNAL_LINKS } from '../licencas/links'
 import { COLLECTED, TECHNICAL } from './Privacidade'
 
@@ -36,8 +37,8 @@ function withoutComments(source: string): string {
 }
 
 describe('nada de fora', () => {
-  it('PRV-01 o código que vai para o build não traz endereço de outra origem, fora os links de /licencas', () => {
-    const allowed: readonly string[] = [...Object.values(EXTERNAL_LINKS), 'http://www.w3.org/2000/svg']
+  it('PRV-01 o código que vai para o build não traz endereço de outra origem, fora os links de /licencas e o do repositório', () => {
+    const allowed: readonly string[] = [...Object.values(EXTERNAL_LINKS), REPO.url, 'http://www.w3.org/2000/svg']
     const sources = buildSources()
     expect(sources.length).toBeGreaterThan(60)
     const outside = sources.flatMap((path) =>

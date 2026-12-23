@@ -1,0 +1,12 @@
+# Copie para `live.local` (fora do git) e troque pelos seus valores. Nada aqui é preciso para
+# desenvolver. O valor é literal: sem aspas, sem `~` e sem `$VAR`.
+
+# Outro endereço em que a web atende na porta 8480, além de 127.0.0.1.
+LIVE_HOST=192.0.2.10
+
+# Só para `scripts/live-up.sh`: o seu script de publicação e o prefixo das imagens.
+LIVE_DEPLOY=/caminho/do/seu/publicar.py
+LIVE_IMAGE_PREFIX=pawnly
+
+# A api que o APK usa. Em http, o release só aceita HTTP em claro para este host.
+MOBILE_API_BASE=http://192.0.2.10:8480

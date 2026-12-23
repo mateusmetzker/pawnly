@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitest/config'
 
-// Um projeto por camada (ver .specs/STATE.md, Testing):
+// Um projeto por camada (ver docs/desenvolvimento.md):
 //   npx vitest run --project core|content|api|web
 export default defineConfig({
   test: {

@@ -12,7 +12,7 @@ O código do Pawnly é MIT. O app Android e iOS leva junto o motor Stockfish, qu
 
 O app só fala com o motor por UCI, atrás da interface `ChessEngine` (`apps/mobile/lib/engine/`).
 Nenhum outro arquivo do app importa o plugin. O APK e qualquer binário que leve o motor seguem a
-GPL-3.0 (decisão Q-A do spec): quem distribuir o binário entrega junto a licença e o
+GPL-3.0: quem distribuir o binário entrega junto a licença e o
 código-fonte correspondente.
 
 ## O que mudou em relação ao pacote publicado

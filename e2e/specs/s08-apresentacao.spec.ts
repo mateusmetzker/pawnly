@@ -5,6 +5,8 @@ import { expect, ORIGEM, test } from '../support/fixtures'
 
 /** Os endereços de fora que o build pode citar: links de /licencas e textos de bibliotecas. */
 const CITADOS = [
+  // o repositório do projeto, nos botões e no comando de clonar da apresentação
+  /^https:\/\/github\.com\/mateusmetzker\/pawnly/,
   /^https:\/\/(github\.com\/(official-stockfish|nmrugg|rsms|googlefonts)\/)/,
   /^https:\/\/(database\.lichess\.org|creativecommons\.org|openfontlicense\.org|www\.gnu\.org)/,
   // fontes e peças do clube, citadas na página de licenças

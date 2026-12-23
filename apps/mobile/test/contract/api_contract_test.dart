@@ -15,7 +15,7 @@ import '../support/schema.dart';
 
 /// O `ApiClient` contra a api real (MOB-02). Roda por `scripts/mobile.sh test`.
 /// Sem binding de widgets: o `flutter_test` não troca o HTTP e os pedidos saem de verdade.
-const String _password = 'senha-de-teste-1';
+const String _password = 'tabuleiro-2026';
 
 final _random = Random.secure();
 

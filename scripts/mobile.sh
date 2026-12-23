@@ -13,7 +13,8 @@
 # volta para ele.
 #
 # Variáveis:
-#   MOBILE_API_BASE   base da api embutida no APK (padrão: a stack no ar pelo Tailscale)
+#   MOBILE_API_BASE   base da api embutida no APK (padrão no debug: http://10.0.2.2:8480, a máquina
+#                     vista do emulador; obrigatória no release)
 #   MOBILE_ABIS       ABIs do APK (padrão: android-arm64,android-x64; no release, android-arm64)
 #   PAWNLY_KEYSTORE_DIR  pasta da chave do release (padrão: ~/.local/share/pawnly/keystore); guarde cópia
 #   PAWNLY_APK_DIR    pasta que a stack no ar serve (padrão: ~/.local/share/pawnly/apk)
@@ -21,15 +22,19 @@
 #   MOBILE_CONTRACT   0 pula o teste de contrato e avisa (padrão: 1)
 #   MOBILE_FLUTTER_IMAGE  imagem do Flutter (padrão: ghcr.io/cirruslabs/flutter:3.44.0)
 #
+# As variáveis vêm do ambiente ou de `live.local` (ver live.local.example).
+#
 # Precisa do Docker: de dentro do sandbox dos agentes o socket é negado, rode fora dele.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 cd "$ROOT"
+# shellcheck source=scripts/ler-live-local.sh
+. "$ROOT/scripts/ler-live-local.sh"
 
 IMAGE="${MOBILE_FLUTTER_IMAGE:-ghcr.io/cirruslabs/flutter:3.44.0}"
 CPUS="${MOBILE_CPUS:-4}"
-API_BASE="${MOBILE_API_BASE:-http://192.0.2.10:8480}"
+API_BASE="${MOBILE_API_BASE:-http://10.0.2.2:8480}"
 ABIS="${MOBILE_ABIS:-android-arm64,android-x64}"
 CONTRACT="${MOBILE_CONTRACT:-1}"
 HOST_UID="$(id -u)"
@@ -42,6 +47,9 @@ VOL_SDK=pawnly-flutter-sdk
 VOL_ANDROID=pawnly-flutter-android-sdk
 MOUNTS=(-v "$VOL_HOME":/home/ubuntu -v "$VOL_SDK":/sdks/flutter -v "$VOL_ANDROID":/opt/android-sdk-linux -v "$ROOT":/work)
 STACK_UP=0
+# Regra de rede do release: sobrepõe a de src/main, fica fora do git e sai no fim do build.
+RELEASE_NET="$ROOT/apps/mobile/android/app/src/release/res/xml/network_security_config.xml"
+NET_WRITTEN=0
 
 usage() {
   sed -n '2,7p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
@@ -91,12 +99,45 @@ restore_owner() {
 }
 
 cleanup() {
+  [ "$NET_WRITTEN" = 0 ] || rm -f "$RELEASE_NET"
   if [ "$STACK_UP" = 1 ]; then
     "${COMPOSE[@]}" down -v --remove-orphans >/dev/null 2>&1 || true
   fi
   restore_owner
 }
 trap cleanup EXIT
+
+# Com a base em http, o release aceita HTTP em claro só para o host dela. Com https, nada muda.
+write_release_net() {
+  local host
+  rm -f "$RELEASE_NET"
+  case "$API_BASE" in
+    https://*) return 0 ;;
+    http://*) ;;
+    *)
+      echo "mobile: MOBILE_API_BASE precisa começar com http:// ou https:// ($API_BASE)" >&2
+      return 2
+      ;;
+  esac
+  host="${API_BASE#http://}"
+  host="${host%%/*}"
+  host="${host%%:*}"
+  if ! [[ "$host" =~ ^[A-Za-z0-9.-]+$ ]]; then
+    echo "mobile: host inválido em MOBILE_API_BASE ($API_BASE)" >&2
+    return 2
+  fi
+  mkdir -p "$(dirname "$RELEASE_NET")"
+  NET_WRITTEN=1
+  cat >"$RELEASE_NET" <<XML
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false"/>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">$host</domain>
+    </domain-config>
+</network-security-config>
+XML
+}
 
 # Uma execução por vez no mesmo worktree: o projeto do Compose e a pasta de build são os mesmos.
 lock() {
@@ -147,6 +188,10 @@ case "${1:-}" in
     echo "mobile: APK de debug em $APK ($(du -h "$APK" | cut -f1)), api em $API_BASE"
     ;;
   release)
+    if [ -z "${MOBILE_API_BASE:-}" ]; then
+      echo "mobile: defina MOBILE_API_BASE (no ambiente ou em live.local) com o endereço da api que o APK vai usar." >&2
+      exit 2
+    fi
     # Sem o áudio de todas as falas das aulas de abertura a entrega não sai.
     node --import tsx packages/content/scripts/gerar-voz.ts --conferir
     lock
@@ -164,6 +209,7 @@ case "${1:-}" in
         -keypass "$(sed -n "s/^password=//p" /keys/key.properties)"'
       echo "mobile: chave nova em $KEY_DIR; guarde uma cópia fora desta máquina." >&2
     fi
+    write_release_net
     in_flutter release -v "$KEY_DIR":/keys:ro -e PAWNLY_KEYSTORE_DIR=/keys -- \
       "flutter pub get && flutter build apk --release --dart-define=API_BASE='$API_BASE' --target-platform '${MOBILE_ABIS:-android-arm64}'"
     APK="$ROOT/apps/mobile/build/app/outputs/flutter-apk/app-release.apk"

@@ -8,8 +8,7 @@
   "files": {
     "includes": [
       "**",
-      "!prototype",
-      "!prototype-duolingo",
+      "!prototype*",
       "!openapi",
       "!apps/mobile",
 

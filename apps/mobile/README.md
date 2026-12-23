@@ -10,7 +10,10 @@ scripts/mobile.sh test   # pub get, analyze, testes (FakeEngine e api falsa) e c
 scripts/mobile.sh apk    # APK de debug em build/app/outputs/flutter-apk/app-debug.apk
 ```
 
-- Base da api no APK: `MOBILE_API_BASE` (`--dart-define=API_BASE=...`). HTTP sem TLS só no debug.
+- Base da api no APK: `MOBILE_API_BASE` (`--dart-define=API_BASE=...`). Sem ela, o APK de debug usa
+  `http://10.0.2.2:8480`, que é o `localhost:8480` da máquina visto do emulador.
+- HTTP sem TLS: liberado no debug. No release, só para o host de `MOBILE_API_BASE`, e só quando ela
+  começa com `http://`; `scripts/mobile.sh release` gera essa regra na hora do build.
 - ABIs: arm64-v8a e x86_64.
 - As capturas das telas, claro e escuro, saem em `build/telas/` a cada rodada de testes.
 - Motor: Stockfish (GPL-3.0), ver `third_party/README.md`. Testes usam `FakeEngine`; nenhum teste

@@ -170,24 +170,25 @@ describe('apresentação: só afirma o que o repositório comprova', () => {
   })
 
   it('CLB-11 sem endereço do repositório nenhum link sai do site, e o comando marca o lugar dele', async () => {
-    await renderApp('/')
-    expect(REPO.url).toBe('')
-    expect(document.querySelector('.lp a[href^="http"]')).toBeNull()
-    expect(screen.getAllByText('Repositório público em breve')).toHaveLength(2)
-    expect(section('rodar')).toHaveTextContent('git clone <endereco-do-repositorio> pawnly && cd pawnly')
+    const url = REPO.url
+    REPO.url = ''
+    try {
+      await renderApp('/')
+      expect(document.querySelector('.lp a[href^="http"]')).toBeNull()
+      expect(screen.getAllByText('Repositório público em breve')).toHaveLength(2)
+      expect(section('rodar')).toHaveTextContent('git clone <endereco-do-repositorio> pawnly && cd pawnly')
+    } finally {
+      REPO.url = url
+    }
   })
 
   it('CLB-11 com o endereço em links.ts os botões viram links e o comando fica completo', async () => {
-    const url = 'https://exemplo.test/clube/pawnly'
-    REPO.url = url
-    try {
-      await renderApp('/')
-      expect(screen.getByRole('link', { name: 'Abrir o repositório' })).toHaveAttribute('href', url)
-      expect(screen.getByRole('link', { name: 'Ver as issues' })).toHaveAttribute('href', `${url}/issues`)
-      expect(section('rodar')).toHaveTextContent(cloneCommand(url, ''))
-    } finally {
-      REPO.url = ''
-    }
+    const url = 'https://github.com/mateusmetzker/pawnly'
+    expect(REPO.url).toBe(url)
+    await renderApp('/')
+    expect(screen.getByRole('link', { name: 'Abrir o repositório' })).toHaveAttribute('href', url)
+    expect(screen.getByRole('link', { name: 'Ver as issues' })).toHaveAttribute('href', `${url}/issues`)
+    expect(section('rodar')).toHaveTextContent(cloneCommand(url, ''))
   })
 })
 

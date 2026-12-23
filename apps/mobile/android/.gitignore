@@ -13,3 +13,6 @@ key.properties
 **/*.keystore
 **/*.jks
 /.kotlin/
+
+# Gerado por scripts/mobile.sh release com o host de MOBILE_API_BASE
+/app/src/release/res/xml/network_security_config.xml

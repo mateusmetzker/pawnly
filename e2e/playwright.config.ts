@@ -39,7 +39,7 @@ export default defineConfig({
   // Arquivos em paralelo, testes de um arquivo em ordem. Cada teste abre o próprio contexto.
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
-  // A VPS roda até cinco stacks e mais de cem containers ao mesmo tempo: folga em tudo.
+  // A máquina pode rodar várias stacks ao mesmo tempo: folga em tudo.
   retries: 1,
   workers: 2,
   timeout: 90_000,

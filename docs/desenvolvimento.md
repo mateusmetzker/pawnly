@@ -1,6 +1,6 @@
 # Desenvolvimento
 
-Como instalar, testar e entregar um slice do Pawnly sem tocar em arquivo comum. O contrato de quem é dono de cada pasta está em `.specs/features/pawnly-v1/design.md`, "Folder map and slice ownership".
+Como instalar, testar e entregar um slice do Pawnly sem tocar em arquivo comum. Um slice é uma fatia do produto que se entrega inteira, da regra à tela.
 
 ## Instalar
 
@@ -12,7 +12,7 @@ npm ci        # na raiz; instala os cinco workspaces
 
 Cada worktree precisa do próprio `npm ci`: o e2e no Docker usa o `node_modules` do repositório montado.
 
-`package.json`, `package-lock.json` e o contrato (`packages/core/src/contract/`) são congelados desde o S1. Precisou de dependência nova ou de mudança no contrato: pare e avise o orquestrador.
+`package.json`, `package-lock.json` e o contrato (`packages/core/src/contract/`) são congelados desde o S1. Precisou de dependência nova ou de mudança no contrato: abra uma issue antes.
 
 ## Camadas de teste
 
@@ -166,4 +166,4 @@ Crie `e2e/specs/sNN-<assunto>.spec.ts` (o prefixo é o do slice). O gate do slic
 
 ## Commit
 
-Um commit por slice, em Conventional Commits e PT-BR, sem `Co-Authored-By` e sem link de sessão. Antes: `npm run gate`, o e2e do slice e `python3 <skill>/scripts/check_commit.py --message "<mensagem>"`.
+Um commit por slice, em Conventional Commits e PT-BR. Antes: `npm run gate` e o e2e do slice.

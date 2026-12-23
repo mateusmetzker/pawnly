@@ -29,7 +29,7 @@ Os arquivos vão como o pacote os publica, sem modificação. O build de uma thr
 
 O código do Pawnly é MIT. O Stockfish não é ligado nem importado por esse código: ele roda sozinho num Web Worker (o próprio arquivo do motor é o script do worker) e os dois só trocam texto no protocolo UCI, por `postMessage`. Quem fala com ele é `apps/web/src/lib/engine/`, atrás da interface `Engine`; trocar o motor por outro que fale UCI não muda o resto do app. O repositório não guarda cópia do motor nem código derivado dele.
 
-Efeito para quem distribui: o site publicado (e o PWA instalado a partir dele) entrega o Stockfish junto do app, e essa distribuição segue a GPL-3.0 para o motor. Por isso o texto da licença vai em `/engine/Copying.txt` e esta página aponta o código-fonte correspondente. Quem hospeda uma cópia do Pawnly mantém os três arquivos juntos e este aviso. Decisão registrada no spec (Q-A) e em `.specs/STATE.md` (AD-008).
+Efeito para quem distribui: o site publicado (e o PWA instalado a partir dele) entrega o Stockfish junto do app, e essa distribuição segue a GPL-3.0 para o motor. Por isso o texto da licença vai em `/engine/Copying.txt` e esta página aponta o código-fonte correspondente. Quem hospeda uma cópia do Pawnly mantém os três arquivos juntos e este aviso.
 
 ## Como o app usa o motor
 

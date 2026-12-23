@@ -1,6 +1,6 @@
 # Terceiros
 
-O código e o conteúdo autoral do Pawnly são MIT (`LICENSE`); os sons do jogo não entram nessa licença (ver a tabela). Esta é a lista do que vem de outros projetos, com a licença de cada um e o caminho até o código-fonte. A mesma lista, resumida, está na página `/licencas` do app.
+O código e os textos autorais do Pawnly são MIT (`LICENSE`). Esta é a lista do que vem de outros projetos, com a licença de cada um e o caminho até o código-fonte. A mesma lista, resumida, está na página `/licencas` do app.
 
 Quando existe um arquivo em `docs/third-party/` com o detalhe de uma peça (versão exata, data, filtros), ele vem citado na linha.
 
@@ -11,7 +11,6 @@ Quando existe um arquivo em `docs/third-party/` com o detalhe de uma peça (vers
 | Peças "cburnett", de Colin M.L. Burnett | As peças do tabuleiro | BSD de 3 cláusulas | https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces | `apps/web/src/ui/Board/pieces.tsx` e `apps/mobile/lib/board/piece_shapes.dart`; aviso completo abaixo |
 | Stockfish (pacote npm `stockfish` 19.0.2, Stockfish.js, build lite single-thread em WASM) | O computador contra quem a pessoa joga | GPL-3.0 | https://github.com/official-stockfish/Stockfish (motor) e https://github.com/nmrugg/stockfish.js (compilação em WASM) | Copiado no build para `apps/web/public/engine/` (fora do git) e servido em `/engine/`, junto com o texto da licença (`Copying.txt`). Detalhe em `docs/third-party/stockfish.md` |
 | Banco de quebra-cabeças do Lichess | Os quebra-cabeças táticos | CC0 1.0 | https://database.lichess.org/#puzzles | `packages/content/data/puzzles/`; cada item guarda `source`, `sourceUrl` e `license`. Detalhe em `docs/third-party/lichess.md` |
-| Sons do jogo, gerados no ElevenLabs (efeitos sonoros) | Início, lance, captura, roque, xeque, promoção, lance ilegal, vitória, derrota e empate | Termos do ElevenLabs (https://elevenlabs.io/terms-of-use), plano pago, sem exigência de atribuição; não são MIT nem CC0 | Sem código-fonte: arquivos de áudio, cortados, mixados e nivelados pelo projeto | `apps/web/public/sons/` (web) e `apps/mobile/assets/sounds/` (app) |
 | Bricolage Grotesque e Figtree | As fontes da interface | SIL Open Font License 1.1 | https://github.com/ateliertriay/bricolage e https://github.com/erikdkennedy/figtree | `apps/web/src/styles/fonts/` (web) e `apps/mobile/assets/fonts/` (app) |
 
 O Stockfish é um componente separado: o Pawnly não muda o motor e só fala com ele pelo protocolo UCI, atrás de uma interface. Os binários distribuídos do motor seguem a GPL-3.0; o resto do código segue MIT.
@@ -93,4 +92,4 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 ## Desenho próprio
 
-Os ícones, a marca e os personagens das peças são desenhos do próprio projeto, sob a licença MIT. As camadas do Pip são imagens geradas no ElevenLabs a partir do desenho do projeto.
+Os ícones, a marca e os personagens das peças são desenhos do próprio projeto, sob a licença MIT. As camadas do Pip e a foto da turma no README (`docs/img/turma.webp`) são imagens geradas no ElevenLabs a partir do desenho do projeto.
