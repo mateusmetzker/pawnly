@@ -31,7 +31,7 @@ dependency_overrides:
 
 flutter:
   uses-material-design: false
-  # Falas das aulas, geradas fora do git; sem elas o app usa a voz do aparelho.
+  # Falas das aulas, geradas por gerar-voz.ts; se faltar uma, o app usa a voz do aparelho.
   assets:
     - assets/voz/
     - assets/sounds/

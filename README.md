@@ -91,7 +91,7 @@ scripts/mobile.sh release  # APK assinado, copiado para ~/.local/share/pawnly/ap
 
 O APK de debug fala com `http://10.0.2.2:8480`, que é a sua máquina vista do emulador. Para um aparelho, e sempre no `release`, defina `MOBILE_API_BASE` com o endereço da API.
 
-O `release` cria a chave de assinatura na primeira vez, em `~/.local/share/pawnly/keystore`. Guarde uma cópia: sem ela não dá para atualizar o app instalado. Ele também exige o áudio das aulas de abertura (veja abaixo).
+O `release` cria a chave de assinatura na primeira vez, em `~/.local/share/pawnly/keystore`. Guarde uma cópia: sem ela não dá para atualizar o app instalado.
 
 ## Configuração local
 
@@ -101,7 +101,7 @@ O `release` cria a chave de assinatura na primeira vez, em `~/.local/share/pawnl
 
 O Pip dá as aulas falando, com vozes do ElevenLabs e a legenda acompanhando cada palavra.
 
-Os arquivos de áudio não ficam no git: são gerados por um script. Num clone novo, até você gerar os seus, a aula funciona com a voz do próprio aparelho ou só com a legenda. A geração usa a sua chave do ElevenLabs e gasta créditos da sua conta:
+Os áudios já vêm no repositório, em `apps/web/public/voz` e `apps/mobile/assets/voz`. Quem mudar uma fala precisa gerar o áudio dela de novo, com a própria chave do ElevenLabs; a geração gasta créditos da conta. Se faltar um áudio, o app usa a voz do aparelho ou só a legenda.
 
 ```bash
 export ELEVENLABS_API_KEY=<SUA_CHAVE>

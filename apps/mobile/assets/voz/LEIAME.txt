@@ -1,1 +1,2 @@
-Áudio das aulas: gere com packages/content/scripts/gerar-voz.ts (ver README do repositório).
+Falas das aulas: um .mp3 e um .json (tempo das palavras) por fala, gerados por
+packages/content/scripts/gerar-voz.ts. Se faltar uma, o app usa a voz do aparelho.
