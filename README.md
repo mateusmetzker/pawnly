@@ -99,7 +99,9 @@ O `release` cria a chave de assinatura na primeira vez, em `~/.local/share/pawnl
 
 ## Voz das aulas
 
-O áudio não vem no repositório. Sem ele, o app usa a voz do aparelho ou só a legenda. Para gerar, é preciso uma chave do ElevenLabs, e a geração gasta créditos da sua conta:
+O Pip dá as aulas falando, com vozes do ElevenLabs e a legenda acompanhando cada palavra.
+
+Os arquivos de áudio não ficam no git: são gerados por um script. Num clone novo, até você gerar os seus, a aula funciona com a voz do próprio aparelho ou só com a legenda. A geração usa a sua chave do ElevenLabs e gasta créditos da sua conta:
 
 ```bash
 export ELEVENLABS_API_KEY=<SUA_CHAVE>
